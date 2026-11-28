@@ -7588,52 +7588,91 @@ html.home-page .hero-editorial-secondary {
 
 
 /* =========================================================
-   HOMEPAGE — ЧЕТЫРЕ НЕЗАВИСИМЫЕ ЦВЕТОВЫЕ КОНЦЕПЦИИ
-   По умолчанию: тёплый светлый Ivory
+   HOMEPAGE — ЧЕТЫРЕ ЦВЕТОВЫЕ КОНЦЕПЦИИ
+   Цветовая схема переносит исходные пары оттенков и градиент.
+   Фото не добавляется: меняется только фон существующей страницы.
 ========================================================= */
 html.home-page {
+  --theme-left: #F8F3EC;
+  --theme-left-deep: #F1E8DD;
+  --theme-right: #EADCC8;
   --theme-bg: #F8F3EC;
   --theme-surface: #F1E8DD;
   --theme-text: #393531;
   --theme-muted: #77766D;
   --theme-accent: #85877A;
+  --theme-accent-text: #FFFFFF;
   --theme-line: #C9BFB2;
 }
 html.home-page[data-theme="taupe"] {
+  --theme-left: #E9E1D7;
+  --theme-left-deep: #DCD0C2;
+  --theme-right: #EADCC8;
   --theme-bg: #E9E1D7;
   --theme-surface: #DCD0C2;
   --theme-text: #393632;
-  --theme-muted: #77736D;
+  --theme-muted: #777168;
   --theme-accent: #77796F;
-  --theme-line: #C8BEB2;
+  --theme-accent-text: #FFFFFF;
+  --theme-line: #BDB2A5;
 }
 html.home-page[data-theme="sage"] {
+  --theme-left: #E7E8DF;
+  --theme-left-deep: #D7DCCF;
+  --theme-right: #EADCC8;
   --theme-bg: #E7E8DF;
   --theme-surface: #D7DCCF;
   --theme-text: #363A34;
-  --theme-muted: #70766B;
+  --theme-muted: #72786D;
   --theme-accent: #777F70;
-  --theme-line: #C2C8BA;
+  --theme-accent-text: #FFFFFF;
+  --theme-line: #B9BEB1;
 }
 html.home-page[data-theme="olive"] {
+  --theme-left: #D8D8CD;
+  --theme-left-deep: #C4C8B9;
+  --theme-right: #EADCC8;
   --theme-bg: #D8D8CD;
   --theme-surface: #C4C8B9;
   --theme-text: #30342F;
-  --theme-muted: #686D63;
+  --theme-muted: #656C60;
   --theme-accent: #646F60;
-  --theme-line: #B5B9AA;
+  --theme-accent-text: #FFFFFF;
+  --theme-line: #AEB2A5;
 }
 
-html.home-page,
-html.home-page body {
-  background: var(--theme-bg) !important;
-  background-color: var(--theme-bg) !important;
-  background-image: none !important;
+/* Основной фон: два оттенка палитры + тёплая правая зона,
+   между ними — тот же мягкий многоточечный переход из прототипа. */
+html.home-page {
+  background: var(--theme-right) !important;
   color: var(--theme-text) !important;
 }
+html.home-page body {
+  background:
+    linear-gradient(
+      90deg,
+      var(--theme-left) 0%,
+      var(--theme-left) 34%,
+      color-mix(in srgb, var(--theme-left) 94%, transparent) 45%,
+      color-mix(in srgb, var(--theme-left-deep) 72%, transparent) 56%,
+      var(--theme-right) 100%
+    ) !important;
+  background-color: var(--theme-right) !important;
+  background-attachment: fixed !important;
+  color: var(--theme-text) !important;
+}
+html.home-page body > .main-content,
+html.home-page .hero-editorial,
+html.home-page .main-content .menu-section {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
 html.home-page body > .header {
-  background: color-mix(in srgb, var(--theme-bg) 94%, white 6%) !important;
+  background: color-mix(in srgb, var(--theme-left) 91%, transparent) !important;
   border-bottom: 1px solid color-mix(in srgb, var(--theme-line) 72%, transparent) !important;
+  backdrop-filter: blur(9px) !important;
+  -webkit-backdrop-filter: blur(9px) !important;
 }
 html.home-page .header .site-name,
 html.home-page .header .nav-button,
@@ -7650,27 +7689,23 @@ html.home-page .hero-editorial-description {
 html.home-page .hero-editorial-topline {
   border-bottom-color: var(--theme-line) !important;
 }
-html.home-page .hero-editorial-kicker,
-html.home-page .hero-editorial-rule,
-html.home-page .hero-editorial-secondary:hover {
-  color: var(--theme-accent) !important;
-  background-color: var(--theme-accent) !important;
-}
 html.home-page .hero-editorial-kicker {
+  color: var(--theme-accent) !important;
   background: transparent !important;
 }
 html.home-page .hero-editorial-rule {
+  background: var(--theme-accent) !important;
   opacity: .8;
 }
 html.home-page .hero-editorial-primary {
   background: var(--theme-accent) !important;
   border-color: var(--theme-accent) !important;
-  color: var(--theme-bg) !important;
+  color: var(--theme-accent-text) !important;
 }
 html.home-page .hero-editorial-primary:hover {
   background: var(--theme-text) !important;
   border-color: var(--theme-text) !important;
-  color: var(--theme-bg) !important;
+  color: var(--theme-accent-text) !important;
 }
 html.home-page .hero-editorial-secondary {
   color: var(--theme-text) !important;
@@ -7678,6 +7713,7 @@ html.home-page .hero-editorial-secondary {
   background: transparent !important;
 }
 html.home-page .hero-editorial-secondary:hover {
+  color: var(--theme-text) !important;
   background: var(--theme-surface) !important;
   border-color: var(--theme-accent) !important;
 }
@@ -7687,11 +7723,25 @@ html.home-page .menu-item:hover {
 html.home-page .header .appointment-button {
   background: var(--theme-accent) !important;
   border-color: var(--theme-accent) !important;
-  color: var(--theme-bg) !important;
+  color: var(--theme-accent-text) !important;
 }
 html.home-page .header .appointment-button:hover {
   background: var(--theme-text) !important;
   border-color: var(--theme-text) !important;
+  color: var(--theme-accent-text) !important;
+}
+@media (max-width: 760px) {
+  html.home-page body {
+    background:
+      linear-gradient(
+        180deg,
+        var(--theme-left) 0%,
+        var(--theme-left) 42%,
+        color-mix(in srgb, var(--theme-left) 75%, transparent) 62%,
+        var(--theme-right) 100%
+      ) !important;
+    background-attachment: scroll !important;
+  }
 }
 
 /* Компактное окно выбора палитры: четыре кнопки в одной горизонтальной строке */
