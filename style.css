@@ -7533,20 +7533,55 @@ body > .main-content {
 }
 
 
-/* HOMEPAGE — DEEP OLIVE BACKGROUND */
+
+
+/* HOMEPAGE — NEUTRAL WHITE BASE, READY FOR THE NEW BACKGROUND */
 html.home-page,
 html.home-page body {
-  background: #30342F !important;
-  background-color: #30342F !important;
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
   background-image: none !important;
 }
 
 html.home-page body {
-  color: #E8E2D9;
+  color: #393632 !important;
 }
 
 html.home-page body > .main-content,
-html.home-page .hero-editorial {
+html.home-page .hero-editorial,
+html.home-page .main-content .menu-section {
   background: transparent !important;
+  background-color: transparent !important;
   background-image: none !important;
+}
+
+html.home-page body > .header {
+  background: rgba(255,255,255,.96) !important;
+  border-bottom-color: rgba(57,54,50,.12) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.home-page .header .site-name,
+html.home-page .header .nav-button {
+  color: #393632 !important;
+}
+
+html.home-page .hero-editorial,
+html.home-page .hero-editorial-title,
+html.home-page .hero-editorial-lead,
+html.home-page .hero-editorial-description,
+html.home-page .hero-editorial-topline,
+html.home-page .main-content .menu-section .menu-item {
+  color: #393632 !important;
+}
+
+html.home-page .hero-editorial-topline {
+  border-bottom-color: rgba(57,54,50,.18) !important;
+}
+
+html.home-page .hero-editorial-secondary {
+  color: #393632 !important;
+  border-color: rgba(57,54,50,.38) !important;
+  background: transparent !important;
 }
