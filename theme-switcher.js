@@ -9,19 +9,18 @@
   if (!content || !themePanel || !themeTab || !paletteButtons.length) return;
 
   const palettes = {
-    ivory: { bg: "#F8F3EC", surface: "#F1E8DD", text: "#393531", muted: "#77766D", accent: "#85877A", line: "#C9BFB2" },
-    taupe: { bg: "#E9E1D7", surface: "#DCD0C2", text: "#393632", muted: "#77736D", accent: "#77796F", line: "#C8BEB2" },
-    sage:  { bg: "#E7E8DF", surface: "#D7DCCF", text: "#363A34", muted: "#70766B", accent: "#777F70", line: "#C2C8BA" },
-    olive: { bg: "#D8D8CD", surface: "#C4C8B9", text: "#30342F", muted: "#686D63", accent: "#646F60", line: "#B5B9AA" }
+    ivory: { bg: "#F8F3EC", left: "#F8F3EC", deep: "#F1E8DD", right: "#EADCC8", surface: "#F1E8DD", text: "#393531", muted: "#77766D", accent: "#85877A", accentText: "#FFFFFF", line: "#C9BFB2" },
+    taupe: { bg: "#E9E1D7", left: "#E9E1D7", deep: "#DCD0C2", right: "#EADCC8", surface: "#DCD0C2", text: "#393632", muted: "#777168", accent: "#77796F", accentText: "#FFFFFF", line: "#BDB2A5" },
+    sage:  { bg: "#E7E8DF", left: "#E7E8DF", deep: "#D7DCCF", right: "#EADCC8", surface: "#D7DCCF", text: "#363A34", muted: "#72786D", accent: "#777F70", accentText: "#FFFFFF", line: "#B9BEB1" },
+    olive: { bg: "#D8D8CD", left: "#D8D8CD", deep: "#C4C8B9", right: "#EADCC8", surface: "#C4C8B9", text: "#30342F", muted: "#656C60", accent: "#646F60", accentText: "#FFFFFF", line: "#AEB2A5" }
   };
 
   function applyPalette(name) {
     const palette = palettes[name] || palettes.ivory;
     root.dataset.theme = name in palettes ? name : "ivory";
-    Object.entries(palette).forEach(([key, value]) => root.style.setProperty("--theme-" + key, value));
-    root.style.setProperty("background", palette.bg, "important");
+    Object.entries(palette).forEach(([key, value]) => root.style.setProperty("--theme-" + ({left:"left",deep:"left-deep",right:"right",accentText:"accent-text"}[key] || key), value));
     if (document.body) {
-      document.body.style.setProperty("background", palette.bg, "important");
+      document.body.style.removeProperty("background");
       document.body.style.setProperty("color", palette.text, "important");
     }
     paletteButtons.forEach(button => {
