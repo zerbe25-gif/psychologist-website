@@ -41,7 +41,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261128-neutral-base-v1">
+  <link rel="stylesheet" href="style.css?v=20261128-palette-v1">
 </head>
 
 <body id="top">
@@ -56,8 +56,19 @@
       <button type="button" class="developer-panel-tab" data-panel-section="animation" onclick="toggleDevPanelSection('animation')">АНИМАЦИЯ</button>
 
       <button type="button" class="developer-panel-tab" data-panel-section="cost" onclick="toggleDevPanelSection('cost')">ОКНА</button>
+      <button type="button" class="developer-panel-tab" data-panel-section="theme" onclick="toggleDevPanelSection('theme')">ЦВЕТ</button>
     </div>
     <div id="developer-panel-content" hidden>
+      <div id="theme-control-panel" hidden>
+        <div class="theme-control-title">ЦВЕТОВАЯ КОНЦЕПЦИЯ</div>
+        <div class="theme-choice-row" role="group" aria-label="Выбор цветовой концепции">
+          <button type="button" class="theme-choice is-active" data-theme-choice="ivory" aria-pressed="true">Ivory</button>
+          <button type="button" class="theme-choice" data-theme-choice="taupe" aria-pressed="false">Taupe</button>
+          <button type="button" class="theme-choice" data-theme-choice="sage" aria-pressed="false">Sage</button>
+          <button type="button" class="theme-choice" data-theme-choice="olive" aria-pressed="false">Olive</button>
+        </div>
+        <p class="theme-control-note">Выбранная палитра применяется к главной странице и сохраняется при следующем посещении.</p>
+      </div>
       <div id="animation-control-panel" hidden>
         <div class="animation-panel-title">ПАНЕЛЬ РАЗРАБОТКИ · АНИМАЦИЯ ЗАГОЛОВКОВ</div>
         <div class="animation-panel-buttons">
@@ -739,7 +750,7 @@
 <!-- /ЦЕНТРАЛЬНОЕ ОКНО ЗАПИСИ -->
   <!-- ФАЙЛ С ФУНКЦИЯМИ САЙТА -->
 
-  <script src="script.js?v=20261128-olive-background-v1"></script>
+  <script src="script.js?v=20261128-palette-v1"></script>
 
   <script src="page-transition.js?v=20261117-curtain-dom1"></script>
   <script src="initial-load.js?v=20261128-olive-background-v1"></script>
