@@ -215,45 +215,6 @@ body {
 }
 
 /* =========================================
-   ФОТОГРАФИИ 
-========================================= */
-
-.gallery-section {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    min-height: 580px;
-}
-
-.photo-gallery {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-end;
-    gap: clamp(18px, 2vw, 30px);
-    width: 100%;
-    max-width: 600px;
-    position: relative;
-    isolation: isolate;
-}
-
-
-/* Main portrait: image layout only; decorative frame effects removed */
-.photo-frame-1 {
-  width:44%;max-width:240px;height:auto;aspect-ratio:3/4;flex:0 0 44%;
-  position:relative;overflow:hidden;isolation:isolate;
-  border:0;border-radius:0;background:transparent;
-  box-shadow:none;
-  animation:none;
-}
-.photo-frame-1 .gallery-photo {
-  width:100%;height:100%;display:block;object-fit:cover;object-position:center 50%;
-  position:relative;z-index:1;border-radius:0;transform:scale(1);
-  transition:opacity .8s ease,transform .5s ease;
-}
-
-/* =========================================
    ОКНА САЙТА И АНИМАЦИЯ ВЫЕЗДА СПРАВА
 ========================================= */
 
@@ -451,10 +412,6 @@ body {
     margin-left: 60px;
   }
 
-  .photo-frame {
-    height: 430px;
-  }
-
 }
 
 /* =========================================
@@ -542,26 +499,6 @@ body {
   .social-links {
     order: 2;
     margin-top: 25px;
-  }
-
-  .gallery-section {
-    min-height: 390px;
-    margin-top: 15px;
-  }
-
-  .photo-gallery {
-    gap: 12px;
-  }
-
-  .photo-frame {
-    width: 46%;
-    height: 340px;
-    min-height: 0;
-    padding: 6px;
-  }
-
-  .photo-frame-1 {
-    transform: translateY(-10px);
   }
 
   .timer-container {
@@ -658,39 +595,6 @@ body {
 
   .social-links {
     margin-top: 15px;
-  }
-
-  /* Правая часть — фотографии */
-
-  .gallery-section {
-    height: 100%;
-    min-height: 0;
-    justify-content: flex-end;
-  }
-
-  .photo-gallery {
-    width: 100%;
-    max-width: none;
-
-    justify-content: flex-end;
-    align-items: center;
-
-    gap: clamp(12px, 2vw, 38px);
-  }
-
-  .photo-frame {
-    flex: 0 1 auto;
-    width: auto;
-    max-width: 420px;
-
-    height: clamp(280px, 45vh, 480px);
-    min-height: 0;
-
-    aspect-ratio: 3 / 4;
-  }
-
-  .photo-frame-1 {
-    transform: none;
   }
 
   /* Таймер */
@@ -1405,44 +1309,6 @@ body.articles-page {
     #animation-control-panel .animation-panel-buttons {
         display: grid;
         grid-template-columns: 1fr 1fr;
-    }
-}
-
-/* =========================================
-   ФОТОРАМКА — РАЗМЕР И ПОЛОЖЕНИЕ
-   ========================================= */
-
-/* Ноутбуки: увеличение на 10% */
-@media (min-width: 901px) and (max-width: 1399px) {
-    .photo-frame-1 {
-        width: 68.4%;
-        flex: 0 0 68.4%;
-        max-width: 290px;
-        height: auto;
-        aspect-ratio: 3 / 4;
-
-        /* Ручная настройка положения */
-        --photo-shift-x: -40%;
-        --photo-shift-y: 10px;
-
-        translate: var(--photo-shift-x) var(--photo-shift-y);
-    }
-}
-
-/* Большие мониторы: увеличение в 2 раза */
-@media (min-width: 1400px) {
-    .photo-frame-1 {
-        width: 88%;
-        flex: 0 0 88%;
-        max-width: 580px;
-        height: auto;
-        aspect-ratio: 3 / 4;
-
-        /* Ручная настройка положения */
-        --photo-shift-x: -40%;
-        --photo-shift-y: 10px;
-
-        translate: var(--photo-shift-x) var(--photo-shift-y);
     }
 }
 
@@ -3404,13 +3270,6 @@ body.cost-modal-open #developer-panel {
 .menu-item { font-size: clamp(55px, 4.25vw, 68px) !important; }
 .menu-item-4 { font-size: 42.5px !important; }
 
-/* Портрет увеличен на 10% без изменения пропорций */
-.photo-frame-1 {
-  flex-basis: 48.4% !important;
-  width: 48.4% !important;
-  max-width: 264px !important;
-}
-
 @media (min-width: 601px) and (max-width: 900px) {
   .header { gap: 7px !important; padding-inline: 2% !important; }
   .header .site-name { font-size: 15px !important; }
@@ -3435,71 +3294,7 @@ body.cost-modal-open #developer-panel {
   }
   .menu-item { font-size: clamp(15.3px, 3.825vw, 20.4px) !important; }
   .menu-item-4 { font-size: 18.7px !important; }
-  .photo-frame-1 {
-    flex-basis: 48.4% !important;
-    width: 48.4% !important;
-    max-width: none !important;
-  }
 }
-
-
-/* PHOTO SIZE FIX — responsive desktop scaling.
-   Earlier fixed max-width/basis values capped the portrait at 264px. */
-@media (min-width: 901px) {
-  .gallery-section {
-    min-width: 0;
-    overflow: visible;
-  }
-  .photo-gallery {
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    justify-content: center;
-    overflow: visible;
-  }
-  .photo-frame-1 {
-    flex: 0 0 auto !important;
-    height: clamp(340px, 62vh, 760px) !important;
-    width: clamp(255px, 46.5vh, 570px) !important;
-    max-width: none !important;
-    max-height: 72dvh;
-    aspect-ratio: 3 / 4 !important;
-    translate: none !important;
-    transform: none !important;
-  }
-}
-
-/* На планшетах портрет занимает чуть больше половины доступной ширины */
-@media (min-width: 601px) and (max-width: 900px) {
-  .photo-frame-1 {
-    flex: 0 1 58% !important;
-    width: 58% !important;
-    max-width: 380px !important;
-    height: auto !important;
-    aspect-ratio: 3 / 4 !important;
-    translate: none !important;
-  }
-}
-
-/* На телефонах сохраняем компактную ширину и пропорции */
-@media (max-width: 600px) {
-  .photo-frame-1 {
-    flex: 0 1 48.4% !important;
-    width: 48.4% !important;
-    height: auto !important;
-    max-width: none !important;
-    aspect-ratio: 3 / 4 !important;
-    translate: none !important;
-  }
-}
-
-/* EDITORIAL CLIP-PATH — ЖУРНАЛЬНАЯ МАСКА */
-.photo-frame-1.portrait-stage { position: relative; overflow: hidden; isolation: isolate; }
-
-
-
-
-@media (prefers-reduced-motion: reduce) {  }
 
 /* ARTICLE: independent Minimalism + Line animation */
 .section-menu.effect-mode-1 .menu-item-4,
@@ -3536,7 +3331,7 @@ body.cost-modal-open #developer-panel {
 .section-menu.effect-mode-4 .menu-item-4:hover::after { transform: scaleX(1); }
 .section-menu:hover .menu-item-4 { opacity: 1 !important; filter: none !important; }
 
-/* Large screens only: section labels +10%; portrait dimensions untouched. */
+
 @media (min-width: 901px) {
   .menu-item { font-size: clamp(60.5px, 4.675vw, 74.8px) !important; }
   .menu-item-4 { font-size: 46.75px !important; }
@@ -3618,38 +3413,13 @@ body.cost-modal-open #developer-panel {
   }
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-@media (max-width: 600px) {
-
-
-
-}
-
 /* Убираем декоративное световое пятно из верхнего левого угла шторки */
 #sideDrawer::before {
   content: none !important;
   display: none !important;
 }
-@media (max-width: 600px) {
-
-}
-
-
-/* Панель управления независимыми вариантами A/B/C */
-#developer-panel #editorial-background-panel[hidden]{display:none!important}#developer-panel #editorial-background-panel{display:block;width:100%;padding:7px 9px;color:#42504f;font:11px/1.35 Inter,Arial,sans-serif}
 #developer-panel{z-index:100000!important}#sideDrawer{transition:background-color .25s ease,backdrop-filter .25s ease,-webkit-backdrop-filter .25s ease}
-/* PHOTO + COST: compact horizontal control cards, matching Color 1/2 */
+
 #developer-panel #cost-control-panel:not([hidden]){
  box-sizing:border-box!important;
  display:grid!important;
@@ -4398,9 +4168,6 @@ html.initial-load-reveal .header {
 
 
 
-
-}
-@media (prefers-reduced-motion:reduce) {
 
 }
 
@@ -6107,9 +5874,7 @@ html.initial-load-reveal .header {
 }
 
 
-/* =========================================================
-   УТОЧНЕНИЕ ШТОРКИ: РАСТВОРЕНИЕ, НИЖНЯЯ ТРЕТЬ И ЦВЕТ ШАПКИ
-========================================================= */
+
 
 /* Причина прежнего отсутствия изменения: поздние правила задавали
    #sideDrawer .drawer-header белый фон с !important.
@@ -6270,10 +6035,7 @@ html.initial-load-reveal .header {
 }
 
 
-/* =========================================
-   НЕПРЕРЫВНОЕ ЧТЕНИЕ РАЗДЕЛОВ — растворение + мягкое перекрытие
-   Все четыре раздела находятся в одном естественном потоке.
-========================================= */
+
 #sideDrawer .viewport {
   display: block !important;
   overflow-x: hidden !important;
@@ -7336,9 +7098,6 @@ body > .main-content {
  #developer-panel .developer-panel-bar{min-height:32px;gap:6px}
  #developer-panel .developer-panel-tab{padding:6px 10px;font-size:9px}
  #developer-panel-content{padding:5px 7px 6px!important;margin-top:4px!important;max-height:52vh!important;overflow-y:auto!important}
- #developer-panel #editorial-background-panel{padding:2px!important}
-}
-@media (min-width:901px) and (max-width:1120px){
 }
 
 
@@ -7424,7 +7183,7 @@ body > .main-content {
   :root {
     --hero-stage-top: 1.5cm;
     --hero-stage-height: calc(100dvh - var(--hero-stage-top));
-    --hero-photo-height: min(60vh, calc(var(--hero-stage-height) - 30px));
+
   }
 
   body {
@@ -7524,81 +7283,25 @@ body > .main-content {
     margin-top:clamp(7.5px,1.025vh,12.5px) !important;
     font-size:calc(42.5px * .75 * .95) !important;
   }
-
-  .main-content .gallery-section {
-    position:absolute !important;
-    z-index:1;
-    top:calc(50% + 10px) !important;
-    bottom:auto !important;
-    right:1.7% !important;
-    width:29%;
-    height:var(--hero-photo-height) !important;
-    min-height:0 !important;
-    margin:0 !important;
-    padding:0 !important;
-    transform:translateY(-50%) !important;
-    display:flex !important;
-    align-items:center !important;
-    justify-content:flex-end !important;
-    overflow:visible !important;
-  }
-
-  .main-content .photo-gallery {
-    display:flex !important;
-    width:100% !important;
-    height:100% !important;
-    max-width:none !important;
-    min-width:0 !important;
-    align-items:center !important;
-    justify-content:flex-end !important;
-    padding:0 !important;
-    margin:0 !important;
-  }
-
-  .main-content .photo-frame-1 {
-    flex:0 0 auto !important;
-    height:100% !important;
-    width:auto !important;
-    max-width:none !important;
-    max-height:none !important;
-    aspect-ratio:3 / 4 !important;
-    margin:0 !important;
-    border:1px solid rgba(255,255,255,.98) !important;
-    border-radius:5px !important;
-    box-shadow:none !important;
-    background:transparent !important;
-    overflow:hidden !important;
-  }
-
-  .main-content .photo-frame-1 .gallery-photo {
-    border-radius:4px !important;
-  }
 }
 
 
-/* =========================================================
-   EDITORIAL DARK HERO — inspired by the approved concept.
-   Isolated from legacy A/B/C background layers and portrait toning.
-   Existing left menu and drawer markup/behaviour remain untouched.
-========================================================= */
+
 @media (min-width: 901px) {
   :root {
     --hero-stage-top: 98px;
     --hero-stage-height: calc(100dvh - var(--hero-stage-top));
-    --hero-photo-height: min(86vh, 790px);
+
   }
 
-  html, body { background: #222925 !important; }
+  html, body { background: #30342F !important; }
   body {
     height: 100dvh !important;
     min-height: 100dvh !important;
     max-height: 100dvh !important;
     overflow: hidden !important;
     color: #e8e2d9 !important;
-    background:
-      radial-gradient(ellipse 48% 78% at 76% 44%, rgba(116,128,112,.30) 0%, rgba(79,91,79,.16) 43%, transparent 78%),
-      radial-gradient(ellipse 42% 60% at 55% 80%, rgba(93,105,89,.13) 0%, transparent 75%),
-      linear-gradient(112deg, #202522 0%, #272e29 43%, #303832 73%, #242b26 100%) !important;
+    background: #30342F !important;
   }
 
 
@@ -7785,50 +7488,6 @@ body > .main-content {
     color:#eadfce !important;
   }
   .hero-editorial-secondary:hover { border-color:#f09a4a !important; color:#f09a4a !important; }
-
-  .main-content .gallery-section {
-    position:absolute !important;
-    z-index:2 !important;
-    top:52% !important;
-    right:1.5% !important;
-    bottom:auto !important;
-    width:48% !important;
-    height:min(88vh,820px) !important;
-    min-height:0 !important;
-    margin:0 !important; padding:0 !important;
-    transform:translateY(-50%) !important;
-    display:flex !important;
-    align-items:center !important;
-    justify-content:center !important;
-    overflow:visible !important;
-    pointer-events:none !important;
-  }
-  .main-content .photo-gallery {
-    display:flex !important;
-    width:100% !important; height:100% !important;
-    max-width:none !important; min-width:0 !important;
-    margin:0 !important; padding:0 !important;
-    align-items:center !important; justify-content:center !important;
-    overflow:visible !important;
-    isolation:isolate !important;
-  }
-  .main-content .photo-frame-1.portrait-stage {
-    position:relative !important;
-    flex:0 0 auto !important;
-    width:auto !important;
-    height:100% !important;
-    max-width:100% !important;
-    max-height:100% !important;
-    aspect-ratio:2 / 3 !important;
-    margin:0 !important;
-    border:0 !important;
-    border-radius:0 !important;
-    background:transparent !important;
-    box-shadow:none !important;
-    overflow:visible !important;
-    isolation:isolate !important;
-    animation:none !important;
-  }
   
   
   
@@ -7846,7 +7505,7 @@ body > .main-content {
     gap:18px;
     padding:26px 7% 20px 7%;
     color:#e8e2d9;
-    background:linear-gradient(112deg,#202522 0%,#29312b 60%,#303832 100%);
+    background: transparent;
   }
   .hero-editorial-topline {
     display:flex;
@@ -7869,37 +7528,25 @@ body > .main-content {
   .hero-editorial-primary { border:1px solid #ead7bd; background:#ead7bd; color:#222722; }
   .hero-editorial-secondary { border:1px solid rgba(234,221,202,.85); background:transparent; color:#eadfce; }
   .hero-editorial-desktop-break { display:none; }
-  body { background:#222925 !important; }
-  .main-content .photo-frame-1.portrait-stage { border:0 !important; overflow:visible !important; background:transparent !important; box-shadow:none !important; }
+  body { background:#30342F !important; }
   
 }
 
-/* FIXED PORTRAIT — INDEPENDENT LEFT/RIGHT PIXEL DISSOLVE */
-.photo-dissolve-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
-.photo-frame-1.portrait-stage{position:relative!important;isolation:isolate!important;overflow:visible!important}
-.photo-frame-1.portrait-stage .gallery-photo{
- display:block!important;position:relative!important;z-index:1!important;width:100%!important;height:100%!important;
- object-fit:cover!important;object-position:center 42%!important;border:0!important;border-radius:0!important;
- filter:none!important;opacity:1!important;transform:none!important;
- -webkit-mask:url(#photo-combined-dissolve-mask)!important;mask:url(#photo-combined-dissolve-mask)!important;
- -webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
- -webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;
-}
-.photo-diffusion-panel{display:flex;flex-direction:column;gap:8px;padding:7px 9px;color:#e4e9e3;background:rgba(34,42,37,.96);border:1px solid rgba(210,222,210,.16);border-radius:8px}
-.photo-diffusion-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;color:#d5ded5;font:600 9px/1.3 Inter,Arial,sans-serif;letter-spacing:.12em}
-.photo-dissolve-side-switch{display:flex;gap:6px;padding:3px;border:1px solid rgba(210,222,210,.15);border-radius:7px;width:max-content;max-width:100%}
-.photo-dissolve-side{padding:7px 16px;border:1px solid transparent;border-radius:5px;background:transparent;color:rgba(225,232,224,.66);font:600 10px/1 Inter,Arial,sans-serif;cursor:pointer}
-.photo-dissolve-side.active{border-color:rgba(233,154,85,.48);background:rgba(233,154,85,.14);color:#f0b27e}
-.photo-diffusion-controls{display:grid;grid-template-columns:repeat(2,minmax(210px,1fr));gap:8px 14px}
-.photo-diffusion-control{display:grid;grid-template-columns:112px minmax(60px,1fr) 42px;align-items:center;gap:7px;min-width:0;color:#c7d0c8;font:500 10px/1.2 Inter,Arial,sans-serif}
-.photo-diffusion-control>span{white-space:nowrap}
-.photo-diffusion-control input[type=range]{width:100%;min-width:0;margin:0;accent-color:#e99a55}
-.photo-diffusion-control output{color:#e9ad78;text-align:right;font:500 9px/1 ui-monospace,monospace;white-space:nowrap}
-.photo-diffusion-note{margin:0;color:rgba(215,224,216,.58);font:400 9px/1.45 Inter,Arial,sans-serif}
-@media(max-width:700px){.photo-diffusion-controls{grid-template-columns:1fr}.photo-diffusion-control{grid-template-columns:120px minmax(70px,1fr) 42px}}
 
-/* FOUR INDEPENDENT CORNER PIXEL-DISSOLVE ZONES */
-.photo-dissolve-zone-switch{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%!important}
-.photo-dissolve-zone-switch .photo-dissolve-side{padding:7px 8px;white-space:nowrap}
-.photo-bottom-x-control[hidden]{display:none!important}
-@media(max-width:700px){.photo-dissolve-zone-switch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* HOMEPAGE — DEEP OLIVE BACKGROUND */
+html.home-page,
+html.home-page body {
+  background: #30342F !important;
+  background-color: #30342F !important;
+  background-image: none !important;
+}
+
+html.home-page body {
+  color: #E8E2D9;
+}
+
+html.home-page body > .main-content,
+html.home-page .hero-editorial {
+  background: transparent !important;
+  background-image: none !important;
+}
