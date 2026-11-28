@@ -8075,3 +8075,222 @@ html.home-page .header .appointment-button:hover {
     transition: none !important;
   }
 }
+
+
+/* =========================================================
+   HOMEPAGE — ПОРТРЕТ СПРАВА И ТЕКСТОВАЯ КОМПОЗИЦИЯ СЛЕВА
+   Использует уже загруженные Photo-1.png и Fond-1.jpeg.
+   Навигация, data-drawer-open и логика карточек не меняются.
+========================================================= */
+@media (min-width: 901px) {
+  html.home-page .hero-editorial {
+    overflow: hidden !important;
+    isolation: isolate !important;
+  }
+
+  html.home-page .hero-visual {
+    position: absolute !important;
+    inset: 0 0 0 45% !important;
+    z-index: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    background-image: url("images/photos/Fond-1.jpeg") !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+
+  html.home-page .hero-visual::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
+    pointer-events: none !important;
+    background:
+      linear-gradient(
+        90deg,
+        var(--theme-left) 0%,
+        var(--theme-left) 5%,
+        color-mix(in srgb, var(--theme-left) 92%, transparent) 23%,
+        color-mix(in srgb, var(--theme-left-deep) 72%, transparent) 48%,
+        transparent 82%
+      ),
+      linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--theme-right) 16%, transparent) 0%,
+        transparent 28%
+      ) !important;
+  }
+
+  html.home-page .hero-portrait {
+    position: absolute !important;
+    right: clamp(0px, 1.8vw, 32px) !important;
+    bottom: 0 !important;
+    z-index: 1 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    object-fit: contain !important;
+    object-position: right bottom !important;
+  }
+
+  html.home-page .hero-editorial-topline {
+    left: 32.5% !important;
+    right: 5.8% !important;
+    z-index: 3 !important;
+    color: var(--theme-muted) !important;
+    border-bottom-color: color-mix(in srgb, var(--theme-line) 72%, transparent) !important;
+  }
+
+  html.home-page .hero-editorial-copy {
+    position: absolute !important;
+    left: 32.5% !important;
+    top: 50% !important;
+    z-index: 3 !important;
+    width: min(36%, 620px) !important;
+    max-width: 620px !important;
+    transform: translateY(-43%) !important;
+    pointer-events: auto !important;
+  }
+
+  html.home-page .hero-editorial-kicker {
+    margin-bottom: 17px !important;
+    color: var(--theme-muted) !important;
+    font-size: 10px !important;
+    letter-spacing: .18em !important;
+  }
+
+  html.home-page .hero-editorial-title {
+    color: var(--theme-text) !important;
+    font-size: clamp(52px, 4.8vw, 82px) !important;
+    line-height: .96 !important;
+    letter-spacing: -.035em !important;
+  }
+
+  html.home-page .hero-editorial-lead {
+    margin-top: 20px !important;
+    color: var(--theme-text) !important;
+    font-size: clamp(17px, 1.45vw, 23px) !important;
+    line-height: 1.45 !important;
+  }
+
+  html.home-page .hero-editorial-rule {
+    width: 82px !important;
+    height: 1px !important;
+    margin: 22px 0 18px !important;
+    background: var(--theme-accent) !important;
+  }
+
+  html.home-page .hero-editorial-description {
+    max-width: 480px !important;
+    color: var(--theme-muted) !important;
+    font-size: clamp(13px, 1vw, 16px) !important;
+    line-height: 1.55 !important;
+  }
+
+  html.home-page .hero-editorial-actions {
+    gap: 12px !important;
+    margin-top: 28px !important;
+  }
+}
+
+@media (max-width: 900px) {
+  html.home-page .hero-editorial {
+    position: relative !important;
+    inset: auto !important;
+    min-height: max(690px, calc(100svh - 88px)) !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    padding: 26px 7% clamp(285px, 42vh, 360px) !important;
+    overflow: hidden !important;
+    isolation: isolate !important;
+    background: transparent !important;
+  }
+
+  html.home-page .hero-visual {
+    position: absolute !important;
+    inset: auto 0 0 0 !important;
+    z-index: 0 !important;
+    width: 100% !important;
+    height: 47% !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    background-image: url("images/photos/Fond-1.jpeg") !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+
+  html.home-page .hero-visual::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 2 !important;
+    pointer-events: none !important;
+    background: linear-gradient(
+      180deg,
+      var(--theme-left) 0%,
+      color-mix(in srgb, var(--theme-left) 82%, transparent) 34%,
+      color-mix(in srgb, var(--theme-left-deep) 38%, transparent) 59%,
+      transparent 88%
+    ) !important;
+  }
+
+  html.home-page .hero-portrait {
+    position: absolute !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 1 !important;
+    display: block !important;
+    width: min(88%, 560px) !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    object-fit: contain !important;
+    object-position: right bottom !important;
+  }
+
+  html.home-page .hero-editorial-topline {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 3 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    color: var(--theme-muted) !important;
+    border-bottom-color: var(--theme-line) !important;
+  }
+
+  html.home-page .hero-editorial-copy {
+    position: relative !important;
+    inset: auto !important;
+    z-index: 3 !important;
+    width: 100% !important;
+    max-width: 600px !important;
+    margin: 30px 0 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+  }
+
+  html.home-page .hero-editorial-title {
+    color: var(--theme-text) !important;
+    font-size: clamp(48px, 10vw, 66px) !important;
+    line-height: .98 !important;
+  }
+
+  html.home-page .hero-editorial-lead {
+    color: var(--theme-text) !important;
+  }
+
+  html.home-page .hero-editorial-description {
+    color: var(--theme-muted) !important;
+  }
+
+  html.home-page .hero-editorial-kicker {
+    color: var(--theme-muted) !important;
+  }
+}
+
