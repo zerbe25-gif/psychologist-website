@@ -1,0 +1,71 @@
+/* Independent homepage palette controls.
+   Deliberately separate from script.js so a legacy script error cannot disable themes. */
+(() => {
+  const root = document.documentElement;
+  const content = document.getElementById("developer-panel-content");
+  const themePanel = document.getElementById("theme-control-panel");
+  const themeTab = document.querySelector('[data-panel-section="theme"]');
+  const paletteButtons = Array.from(document.querySelectorAll("[data-theme-choice]"));
+  if (!content || !themePanel || !themeTab || !paletteButtons.length) return;
+
+  const palettes = {
+    ivory: { bg: "#F8F3EC", surface: "#F1E8DD", text: "#393531", muted: "#77766D", accent: "#85877A", line: "#C9BFB2" },
+    taupe: { bg: "#E9E1D7", surface: "#DCD0C2", text: "#393632", muted: "#77736D", accent: "#77796F", line: "#C8BEB2" },
+    sage:  { bg: "#E7E8DF", surface: "#D7DCCF", text: "#363A34", muted: "#70766B", accent: "#777F70", line: "#C2C8BA" },
+    olive: { bg: "#D8D8CD", surface: "#C4C8B9", text: "#30342F", muted: "#686D63", accent: "#646F60", line: "#B5B9AA" }
+  };
+
+  function applyPalette(name) {
+    const palette = palettes[name] || palettes.ivory;
+    root.dataset.theme = name in palettes ? name : "ivory";
+    Object.entries(palette).forEach(([key, value]) => root.style.setProperty("--theme-" + key, value));
+    root.style.setProperty("background", palette.bg, "important");
+    if (document.body) {
+      document.body.style.setProperty("background", palette.bg, "important");
+      document.body.style.setProperty("color", palette.text, "important");
+    }
+    paletteButtons.forEach(button => {
+      const active = button.dataset.themeChoice === root.dataset.theme;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", palette.bg);
+    try { localStorage.setItem("psychologistHomepageTheme", root.dataset.theme); } catch (error) {}
+  }
+
+  function toggleThemePanel() {
+    const wasOpen = !content.hidden && !themePanel.hidden;
+    document.querySelectorAll("#developer-panel-content > [id$='-control-panel']").forEach(panel => {
+      panel.hidden = true;
+      panel.style.display = "";
+    });
+    document.querySelectorAll("#developer-panel .developer-panel-tab").forEach(tab => {
+      tab.classList.remove("active");
+      tab.setAttribute("aria-expanded", "false");
+    });
+    if (wasOpen) {
+      content.hidden = true;
+      content.style.display = "none";
+      return;
+    }
+    content.hidden = false;
+    content.style.display = "block";
+    themePanel.hidden = false;
+    themePanel.style.display = "block";
+    themeTab.classList.add("active");
+    themeTab.setAttribute("aria-expanded", "true");
+  }
+
+  themeTab.addEventListener("click", toggleThemePanel);
+  paletteButtons.forEach(button => {
+    button.addEventListener("click", () => applyPalette(button.dataset.themeChoice));
+  });
+
+  let initial = "ivory";
+  try {
+    const saved = localStorage.getItem("psychologistHomepageTheme");
+    if (saved && Object.prototype.hasOwnProperty.call(palettes, saved)) initial = saved;
+  } catch (error) {}
+  applyPalette(initial);
+})();
