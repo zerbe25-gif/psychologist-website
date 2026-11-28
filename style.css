@@ -7585,3 +7585,173 @@ html.home-page .hero-editorial-secondary {
   border-color: rgba(57,54,50,.38) !important;
   background: transparent !important;
 }
+
+
+/* =========================================================
+   HOMEPAGE — ЧЕТЫРЕ НЕЗАВИСИМЫЕ ЦВЕТОВЫЕ КОНЦЕПЦИИ
+   По умолчанию: тёплый светлый Ivory
+========================================================= */
+html.home-page {
+  --theme-bg: #F8F3EC;
+  --theme-surface: #F1E8DD;
+  --theme-text: #393531;
+  --theme-muted: #77766D;
+  --theme-accent: #85877A;
+  --theme-line: #C9BFB2;
+}
+html.home-page[data-theme="taupe"] {
+  --theme-bg: #E9E1D7;
+  --theme-surface: #DCD0C2;
+  --theme-text: #393632;
+  --theme-muted: #77736D;
+  --theme-accent: #77796F;
+  --theme-line: #C8BEB2;
+}
+html.home-page[data-theme="sage"] {
+  --theme-bg: #E7E8DF;
+  --theme-surface: #D7DCCF;
+  --theme-text: #363A34;
+  --theme-muted: #70766B;
+  --theme-accent: #777F70;
+  --theme-line: #C2C8BA;
+}
+html.home-page[data-theme="olive"] {
+  --theme-bg: #D8D8CD;
+  --theme-surface: #C4C8B9;
+  --theme-text: #30342F;
+  --theme-muted: #686D63;
+  --theme-accent: #646F60;
+  --theme-line: #B5B9AA;
+}
+
+html.home-page,
+html.home-page body {
+  background: var(--theme-bg) !important;
+  background-color: var(--theme-bg) !important;
+  background-image: none !important;
+  color: var(--theme-text) !important;
+}
+html.home-page body > .header {
+  background: color-mix(in srgb, var(--theme-bg) 94%, white 6%) !important;
+  border-bottom: 1px solid color-mix(in srgb, var(--theme-line) 72%, transparent) !important;
+}
+html.home-page .header .site-name,
+html.home-page .header .nav-button,
+html.home-page .hero-editorial,
+html.home-page .hero-editorial-title,
+html.home-page .hero-editorial-lead,
+html.home-page .main-content .menu-section .menu-item {
+  color: var(--theme-text) !important;
+}
+html.home-page .hero-editorial-topline,
+html.home-page .hero-editorial-description {
+  color: var(--theme-muted) !important;
+}
+html.home-page .hero-editorial-topline {
+  border-bottom-color: var(--theme-line) !important;
+}
+html.home-page .hero-editorial-kicker,
+html.home-page .hero-editorial-rule,
+html.home-page .hero-editorial-secondary:hover {
+  color: var(--theme-accent) !important;
+  background-color: var(--theme-accent) !important;
+}
+html.home-page .hero-editorial-kicker {
+  background: transparent !important;
+}
+html.home-page .hero-editorial-rule {
+  opacity: .8;
+}
+html.home-page .hero-editorial-primary {
+  background: var(--theme-accent) !important;
+  border-color: var(--theme-accent) !important;
+  color: var(--theme-bg) !important;
+}
+html.home-page .hero-editorial-primary:hover {
+  background: var(--theme-text) !important;
+  border-color: var(--theme-text) !important;
+  color: var(--theme-bg) !important;
+}
+html.home-page .hero-editorial-secondary {
+  color: var(--theme-text) !important;
+  border-color: var(--theme-line) !important;
+  background: transparent !important;
+}
+html.home-page .hero-editorial-secondary:hover {
+  background: var(--theme-surface) !important;
+  border-color: var(--theme-accent) !important;
+}
+html.home-page .menu-item:hover {
+  color: var(--theme-accent) !important;
+}
+html.home-page .header .appointment-button {
+  background: var(--theme-accent) !important;
+  border-color: var(--theme-accent) !important;
+  color: var(--theme-bg) !important;
+}
+html.home-page .header .appointment-button:hover {
+  background: var(--theme-text) !important;
+  border-color: var(--theme-text) !important;
+}
+
+/* Компактное окно выбора палитры: четыре кнопки в одной горизонтальной строке */
+#theme-control-panel[hidden] { display: none !important; }
+#theme-control-panel {
+  width: min(100%, 360px);
+  padding: 11px 12px 10px;
+  margin: 0;
+  border: 1px solid rgba(75,70,62,.14);
+  border-radius: 10px;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 5px 18px rgba(48,44,38,.06);
+  font-family: 'Inter', Arial, sans-serif;
+}
+.theme-control-title {
+  margin-bottom: 9px;
+  color: #59564F;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+.theme-choice-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+.theme-choice {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 31px;
+  padding: 6px 5px;
+  border: 1px solid #D4CCC1;
+  border-radius: 6px;
+  background: #F8F3EC;
+  color: #514D46;
+  font: 600 9px/1 'Inter', Arial, sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
+}
+.theme-choice[data-theme-choice="taupe"] { background: #E9E1D7; }
+.theme-choice[data-theme-choice="sage"] { background: #E7E8DF; }
+.theme-choice[data-theme-choice="olive"] { background: #D8D8CD; }
+.theme-choice:hover { transform: translateY(-1px); border-color: #8A877D; }
+.theme-choice.is-active {
+  border-color: #565B50;
+  box-shadow: inset 0 0 0 1px #565B50;
+  color: #34372F;
+}
+.theme-control-note {
+  margin-top: 8px;
+  color: #77736D;
+  font-size: 9px;
+  line-height: 1.4;
+}
+@media (max-width: 600px) {
+  #theme-control-panel { width: min(100%, 340px); padding: 10px; }
+  .theme-choice-row { gap: 5px; }
+  .theme-choice { min-height: 30px; font-size: 8px; }
+}
