@@ -1,93 +1,6 @@
 
 
 /* =========================================
-   ФОТОГРАФИИ
-========================================= */
-
-// Здесь в будущем будут размещаться твои фотографии.
-// Каждую фотографию можно будет заменить,
-// не меняя остальную часть программы.
-
-/* FIXED HOMEPAGE PORTRAIT — INDEPENDENT LEFT/RIGHT PIXEL DISSOLVE */
-const fixedHomepagePhoto = "images/photos/first-3.jpg";
-const photoOne = document.getElementById("photo-one");
-if(photoOne) photoOne.src = fixedHomepagePhoto;
-const photoDissolveStorageKey = "psychologistPhotoFourZoneDissolveV1";
-const photoDissolveDefaults = {height:48,y:20,width:28,intensity:100,softness:55,depthSoftness:55,x:0};
-const photoDissolveState = {
- leftTop:{...photoDissolveDefaults,y:20},
- rightTop:{...photoDissolveDefaults,y:20},
- leftBottom:{...photoDissolveDefaults,y:80},
- rightBottom:{...photoDissolveDefaults,y:80}
-};
-let activePhotoDissolveZone = "leftTop";
-try {
- const saved = JSON.parse(localStorage.getItem(photoDissolveStorageKey)||"{}");
- ["leftTop","rightTop","leftBottom","rightBottom"].forEach(zone=>{if(saved[zone])photoDissolveState[zone]={...photoDissolveState[zone],...saved[zone]};});
- if(!saved.leftTop&&!saved.rightTop) {
-  const previous = JSON.parse(localStorage.getItem("psychologistPhotoEdgePixelDissolveV2")||"{}");
-  ["left","right"].forEach(side=>{
-   if(previous[side])photoDissolveState[side+"Top"]={...photoDissolveState[side+"Top"],...previous[side],y:Math.min(48,previous[side].y||20)};
-  });
- }
-} catch(error) {}
-function renderPhotoDissolve() {
- ["leftTop","rightTop","leftBottom","rightBottom"].forEach(zone=>{
-  const state=photoDissolveState[zone],side=zone.startsWith("left")?"left":"right",vertical=zone.endsWith("Top")?"top":"bottom";
-  const horizontal=document.getElementById(zone+"-horizontal");
-  const intensityStop=document.getElementById(zone+"-intensity");
-  const depthSoftStart=document.getElementById(zone+"-depth-soft");
-  const v0=document.getElementById(zone+"-v0"),v1=document.getElementById(zone+"-v1"),v2=document.getElementById(zone+"-v2"),v3=document.getElementById(zone+"-v3");
-  if(!horizontal||!intensityStop||!depthSoftStart||!v0||!v1||!v2||!v3)return;
-  const height=state.height/100,width=state.width/100,softness=state.softness/100,depthSoftness=state.depthSoftness/100,center=state.y/100;
-  const bandTop=Math.max(0,Math.min(1,center-height/2)),bandBottom=Math.max(0,Math.min(1,center+height/2));
-  const edge=(bandBottom-bandTop)*softness;
-  const xShift=zone.endsWith("Bottom")?state.x/100:0;
-  if(side==="left"){
-   horizontal.setAttribute("x1",String(-0.002+xShift));horizontal.setAttribute("x2",String(width+xShift));
-  } else {
-   horizontal.setAttribute("x1",String(1.002+xShift));horizontal.setAttribute("x2",String(1-width+xShift));
-  }
-  depthSoftStart.setAttribute("offset",String(1-depthSoftness));
-  const grey=Math.round(255*(1-state.intensity/100));
-  const intensityColor=`rgb(${grey},${grey},${grey})`;
-  intensityStop.setAttribute("stop-color",intensityColor);
-  depthSoftStart.setAttribute("stop-color",intensityColor);
-  if(vertical==="top"){
-   v0.setAttribute("offset","0");v1.setAttribute("offset",String(bandBottom-edge));v2.setAttribute("offset",String(bandBottom));v3.setAttribute("offset","1");
-  } else {
-   v0.setAttribute("offset","0");v1.setAttribute("offset",String(bandTop));v2.setAttribute("offset",String(bandTop+edge));v3.setAttribute("offset","1");
-  }
- });
- ["height","y","width","intensity","softness","depthSoftness","x"].forEach(key=>{
-  const controlId=key==="depthSoftness"?"depth-softness":key;
-  const input=document.getElementById("photo-dissolve-"+controlId),output=document.getElementById("photo-dissolve-"+controlId+"-value");
-  const value=photoDissolveState[activePhotoDissolveZone][key];
-  if(input)input.value=value;if(output)output.textContent=value+"%";
- });
- const isBottom=activePhotoDissolveZone.endsWith("Bottom");
- const xControl=document.querySelector(".photo-bottom-x-control");
- if(xControl)xControl.hidden=!isBottom;
- document.querySelectorAll("[data-photo-dissolve-zone]").forEach(button=>{
-  const selected=button.dataset.photoDissolveZone===activePhotoDissolveZone;
-  button.classList.toggle("active",selected);button.setAttribute("aria-pressed",String(selected));
- });
-}
-function savePhotoDissolveSettings(){try{localStorage.setItem(photoDissolveStorageKey,JSON.stringify(photoDissolveState));}catch(error){}}
-function selectPhotoDissolveZone(zone){
- if(!photoDissolveState[zone])return;
- savePhotoDissolveSettings();activePhotoDissolveZone=zone;renderPhotoDissolve();
-}
-function updatePhotoDissolve(key,value){
- const limits={height:[5,100],y:[0,100],width:[1,65],intensity:[0,100],softness:[0,100],depthSoftness:[0,100],x:[-35,35]};
- if(!limits[key])return;
- const bounds=limits[key],state=photoDissolveState[activePhotoDissolveZone];
- state[key]=Math.max(bounds[0],Math.min(bounds[1],Number(value)||0));
- renderPhotoDissolve();savePhotoDissolveSettings();
-}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",renderPhotoDissolve,{once:true});else renderPhotoDissolve();
-
-/* =========================================
    ФОРМА ЗАПИСИ
 ========================================= */
 
@@ -356,7 +269,6 @@ setMenuAnimation(1);
 window.toggleDevPanelSection = function(section) {
   const sectionIds = {
     animation: "animation-control-panel",
-    "editorial-background": "editorial-background-panel",
     cost: "cost-control-panel"
   };
   const panelId = sectionIds[section];
@@ -622,7 +534,7 @@ window.closeDeveloperPanel = function() {
 
 
 // ЛАБОРАТОРИЯ ФОНА: независимое раскрытие модулей (этапная интеграция)
-const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','editorial-background-panel'];
+const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel'];
 
 function setDeveloperPanel(sectionId, button) {
   const content = document.getElementById('developer-panel-content');
