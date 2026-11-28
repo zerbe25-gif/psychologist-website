@@ -8311,10 +8311,10 @@ html.home-page .header .appointment-button:hover {
 /* Мягкая коррекция портрета без агрессивного цветового фильтра. */
 html.home-page .hero-portrait {
   filter:
-    contrast(1.055)
-    saturate(1.04)
-    brightness(1.01)
-    drop-shadow(0 8px 18px rgba(55,43,30,.075)) !important;
+    brightness(1.025)
+    contrast(.97)
+    saturate(.89)
+    drop-shadow(0 8px 18px rgba(55,43,30,.055)) !important;
 }
 
 /* Градиент не должен накладываться на человека:
