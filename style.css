@@ -8294,3 +8294,79 @@ html.home-page .header .appointment-button:hover {
   }
 }
 
+
+
+/* =========================================================
+   HOMEPAGE — КОРРЕКЦИЯ ДЫМКИ ПОРТРЕТА И АКЦЕНТ НА НАВИГАЦИИ
+   Градиент остаётся на фоне, портрет выводится поверх него.
+   Геометрия и обработчики интерактивного меню не меняются.
+========================================================= */
+@media (min-width: 901px) {
+  /* Текстовый блок смещён ровно на 1,5 см влево. */
+  html.home-page .hero-editorial-copy {
+    left: calc(32.5% - 1.5cm) !important;
+  }
+}
+
+/* Мягкая коррекция портрета без агрессивного цветового фильтра. */
+html.home-page .hero-portrait {
+  filter:
+    contrast(1.055)
+    saturate(1.04)
+    brightness(1.01)
+    drop-shadow(0 8px 18px rgba(55,43,30,.075)) !important;
+}
+
+/* Градиент не должен накладываться на человека:
+   он расположен ниже портрета и обрабатывает только фон. */
+html.home-page .hero-visual::before {
+  z-index: 0 !important;
+}
+
+html.home-page .hero-portrait {
+  z-index: 1 !important;
+}
+
+/* Более выразительная, но спокойная навигация.
+   Шрифт и анимационные элементы остаются прежними. */
+html.home-page .main-content .menu-section > .menu-label {
+  color: var(--theme-text) !important;
+  text-shadow: 0 1px 2px rgba(45,40,32,.10) !important;
+}
+
+html.home-page .main-content .menu-section > .section-menu::before {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--theme-accent) 52%, var(--theme-line)) 16%,
+    var(--theme-accent) 52%,
+    color-mix(in srgb, var(--theme-accent) 52%, var(--theme-line)) 84%,
+    transparent 100%
+  ) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+  color: var(--theme-text) !important;
+  font-weight: 500 !important;
+  letter-spacing: .35px !important;
+  text-shadow: 0 1px 2px rgba(45,40,32,.10) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item::before {
+  background: var(--theme-accent) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-left) 88%, transparent) !important;
+}
+
+/* На узких экранах сохраняем прежнее положение текстового блока,
+   но применяем ту же корректную очередность слоёв. */
+@media (max-width: 900px) {
+  html.home-page .hero-visual::before {
+    z-index: 0 !important;
+  }
+
+  html.home-page .hero-portrait {
+    z-index: 1 !important;
+  }
+}
+
