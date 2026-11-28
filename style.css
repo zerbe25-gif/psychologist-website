@@ -7983,7 +7983,7 @@ html.home-page .header .appointment-button:hover {
     transform: none !important;
     writing-mode: horizontal-tb !important;
     color: var(--theme-muted) !important;
-    font: 400 16px/1.25 Arial, sans-serif !important;
+    font: 400 18px/1.25 Arial, sans-serif !important;
     letter-spacing: 1.8px !important;
     text-transform: uppercase !important;
   }
@@ -8027,7 +8027,7 @@ html.home-page .header .appointment-button:hover {
     background: transparent !important;
     box-shadow: none !important;
     color: var(--theme-muted) !important;
-    font: 400 20px/1.35 Arial, sans-serif !important;
+    font: 400 22px/1.35 Arial, sans-serif !important;
     letter-spacing: .7px !important;
     text-align: left !important;
     text-decoration: none !important;
