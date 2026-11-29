@@ -8466,35 +8466,6 @@ html.home-page .hero-portrait {
   }
 }
 
-html.home-page .hero-bottom-fade {
-  position: absolute !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  z-index: 2 !important;
-  display: block !important;
-  height: clamp(72px, 9vh, 112px) !important;
-  pointer-events: none !important;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    color-mix(in srgb, var(--theme-right) 30%, transparent) 34%,
-    color-mix(in srgb, var(--theme-right) 76%, transparent) 72%,
-    var(--theme-right) 100%
-  ) !important;
-  clip-path: polygon(
-    0 100%,
-    12% 99%,
-    27% 95%,
-    44% 86%,
-    62% 72%,
-    80% 60%,
-    100% 49%,
-    100% 100%
-  ) !important;
-  filter: drop-shadow(0 -5px 11px rgba(61, 52, 43, .055)) !important;
-}
-
 /* Человек становится светлее и менее красным:
    без hue-rotate и без изменения самого файла Photo-2. */
 html.home-page .hero-portrait {
@@ -8509,19 +8480,141 @@ html.home-page .hero-portrait {
   html.home-page .hero-editorial-copy {
     margin-top: 11px !important;
   }
+}
 
-  html.home-page .hero-bottom-fade {
-    height: clamp(64px, 8vh, 92px) !important;
+
+
+/* =========================================================
+   HOMEPAGE — ПЕРЕДНЯЯ КРОМКА СТОЛА В ПРАВОЙ ЗОНЕ
+   Тёплая передняя плоскость скрывает нижнюю часть фонового
+   фото. Её верхняя кромка проходит поверх нижней части портрета,
+   справа остаётся читаемой, слева быстро растворяется и опускается.
+========================================================= */
+html.home-page .hero-table-edge {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 2 !important;
+  display: block !important;
+  height: 27% !important;
+  pointer-events: none !important;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(242, 229, 213, .78) 0%,
+      rgba(246, 237, 225, .94) 34%,
+      rgba(246, 239, 230, .98) 100%
+    ) !important;
+  clip-path: polygon(
+    0 100%,
+    0 92%,
+    12% 89%,
+    25% 83%,
+    40% 75%,
+    56% 65%,
+    72% 54%,
+    86% 45%,
+    100% 40%,
+    100% 100%
+  ) !important;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,0,0,.02) 16%,
+    rgba(0,0,0,.16) 30%,
+    rgba(0,0,0,.72) 61%,
+    #000 82%
+  ) !important;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,0,0,.02) 16%,
+    rgba(0,0,0,.16) 30%,
+    rgba(0,0,0,.72) 61%,
+    #000 82%
+  ) !important;
+  filter: drop-shadow(0 -5px 10px rgba(104, 78, 54, .10)) !important;
+}
+
+html.home-page .hero-table-edge::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(188, 151, 117, .08) 18%,
+    rgba(188, 151, 117, .34) 48%,
+    rgba(188, 151, 117, .66) 82%,
+    rgba(188, 151, 117, .40) 100%
+  ) !important;
+  clip-path: polygon(
+    0 92%,
+    12% 89%,
+    25% 83%,
+    40% 75%,
+    56% 65%,
+    72% 54%,
+    86% 45%,
+    100% 40%,
+    100% 43%,
+    86% 48%,
+    72% 57%,
+    56% 68%,
+    40% 78%,
+    25% 86%,
+    12% 92%,
+    0 95%
+  ) !important;
+}
+
+@media (max-width: 900px) {
+  html.home-page .hero-table-edge {
+    height: 24% !important;
     clip-path: polygon(
       0 100%,
-      14% 99%,
-      32% 94%,
-      54% 82%,
-      75% 65%,
-      100% 52%,
+      0 94%,
+      18% 89%,
+      38% 79%,
+      58% 66%,
+      78% 53%,
+      100% 42%,
       100% 100%
     ) !important;
-    filter: drop-shadow(0 -4px 9px rgba(61, 52, 43, .045)) !important;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0,0,0,.08) 24%,
+      rgba(0,0,0,.75) 66%,
+      #000 100%
+    ) !important;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0,0,0,.08) 24%,
+      rgba(0,0,0,.75) 66%,
+      #000 100%
+    ) !important;
   }
+}
+
+/* =========================================================
+   SAGE LEFT / WARM LIGHT RIGHT — COLOR DIRECTION FOR NEXT STEP
+   Existing palette values retained; this documents the intended split.
+========================================================= */
+html.home-page[data-theme="sage"] {
+  --theme-left: #E7E8DF;
+  --theme-left-deep: #D7DCCF;
+  --theme-right: #F3EAE1;
+  --theme-bg: #E7E8DF;
+  --theme-surface: #D7DCCF;
+  --theme-text: #363A34;
+  --theme-muted: #72786D;
+  --theme-accent: #777F70;
+  --theme-accent-text: #FFFFFF;
+  --theme-line: #B9BEB1;
 }
 
