@@ -8402,3 +8402,45 @@ html.home-page .hero-portrait {
   z-index: 1 !important;
 }
 
+
+
+/* =========================================================
+   HOMEPAGE — КОМПОЗИЦИЯ СДВИНУТА ВЛЕВО, СВЕТЛЕЕ ФОН И МЯГЧЕ ПОРТРЕТ
+   Фото и фоновый слой перемещаются вместе; нижний край пока
+   не перекрываем — варианты мягкого перехода согласуем отдельно.
+========================================================= */
+@media (min-width: 901px) {
+  html.home-page .hero-visual {
+    right: -1cm !important;
+    transform: translateX(-1cm) !important;
+    background-position: calc(50% - .5cm) center !important;
+  }
+
+  html.home-page .hero-portrait {
+    right: calc(clamp(0px, 1.8vw, 32px) + 1cm) !important;
+  }
+}
+
+/* Фон становится светлее, но сохраняет тёплый персиково-розовый оттенок. */
+html.home-page .hero-visual::after {
+  background: rgba(255, 253, 251, .23) !important;
+}
+
+/* Фото немного светлее, мягче по контрасту и менее насыщенное.
+   Это уменьшает красно-оранжевую интенсивность без ретуши исходника. */
+html.home-page .hero-portrait {
+  filter: brightness(1.04) contrast(.96) saturate(.86) !important;
+}
+
+@media (max-width: 900px) {
+  html.home-page .hero-visual {
+    right: -1cm !important;
+    transform: translateX(-1cm) !important;
+    background-position: calc(50% - .5cm) center !important;
+  }
+
+  html.home-page .hero-portrait {
+    right: 1cm !important;
+  }
+}
+
