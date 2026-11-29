@@ -8370,3 +8370,35 @@ html.home-page .main-content .menu-section .section-menu > .menu-item::before {
   }
 }
 
+
+
+/* =========================================================
+   HOMEPAGE — СВЕТЛЕЕ ТЁПЛЫЙ ФОН И СМЕЩЕНИЕ ТЕКСТА
+   Photo-2 показывается без дополнительной CSS-цветокоррекции.
+========================================================= */
+@media (min-width: 901px) {
+  /* Ещё 1 см влево относительно предыдущей позиции.
+     Итого 2,5 см от первоначального положения. */
+  html.home-page .hero-editorial-copy {
+    left: calc(32.5% - 2.5cm) !important;
+  }
+}
+
+/* Небольшая бело-кремовая вуаль осветляет только фоновое изображение.
+   Тёплый розово-персиковый оттенок сохраняется; портрет выше этого слоя. */
+html.home-page .hero-visual::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  display: block !important;
+  background: rgba(255, 252, 249, .16) !important;
+  pointer-events: none !important;
+}
+
+/* Новая фотография остаётся без фильтров и цветовых эффектов. */
+html.home-page .hero-portrait {
+  filter: none !important;
+  z-index: 1 !important;
+}
+
