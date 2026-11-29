@@ -8515,6 +8515,7 @@ html.home-page .hero-edge-accent::before {
   right: 0 !important;
   top: 7px !important;
   height: 1.5px !important;
+  z-index: 1 !important;
   display: block !important;
   background: linear-gradient(
     90deg,
@@ -8534,22 +8535,23 @@ html.home-page .hero-edge-accent::before {
 html.home-page .hero-edge-accent::after {
   content: "" !important;
   position: absolute !important;
-  left: 17% !important;
+  left: 18% !important;
   right: 0 !important;
-  top: 4px !important;
-  height: 7px !important;
+  top: 9px !important;
+  height: 2px !important;
   display: block !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255,250,242,.12) 28%,
-    rgba(255,250,242,.32) 70%,
-    rgba(255,250,242,.18) 100%
+    rgba(175, 140, 108, .10) 18%,
+    rgba(175, 140, 108, .28) 52%,
+    rgba(175, 140, 108, .20) 100%
   ) !important;
-  filter: blur(3px) !important;
+  filter: blur(1.4px) !important;
   opacity: .8 !important;
 }
-
 @media (max-width: 900px) {
   html.home-page .hero-edge-accent {
     height: clamp(38px, 4.8vh, 52px) !important;
