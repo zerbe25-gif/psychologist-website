@@ -9120,3 +9120,47 @@ html.home-page body > .header .nav-button {
     font-size: 14px !important;
   }
 }
+
+
+/* TYPE SCALE CORRECTION — header controls smaller, main section navigation larger. */
+@media (min-width: 901px) {
+  html.home-page body > .header .nav-button {
+    font-size: 15px !important;
+  }
+
+  html.home-page .main-content .menu-section .section-menu > .menu-item {
+    font-size: clamp(62.5px, calc(4.675vw + 2px), 76.8px) !important;
+  }
+
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+    font-size: 48.75px !important;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  html.home-page body > .header .nav-button {
+    font-size: 9px !important;
+  }
+
+  html.home-page .main-content .menu-section .section-menu > .menu-item {
+    font-size: clamp(37px, calc(5.1vw + 2px), 53px) !important;
+  }
+
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+    font-size: 38px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  html.home-page body > .header .nav-button {
+    font-size: 12px !important;
+  }
+
+  html.home-page .main-content .menu-section .section-menu > .menu-item {
+    font-size: clamp(17.3px, calc(3.825vw + 2px), 22.4px) !important;
+  }
+
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+    font-size: 20.7px !important;
+  }
+}
