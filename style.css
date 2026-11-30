@@ -8867,3 +8867,107 @@ html.home-page #appointmentModal .appointment-submit {
     transparent 100%
   ) !important;
 }
+
+
+/* =========================================================
+   HERO — FINAL COMPOSITION PASS
+   Дополнительный сдвиг сцены влево, нейтральная белая вуаль
+   и непрерывное растворение портрета к нижнему краю.
+========================================================= */
+
+@media (min-width: 901px) {
+  /* Перемещаем вместе и интерьер, и портрет ещё на 1 см влево. */
+  html.home-page .hero-visual {
+    transform: translateX(-2cm) !important;
+    bottom: -1px !important;
+  }
+
+  /* Фоновое изображение доходит до самого низа сцены. */
+  html.home-page .hero-background {
+    bottom: -1px !important;
+  }
+
+  /* Снимаем старую жёсткую нижнюю обрезку портрета.
+     Нижняя часть теперь растворяется маской, а не обрывается. */
+  html.home-page .hero-portrait {
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 73%,
+      rgba(0,0,0,.96) 78%,
+      rgba(0,0,0,.78) 85%,
+      rgba(0,0,0,.42) 93%,
+      transparent 100%
+    ) !important;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 73%,
+      rgba(0,0,0,.96) 78%,
+      rgba(0,0,0,.78) 85%,
+      rgba(0,0,0,.42) 93%,
+      transparent 100%
+    ) !important;
+    /* Чуть более выраженная белая коррекция, чем у интерьера. */
+    filter: brightness(1.15) contrast(.93) saturate(.76) !important;
+  }
+}
+
+/* Отдельная нейтральная белая вуаль только на фоновом фото.
+   Она осветляет интерьер, не добавляя розового оттенка. */
+html.home-page .hero-background::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  display: block !important;
+  pointer-events: none !important;
+  background: rgba(255,255,255,.22) !important;
+}
+
+/* Общий световой слой на фоне делаем нейтрально-белым.
+   Портрет находится выше него и получает свою более сильную коррекцию. */
+html.home-page .hero-visual::after {
+  background: rgba(255,255,255,.30) !important;
+}
+
+/* На мобильных сохраняем ту же логику, но не выталкиваем
+   портрет за пределы узкой композиции на целый сантиметр дополнительно. */
+@media (max-width: 900px) {
+  html.home-page .hero-visual {
+    bottom: -1px !important;
+    transform: translateX(-1cm) !important;
+  }
+
+  html.home-page .hero-background {
+    bottom: -1px !important;
+  }
+
+  html.home-page .hero-portrait {
+    clip-path: none !important;
+    -webkit-clip-path: none !important;
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 76%,
+      rgba(0,0,0,.92) 83%,
+      rgba(0,0,0,.62) 92%,
+      transparent 100%
+    ) !important;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 76%,
+      rgba(0,0,0,.92) 83%,
+      rgba(0,0,0,.62) 92%,
+      transparent 100%
+    ) !important;
+    filter: brightness(1.15) contrast(.93) saturate(.76) !important;
+  }
+
+  html.home-page .hero-background::before {
+    background: rgba(255,255,255,.22) !important;
+  }
+}
