@@ -9036,3 +9036,87 @@ html.home-page .hero-editorial-kicker {
 html.home-page .hero-editorial-rule {
   background: var(--brand-accent) !important;
 }
+
+
+/* =========================================================
+   HERO — LOWER CURTAIN BLEND, HEADER CLEANUP, NAV SCALE
+   Тёплая оливково-бежёвая вуаль перекрывает остаток шторы
+   под растворяющимся портретом; стол и новые предметы не добавляются.
+========================================================= */
+
+/* Усиливаем нейтральное осветление портрета отдельно от фона. */
+html.home-page .hero-portrait {
+  filter: brightness(1.19) contrast(.94) saturate(.72) !important;
+}
+
+/* Нижний слой не рисует поверхность: он постепенно переводит
+   видимую штору в оттенок общей оливковой палитры страницы. */
+html.home-page .hero-underlight {
+  left: -3% !important;
+  right: -3% !important;
+  bottom: -1px !important;
+  height: 38% !important;
+  z-index: 1 !important;
+  background:
+    radial-gradient(
+      ellipse 72% 54% at 64% 24%,
+      color-mix(in srgb, #C5AD91 34%, transparent) 0%,
+      color-mix(in srgb, var(--theme-left) 25%, transparent) 58%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      color-mix(in srgb, var(--theme-left) 34%, transparent) 24%,
+      color-mix(in srgb, var(--theme-left) 76%, var(--theme-right) 24%) 58%,
+      color-mix(in srgb, var(--theme-left) 88%, #F8F6F1 12%) 100%
+    ) !important;
+  filter: blur(18px) !important;
+  opacity: .96 !important;
+  transform: none !important;
+}
+
+@media (max-width: 900px) {
+  html.home-page .hero-portrait {
+    filter: brightness(1.19) contrast(.94) saturate(.72) !important;
+  }
+
+  html.home-page .hero-underlight {
+    left: -3% !important;
+    right: -3% !important;
+    bottom: -1px !important;
+    height: 40% !important;
+    background:
+      radial-gradient(
+        ellipse 72% 54% at 64% 24%,
+        color-mix(in srgb, #C5AD91 30%, transparent) 0%,
+        color-mix(in srgb, var(--theme-left) 22%, transparent) 58%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        color-mix(in srgb, var(--theme-left) 34%, transparent) 24%,
+        color-mix(in srgb, var(--theme-left) 76%, var(--theme-right) 24%) 58%,
+        color-mix(in srgb, var(--theme-left) 88%, #F8F6F1 12%) 100%
+      ) !important;
+    filter: blur(15px) !important;
+    opacity: .96 !important;
+  }
+}
+
+/* Убираем добавленную ранее подсветку под шапкой полностью. */
+html.home-page body > .header {
+  box-shadow: none !important;
+}
+
+/* Навигационные пункты в шапке немного крупнее для читаемости. */
+html.home-page body > .header .nav-button {
+  font-size: 17px !important;
+}
+
+@media (max-width: 600px) {
+  html.home-page body > .header .nav-button {
+    font-size: 14px !important;
+  }
+}
