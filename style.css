@@ -9164,3 +9164,80 @@ html.home-page body > .header .nav-button {
     font-size: 20.7px !important;
   }
 }
+
+
+/* =========================================================
+   HERO — PORTRAIT SCALE + LOWER DIFFUSED ELLIPTICAL HALO
+   Портрет увеличен на 5% и слегка опущен.
+   Ореол расположен ПОД портретом: заполняет нижнее пространство,
+   мягко касается нижней кромки фото и растворяется влево.
+========================================================= */
+html.home-page .hero-visual {
+  overflow: visible !important;
+}
+
+html.home-page .hero-underlight {
+  position: absolute !important;
+  left: -14% !important;
+  right: -7% !important;
+  bottom: -5% !important;
+  height: 56% !important;
+  z-index: 1 !important;
+  display: block !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(
+      ellipse 78% 78% at 73% 70%,
+      color-mix(in srgb, #C5AD91 42%, transparent) 0%,
+      color-mix(in srgb, var(--theme-right) 38%, transparent) 36%,
+      color-mix(in srgb, var(--theme-left) 25%, transparent) 60%,
+      transparent 84%
+    ) !important;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,0,0,.10) 13%,
+    rgba(0,0,0,.46) 31%,
+    rgba(0,0,0,.86) 49%,
+    #000 67%
+  ) !important;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,0,0,.10) 13%,
+    rgba(0,0,0,.46) 31%,
+    rgba(0,0,0,.86) 49%,
+    #000 67%
+  ) !important;
+  filter: blur(25px) !important;
+  opacity: .94 !important;
+  transform: none !important;
+}
+
+html.home-page .hero-portrait {
+  z-index: 2 !important;
+  transform: translateY(1.2%) scale(1.05) !important;
+  transform-origin: right bottom !important;
+}
+
+@media (max-width: 900px) {
+  html.home-page .hero-underlight {
+    left: -8% !important;
+    right: -4% !important;
+    bottom: -3% !important;
+    height: 48% !important;
+    background:
+      radial-gradient(
+        ellipse 80% 78% at 72% 72%,
+        color-mix(in srgb, #C5AD91 36%, transparent) 0%,
+        color-mix(in srgb, var(--theme-right) 32%, transparent) 39%,
+        color-mix(in srgb, var(--theme-left) 20%, transparent) 63%,
+        transparent 85%
+      ) !important;
+    filter: blur(19px) !important;
+  }
+
+  html.home-page .hero-portrait {
+    transform: translateY(.6%) scale(1.05) !important;
+  }
+}
