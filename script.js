@@ -415,9 +415,10 @@ window.closeDeveloperPanel = function() {
 (function () {
   const key = "psychologistAppointmentCapsuleSettings";
   const root = document.documentElement;
-  const defaults = { opacity: 88, blur: 28, glow: 12, button: "#39475E" };
+  const defaults = { opacity: 88, blur: 28, glow: 12, button: "#A95B32" };
   let s = { ...defaults };
   try { s = { ...defaults, ...JSON.parse(localStorage.getItem(key) || "{}") }; } catch (error) {}
+  if (String(s.button).toUpperCase() === "#39475E") s.button = defaults.button;
   function apply() {
     root.style.setProperty("--appointment-card-opacity", Number(s.opacity) / 100);
     root.style.setProperty("--appointment-card-blur", Number(s.blur) + "px");
