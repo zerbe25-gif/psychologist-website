@@ -8730,3 +8730,157 @@ html.home-page[data-theme="sage"] {
   }
 }
 
+
+
+/* =========================================================
+   HOMEPAGE — PHOTO-2, SOFT LIGHT UNDER THE ARMS, TOP BLEED
+   Фон заходит на 2 px за линию шапки; портрет остаётся
+   на прежнем месте и с прежней нижней обрезкой.
+========================================================= */
+@media (min-width: 901px) {
+  html.home-page .hero-visual {
+    overflow: visible !important;
+  }
+
+  html.home-page .hero-background {
+    top: calc(-2mm - 2px) !important;
+    bottom: 0 !important;
+  }
+
+  /* Сохраняем прежнюю видимую границу портрета после снятия
+     обрезки с общего контейнера ради фонового bleed. */
+  html.home-page .hero-portrait {
+    clip-path: inset(0 0 10mm 0) !important;
+    -webkit-clip-path: inset(0 0 10mm 0) !important;
+    z-index: 2 !important;
+  }
+}
+
+/* Тёплое рассеянное свечение под локтями.
+   Это не плоскость и не имитация предмета: пятно затухает
+   одновременно влево, вправо, вверх и вниз. */
+html.home-page .hero-underlight {
+  position: absolute !important;
+  left: 4% !important;
+  right: -2% !important;
+  bottom: 0 !important;
+  height: 36% !important;
+  z-index: 1 !important;
+  display: block !important;
+  pointer-events: none !important;
+  background: radial-gradient(
+    ellipse 69% 67% at 63% 43%,
+    color-mix(in srgb, var(--theme-right) 38%, transparent) 0%,
+    color-mix(in srgb, #C5AD91 22%, transparent) 43%,
+    color-mix(in srgb, var(--theme-right) 12%, transparent) 63%,
+    transparent 82%
+  ) !important;
+  filter: blur(23px) !important;
+  opacity: .92 !important;
+  transform: translateY(2%) !important;
+}
+
+html.home-page .hero-portrait {
+  z-index: 2 !important;
+}
+
+/* Нижний световой акцент теперь короче на 30%.
+   Его левое начало растворяется маской, без вертикального торца. */
+html.home-page .hero-edge-accent {
+  left: auto !important;
+  right: 0 !important;
+  width: 70% !important;
+  z-index: 3 !important;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,0,0,.07) 9%,
+    rgba(0,0,0,.34) 24%,
+    rgba(0,0,0,.78) 43%,
+    #000 62%
+  ) !important;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0,0,0,.07) 9%,
+    rgba(0,0,0,.34) 24%,
+    rgba(0,0,0,.78) 43%,
+    #000 62%
+  ) !important;
+}
+
+html.home-page .hero-edge-accent::before {
+  left: 0 !important;
+  right: 0 !important;
+  top: 8px !important;
+  height: 1px !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(177,143,111,.025) 16%,
+    rgba(177,143,111,.08) 32%,
+    rgba(177,143,111,.21) 58%,
+    rgba(177,143,111,.16) 82%,
+    rgba(177,143,111,.08) 100%
+  ) !important;
+  filter: blur(1.8px) !important;
+  opacity: .76 !important;
+  box-shadow: none !important;
+}
+
+html.home-page .hero-edge-accent::after {
+  left: -3% !important;
+  right: -1% !important;
+  top: 5px !important;
+  height: 7px !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(175,140,108,.035) 20%,
+    rgba(175,140,108,.12) 52%,
+    rgba(175,140,108,.10) 82%,
+    rgba(175,140,108,.04) 100%
+  ) !important;
+  filter: blur(5px) !important;
+  opacity: .7 !important;
+}
+
+@media (max-width: 900px) {
+  html.home-page .hero-underlight {
+    left: 3% !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: 40% !important;
+    background: radial-gradient(
+      ellipse 70% 66% at 61% 42%,
+      color-mix(in srgb, var(--theme-right) 36%, transparent) 0%,
+      color-mix(in srgb, #C5AD91 20%, transparent) 43%,
+      color-mix(in srgb, var(--theme-right) 10%, transparent) 64%,
+      transparent 82%
+    ) !important;
+    filter: blur(17px) !important;
+    opacity: .88 !important;
+  }
+
+  html.home-page .hero-portrait {
+    z-index: 2 !important;
+  }
+
+  html.home-page .hero-edge-accent {
+    left: auto !important;
+    right: 0 !important;
+    width: 70% !important;
+    z-index: 3 !important;
+  }
+
+  html.home-page .hero-edge-accent::before {
+    top: 7px !important;
+    filter: blur(1.6px) !important;
+  }
+
+  html.home-page .hero-edge-accent::after {
+    left: -3% !important;
+    right: -1% !important;
+    filter: blur(4.5px) !important;
+  }
+}
