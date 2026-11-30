@@ -9376,3 +9376,114 @@ html.home-page .hero-portrait {
   position: absolute !important;
   z-index: 3 !important;
 }
+
+
+/* =========================================================
+   HERO HALO — V4 VISIBILITY / CONTRAST CORRECTION
+   A distinct light layer is painted ABOVE the opaque portrait.
+   Geometry of hero-background and hero-portrait is untouched.
+========================================================= */
+
+/* Keep the visual stage open so the background's header bleed survives. */
+html.home-page .hero-visual {
+  overflow: visible !important;
+  isolation: isolate !important;
+}
+
+/* Real, visible pearl illumination over the lower-right photo area.
+   The layered gradients create a broad luminous body, a soft edge
+   and a restrained cool reflection. The mask lets it dissolve left. */
+html.home-page .hero-underlight {
+  position: absolute !important;
+  left: -9% !important;
+  right: -5% !important;
+  bottom: -1% !important;
+  height: 48% !important;
+  z-index: 4 !important;
+  display: block !important;
+  pointer-events: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  filter: blur(21px) saturate(1.02) !important;
+  mix-blend-mode: screen !important;
+  background:
+    radial-gradient(ellipse 52% 62% at 79% 77%,
+      rgba(255,244,226,.78) 0%,
+      rgba(234,220,200,.58) 27%,
+      rgba(197,173,145,.42) 48%,
+      rgba(197,173,145,.16) 68%,
+      transparent 88%),
+    radial-gradient(ellipse 38% 46% at 91% 87%,
+      rgba(210,222,228,.34) 0%,
+      rgba(139,154,165,.23) 44%,
+      rgba(139,154,165,.08) 68%,
+      transparent 86%),
+    radial-gradient(ellipse 76% 38% at 69% 100%,
+      rgba(243,234,225,.46) 0%,
+      rgba(243,234,225,.20) 48%,
+      transparent 82%) !important;
+  -webkit-mask-image:
+    linear-gradient(to right,
+      transparent 0%,
+      rgba(0,0,0,.08) 13%,
+      rgba(0,0,0,.42) 30%,
+      rgba(0,0,0,.82) 48%,
+      #000 68%),
+    linear-gradient(to top,
+      #000 0%,
+      rgba(0,0,0,.94) 46%,
+      rgba(0,0,0,.55) 76%,
+      transparent 100%) !important;
+  mask-image:
+    linear-gradient(to right,
+      transparent 0%,
+      rgba(0,0,0,.08) 13%,
+      rgba(0,0,0,.42) 30%,
+      rgba(0,0,0,.82) 48%,
+      #000 68%),
+    linear-gradient(to top,
+      #000 0%,
+      rgba(0,0,0,.94) 46%,
+      rgba(0,0,0,.55) 76%,
+      transparent 100%) !important;
+}
+
+/* SVG stays above the light field: delicate irregular edge and dust.
+   Disable the overly destructive blend mode; keep its own SVG filters. */
+html.home-page .hero-atmosphere {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 5 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+
+/* The photograph remains sharp and below the light treatment. */
+html.home-page .hero-portrait {
+  position: absolute !important;
+  z-index: 3 !important;
+}
+
+@media (max-width: 900px) {
+  html.home-page .hero-underlight {
+    left: -6% !important;
+    right: -3% !important;
+    bottom: -1% !important;
+    height: 44% !important;
+    opacity: .96 !important;
+    filter: blur(17px) saturate(.98) !important;
+  }
+
+  html.home-page .hero-atmosphere {
+    z-index: 5 !important;
+    opacity: .92 !important;
+  }
+
+  html.home-page .hero-portrait {
+    z-index: 3 !important;
+  }
+}
