@@ -9241,3 +9241,10 @@ html.home-page .hero-portrait {
     transform: translateY(.6%) scale(1.05) !important;
   }
 }
+
+
+/* NAVIGATION SECTION — unify every heading at 20px on all screens. */
+html.home-page .main-content .menu-section .section-menu > .menu-item,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+  font-size: 20px !important;
+}
