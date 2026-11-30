@@ -7294,14 +7294,11 @@ body > .main-content {
 
   }
 
-  html, body { background: #30342F !important; }
   body {
     height: 100dvh !important;
     min-height: 100dvh !important;
     max-height: 100dvh !important;
     overflow: hidden !important;
-    color: #e8e2d9 !important;
-    background: #30342F !important;
   }
 
 
@@ -7316,14 +7313,9 @@ body > .main-content {
     align-items:center !important;
     padding:0 5.8% !important;
     gap:clamp(12px,2vw,30px) !important;
-    background:rgba(30,36,32,.16) !important;
-    border-bottom:1px solid rgba(226,220,207,.20) !important;
     z-index:2147483600 !important;
-    backdrop-filter:blur(8px);
-    -webkit-backdrop-filter:blur(8px);
   }
   .header .site-name {
-    color:#e7e0d6 !important;
     font-family:'Inter',Arial,sans-serif !important;
     font-size:12px !important;
     font-weight:500 !important;
@@ -7336,18 +7328,13 @@ body > .main-content {
     display:none !important;
   }
   .header .nav-button {
-    color:rgba(232,226,217,.78) !important;
     font-family:'Inter',Arial,sans-serif !important;
     font-size:11px !important;
     letter-spacing:.08em !important;
     padding:8px 10px !important;
     border-radius:0 !important;
   }
-  .header .nav-button:hover { color:#f39a48 !important; background:transparent !important; }
   .header .appointment-button {
-    color:#242722 !important;
-    background:#ead7bd !important;
-    border:1px solid #ead7bd !important;
     border-radius:30px !important;
     padding:10px 19px !important;
     font-family:'Inter',Arial,sans-serif !important;
@@ -7355,7 +7342,6 @@ body > .main-content {
     font-weight:600 !important;
     letter-spacing:.035em !important;
   }
-  .header .appointment-button:hover { background:#f4e4cf !important; }
 
   body > .main-content {
     display:block !important;
@@ -7376,7 +7362,6 @@ body > .main-content {
     inset:0 !important;
     z-index:3 !important;
     pointer-events:none !important;
-    color:#e8e2d9 !important;
   }
   .hero-editorial-topline {
     position:absolute !important;
@@ -7388,8 +7373,6 @@ body > .main-content {
     justify-content:space-between !important;
     gap:20px !important;
     padding:0 0 15px !important;
-    border-bottom:1px solid rgba(225,219,207,.22) !important;
-    color:rgba(231,225,215,.76) !important;
     font-family:'Inter',Arial,sans-serif !important;
     font-size:10px !important;
     font-weight:500 !important;
@@ -7411,7 +7394,6 @@ body > .main-content {
   }
   .hero-editorial-kicker {
     margin:0 0 17px !important;
-    color:#f09a4a !important;
     font-family:'Inter',Arial,sans-serif !important;
     font-size:10px !important;
     font-weight:600 !important;
@@ -7421,7 +7403,6 @@ body > .main-content {
   .hero-editorial-title {
     margin:0 !important;
     padding:0 !important;
-    color:#eee7df !important;
     font-family:'Cormorant Garamond',Georgia,serif !important;
     font-size:clamp(50px,4.35vw,72px) !important;
     font-weight:400 !important;
@@ -7431,7 +7412,6 @@ body > .main-content {
   }
   .hero-editorial-lead {
     margin:20px 0 0 !important;
-    color:#e4ddd4 !important;
     font-family:'Inter',Arial,sans-serif !important;
     font-size:clamp(18px,1.8vw,27px) !important;
     font-weight:300 !important;
@@ -7443,12 +7423,10 @@ body > .main-content {
     width:116px !important;
     height:2px !important;
     margin:29px 0 27px !important;
-    background:#f09a4a !important;
   }
   .hero-editorial-description {
     max-width:455px !important;
     margin:0 !important;
-    color:rgba(230,225,216,.75) !important;
     font-family:'Inter',Arial,sans-serif !important;
     font-size:clamp(14px,1.12vw,17px) !important;
     font-weight:300 !important;
@@ -7476,18 +7454,10 @@ body > .main-content {
     display:inline-flex !important;
     align-items:center !important;
     gap:16px !important;
-    border:1px solid #ead7bd !important;
-    background:#ead7bd !important;
-    color:#222722 !important;
   }
   .hero-editorial-primary span { font-size:20px !important; line-height:1 !important; }
-  .hero-editorial-primary:hover { background:#f4e4cf !important; transform:translateY(-2px) !important; }
   .hero-editorial-secondary {
-    border:1px solid rgba(234,221,202,.85) !important;
-    background:rgba(35,42,37,.22) !important;
-    color:#eadfce !important;
   }
-  .hero-editorial-secondary:hover { border-color:#f09a4a !important; color:#f09a4a !important; }
   
   
   
@@ -7504,7 +7474,7 @@ body > .main-content {
     flex-direction:column;
     gap:18px;
     padding:26px 7% 20px 7%;
-    color:#e8e2d9;
+    color:var(--theme-text);
     background: transparent;
   }
   .hero-editorial-topline {
@@ -7512,23 +7482,22 @@ body > .main-content {
     justify-content:space-between;
     gap:12px;
     padding-bottom:12px;
-    border-bottom:1px solid rgba(225,219,207,.22);
-    color:rgba(231,225,215,.76);
+    border-bottom:1px solid var(--theme-line);
+    color:var(--theme-muted);
     font:500 9px/1.5 'Inter',Arial,sans-serif;
     letter-spacing:.12em;
   }
   .hero-editorial-copy { display:flex; flex-direction:column; align-items:flex-start; }
-  .hero-editorial-kicker { color:#f09a4a; font:600 9px/1.4 'Inter',Arial,sans-serif; letter-spacing:.16em; }
-  .hero-editorial-title { margin:8px 0 0; color:#eee7df; font:400 clamp(44px,11vw,64px)/.98 'Cormorant Garamond',Georgia,serif; }
-  .hero-editorial-lead { margin:12px 0 0; color:#e4ddd4; font:300 clamp(17px,4.8vw,22px)/1.4 'Inter',Arial,sans-serif; }
-  .hero-editorial-rule { display:block; width:92px; height:2px; margin:18px 0; background:#f09a4a; }
-  .hero-editorial-description { max-width:430px; margin:0; color:rgba(230,225,216,.76); font:300 14px/1.6 'Inter',Arial,sans-serif; }
+  .hero-editorial-kicker { color:var(--theme-accent); font:600 9px/1.4 'Inter',Arial,sans-serif; letter-spacing:.16em; }
+  .hero-editorial-title { margin:8px 0 0; color:var(--theme-text); font:400 clamp(44px,11vw,64px)/.98 'Cormorant Garamond',Georgia,serif; }
+  .hero-editorial-lead { margin:12px 0 0; color:var(--theme-text); font:300 clamp(17px,4.8vw,22px)/1.4 'Inter',Arial,sans-serif; }
+  .hero-editorial-rule { display:block; width:92px; height:2px; margin:18px 0; background:var(--theme-accent); }
+  .hero-editorial-description { max-width:430px; margin:0; color:var(--theme-muted); font:300 14px/1.6 'Inter',Arial,sans-serif; }
   .hero-editorial-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
   .hero-editorial-actions button { min-height:46px; padding:0 18px; border-radius:28px; font:500 12px 'Inter',Arial,sans-serif; }
-  .hero-editorial-primary { border:1px solid #ead7bd; background:#ead7bd; color:#222722; }
-  .hero-editorial-secondary { border:1px solid rgba(234,221,202,.85); background:transparent; color:#eadfce; }
+  .hero-editorial-primary { border:1px solid var(--theme-accent); background:var(--theme-accent); color:var(--theme-accent-text); }
+  .hero-editorial-secondary { border:1px solid var(--theme-line); background:transparent; color:var(--theme-text); }
   .hero-editorial-desktop-break { display:none; }
-  body { background:#30342F !important; }
   
 }
 
@@ -7553,13 +7522,6 @@ html.home-page .main-content .menu-section {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
-}
-
-html.home-page body > .header {
-  background: rgba(255,255,255,.96) !important;
-  border-bottom-color: rgba(57,54,50,.12) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
 }
 
 html.home-page .header .site-name,
@@ -7600,7 +7562,7 @@ html.home-page {
   --theme-surface: #F1E8DD;
   --theme-text: #393531;
   --theme-muted: #77766D;
-  --theme-accent: #85877A;
+  --theme-accent: #A95B32;
   --theme-accent-text: #FFFFFF;
   --theme-line: #C9BFB2;
 }
@@ -7612,19 +7574,19 @@ html.home-page[data-theme="taupe"] {
   --theme-surface: #DCD0C2;
   --theme-text: #393632;
   --theme-muted: #777168;
-  --theme-accent: #77796F;
+  --theme-accent: #A95B32;
   --theme-accent-text: #FFFFFF;
   --theme-line: #BDB2A5;
 }
 html.home-page[data-theme="sage"] {
   --theme-left: #E7E8DF;
   --theme-left-deep: #D7DCCF;
-  --theme-right: #EADCC8;
+  --theme-right: #F3EAE1;
   --theme-bg: #E7E8DF;
   --theme-surface: #D7DCCF;
   --theme-text: #363A34;
   --theme-muted: #72786D;
-  --theme-accent: #777F70;
+  --theme-accent: #A95B32;
   --theme-accent-text: #FFFFFF;
   --theme-line: #B9BEB1;
 }
@@ -7636,7 +7598,7 @@ html.home-page[data-theme="olive"] {
   --theme-surface: #C4C8B9;
   --theme-text: #30342F;
   --theme-muted: #656C60;
-  --theme-accent: #646F60;
+  --theme-accent: #A95B32;
   --theme-accent-text: #FFFFFF;
   --theme-line: #AEB2A5;
 }
@@ -7667,12 +7629,6 @@ html.home-page .main-content .menu-section {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
-}
-html.home-page body > .header {
-  background: color-mix(in srgb, var(--theme-left) 91%, transparent) !important;
-  border-bottom: 1px solid color-mix(in srgb, var(--theme-line) 72%, transparent) !important;
-  backdrop-filter: blur(9px) !important;
-  -webkit-backdrop-filter: blur(9px) !important;
 }
 html.home-page .header .site-name,
 html.home-page .header .nav-button,
@@ -8566,24 +8522,6 @@ html.home-page .hero-edge-accent::after {
   }
 }
 
-/* =========================================================
-   SAGE LEFT / WARM LIGHT RIGHT — COLOR DIRECTION FOR NEXT STEP
-   Existing palette values retained; this documents the intended split.
-========================================================= */
-html.home-page[data-theme="sage"] {
-  --theme-left: #E7E8DF;
-  --theme-left-deep: #D7DCCF;
-  --theme-right: #F3EAE1;
-  --theme-bg: #E7E8DF;
-  --theme-surface: #D7DCCF;
-  --theme-text: #363A34;
-  --theme-muted: #72786D;
-  --theme-accent: #777F70;
-  --theme-accent-text: #FFFFFF;
-  --theme-line: #B9BEB1;
-}
-
-
 
 /* =========================================================
    HOMEPAGE — ФОН FOND-3, ОГРАНИЧЕННАЯ ВЫСОТА И МЯГКИЙ ЛЕВЫЙ ПЕРЕХОД
@@ -8605,7 +8543,7 @@ html.home-page[data-theme="sage"] {
     display: block !important;
     pointer-events: none !important;
     background-image:
-      linear-gradient(rgba(255,253,251,.10), rgba(255,253,251,.10)),
+      linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.28)),
       url("images/photos/Fond-3.png") !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
@@ -8680,7 +8618,7 @@ html.home-page[data-theme="sage"] {
     display: block !important;
     pointer-events: none !important;
     background-image:
-      linear-gradient(rgba(255,253,251,.10), rgba(255,253,251,.10)),
+      linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.28)),
       url("images/photos/Fond-3.png") !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
@@ -8784,67 +8722,6 @@ html.home-page .hero-portrait {
   z-index: 2 !important;
 }
 
-/* Нижний световой акцент теперь короче на 30%.
-   Его левое начало растворяется маской, без вертикального торца. */
-html.home-page .hero-edge-accent {
-  left: auto !important;
-  right: 0 !important;
-  width: 70% !important;
-  z-index: 3 !important;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0,0,0,.07) 9%,
-    rgba(0,0,0,.34) 24%,
-    rgba(0,0,0,.78) 43%,
-    #000 62%
-  ) !important;
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0,0,0,.07) 9%,
-    rgba(0,0,0,.34) 24%,
-    rgba(0,0,0,.78) 43%,
-    #000 62%
-  ) !important;
-}
-
-html.home-page .hero-edge-accent::before {
-  left: 0 !important;
-  right: 0 !important;
-  top: 8px !important;
-  height: 1px !important;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(177,143,111,.025) 16%,
-    rgba(177,143,111,.08) 32%,
-    rgba(177,143,111,.21) 58%,
-    rgba(177,143,111,.16) 82%,
-    rgba(177,143,111,.08) 100%
-  ) !important;
-  filter: blur(1.8px) !important;
-  opacity: .76 !important;
-  box-shadow: none !important;
-}
-
-html.home-page .hero-edge-accent::after {
-  left: -3% !important;
-  right: -1% !important;
-  top: 5px !important;
-  height: 7px !important;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(175,140,108,.035) 20%,
-    rgba(175,140,108,.12) 52%,
-    rgba(175,140,108,.10) 82%,
-    rgba(175,140,108,.04) 100%
-  ) !important;
-  filter: blur(5px) !important;
-  opacity: .7 !important;
-}
-
 @media (max-width: 900px) {
   html.home-page .hero-underlight {
     left: 3% !important;
@@ -8917,11 +8794,110 @@ html.home-page .hero-edge-accent::after {
   }
 }
 
-/* Нижний размытый прямоугольник и его псевдоэлементы
-   больше не участвуют в композиции ни на одном экране. */
-html.home-page .hero-edge-accent,
-html.home-page .hero-edge-accent::before,
-html.home-page .hero-edge-accent::after {
-  display: none !important;
-  content: none !important;
+
+
+/* =========================================================
+   HOMEPAGE — ЕДИНАЯ ЦВЕТОВАЯ СИСТЕМА + РАСТВОРЕНИЕ ФОТОФОНА
+   Linen header is opaque/matte; all primary actions use terracotta.
+========================================================= */
+html.home-page {
+  --brand-accent: #A95B32;
+  --brand-accent-hover: #BD6A3B;
+  --brand-accent-pressed: #8F492A;
+}
+
+/* Непрозрачный матовый льняной тон, без просвечивания фона фото. */
+html.home-page body > .header {
+  background: #F2EADF !important;
+  background-color: #F2EADF !important;
+  background-image: none !important;
+  border-bottom: 1px solid #D8CBB9 !important;
+  box-shadow: 0 2px 8px rgba(69,54,39,.045) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1 !important;
+}
+
+html.home-page body > .header .site-name,
+html.home-page body > .header .nav-button {
+  color: var(--theme-text) !important;
+}
+
+html.home-page body > .header .nav-button:hover {
+  color: var(--brand-accent) !important;
+  background: rgba(169,91,50,.085) !important;
+}
+
+html.home-page body > .header .appointment-button {
+  color: #FFFFFF !important;
+  background: var(--brand-accent) !important;
+  border: 1px solid var(--brand-accent) !important;
+  box-shadow: 0 3px 9px rgba(126,65,35,.14) !important;
+}
+
+html.home-page body > .header .appointment-button:hover {
+  color: #FFFFFF !important;
+  background: var(--brand-accent-hover) !important;
+  border-color: var(--brand-accent-hover) !important;
+  transform: translateY(-1px);
+}
+
+html.home-page .hero-editorial-kicker,
+html.home-page .hero-editorial-rule {
+  color: var(--brand-accent) !important;
+}
+
+html.home-page .hero-editorial-rule {
+  background: var(--brand-accent) !important;
+}
+
+html.home-page .hero-editorial-primary {
+  color: #FFFFFF !important;
+  background: var(--brand-accent) !important;
+  border-color: var(--brand-accent) !important;
+  box-shadow: 0 5px 16px rgba(126,65,35,.16) !important;
+}
+
+html.home-page .hero-editorial-primary:hover {
+  color: #FFFFFF !important;
+  background: var(--brand-accent-hover) !important;
+  border-color: var(--brand-accent-hover) !important;
+}
+
+html.home-page .hero-editorial-secondary:hover {
+  color: var(--brand-accent) !important;
+  background: rgba(169,91,50,.075) !important;
+  border-color: var(--brand-accent) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::before {
+  background: var(--brand-accent) !important;
+}
+
+html.home-page #appointmentModal .appointment-submit {
+  background: var(--appointment-button, var(--brand-accent)) !important;
+}
+
+/* Нижний край Fond-3 растворяется в оттенок правой зоны фона
+   на протяжении 5 mm. Портрет находится выше и не затрагивается. */
+html.home-page .hero-background::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: -1px !important;
+  height: 5mm !important;
+  z-index: 2 !important;
+  display: block !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--theme-right) 22%, transparent) 34%,
+    color-mix(in srgb, var(--theme-right) 58%, transparent) 68%,
+    var(--theme-right) 100%
+  ) !important;
+  filter: blur(1.5px) !important;
+  opacity: 1 !important;
 }
