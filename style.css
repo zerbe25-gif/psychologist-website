@@ -8722,11 +8722,10 @@ html.home-page {
   --nav-dot: #2F4A63;
 }
 
-/* Матовая оливковая шапка: в теме Olive это #C4C8B9.
-   Тон берётся из глубокой поверхности активной палитры. */
+/* Матовая светло-оливковая шапка — выбранный вариант #D8D8CD. */
 html.home-page body > .header {
-  background: var(--theme-left-deep, #C4C8B9) !important;
-  background-color: var(--theme-left-deep, #C4C8B9) !important;
+  background: #D8D8CD !important;
+  background-color: #D8D8CD !important;
   background-image: none !important;
   border-bottom: 1px solid rgba(47,74,99,.20) !important;
   box-shadow: 0 2px 7px rgba(48,52,47,.055) !important;
@@ -8745,7 +8744,20 @@ html.home-page body > .header .nav-button:hover {
   background: rgba(127,70,40,.075) !important;
 }
 
-html.home-page body > .header .appointment-button,
+/* В шапке — сине-графитовая кнопка; центральный CTA сохраняет терракоту. */
+html.home-page body > .header .appointment-button {
+  color: #FFFFFF !important;
+  background: #425A70 !important;
+  border: 1px solid #425A70 !important;
+  box-shadow: 0 3px 9px rgba(48,69,87,.16) !important;
+}
+
+html.home-page body > .header .appointment-button:hover {
+  color: #FFFFFF !important;
+  background: #526B82 !important;
+  border-color: #526B82 !important;
+}
+
 html.home-page .hero-editorial-primary {
   color: #FFFFFF !important;
   background: var(--brand-accent) !important;
@@ -8753,7 +8765,6 @@ html.home-page .hero-editorial-primary {
   box-shadow: 0 3px 9px rgba(76,42,24,.13) !important;
 }
 
-html.home-page body > .header .appointment-button:hover,
 html.home-page .hero-editorial-primary:hover {
   color: #FFFFFF !important;
   background: var(--brand-accent-hover) !important;
