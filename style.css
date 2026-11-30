@@ -8583,3 +8583,150 @@ html.home-page[data-theme="sage"] {
   --theme-line: #B9BEB1;
 }
 
+
+
+/* =========================================================
+   HOMEPAGE — ФОН FOND-3, ОГРАНИЧЕННАЯ ВЫСОТА И МЯГКИЙ ЛЕВЫЙ ПЕРЕХОД
+   Фоновая фотография вынесена в самостоятельный слой:
+   маска и рассеивание обрабатывают только фон, не портрет.
+========================================================= */
+@media (min-width: 901px) {
+  html.home-page .hero-visual {
+    top: 2mm !important;
+    bottom: 5mm !important;
+    background: none !important;
+    background-image: none !important;
+  }
+
+  html.home-page .hero-background {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    display: block !important;
+    pointer-events: none !important;
+    background-image:
+      linear-gradient(rgba(255,253,251,.10), rgba(255,253,251,.10)),
+      url("images/photos/Fond-3.png") !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0,0,0,.025) 9%,
+      rgba(0,0,0,.08) 19%,
+      rgba(0,0,0,.28) 32%,
+      rgba(0,0,0,.68) 47%,
+      #000 62%
+    ) !important;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0,0,0,.025) 9%,
+      rgba(0,0,0,.08) 19%,
+      rgba(0,0,0,.28) 32%,
+      rgba(0,0,0,.68) 47%,
+      #000 62%
+    ) !important;
+  }
+
+  /* Мягкая Sage-подкладка скрывает прямую границу белой части исходника. */
+  html.home-page .hero-background::after {
+    content: "" !important;
+    position: absolute !important;
+    left: -3% !important;
+    top: -2% !important;
+    bottom: -2% !important;
+    width: 63% !important;
+    display: block !important;
+    pointer-events: none !important;
+    background: linear-gradient(
+      90deg,
+      var(--theme-left) 0%,
+      color-mix(in srgb, var(--theme-left) 88%, transparent) 30%,
+      color-mix(in srgb, var(--theme-left) 56%, transparent) 58%,
+      transparent 100%
+    ) !important;
+    filter: blur(13px) !important;
+    opacity: .88 !important;
+  }
+
+  html.home-page .hero-visual::before,
+  html.home-page .hero-visual::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html.home-page .hero-portrait {
+    z-index: 1 !important;
+  }
+
+  html.home-page .hero-edge-accent {
+    z-index: 2 !important;
+  }
+}
+
+@media (max-width: 900px) {
+  html.home-page .hero-visual {
+    bottom: 5mm !important;
+    background: none !important;
+    background-image: none !important;
+  }
+
+  html.home-page .hero-background {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    display: block !important;
+    pointer-events: none !important;
+    background-image:
+      linear-gradient(rgba(255,253,251,.10), rgba(255,253,251,.10)),
+      url("images/photos/Fond-3.png") !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0,0,0,.08) 14%,
+      rgba(0,0,0,.34) 34%,
+      #000 63%
+    ) !important;
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(0,0,0,.08) 14%,
+      rgba(0,0,0,.34) 34%,
+      #000 63%
+    ) !important;
+  }
+
+  html.home-page .hero-background::after {
+    content: "" !important;
+    position: absolute !important;
+    inset: -2% auto -2% -4% !important;
+    width: 55% !important;
+    background: linear-gradient(
+      90deg,
+      var(--theme-left) 0%,
+      color-mix(in srgb, var(--theme-left) 72%, transparent) 58%,
+      transparent 100%
+    ) !important;
+    filter: blur(12px) !important;
+  }
+
+  html.home-page .hero-visual::before,
+  html.home-page .hero-visual::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html.home-page .hero-portrait {
+    z-index: 1 !important;
+  }
+
+  html.home-page .hero-edge-accent {
+    z-index: 2 !important;
+  }
+}
+
