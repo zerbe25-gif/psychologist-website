@@ -8884,3 +8884,44 @@ html.home-page .hero-edge-accent::after {
     filter: blur(4.5px) !important;
   }
 }
+
+
+/* =========================================================
+   HERO — ФОН ЗАХОДИТ ПОД ШАПКУ, НИЖНИЙ ПРЯМОУГОЛЬНЫЙ АКЦЕНТ УДАЛЁН
+   У родительских контейнеров снято обрезание только на desktop:
+   остальная композиция остаётся на прежних координатах.
+========================================================= */
+@media (min-width: 901px) {
+  html.home-page body > .main-content {
+    overflow: visible !important;
+  }
+
+  html.home-page .hero-editorial {
+    overflow: visible !important;
+  }
+
+  html.home-page .hero-visual {
+    overflow: visible !important;
+  }
+
+  /* Main начинается после шапки; фон продолжается за её нижнюю
+     кромку на 2 px. Вычитаются отступ hero и координата сцены. */
+  html.home-page .hero-background {
+    top: calc(
+      var(--developer-panel-height, 36px) +
+      56px -
+      var(--hero-stage-top, 98px) -
+      2mm -
+      2px
+    ) !important;
+  }
+}
+
+/* Нижний размытый прямоугольник и его псевдоэлементы
+   больше не участвуют в композиции ни на одном экране. */
+html.home-page .hero-edge-accent,
+html.home-page .hero-edge-accent::before,
+html.home-page .hero-edge-accent::after {
+  display: none !important;
+  content: none !important;
+}
