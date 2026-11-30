@@ -8820,7 +8820,10 @@ html.home-page #appointmentModal .appointment-submit {
 
 
 /* ARTICLE — Minimalism + Line: shorter underline with a tapered, fading tip.
-   Scoped to effect mode 4 so the other menu animation modes stay unchanged. */
+   The article underline is independent of the selected heading-animation mode. */
+.section-menu.effect-mode-1 .menu-item-4::after,
+.section-menu.effect-mode-2 .menu-item-4::after,
+.section-menu.effect-mode-3 .menu-item-4::after,
 .section-menu.effect-mode-4 .menu-item-4::after {
   width: 70% !important;
   height: 2px !important;
