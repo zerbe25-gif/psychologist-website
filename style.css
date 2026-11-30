@@ -9339,3 +9339,40 @@ html.home-page .hero-portrait {
     animation: none !important;
   }
 }
+
+
+/* =========================================================
+   HERO HALO — FIX LAYER OCCLUSION
+   The portrait is a full rectangular photograph, not a cut-out.
+   The atmospheric SVG therefore has to sit above the photo.
+   Its artwork is already confined to the lower edge zone; this
+   changes only paint order, not the photo/background geometry.
+========================================================= */
+html.home-page .hero-visual {
+  isolation: isolate !important;
+  overflow: visible !important;
+}
+
+html.home-page .hero-underlight {
+  z-index: 1 !important;
+}
+
+/* Visible over the opaque lower part of the photograph. */
+html.home-page .hero-atmosphere {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 4 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: screen !important;
+}
+
+/* Keep the portrait itself crisp and above the background,
+   but below the deliberately restricted lower-edge light. */
+html.home-page .hero-portrait {
+  position: absolute !important;
+  z-index: 3 !important;
+}
