@@ -9248,3 +9248,69 @@ html.home-page .main-content .menu-section .section-menu > .menu-item,
 html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
   font-size: 20px !important;
 }
+
+
+/* PEARL HALO V2 — visible lower overlay with restrained blue dust. */
+html.home-page .hero-visual {
+  overflow: hidden !important;
+}
+
+html.home-page .hero-underlight {
+  position: absolute !important;
+  left: -10% !important;
+  right: -5% !important;
+  bottom: -1% !important;
+  height: 43% !important;
+  z-index: 3 !important;
+  display: block !important;
+  pointer-events: none !important;
+  opacity: .78 !important;
+  transform: none !important;
+  filter: blur(13px) !important;
+  mix-blend-mode: screen !important;
+  background:
+    radial-gradient(circle at 21% 61%, rgba(47,74,99,.12) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 34% 78%, rgba(47,74,99,.10) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 48% 54%, rgba(47,74,99,.13) 0 .9px, transparent 1.7px),
+    radial-gradient(circle at 61% 83%, rgba(47,74,99,.11) 0 1px, transparent 1.9px),
+    radial-gradient(circle at 73% 65%, rgba(47,74,99,.09) 0 1px, transparent 1.8px),
+    radial-gradient(ellipse 82% 100% at 78% 91%,
+      rgba(197,173,145,.48) 0%,
+      rgba(234,220,200,.38) 34%,
+      rgba(243,234,225,.24) 57%,
+      transparent 82%),
+    radial-gradient(ellipse 70% 85% at 90% 100%,
+      rgba(164,176,181,.20) 0%,
+      rgba(139,154,165,.10) 42%,
+      transparent 76%) !important;
+  -webkit-mask-image: linear-gradient(to top,
+    #000 0%,
+    rgba(0,0,0,.92) 42%,
+    rgba(0,0,0,.42) 72%,
+    transparent 100%) !important;
+  mask-image: linear-gradient(to top,
+    #000 0%,
+    rgba(0,0,0,.92) 42%,
+    rgba(0,0,0,.42) 72%,
+    transparent 100%) !important;
+}
+
+html.home-page .hero-portrait {
+  position: absolute !important;
+  z-index: 2 !important;
+}
+
+@media (max-width: 900px) {
+  html.home-page .hero-underlight {
+    left: -5% !important;
+    right: -3% !important;
+    bottom: 0 !important;
+    height: 39% !important;
+    opacity: .72 !important;
+    filter: blur(10px) !important;
+  }
+
+  html.home-page .hero-portrait {
+    z-index: 2 !important;
+  }
+}
