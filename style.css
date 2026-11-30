@@ -9250,67 +9250,92 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
 }
 
 
-/* PEARL HALO V2 — visible lower overlay with restrained blue dust. */
+/* =========================================================
+   PEARL HALO — EDITORIAL ATMOSPHERE / V3
+   Мягкое перламутровое свечение и органическая синяя пыль.
+   Контейнер остаётся открытым: фоновое фото сохраняет выход
+   за линию шапки. Координаты фона и портрета не меняются.
+========================================================= */
+
+/* Ключевое восстановление: ничего не обрезает верхний bleed фона. */
 html.home-page .hero-visual {
-  overflow: hidden !important;
+  overflow: visible !important;
+  isolation: isolate;
 }
 
+/* Тёплая световая подложка остаётся под портретом и не образует пола. */
 html.home-page .hero-underlight {
   position: absolute !important;
-  left: -10% !important;
+  left: -8% !important;
   right: -5% !important;
   bottom: -1% !important;
   height: 43% !important;
-  z-index: 3 !important;
+  z-index: 1 !important;
   display: block !important;
   pointer-events: none !important;
-  opacity: .78 !important;
   transform: none !important;
-  filter: blur(13px) !important;
-  mix-blend-mode: screen !important;
+  opacity: .94 !important;
+  filter: blur(25px) saturate(.88) !important;
+  mix-blend-mode: normal !important;
   background:
-    radial-gradient(circle at 21% 61%, rgba(47,74,99,.12) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 34% 78%, rgba(47,74,99,.10) 0 1.2px, transparent 2px),
-    radial-gradient(circle at 48% 54%, rgba(47,74,99,.13) 0 .9px, transparent 1.7px),
-    radial-gradient(circle at 61% 83%, rgba(47,74,99,.11) 0 1px, transparent 1.9px),
-    radial-gradient(circle at 73% 65%, rgba(47,74,99,.09) 0 1px, transparent 1.8px),
-    radial-gradient(ellipse 82% 100% at 78% 91%,
-      rgba(197,173,145,.48) 0%,
-      rgba(234,220,200,.38) 34%,
-      rgba(243,234,225,.24) 57%,
-      transparent 82%),
-    radial-gradient(ellipse 70% 85% at 90% 100%,
-      rgba(164,176,181,.20) 0%,
-      rgba(139,154,165,.10) 42%,
-      transparent 76%) !important;
-  -webkit-mask-image: linear-gradient(to top,
-    #000 0%,
-    rgba(0,0,0,.92) 42%,
-    rgba(0,0,0,.42) 72%,
-    transparent 100%) !important;
-  mask-image: linear-gradient(to top,
-    #000 0%,
-    rgba(0,0,0,.92) 42%,
-    rgba(0,0,0,.42) 72%,
-    transparent 100%) !important;
+    radial-gradient(ellipse 66% 58% at 76% 75%,
+      rgba(197,173,145,.43) 0%,
+      rgba(234,220,200,.30) 34%,
+      rgba(243,234,225,.16) 58%,
+      transparent 83%),
+    radial-gradient(ellipse 48% 46% at 88% 84%,
+      rgba(139,154,165,.16) 0%,
+      rgba(139,154,165,.07) 47%,
+      transparent 78%) !important;
+  -webkit-mask-image: linear-gradient(90deg,
+    transparent 0%, rgba(0,0,0,.10) 13%,
+    rgba(0,0,0,.48) 34%, #000 62%);
+  mask-image: linear-gradient(90deg,
+    transparent 0%, rgba(0,0,0,.10) 13%,
+    rgba(0,0,0,.48) 34%, #000 62%);
+}
+
+/* Векторный слой: неровная световая кромка + редкая минеральная пыль. */
+html.home-page .hero-atmosphere {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  z-index: 2 !important;
+  overflow: visible !important;
+  pointer-events: none !important;
+  opacity: .92 !important;
+  mix-blend-mode: screen !important;
 }
 
 html.home-page .hero-portrait {
   position: absolute !important;
-  z-index: 2 !important;
+  z-index: 3 !important;
 }
 
 @media (max-width: 900px) {
   html.home-page .hero-underlight {
-    left: -5% !important;
-    right: -3% !important;
-    bottom: 0 !important;
-    height: 39% !important;
-    opacity: .72 !important;
-    filter: blur(10px) !important;
+    left: -7% !important;
+    right: -4% !important;
+    bottom: -2% !important;
+    height: 41% !important;
+    opacity: .86 !important;
+    filter: blur(19px) saturate(.86) !important;
+  }
+
+  html.home-page .hero-atmosphere {
+    opacity: .78 !important;
   }
 
   html.home-page .hero-portrait {
-    z-index: 2 !important;
+    z-index: 3 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.home-page .hero-atmosphere {
+    transition: none !important;
+    animation: none !important;
   }
 }
