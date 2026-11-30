@@ -9408,15 +9408,15 @@ html.home-page .hero-underlight {
   mix-blend-mode: screen !important;
   background:
     radial-gradient(ellipse 52% 62% at 79% 77%,
-      rgba(255,244,226,.78) 0%,
-      rgba(234,220,200,.58) 27%,
-      rgba(197,173,145,.42) 48%,
-      rgba(197,173,145,.16) 68%,
+      rgba(255,246,232,.86) 0%,
+      rgba(238,226,210,.64) 27%,
+      rgba(204,182,157,.46) 48%,
+      rgba(204,182,157,.18) 68%,
       transparent 88%),
     radial-gradient(ellipse 38% 46% at 91% 87%,
-      rgba(210,222,228,.34) 0%,
-      rgba(139,154,165,.23) 44%,
-      rgba(139,154,165,.08) 68%,
+      rgba(211,224,233,.39) 0%,
+      rgba(139,154,165,.26) 44%,
+      rgba(139,154,165,.09) 68%,
       transparent 86%),
     radial-gradient(ellipse 76% 38% at 69% 100%,
       rgba(243,234,225,.46) 0%,
@@ -9485,5 +9485,35 @@ html.home-page .hero-portrait {
 
   html.home-page .hero-portrait {
     z-index: 3 !important;
+  }
+}
+
+
+/* FINAL TUNING — slightly brighter pearl and a restrained midnight-blue note. */
+html.home-page .hero-background::before {
+  background: rgba(255,255,255,.26) !important;
+}
+html.home-page .hero-underlight {
+  filter: blur(21px) saturate(1.08) !important;
+}
+html.home-page .hero-underlight::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 5% 2% 0 16% !important;
+  display: block !important;
+  pointer-events: none !important;
+  background: radial-gradient(ellipse 34% 48% at 82% 66%,
+    rgba(48,70,101,.20) 0%,
+    rgba(48,70,101,.12) 42%,
+    rgba(48,70,101,.035) 68%,
+    transparent 86%) !important;
+  filter: blur(12px) !important;
+  mix-blend-mode: multiply !important;
+  opacity: .9 !important;
+}
+@media (max-width: 900px) {
+  html.home-page .hero-underlight::before {
+    inset: 4% 1% 0 12% !important;
+    opacity: .82 !important;
   }
 }
