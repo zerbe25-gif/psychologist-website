@@ -8971,3 +8971,68 @@ html.home-page .hero-visual::after {
     background: rgba(255,255,255,.22) !important;
   }
 }
+
+
+/* =========================================================
+   HERO / PALETTE / HEADER — FOLLOW-UP REFINEMENTS
+========================================================= */
+
+/* Возвращаем композицию на 1 см вправо относительно предыдущей правки. */
+@media (min-width: 901px) {
+  html.home-page .hero-visual {
+    transform: translateX(-1cm) !important;
+  }
+}
+
+/* На мобильном возвращаем исходное положение после прошлого сдвига. */
+@media (max-width: 900px) {
+  html.home-page .hero-visual {
+    transform: translateX(0) !important;
+  }
+}
+
+/* Сдвигаем границу перехода от оливковой левой зоны к тёплой
+   правой зоне примерно на 2 см влево, не меняя сами цвета. */
+html.home-page body {
+  background-image: linear-gradient(
+    90deg,
+    var(--theme-left) 0%,
+    var(--theme-left) calc(34% - 2cm),
+    color-mix(in srgb, var(--theme-left) 94%, transparent) calc(45% - 2cm),
+    color-mix(in srgb, var(--theme-left-deep) 72%, transparent) calc(56% - 2cm),
+    var(--theme-right) 100%
+  ) !important;
+}
+
+/* Едва заметная светлая кромка/свечение под шапкой. */
+html.home-page body > .header {
+  box-shadow:
+    inset 0 -1px 0 rgba(255,255,255,.34),
+    0 1px 2px rgba(255,255,255,.28),
+    0 2px 7px rgba(48,52,47,.045) !important;
+}
+
+/* Основная кнопка в первом экране повторяет сине-графитовый цвет
+   кнопки записи в шапке. Остальные акцентные цвета не меняем. */
+html.home-page .hero-editorial-actions .hero-editorial-primary {
+  color: #FFFFFF !important;
+  background: #425A70 !important;
+  border-color: #425A70 !important;
+  box-shadow: 0 3px 9px rgba(48,69,87,.16) !important;
+}
+
+html.home-page .hero-editorial-actions .hero-editorial-primary:hover {
+  color: #FFFFFF !important;
+  background: #526B82 !important;
+  border-color: #526B82 !important;
+}
+
+/* Кикер «Психологическое консультирование» и декоративная черта
+   сохраняют прежний терракотовый акцент. */
+html.home-page .hero-editorial-kicker {
+  color: var(--brand-accent) !important;
+}
+
+html.home-page .hero-editorial-rule {
+  background: var(--brand-accent) !important;
+}
