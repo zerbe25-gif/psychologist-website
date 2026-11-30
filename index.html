@@ -204,67 +204,71 @@
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-background"></div>
         <div class="hero-underlight" aria-hidden="true"></div>
-        <svg class="hero-atmosphere" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <defs>
-            <radialGradient id="pearlHaloGlow" cx="76%" cy="78%" r="62%">
-              <stop offset="0" stop-color="#C5AD91" stop-opacity=".46"/>
-              <stop offset=".34" stop-color="#EADCC8" stop-opacity=".34"/>
-              <stop offset=".61" stop-color="#F3EAE1" stop-opacity=".17"/>
-              <stop offset="1" stop-color="#F3EAE1" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="pearlHaloEdge" cx="83%" cy="85%" r="54%">
-              <stop offset="0" stop-color="#8B9AA5" stop-opacity=".19"/>
-              <stop offset=".42" stop-color="#8B9AA5" stop-opacity=".08"/>
-              <stop offset="1" stop-color="#8B9AA5" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="pearlHaloFadeX" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="white" stop-opacity="0"/>
-              <stop offset=".20" stop-color="white" stop-opacity=".10"/>
-              <stop offset=".48" stop-color="white" stop-opacity=".72"/>
-              <stop offset=".72" stop-color="white"/>
-              <stop offset="1" stop-color="white" stop-opacity=".88"/>
-            </linearGradient>
-            <linearGradient id="pearlHaloFadeY" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="white" stop-opacity="0"/>
-              <stop offset=".42" stop-color="white" stop-opacity=".08"/>
-              <stop offset=".72" stop-color="white" stop-opacity=".72"/>
-              <stop offset="1" stop-color="white"/>
-            </linearGradient>
-            <mask id="pearlHaloMask">
-              <rect width="1000" height="1000" fill="url(#pearlHaloFadeX)"/>
-              <rect width="1000" height="1000" fill="url(#pearlHaloFadeY)" style="mix-blend-mode:multiply"/>
-            </mask>
-            <filter id="pearlOrganicDiffusion" x="-25%" y="-30%" width="150%" height="160%">
-              <feTurbulence type="fractalNoise" baseFrequency=".009 .024" numOctaves="3" seed="17" stitchTiles="stitch" result="organicNoise"/>
-              <feDisplacementMap in="SourceGraphic" in2="organicNoise" scale="27" xChannelSelector="R" yChannelSelector="G"/>
-              <feGaussianBlur stdDeviation="13"/>
-            </filter>
-            <filter id="pearlDustTexture" x="-15%" y="-15%" width="130%" height="130%">
-              <feTurbulence type="fractalNoise" baseFrequency=".035 .075" numOctaves="2" seed="9" result="dustNoise"/>
-              <feDisplacementMap in="SourceGraphic" in2="dustNoise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
-            </filter>
-            <pattern id="pearlDustPattern" width="173" height="137" patternUnits="userSpaceOnUse">
-              <circle cx="13" cy="21" r="1.25" fill="#2F4A63" opacity=".27"/>
-              <circle cx="61" cy="14" r=".8" fill="#2F4A63" opacity=".20"/>
-              <circle cx="112" cy="39" r="1.05" fill="#2F4A63" opacity=".23"/>
-              <circle cx="151" cy="12" r=".65" fill="#2F4A63" opacity=".20"/>
-              <circle cx="37" cy="76" r=".72" fill="#2F4A63" opacity=".18"/>
-              <circle cx="88" cy="91" r="1.35" fill="#2F4A63" opacity=".24"/>
-              <circle cx="139" cy="72" r=".8" fill="#2F4A63" opacity=".18"/>
-              <circle cx="18" cy="119" r=".9" fill="#2F4A63" opacity=".22"/>
-              <circle cx="72" cy="126" r=".62" fill="#2F4A63" opacity=".18"/>
-              <circle cx="163" cy="112" r="1.1" fill="#2F4A63" opacity=".20"/>
-            </pattern>
-          </defs>
-          <g mask="url(#pearlHaloMask)">
-            <path d="M330 1000 C410 900 390 812 510 760 C610 716 620 640 735 625 C830 611 878 686 1000 610 L1000 1000 Z"
-              fill="url(#pearlHaloGlow)" filter="url(#pearlOrganicDiffusion)" opacity=".92"/>
-            <path d="M480 1000 C565 900 565 836 660 790 C760 740 810 778 1000 690 L1000 1000 Z"
-              fill="url(#pearlHaloEdge)" filter="url(#pearlOrganicDiffusion)" opacity=".82"/>
-            <rect x="260" y="610" width="740" height="390" fill="url(#pearlDustPattern)"
-              filter="url(#pearlDustTexture)" opacity=".48"/>
-          </g>
-        </svg>
+        <svg class="hero-atmosphere" viewBox="0 0 1200 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sageArchBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A8AD91" stop-opacity=".70"/>
+      <stop offset=".34" stop-color="#929B7B" stop-opacity=".64"/>
+      <stop offset=".66" stop-color="#AEB39A" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#D2C7B4" stop-opacity=".10"/>
+    </linearGradient>
+    <radialGradient id="sageArchLight" cx="38%" cy="28%" r="67%">
+      <stop offset="0" stop-color="#D9D9C5" stop-opacity=".78"/>
+      <stop offset=".32" stop-color="#BFC5A8" stop-opacity=".56"/>
+      <stop offset=".68" stop-color="#A4AD8C" stop-opacity=".20"/>
+      <stop offset="1" stop-color="#A4AD8C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sageArchDepth" cx="78%" cy="35%" r="64%">
+      <stop offset="0" stop-color="#737F61" stop-opacity=".42"/>
+      <stop offset=".42" stop-color="#899477" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#899477" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sageArchWarmth" cx="46%" cy="90%" r="68%">
+      <stop offset="0" stop-color="#E9CFC0" stop-opacity=".56"/>
+      <stop offset=".48" stop-color="#E9D9CC" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#F3EAE1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sageArchBottomFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="1"/>
+      <stop offset=".42" stop-color="white" stop-opacity=".94"/>
+      <stop offset=".67" stop-color="white" stop-opacity=".62"/>
+      <stop offset=".84" stop-color="white" stop-opacity=".20"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sageArchSideFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="white" stop-opacity=".10"/>
+      <stop offset=".18" stop-color="white" stop-opacity=".76"/>
+      <stop offset=".55" stop-color="white" stop-opacity="1"/>
+      <stop offset="1" stop-color="white" stop-opacity=".72"/>
+    </linearGradient>
+    <mask id="sageArchMask">
+      <rect width="1200" height="1000" fill="url(#sageArchBottomFade)"/>
+      <rect width="1200" height="1000" fill="url(#sageArchSideFade)" style="mix-blend-mode:multiply"/>
+    </mask>
+    <filter id="sageArchSoftEdge" x="-12%" y="-12%" width="124%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".006 .012" numOctaves="2" seed="23" result="organic"/>
+      <feDisplacementMap in="SourceGraphic" in2="organic" scale="10" xChannelSelector="R" yChannelSelector="G" result="softShape"/>
+      <feGaussianBlur in="softShape" stdDeviation="3.2"/>
+    </filter>
+    <filter id="sageArchGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+  <g mask="url(#sageArchMask)">
+    <path d="M-40 510 C45 355 170 220 335 157 C500 94 694 104 843 193 C976 272 1084 389 1225 535 L1225 1000 L-40 1000 Z"
+      fill="url(#sageArchBase)" filter="url(#sageArchSoftEdge)" opacity=".94"/>
+    <path d="M-25 500 C70 340 194 216 356 160 C512 105 690 122 833 207 C963 284 1067 394 1190 520 L1190 900 L-25 900 Z"
+      fill="url(#sageArchLight)" opacity=".92"/>
+    <path d="M350 160 C520 92 702 122 845 212 C960 284 1065 396 1190 520 L1190 830 C1000 690 850 618 710 594 C560 566 440 608 300 700 Z"
+      fill="url(#sageArchDepth)" opacity=".88"/>
+    <path d="M-30 590 C100 410 270 310 420 300 C610 290 770 390 930 565 C1040 680 1120 780 1220 850 L1220 1000 L-30 1000 Z"
+      fill="url(#sageArchWarmth)" opacity=".88"/>
+    <path d="M-12 500 C75 345 198 220 356 160 C514 99 695 119 842 208 C975 288 1080 405 1195 530"
+      fill="none" stroke="#E4E2D0" stroke-opacity=".38" stroke-width="8" filter="url(#sageArchGlow)"/>
+    <path d="M-12 500 C75 345 198 220 356 160 C514 99 695 119 842 208 C975 288 1080 405 1195 530"
+      fill="none" stroke="#D8D8C3" stroke-opacity=".28" stroke-width="2.2"/>
+  </g>
+</svg>
         <img
           class="hero-portrait"
           src="images/photos/Photo-2.png"
