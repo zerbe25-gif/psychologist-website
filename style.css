@@ -2840,7 +2840,7 @@ body.cost-modal-open {
 #appointmentModal #appointment-form input,#appointmentModal #appointment-form select,#appointmentModal #appointment-form textarea { box-sizing:border-box;width:100%;padding:13px 15px;border:1px solid rgba(57,71,94,.16);border-radius:12px;background:rgba(255,255,255,.55);color:#39475E;font:14px "Lora",Georgia,serif;outline:none; }
 #appointmentModal #appointment-form textarea { min-height:180px;resize:vertical;line-height:1.6; }
 #appointmentModal #appointment-form input:focus,#appointmentModal #appointment-form select:focus,#appointmentModal #appointment-form textarea:focus { border-color:rgba(57,71,94,.5); }
-#appointmentModal .appointment-submit { width:50%;min-width:155px;align-self:flex-start;margin-top:9px;padding:13px 17px;border:0;border-radius:24px;background:var(--appointment-button,#39475E);color:#fff;box-shadow:inset 0 1px 5px rgba(255,255,255,.18),0 5px 14px rgba(57,71,94,.12);font:14px "Lora",Georgia,serif;opacity:.58;cursor:not-allowed; }
+#appointmentModal .appointment-submit { width:50%;min-width:155px;align-self:flex-start;margin-top:9px;padding:13px 17px;border:0;border-radius:24px;background:var(--appointment-button,#7F4628);color:#fff;box-shadow:inset 0 1px 5px rgba(255,255,255,.18),0 5px 14px rgba(57,71,94,.12);font:14px "Lora",Georgia,serif;opacity:.58;cursor:not-allowed; }
 #appointmentModal .appointment-form-note { color:#7C8490;font-size:11px;line-height:1.5; }
 #appointmentModal .appointment-whatsapp { margin-top:22px;display:flex;flex-direction:column;align-items:flex-start;gap:9px;color:#596579;font-size:12px; }
 #appointmentModal .appointment-whatsapp a { display:inline-flex;gap:8px;align-items:center;padding:10px 17px;border:1px solid rgba(57,71,94,.2);border-radius:22px;color:#39475E;text-decoration:none;transition:.25s ease; }
@@ -6968,7 +6968,7 @@ html.initial-load-reveal .header {
   --capsule-card-opacity: .88;
   --capsule-card-blur: 28px;
   --capsule-card-glow: .12;
-  --capsule-accent: #A95B32;
+  --capsule-accent: #7F4628;
 }
 #costModal,
 #contactsModal,
@@ -6981,11 +6981,11 @@ html.initial-load-reveal .header {
     inset 0 0 calc(90px * var(--capsule-card-glow,.12)) rgba(255,255,255,.95) !important;
 }
 #appointmentModal .appointment-submit {
-  background: var(--capsule-accent,var(--appointment-button,#A95B32)) !important;
+  background: var(--capsule-accent,var(--appointment-button,#7F4628)) !important;
 }
 #costModal .cost-service-title:hover,
 #contactsModal .contact-item:hover {
-  color: var(--capsule-accent,#A95B32) !important;
+  color: var(--capsule-accent,#7F4628) !important;
 }
 
 
@@ -7562,7 +7562,7 @@ html.home-page {
   --theme-surface: #F1E8DD;
   --theme-text: #393531;
   --theme-muted: #77766D;
-  --theme-accent: #A95B32;
+  --theme-accent: #7F4628;
   --theme-accent-text: #FFFFFF;
   --theme-line: #C9BFB2;
 }
@@ -7574,7 +7574,7 @@ html.home-page[data-theme="taupe"] {
   --theme-surface: #DCD0C2;
   --theme-text: #393632;
   --theme-muted: #777168;
-  --theme-accent: #A95B32;
+  --theme-accent: #7F4628;
   --theme-accent-text: #FFFFFF;
   --theme-line: #BDB2A5;
 }
@@ -7586,7 +7586,7 @@ html.home-page[data-theme="sage"] {
   --theme-surface: #D7DCCF;
   --theme-text: #363A34;
   --theme-muted: #72786D;
-  --theme-accent: #A95B32;
+  --theme-accent: #7F4628;
   --theme-accent-text: #FFFFFF;
   --theme-line: #B9BEB1;
 }
@@ -7598,7 +7598,7 @@ html.home-page[data-theme="olive"] {
   --theme-surface: #C4C8B9;
   --theme-text: #30342F;
   --theme-muted: #656C60;
-  --theme-accent: #A95B32;
+  --theme-accent: #7F4628;
   --theme-accent-text: #FFFFFF;
   --theme-line: #AEB2A5;
 }
@@ -8460,7 +8460,15 @@ html.home-page .hero-portrait {
     display: block !important;
     pointer-events: none !important;
     background-image:
-      linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.28)),
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent calc(100% - 5mm),
+        color-mix(in srgb, var(--theme-right) 28%, transparent) calc(100% - 3.5mm),
+        color-mix(in srgb, var(--theme-right) 68%, transparent) calc(100% - 1.5mm),
+        var(--theme-right) 100%
+      ),
+      linear-gradient(rgba(255,255,255,.40), rgba(255,255,255,.40)),
       url("images/photos/Fond-3.png") !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
@@ -8532,7 +8540,15 @@ html.home-page .hero-portrait {
     display: block !important;
     pointer-events: none !important;
     background-image:
-      linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.28)),
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent calc(100% - 5mm),
+        color-mix(in srgb, var(--theme-right) 28%, transparent) calc(100% - 3.5mm),
+        color-mix(in srgb, var(--theme-right) 68%, transparent) calc(100% - 1.5mm),
+        var(--theme-right) 100%
+      ),
+      linear-gradient(rgba(255,255,255,.40), rgba(255,255,255,.40)),
       url("images/photos/Fond-3.png") !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
@@ -8692,23 +8708,28 @@ html.home-page .hero-portrait {
 
 
 
+
+
 /* =========================================================
-   HOMEPAGE — ЕДИНАЯ ЦВЕТОВАЯ СИСТЕМА + РАСТВОРЕНИЕ ФОТОФОНА
-   Linen header is opaque/matte; all primary actions use terracotta.
+   HOMEPAGE — OLIVE PALETTE DETAILS AND NAVIGATION STATES
+   Header uses the deeper olive tone from the selected palette.
+   Action color: deep terracotta #7F4628.
 ========================================================= */
 html.home-page {
-  --brand-accent: #A95B32;
-  --brand-accent-hover: #BD6A3B;
-  --brand-accent-pressed: #8F492A;
+  --brand-accent: #7F4628;
+  --brand-accent-hover: #8F5734;
+  --brand-accent-pressed: #6E3A20;
+  --nav-dot: #2F4A63;
 }
 
-/* Непрозрачный матовый льняной тон, без просвечивания фона фото. */
+/* Матовая оливковая шапка: в теме Olive это #C4C8B9.
+   Тон берётся из глубокой поверхности активной палитры. */
 html.home-page body > .header {
-  background: #F2EADF !important;
-  background-color: #F2EADF !important;
+  background: var(--theme-left-deep, #C4C8B9) !important;
+  background-color: var(--theme-left-deep, #C4C8B9) !important;
   background-image: none !important;
-  border-bottom: 1px solid #D8CBB9 !important;
-  box-shadow: 0 2px 8px rgba(69,54,39,.045) !important;
+  border-bottom: 1px solid rgba(47,74,99,.20) !important;
+  box-shadow: 0 2px 7px rgba(48,52,47,.055) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
   opacity: 1 !important;
@@ -8721,21 +8742,22 @@ html.home-page body > .header .nav-button {
 
 html.home-page body > .header .nav-button:hover {
   color: var(--brand-accent) !important;
-  background: rgba(169,91,50,.085) !important;
+  background: rgba(127,70,40,.075) !important;
 }
 
-html.home-page body > .header .appointment-button {
+html.home-page body > .header .appointment-button,
+html.home-page .hero-editorial-primary {
   color: #FFFFFF !important;
   background: var(--brand-accent) !important;
   border: 1px solid var(--brand-accent) !important;
-  box-shadow: 0 3px 9px rgba(126,65,35,.14) !important;
+  box-shadow: 0 3px 9px rgba(76,42,24,.13) !important;
 }
 
-html.home-page body > .header .appointment-button:hover {
+html.home-page body > .header .appointment-button:hover,
+html.home-page .hero-editorial-primary:hover {
   color: #FFFFFF !important;
   background: var(--brand-accent-hover) !important;
   border-color: var(--brand-accent-hover) !important;
-  transform: translateY(-1px);
 }
 
 html.home-page .hero-editorial-kicker,
@@ -8747,61 +8769,51 @@ html.home-page .hero-editorial-rule {
   background: var(--brand-accent) !important;
 }
 
-html.home-page .hero-editorial-primary {
-  color: #FFFFFF !important;
-  background: var(--brand-accent) !important;
-  border-color: var(--brand-accent) !important;
-  box-shadow: 0 5px 16px rgba(126,65,35,.16) !important;
-}
-
-html.home-page .hero-editorial-primary:hover {
-  color: #FFFFFF !important;
-  background: var(--brand-accent-hover) !important;
-  border-color: var(--brand-accent-hover) !important;
-}
-
 html.home-page .hero-editorial-secondary:hover {
   color: var(--brand-accent) !important;
-  background: rgba(169,91,50,.075) !important;
+  background: rgba(127,70,40,.065) !important;
   border-color: var(--brand-accent) !important;
+}
+
+/* Навигационная линия остаётся тонкой и сдержанной.
+   Неактивные маркеры — сине-графитовые, активный — терракотовый. */
+html.home-page .main-content .menu-section > .section-menu::before {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(47,74,99,.30) 14%,
+    rgba(47,74,99,.48) 50%,
+    rgba(47,74,99,.30) 86%,
+    transparent 100%
+  ) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item::before {
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 50% !important;
+  background: #2F4A63 !important;
+  transform: translateY(-50%) scale(1) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-left) 88%, transparent) !important;
+  transition:
+    background .22s ease,
+    transform .22s ease,
+    box-shadow .22s ease !important;
 }
 
 html.home-page .main-content .menu-section .section-menu > .menu-item:hover::before,
 html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::before {
-  background: var(--brand-accent) !important;
+  background: #7F4628 !important;
+  transform: translateY(-50%) scale(1.35) !important;
+  box-shadow:
+    0 0 0 2px color-mix(in srgb, var(--theme-left) 88%, transparent),
+    0 0 7px rgba(127,70,40,.20) !important;
 }
 
 html.home-page #appointmentModal .appointment-submit {
   background: var(--appointment-button, var(--brand-accent)) !important;
-}
-
-/* Нижний край Fond-3 растворяется в оттенок правой зоны фона
-   на протяжении 5 mm. Портрет находится выше и не затрагивается. */
-html.home-page .hero-background::before {
-  content: "" !important;
-  position: absolute !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: -1px !important;
-  height: 5mm !important;
-  z-index: 2 !important;
-  display: block !important;
-  pointer-events: none !important;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    color-mix(in srgb, var(--theme-right) 22%, transparent) 34%,
-    color-mix(in srgb, var(--theme-right) 58%, transparent) 68%,
-    var(--theme-right) 100%
-  ) !important;
-  filter: blur(1.5px) !important;
-  opacity: 1 !important;
-}
-
-/* Запасной стиль для формы записи: тот же терракотовый акцент,
-   в том числе когда кнопка временно отключена до заполнения формы. */
-html.home-page #appointmentModal .appointment-submit {
-  background: var(--capsule-accent, var(--brand-accent)) !important;
-  opacity: .82 !important;
-  box-shadow: inset 0 1px 5px rgba(255,255,255,.18), 0 5px 14px rgba(126,65,35,.14) !important;
+  border-color: var(--brand-accent) !important;
+  color: #FFFFFF !important;
+  opacity: .88 !important;
+  box-shadow: inset 0 1px 5px rgba(255,255,255,.15), 0 5px 14px rgba(76,42,24,.13) !important;
 }
