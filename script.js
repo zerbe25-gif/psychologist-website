@@ -270,7 +270,8 @@ window.toggleDevPanelSection = function(section) {
   const sectionIds = {
     animation: "animation-control-panel",
     cost: "cost-control-panel",
-    theme: "theme-control-panel"
+    theme: "theme-control-panel",
+    spot: "spot-control-panel"
   };
   const panelId = sectionIds[section];
   if (panelId) setDeveloperPanel(panelId);
@@ -536,7 +537,7 @@ window.closeDeveloperPanel = function() {
 
 
 // ЛАБОРАТОРИЯ ФОНА: независимое раскрытие модулей (этапная интеграция)
-const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','theme-control-panel'];
+const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','theme-control-panel','spot-control-panel'];
 
 function setDeveloperPanel(sectionId, button) {
   const content = document.getElementById('developer-panel-content');
@@ -972,4 +973,50 @@ function setDeveloperPanel(sectionId, button) {
     });
     paint();
   });
+})();
+
+
+/* HERO SPOT — интеграция основного SVG-пятна из макета Gemini (без блока облака). */
+(function initHeroSpotControls(){
+  const wrapper=document.querySelector('.hero-spot-wrapper');
+  const path=document.getElementById('heroSpotPath');
+  const rim=document.getElementById('heroSpotRim');
+  const gradient=document.getElementById('heroSpotDissolve');
+  const blur=document.querySelector('#heroSpotBlur feGaussianBlur');
+  if(!wrapper||!path||!rim||!gradient||!blur)return;
+  const defaults={x:16,y:10,w:520,h:620,arch:190,skew:0,blur:14,top:72,mid:48,rim:55,color:'#A3AD8A',blend:'normal'};
+  const key='psychologistHeroSpotSettings';
+  let state={...defaults};
+  try{state={...defaults,...JSON.parse(localStorage.getItem(key)||'{}')};}catch(e){}
+  const clamp=(v,min,max)=>Math.min(max,Math.max(min,Number(v)));
+  function apply(){
+    wrapper.style.left=state.x+'%'; wrapper.style.top=state.y+'%';
+    wrapper.style.width=state.w+'px'; wrapper.style.height=state.h+'px';
+    wrapper.style.mixBlendMode=state.blend;
+    const a=clamp(state.arch,60,300), skew=clamp(state.skew,-90,90);
+    const left=15, right=485, mid=250;
+    const d='M '+left+',600 L '+left+','+(600-a)+' C '+(left+skew)+','+(600-a*2.9)+' '+(right+skew)+','+(600-a*2.9)+' '+right+','+(600-a)+' L '+right+',600 Z';
+    path.setAttribute('d',d); rim.setAttribute('d','M '+left+','+(600-a)+' C '+(left+skew)+','+(600-a*2.9)+' '+(right+skew)+','+(600-a*2.9)+' '+right+','+(600-a));
+    path.setAttribute('fill','url(#heroSpotDissolve)');
+    gradient.querySelectorAll('stop').forEach((stop,i)=>{stop.setAttribute('stop-color',state.color);stop.setAttribute('stop-opacity',i===0?state.top/100:(i===1?state.mid/100:0));});
+    blur.setAttribute('stdDeviation',state.blur);
+    rim.setAttribute('opacity',state.rim/100);
+    const fields={x:['%',0,55],y:['%',-5,45],w:[' px',260,720],h:[' px',220,760],arch:['',60,300],skew:['',-90,90],blur:[' px',0,40],top:['%',0,100],mid:['%',0,100],rim:['%',0,100]};
+    Object.entries(fields).forEach(([k,[unit,min,max]])=>{
+      const input=document.getElementById('spot-'+k),out=document.getElementById('spot-val-'+k);
+      if(input)input.value=clamp(state[k],min,max);
+      if(out)out.textContent=Math.round(state[k])+unit;
+    });
+    const color=document.getElementById('spot-color'),colorOut=document.getElementById('spot-val-color'),blend=document.getElementById('spot-blend');
+    if(color)color.value=state.color;if(colorOut)colorOut.textContent=state.color.toUpperCase();if(blend)blend.value=state.blend;
+    try{localStorage.setItem(key,JSON.stringify(state));}catch(e){}
+  }
+  window.updateHeroSpot=(name,value)=>{
+    if(!(name in defaults))return;
+    state[name]=['color','blend'].includes(name)?value:Number(value);
+    apply();
+  };
+  const reset=document.getElementById('spot-reset');
+  if(reset)reset.addEventListener('click',()=>{state={...defaults};apply();});
+  apply();
 })();
