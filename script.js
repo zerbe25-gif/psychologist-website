@@ -1024,7 +1024,7 @@ function setDeveloperPanel(sectionId, button) {
     const state=effects[id-1], wrapper=wrappers[id-1];
     if(!wrapper)return;
     const path=wrapper.querySelector('[id^="heroSpotPath"]');
-    const rim=wrapper.querySelector('[id^="heroSpotRim"]');
+    const rim=wrapper.querySelector('path[id^="heroSpotRim"]');
     const gradient=wrapper.querySelector('linearGradient[id*="Dissolve"]');
     const rimGradient=wrapper.querySelector('linearGradient[id*="RimGradient"]');
     const blur=wrapper.querySelector('filter[id*="Blur"] feGaussianBlur');
@@ -1035,7 +1035,7 @@ function setDeveloperPanel(sectionId, button) {
     wrapper.style.left=state.x+'%';
     wrapper.style.top=state.y+'%';
     wrapper.style.width='min('+state.w+'px, 100%)';
-    wrapper.style.height='min('+state.h+'px, 100%)';
+    wrapper.style.height=clamp(state.h,220,1400)+'px';
     wrapper.style.zIndex='5';
     wrapper.style.opacity='1';
     wrapper.style.visibility='visible';
@@ -1050,12 +1050,12 @@ function setDeveloperPanel(sectionId, button) {
       stop.setAttribute('stop-opacity',i===0?state.top/100:(i===1?state.mid/100:0));
     });
     blur.setAttribute('stdDeviation',state.blur);
-    rimGradient.querySelectorAll('stop').forEach(stop=>stop.setAttribute('stop-color','#F6F3EC'));
+    rimGradient.querySelectorAll('stop').forEach((stop,i)=>{stop.setAttribute('stop-color','#F6F3EC');stop.setAttribute('stop-opacity',i===0?'0.95':'0');});
     rim.setAttribute('opacity',state.rim/100);
   }
   function syncControls(){
     const state=effects[active-1];
-    const fields={x:['%',0,100],y:['%',-5,45],w:[' px',260,720],h:[' px',220,760],arch:['',60,300],skew:['',-90,90],blur:[' px',0,40],top:['%',0,100],mid:['%',0,100],rim:['%',0,100]};
+    const fields={x:['%',0,100],y:['%',-5,100],w:[' px',260,720],h:[' px',220,1400],arch:['',60,300],skew:['',-90,90],blur:[' px',0,40],top:['%',0,100],mid:['%',0,100],rim:['%',0,100]};
     Object.entries(fields).forEach(([k,[unit,min,max]])=>{
       const input=document.getElementById('spot-'+k),out=document.getElementById('spot-val-'+k);
       if(input)input.value=clamp(state[k],min,max);
