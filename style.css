@@ -9527,10 +9527,8 @@ html.home-page .hero-underlight::before {
 ========================================================= */
 html.home-page .hero-spot-wrapper{
   position:absolute!important;
-  z-index:1!important;
   pointer-events:none!important;
   overflow:visible!important;
-  transform-origin:center center;
 }
 html.home-page .hero-spot-svg{
   display:block!important;width:100%!important;height:100%!important;
@@ -9566,7 +9564,6 @@ html.home-page .hero-spot-svg{
 .spot-effect-tabs{display:flex;gap:5px;margin:0 0 8px}
 .spot-effect-tab{min-width:28px;height:24px;border:1px solid #d5d1c5;border-radius:4px;background:#f7f5ef;color:#666b58;font:600 10px Inter,Arial,sans-serif;cursor:pointer}
 .spot-effect-tab.is-active{background:#858d6d;border-color:#858d6d;color:#fff}
-html.home-page .hero-spot-wrapper{max-width:none}
 
 
 /* HERO SPOTS — full-width coordinates without changing the original hero layout. */
@@ -9577,12 +9574,10 @@ html.home-page .hero-spot-wrapper{max-width:none}
     isolation:isolate!important;
   }
   html.home-page .hero-editorial-copy{position:absolute!important;z-index:3!important}
-  html.home-page .hero-editorial > .hero-spot-wrapper{z-index:1!important}
 }
 @media(max-width:900px){
   html.home-page .hero-editorial{position:relative!important}
   html.home-page .hero-editorial-copy{position:relative!important;z-index:3!important}
-  html.home-page .hero-editorial > .hero-spot-wrapper{z-index:1!important}
 }
 
 
