@@ -9586,3 +9586,49 @@ html.home-page .hero-spot-wrapper{max-width:none}
   html.home-page .hero-editorial-copy{position:relative!important;z-index:3!important}
   html.home-page .hero-editorial > .hero-spot-wrapper{z-index:1!important}
 }
+
+
+/* HERO WHITE VEIL — reduce neutral white lift by 30% on portrait and room background. */
+/* The background image carries a 40% white wash; reduce it to 28%. */
+@media (min-width: 901px) {
+  html.home-page .hero-background {
+    background-image:
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent calc(100% - 5mm),
+        color-mix(in srgb, var(--theme-right) 28%, transparent) calc(100% - 3.5mm),
+        color-mix(in srgb, var(--theme-right) 68%, transparent) calc(100% - 1.5mm),
+        var(--theme-right) 100%
+      ),
+      linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.28)),
+      url("images/photos/Fond-3.png") !important;
+  }
+}
+@media (max-width: 900px) {
+  html.home-page .hero-background {
+    background-image:
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        transparent calc(100% - 5mm),
+        color-mix(in srgb, var(--theme-right) 28%, transparent) calc(100% - 3.5mm),
+        color-mix(in srgb, var(--theme-right) 68%, transparent) calc(100% - 1.5mm),
+        var(--theme-right) 100%
+      ),
+      linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.28)),
+      url("images/photos/Fond-3.png") !important;
+  }
+}
+html.home-page .hero-background::before {
+  background: rgba(255,255,255,.154) !important;
+}
+/* Reduce only the added brightness above the portrait's natural exposure by 30%. */
+html.home-page .hero-portrait {
+  filter: brightness(1.133) contrast(.94) saturate(.72) !important;
+}
+@media (max-width: 900px) {
+  html.home-page .hero-portrait {
+    filter: brightness(1.133) contrast(.94) saturate(.72) !important;
+  }
+}
