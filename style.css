@@ -9713,7 +9713,6 @@ html.home-page .hero-background::before {
 }
 html.home-page .hero-portrait {
   filter: none !important;
-  translate: var(--hero-photo-offset-x, 0px) var(--hero-photo-offset-y, 0px) !important;
   scale: var(--hero-photo-scale, 1) !important;
   transform-origin: right bottom !important;
 }
