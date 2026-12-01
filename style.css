@@ -9938,3 +9938,52 @@ html.home-page .hero-portrait {
     translate: calc(1cm + var(--hero-photo-offset-x, 0px)) var(--hero-photo-offset-y, 0px) !important;
   }
 }
+
+
+/* =========================================================
+   HERO — FINAL CASCADE FIX
+   Remove legacy left translations and all white/color filters.
+   Keep the portrait flush with the viewport's right edge.
+========================================================= */
+html.home-page .hero-visual {
+  transform: none !important;
+}
+html.home-page .hero-background,
+html.home-page .hero-underlight {
+  transform: none !important;
+  translate: 0 0 !important;
+}
+html.home-page .hero-background {
+  background-position: center center, calc(50% + 1cm) center !important;
+}
+html.home-page .hero-visual::after,
+html.home-page .hero-background::before {
+  background: transparent !important;
+  opacity: 0 !important;
+  content: none !important;
+}
+html.home-page .hero-portrait {
+  right: -1cm !important;
+  filter: none !important;
+  transform: translateY(1.2%) scale(1.05) !important;
+  translate: 0 0 !important;
+}
+@media (max-width: 900px) {
+  html.home-page .hero-visual {
+    transform: none !important;
+  }
+  html.home-page .hero-background,
+  html.home-page .hero-underlight {
+    transform: none !important;
+    translate: 0 0 !important;
+  }
+  html.home-page .hero-background {
+    background-position: center center, calc(50% + 1cm) center !important;
+  }
+  html.home-page .hero-portrait {
+    right: -1cm !important;
+    filter: none !important;
+    transform: translateY(.6%) scale(1.05) !important;
+    translate: 0 0 !important;
+  }
+}
