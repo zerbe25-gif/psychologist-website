@@ -985,6 +985,7 @@ function setDeveloperPanel(sectionId, button) {
   const clamp=(v,min,max)=>Math.min(max,Math.max(min,Number(v)));
   let saved={};
   try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}
+  if(!saved[1]){try{saved[1]=JSON.parse(localStorage.getItem('psychologistHeroSpotSettings')||'{}')||{};}catch(e){}}
   const effects=[1,2,3].map(id=>({...defaults,...(saved[id]||{})}));
   const wrappers=[firstWrapper];
   function cloneEffect(source,id){
