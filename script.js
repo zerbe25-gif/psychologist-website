@@ -1195,7 +1195,6 @@ function setDeveloperPanel(sectionId, button) {
       noise(x * 4.11, y * 4.11, seed + 19) * .16;
   }
 
-  let maskCanvas = null;
   let maskUrl = '';
   function buildMask() {
     const width = 480, height = 640;
@@ -1233,7 +1232,6 @@ function setDeveloperPanel(sectionId, button) {
       }
     }
     context.putImageData(pixels, 0, 0);
-    maskCanvas = canvas;
     maskUrl = 'url("' + canvas.toDataURL('image/png') + '")';
     [portrait, background].forEach(element => {
       element.style.setProperty('mask-image', maskUrl, 'important');
