@@ -9561,3 +9561,9 @@ html.home-page #heroSpotRim{stroke:url(#heroSpotRimGradient)!important;}
  .spot-controls-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}
  html.home-page .hero-spot-wrapper{width:min(520px,82%);height:min(620px,78%);left:7%;top:11%}
 }
+
+
+.spot-effect-tabs{display:flex;gap:5px;margin:0 0 8px}
+.spot-effect-tab{min-width:28px;height:24px;border:1px solid #d5d1c5;border-radius:4px;background:#f7f5ef;color:#666b58;font:600 10px Inter,Arial,sans-serif;cursor:pointer}
+.spot-effect-tab.is-active{background:#858d6d;border-color:#858d6d;color:#fff}
+html.home-page .hero-spot-wrapper{max-width:none}
