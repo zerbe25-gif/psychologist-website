@@ -9923,3 +9923,19 @@ html.home-page .hero-nav-divider.divider-mist {
     font-size: 9px;
   }
 }
+
+/* Move the complete portrait/background composition 1 cm right from its previous placement. */
+html.home-page .hero-background {
+  translate: 1cm 0 !important;
+}
+html.home-page .hero-portrait {
+  translate: calc(1cm + var(--hero-photo-offset-x, 0px)) var(--hero-photo-offset-y, 0px) !important;
+}
+.hero-dev-control.is-disabled { opacity: .42; }
+.hero-dev-control.is-disabled input { cursor: not-allowed; }
+@media (max-width: 900px) {
+  html.home-page .hero-background { translate: 1cm 0 !important; }
+  html.home-page .hero-portrait {
+    translate: calc(1cm + var(--hero-photo-offset-x, 0px)) var(--hero-photo-offset-y, 0px) !important;
+  }
+}
