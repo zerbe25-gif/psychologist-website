@@ -9529,9 +9529,11 @@ html.home-page .hero-spot-wrapper{
   position:absolute!important;
   left:16%;top:10%;
   width:min(520px,66%);height:min(620px,82%);
-  z-index:3!important;
+  z-index:5!important;
   pointer-events:none!important;
   overflow:visible!important;
+  opacity:1!important;
+  visibility:visible!important;
   transform-origin:center center;
 }
 html.home-page .hero-spot-svg{
