@@ -1039,8 +1039,6 @@ function setDeveloperPanel(sectionId, button) {
     wrapper.style.top=state.y+'%';
     wrapper.style.width='min('+state.w+'px, 100%)';
     wrapper.style.height=clamp(state.h,220,1400)+'px';
-    wrapper.style.zIndex='5';
-    wrapper.style.opacity='1';
     wrapper.style.visibility=spotsEnabled?'visible':'hidden';
     wrapper.style.mixBlendMode=state.blend;
 
