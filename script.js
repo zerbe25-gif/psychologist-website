@@ -991,7 +991,7 @@ function setDeveloperPanel(sectionId, button) {
   const clamp=(v,min,max)=>Math.min(max,Math.max(min,Number(v)));
   function apply(){
     wrapper.style.left=state.x+'%'; wrapper.style.top=state.y+'%';
-    wrapper.style.width=state.w+'px'; wrapper.style.height=state.h+'px';
+    wrapper.style.width='min('+state.w+'px, 66%)'; wrapper.style.height='min('+state.h+'px, 82%)';
     wrapper.style.mixBlendMode=state.blend;
     const a=clamp(state.arch,60,300), skew=clamp(state.skew,-90,90);
     const left=15, right=485, mid=250;
