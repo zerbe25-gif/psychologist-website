@@ -9569,3 +9569,10 @@ html.home-page .hero-portrait {
     z-index: 3 !important;
   }
 }
+
+
+/* HERO ARCH — keep editorial copy unambiguously above the decorative field. */
+html.home-page .hero-editorial-copy {
+  position: absolute !important;
+  z-index: 4 !important;
+}
