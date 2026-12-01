@@ -982,7 +982,10 @@ function setDeveloperPanel(sectionId, button) {
   if(!firstWrapper)return;
   const defaults={x:16,y:10,w:520,h:620,arch:190,skew:0,blur:14,top:72,mid:48,rim:55,color:'#A3AD8A',blend:'normal'};
   const key='psychologistHeroSpotSettingsV2';
+  const enabledKey='psychologistHeroSpotsEnabled';
   const clamp=(v,min,max)=>Math.min(max,Math.max(min,Number(v)));
+  let spotsEnabled=true;
+  try{const savedEnabled=localStorage.getItem(enabledKey);if(savedEnabled!==null)spotsEnabled=savedEnabled==='true';}catch(e){}
   let saved={};
   try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}
   if(!saved[1]){try{saved[1]=JSON.parse(localStorage.getItem('psychologistHeroSpotSettings')||'{}')||{};}catch(e){}}
@@ -1038,7 +1041,7 @@ function setDeveloperPanel(sectionId, button) {
     wrapper.style.height=clamp(state.h,220,1400)+'px';
     wrapper.style.zIndex='5';
     wrapper.style.opacity='1';
-    wrapper.style.visibility='visible';
+    wrapper.style.visibility=spotsEnabled?'visible':'hidden';
     wrapper.style.mixBlendMode=state.blend;
 
     const a=clamp(state.arch,60,300),skew=clamp(state.skew,-90,90);
@@ -1093,6 +1096,18 @@ function setDeveloperPanel(sectionId, button) {
     active=Number(button.dataset.spotEffect);
     syncControls();
   }));
+  const toggle=document.getElementById('spot-toggle');
+  function syncSpotToggle(){
+    if(!toggle)return;
+    toggle.textContent=spotsEnabled?'Выключить пятна':'Включить пятна';
+    toggle.setAttribute('aria-pressed',String(spotsEnabled));
+  }
+  if(toggle)toggle.addEventListener('click',()=>{
+    spotsEnabled=!spotsEnabled;
+    wrappers.forEach((_,i)=>applyEffect(i+1));
+    try{localStorage.setItem(enabledKey,String(spotsEnabled));}catch(e){}
+    syncSpotToggle();
+  });
   const reset=document.getElementById('spot-reset');
   if(reset)reset.addEventListener('click',()=>{
     effects[active-1]={...defaults};
@@ -1102,4 +1117,5 @@ function setDeveloperPanel(sectionId, button) {
   });
   applyAll();
   syncControls();
+  syncSpotToggle();
 })();
