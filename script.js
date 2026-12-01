@@ -988,13 +988,26 @@ function setDeveloperPanel(sectionId, button) {
   if(!saved[1]){try{saved[1]=JSON.parse(localStorage.getItem('psychologistHeroSpotSettings')||'{}')||{};}catch(e){}}
   const effects=[1,2,3].map(id=>({...defaults,...(saved[id]||{})}));
   const wrappers=[firstWrapper];
+  firstWrapper.id='hero-spot-wrapper-1';
+
   function cloneEffect(source,id){
     const clone=source.cloneNode(true);
     clone.id='hero-spot-wrapper-'+id;
-    clone.querySelectorAll('[id]').forEach(node=>{node.id=node.id.replace(/(Path|Rim|Dissolve|TopStop|Blur|RimGradient)/g,'$1'+id);});
+    const idMap=new Map();
+    clone.querySelectorAll('[id]').forEach(node=>{
+      const oldId=node.id, newId=oldId+'-'+id;
+      idMap.set(oldId,newId);
+      node.id=newId;
+    });
     clone.querySelectorAll('*').forEach(node=>{
       Array.from(node.attributes).forEach(attr=>{
-        if(attr.value.includes('heroSpot')) node.setAttribute(attr.name,attr.value.replace(/(heroSpot(?:Path|Rim|Dissolve|TopStop|Blur|RimGradient)?)/g,'$1'+id));
+        if(attr.name==='id')return;
+        let value=attr.value;
+        idMap.forEach((newId,oldId)=>{
+          value=value.replaceAll('url(#'+oldId+')','url(#'+newId+')');
+          if(value==='#'+oldId)value='#'+newId;
+        });
+        if(value!==attr.value)node.setAttribute(attr.name,value);
       });
     });
     source.parentNode.insertBefore(clone,source.nextSibling);
@@ -1002,36 +1015,43 @@ function setDeveloperPanel(sectionId, button) {
   }
   wrappers.push(cloneEffect(firstWrapper,2));
   wrappers.push(cloneEffect(firstWrapper,3));
-  // The original element is the first effect; give its SVG identifiers the same indexed naming convention.
-  firstWrapper.id='hero-spot-wrapper-1';
-  firstWrapper.querySelectorAll('[id]').forEach(node=>{node.id=node.id.replace(/(Path|Rim|Dissolve|TopStop|Blur|RimGradient)$/,'$11');});
-  firstWrapper.querySelectorAll('*').forEach(node=>{
-    Array.from(node.attributes).forEach(attr=>{
-      if(attr.value.includes('heroSpot')) node.setAttribute(attr.name,attr.value.replace(/(heroSpot(?:Path|Rim|Dissolve|TopStop|Blur|RimGradient)?)/g,'$11'));
-    });
-  });
+
   let active=1;
-  function save(){try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(effects.map((v,i)=>[i+1,v]))));}catch(e){}}
+  function save(){
+    try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(effects.map((v,i)=>[i+1,v]))));}catch(e){}
+  }
   function applyEffect(id){
     const state=effects[id-1], wrapper=wrappers[id-1];
+    if(!wrapper)return;
     const path=wrapper.querySelector('[id^="heroSpotPath"]');
     const rim=wrapper.querySelector('[id^="heroSpotRim"]');
     const gradient=wrapper.querySelector('linearGradient[id*="Dissolve"]');
     const rimGradient=wrapper.querySelector('linearGradient[id*="RimGradient"]');
     const blur=wrapper.querySelector('filter[id*="Blur"] feGaussianBlur');
     if(!path||!rim||!gradient||!rimGradient||!blur)return;
-    // Явно связываем каждый SVG-эффект с его собственными градиентами.
+
     path.setAttribute('fill','url(#'+gradient.id+')');
     rim.setAttribute('stroke','url(#'+rimGradient.id+')');
-    wrapper.style.left=state.x+'%'; wrapper.style.top=state.y+'%';
-    wrapper.style.width='min('+state.w+'px, 100%)'; wrapper.style.height='min('+state.h+'px, 100%)';
+    wrapper.style.left=state.x+'%';
+    wrapper.style.top=state.y+'%';
+    wrapper.style.width='min('+state.w+'px, 100%)';
+    wrapper.style.height='min('+state.h+'px, 100%)';
+    wrapper.style.zIndex='5';
+    wrapper.style.opacity='1';
+    wrapper.style.visibility='visible';
     wrapper.style.mixBlendMode=state.blend;
+
     const a=clamp(state.arch,60,300),skew=clamp(state.skew,-90,90),left=15,right=485;
     const d='M '+left+',600 L '+left+','+(600-a)+' C '+(left+skew)+','+(600-a*2.9)+' '+(right+skew)+','+(600-a*2.9)+' '+right+','+(600-a)+' L '+right+',600 Z';
     path.setAttribute('d',d);
     rim.setAttribute('d','M '+left+','+(600-a)+' C '+(left+skew)+','+(600-a*2.9)+' '+(right+skew)+','+(600-a*2.9)+' '+right+','+(600-a));
-    gradient.querySelectorAll('stop').forEach((stop,i)=>{stop.setAttribute('stop-color',state.color);stop.setAttribute('stop-opacity',i===0?state.top/100:(i===1?state.mid/100:0));});
-    blur.setAttribute('stdDeviation',state.blur); rim.setAttribute('opacity',state.rim/100);
+    gradient.querySelectorAll('stop').forEach((stop,i)=>{
+      stop.setAttribute('stop-color',state.color);
+      stop.setAttribute('stop-opacity',i===0?state.top/100:(i===1?state.mid/100:0));
+    });
+    blur.setAttribute('stdDeviation',state.blur);
+    rimGradient.querySelectorAll('stop').forEach(stop=>stop.setAttribute('stop-color','#F6F3EC'));
+    rim.setAttribute('opacity',state.rim/100);
   }
   function syncControls(){
     const state=effects[active-1];
@@ -1042,24 +1062,35 @@ function setDeveloperPanel(sectionId, button) {
       if(out)out.textContent=Math.round(state[k])+unit;
     });
     const color=document.getElementById('spot-color'),colorOut=document.getElementById('spot-val-color'),blend=document.getElementById('spot-blend');
-    if(color)color.value=state.color;if(colorOut)colorOut.textContent=state.color.toUpperCase();if(blend)blend.value=state.blend;
+    if(color)color.value=state.color;
+    if(colorOut)colorOut.textContent=state.color.toUpperCase();
+    if(blend)blend.value=state.blend;
     document.querySelectorAll('[data-spot-effect]').forEach(button=>{
       const selected=Number(button.dataset.spotEffect)===active;
-      button.classList.toggle('is-active',selected);button.setAttribute('aria-pressed',String(selected));
+      button.classList.toggle('is-active',selected);
+      button.setAttribute('aria-pressed',String(selected));
     });
   }
   function applyAll(){wrappers.forEach((_,i)=>applyEffect(i+1));save();}
   window.updateHeroSpot=(name,value)=>{
     if(!(name in defaults))return;
     effects[active-1][name]=['color','blend'].includes(name)?value:Number(value);
-    applyEffect(active);save();
+    applyEffect(active);
+    save();
     const out=document.getElementById('spot-val-'+name);
     if(out&&name==='color')out.textContent=value.toUpperCase();
   };
   document.querySelectorAll('[data-spot-effect]').forEach(button=>button.addEventListener('click',()=>{
-    active=Number(button.dataset.spotEffect);syncControls();
+    active=Number(button.dataset.spotEffect);
+    syncControls();
   }));
   const reset=document.getElementById('spot-reset');
-  if(reset)reset.addEventListener('click',()=>{effects[active-1]={...defaults};applyEffect(active);syncControls();save();});
-  applyAll();syncControls();
+  if(reset)reset.addEventListener('click',()=>{
+    effects[active-1]={...defaults};
+    applyEffect(active);
+    syncControls();
+    save();
+  });
+  applyAll();
+  syncControls();
 })();
