@@ -9571,10 +9571,18 @@ html.home-page #heroSpotRim{stroke:url(#heroSpotRimGradient)!important;}
 html.home-page .hero-spot-wrapper{max-width:none}
 
 
-/* HERO SPOTS — coordinates now belong to the full hero, not the photo column. */
-html.home-page .hero-editorial{position:relative!important;isolation:isolate!important}
-html.home-page .hero-editorial > .hero-spot-wrapper{z-index:1!important}
-html.home-page .hero-editorial-copy{position:relative;z-index:3!important}
+/* HERO SPOTS — full-width coordinates without changing the original hero layout. */
 @media(min-width:901px){
+  html.home-page .hero-editorial{
+    position:absolute!important;
+    inset:0!important;
+    isolation:isolate!important;
+  }
   html.home-page .hero-editorial-copy{position:absolute!important;z-index:3!important}
+  html.home-page .hero-editorial > .hero-spot-wrapper{z-index:1!important}
+}
+@media(max-width:900px){
+  html.home-page .hero-editorial{position:relative!important}
+  html.home-page .hero-editorial-copy{position:relative!important;z-index:3!important}
+  html.home-page .hero-editorial > .hero-spot-wrapper{z-index:1!important}
 }
