@@ -1041,10 +1041,19 @@ function setDeveloperPanel(sectionId, button) {
     wrapper.style.visibility='visible';
     wrapper.style.mixBlendMode=state.blend;
 
-    const a=clamp(state.arch,60,300),skew=clamp(state.skew,-90,90),left=15,right=485;
-    const d='M '+left+',600 L '+left+','+(600-a)+' C '+(left+skew)+','+(600-a*2.9)+' '+(right+skew)+','+(600-a*2.9)+' '+right+','+(600-a)+' L '+right+',600 Z';
+    const a=clamp(state.arch,60,300),skew=clamp(state.skew,-90,90);
+    /* A closed, curved blob: no flat bottom edge or fixed lower anchor.
+       The tilt shifts both sides and both curves, so the whole shape deforms. */
+    const leftY=300+skew*.35,rightY=300-skew*.35;
+    const topY=300-a*1.3,bottomY=300+a*1.3;
+    const topControl=300-a*1.05,bottomControl=300+a*1.05;
+    const d='M 250,'+topY+
+      ' C '+(250+160+skew*.35)+','+topControl+' 485,'+(topControl+45)+' 485,'+rightY+
+      ' C 485,'+(bottomControl-45)+' '+(250+160-skew*.35)+','+bottomControl+' 250,'+bottomY+
+      ' C '+(250-160-skew*.35)+','+bottomControl+' 15,'+(bottomControl-45)+' 15,'+leftY+
+      ' C 15,'+(topControl+45)+' '+(250-160+skew*.35)+','+topControl+' 250,'+topY+' Z';
     path.setAttribute('d',d);
-    rim.setAttribute('d','M '+left+','+(600-a)+' C '+(left+skew)+','+(600-a*2.9)+' '+(right+skew)+','+(600-a*2.9)+' '+right+','+(600-a));
+    rim.setAttribute('d','M 15,'+leftY+' C '+(15+skew)+','+topControl+' '+(485+skew)+','+topControl+' 485,'+rightY);
     gradient.querySelectorAll('stop').forEach((stop,i)=>{
       stop.setAttribute('stop-color',state.color);
       stop.setAttribute('stop-opacity',i===0?state.top/100:(i===1?state.mid/100:0));
