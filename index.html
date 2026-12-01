@@ -41,7 +41,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261201-sage-arch-v1">
+  <link rel="stylesheet" href="style.css?v=20261201-remove-sage-arch-v1">
 </head>
 
 <body id="top">
@@ -204,75 +204,7 @@
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-background"></div>
         <div class="hero-underlight" aria-hidden="true"></div>
-        <svg class="hero-atmosphere" viewBox="0 0 1200 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="sageArchBase" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#A8AD91" stop-opacity=".70"/>
-      <stop offset=".34" stop-color="#929B7B" stop-opacity=".64"/>
-      <stop offset=".66" stop-color="#AEB39A" stop-opacity=".48"/>
-      <stop offset="1" stop-color="#D2C7B4" stop-opacity=".10"/>
-    </linearGradient>
-    <radialGradient id="sageArchLight" cx="38%" cy="28%" r="67%">
-      <stop offset="0" stop-color="#D9D9C5" stop-opacity=".78"/>
-      <stop offset=".32" stop-color="#BFC5A8" stop-opacity=".56"/>
-      <stop offset=".68" stop-color="#A4AD8C" stop-opacity=".20"/>
-      <stop offset="1" stop-color="#A4AD8C" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="sageArchDepth" cx="78%" cy="35%" r="64%">
-      <stop offset="0" stop-color="#737F61" stop-opacity=".42"/>
-      <stop offset=".42" stop-color="#899477" stop-opacity=".26"/>
-      <stop offset="1" stop-color="#899477" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="sageArchWarmth" cx="46%" cy="90%" r="68%">
-      <stop offset="0" stop-color="#E9CFC0" stop-opacity=".56"/>
-      <stop offset=".48" stop-color="#E9D9CC" stop-opacity=".24"/>
-      <stop offset="1" stop-color="#F3EAE1" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="sageArchBottomFade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="white" stop-opacity="1"/>
-      <stop offset=".42" stop-color="white" stop-opacity=".94"/>
-      <stop offset=".67" stop-color="white" stop-opacity=".62"/>
-      <stop offset=".84" stop-color="white" stop-opacity=".20"/>
-      <stop offset="1" stop-color="white" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="sageArchSideFade" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="white" stop-opacity=".10"/>
-      <stop offset=".18" stop-color="white" stop-opacity=".76"/>
-      <stop offset=".55" stop-color="white" stop-opacity="1"/>
-      <stop offset="1" stop-color="white" stop-opacity=".72"/>
-    </linearGradient>
-    <mask id="sageArchBottomMask" mask-type="alpha">
-      <rect width="1200" height="1000" fill="url(#sageArchBottomFade)"/>
-    </mask>
-    <mask id="sageArchSideMask" mask-type="alpha">
-      <rect width="1200" height="1000" fill="url(#sageArchSideFade)"/>
-    </mask>
-    <filter id="sageArchSoftEdge" x="-12%" y="-12%" width="124%" height="130%">
-      <feTurbulence type="fractalNoise" baseFrequency=".006 .012" numOctaves="2" seed="23" result="organic"/>
-      <feDisplacementMap in="SourceGraphic" in2="organic" scale="10" xChannelSelector="R" yChannelSelector="G" result="softShape"/>
-      <feGaussianBlur in="softShape" stdDeviation="3.2"/>
-    </filter>
-    <filter id="sageArchGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="28"/>
-    </filter>
-  </defs>
-  <g mask="url(#sageArchBottomMask)">
-    <g mask="url(#sageArchSideMask)">
-    <path d="M-40 510 C45 355 170 220 335 157 C500 94 694 104 843 193 C976 272 1084 389 1225 535 L1225 1000 L-40 1000 Z"
-      fill="url(#sageArchBase)" filter="url(#sageArchSoftEdge)" opacity=".94"/>
-    <path d="M-25 500 C70 340 194 216 356 160 C512 105 690 122 833 207 C963 284 1067 394 1190 520 L1190 900 L-25 900 Z"
-      fill="url(#sageArchLight)" opacity=".92"/>
-    <path d="M350 160 C520 92 702 122 845 212 C960 284 1065 396 1190 520 L1190 830 C1000 690 850 618 710 594 C560 566 440 608 300 700 Z"
-      fill="url(#sageArchDepth)" opacity=".88"/>
-    <path d="M-30 590 C100 410 270 310 420 300 C610 290 770 390 930 565 C1040 680 1120 780 1220 850 L1220 1000 L-30 1000 Z"
-      fill="url(#sageArchWarmth)" opacity=".88"/>
-    <path d="M-12 500 C75 345 198 220 356 160 C514 99 695 119 842 208 C975 288 1080 405 1195 530"
-      fill="none" stroke="#E4E2D0" stroke-opacity=".38" stroke-width="8" filter="url(#sageArchGlow)"/>
-    <path d="M-12 500 C75 345 198 220 356 160 C514 99 695 119 842 208 C975 288 1080 405 1195 530"
-      fill="none" stroke="#D8D8C3" stroke-opacity=".28" stroke-width="2.2"/>
-    </g>
-  </g>
-</svg>
+        
         <img
           class="hero-portrait"
           src="images/photos/Photo-2.png"
