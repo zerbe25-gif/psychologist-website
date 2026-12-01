@@ -9527,27 +9527,26 @@ html.home-page .hero-underlight::before {
 ========================================================= */
 html.home-page .hero-spot-wrapper{
   position:absolute!important;
-  left:16%;top:10%;
-  width:min(520px,66%);height:min(620px,82%);
   z-index:1!important;
   pointer-events:none!important;
   overflow:visible!important;
-  opacity:1!important;
-  visibility:visible!important;
   transform-origin:center center;
 }
 html.home-page .hero-spot-svg{
   display:block!important;width:100%!important;height:100%!important;
   overflow:visible!important;
 }
-html.home-page #heroSpotPath{fill:url(#heroSpotDissolve)!important;}
-html.home-page #heroSpotRim{stroke:url(#heroSpotRimGradient)!important;}
 #spot-control-panel[hidden]{display:none!important}
 #spot-control-panel{
   width:min(100%,1040px);padding:7px 4px 5px;
   color:#45483d;font-family:Inter,Arial,sans-serif;
 }
-.spot-panel-heading{margin:0 0 7px;font-size:9px;font-weight:650;letter-spacing:.13em;color:#737b61}
+ 
+.spot-panel-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 7px}
+.spot-toggle-button{flex:0 0 auto;border:1px solid #c9cbbd;border-radius:5px;background:#f7f5ef;color:#606650;padding:5px 10px;font:600 10px Inter,Arial,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.spot-toggle-button:hover{background:#e9eadf;border-color:#aeb39b}
+.spot-toggle-button[aria-pressed="false"]{background:#858d6d;border-color:#858d6d;color:#fff}
+.spot-panel-heading{margin:0;font-size:9px;font-weight:650;letter-spacing:.13em;color:#737b61}
 .spot-controls-grid{
   display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));
   gap:7px 14px;align-items:end;
@@ -9561,7 +9560,6 @@ html.home-page #heroSpotRim{stroke:url(#heroSpotRimGradient)!important;}
 .spot-panel-actions button{border:1px solid #d5d1c5;border-radius:5px;background:#f7f5ef;color:#666b58;padding:5px 10px;font:10px Inter,Arial,sans-serif;cursor:pointer}
 @media(max-width:700px){
  .spot-controls-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}
- html.home-page .hero-spot-wrapper{width:min(520px,82%);height:min(620px,78%);left:7%;top:11%}
 }
 
 
