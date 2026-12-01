@@ -1017,8 +1017,12 @@ function setDeveloperPanel(sectionId, button) {
     const path=wrapper.querySelector('[id^="heroSpotPath"]');
     const rim=wrapper.querySelector('[id^="heroSpotRim"]');
     const gradient=wrapper.querySelector('linearGradient[id*="Dissolve"]');
+    const rimGradient=wrapper.querySelector('linearGradient[id*="RimGradient"]');
     const blur=wrapper.querySelector('filter[id*="Blur"] feGaussianBlur');
-    if(!path||!rim||!gradient||!blur)return;
+    if(!path||!rim||!gradient||!rimGradient||!blur)return;
+    // Явно связываем каждый SVG-эффект с его собственными градиентами.
+    path.setAttribute('fill','url(#'+gradient.id+')');
+    rim.setAttribute('stroke','url(#'+rimGradient.id+')');
     wrapper.style.left=state.x+'%'; wrapper.style.top=state.y+'%';
     wrapper.style.width='min('+state.w+'px, 100%)'; wrapper.style.height='min('+state.h+'px, 100%)';
     wrapper.style.mixBlendMode=state.blend;
