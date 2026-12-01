@@ -41,7 +41,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261201-hero-spot-v1">
+  <link rel="stylesheet" href="style.css?v=20261201-three-spots-v1">
 </head>
 
 <body id="top">
@@ -71,9 +71,14 @@
         <p class="theme-control-note">Выбранная палитра применяется к главной странице и сохраняется при следующем посещении.</p>
       </div>
       <div id="spot-control-panel" hidden>
-        <div class="spot-panel-heading">ФОРМА И СВЕТОВАЯ ГРАНИЦА</div>
+        <div class="spot-panel-heading">СВЕТОВЫЕ ЭФФЕКТЫ</div>
+        <div class="spot-effect-tabs" role="group" aria-label="Выбор свечения">
+          <button type="button" class="spot-effect-tab is-active" data-spot-effect="1" aria-pressed="true">1</button>
+          <button type="button" class="spot-effect-tab" data-spot-effect="2" aria-pressed="false">2</button>
+          <button type="button" class="spot-effect-tab" data-spot-effect="3" aria-pressed="false">3</button>
+        </div>
         <div class="spot-controls-grid">
-          <label class="spot-control">Положение по X <output id="spot-val-x">16%</output><input id="spot-x" type="range" min="0" max="55" value="16" oninput="updateHeroSpot('x',this.value)"></label>
+          <label class="spot-control">Положение по X <output id="spot-val-x">16%</output><input id="spot-x" type="range" min="0" max="100" value="16" oninput="updateHeroSpot('x',this.value)"></label>
           <label class="spot-control">Положение по Y <output id="spot-val-y">10%</output><input id="spot-y" type="range" min="-5" max="45" value="10" oninput="updateHeroSpot('y',this.value)"></label>
           <label class="spot-control">Ширина <output id="spot-val-w">520 px</output><input id="spot-w" type="range" min="260" max="720" value="520" oninput="updateHeroSpot('w',this.value)"></label>
           <label class="spot-control">Высота <output id="spot-val-h">620 px</output><input id="spot-h" type="range" min="220" max="760" value="620" oninput="updateHeroSpot('h',this.value)"></label>
@@ -798,7 +803,7 @@
 <!-- /ЦЕНТРАЛЬНОЕ ОКНО ЗАПИСИ -->
   <!-- ФАЙЛ С ФУНКЦИЯМИ САЙТА -->
 
-  <script src="script.js?v=20261201-hero-spot-v2"></script>
+  <script src="script.js?v=20261201-three-spots-v1"></script>
   <script src="theme-switcher.js?v=20261128-gradient-v1"></script>
 
   <script src="page-transition.js?v=20261117-curtain-dom1"></script>
