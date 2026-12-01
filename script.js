@@ -1064,7 +1064,7 @@ function setDeveloperPanel(sectionId, button) {
   }
   function syncControls(){
     const state=effects[active-1];
-    const fields={x:['%',0,100],y:['%',-5,100],w:[' px',260,720],h:[' px',220,1400],arch:['',60,300],skew:['',-90,90],blur:[' px',0,40],top:['%',0,100],mid:['%',0,100],rim:['%',0,100]};
+    const fields={x:['%',0,100],y:['%',-25,100],w:[' px',260,720],h:[' px',220,1400],arch:['',60,300],skew:['',-90,90],blur:[' px',0,40],top:['%',0,100],mid:['%',0,100],rim:['%',0,100]};
     Object.entries(fields).forEach(([k,[unit,min,max]])=>{
       const input=document.getElementById('spot-'+k),out=document.getElementById('spot-val-'+k);
       if(input)input.value=clamp(state[k],min,max);
