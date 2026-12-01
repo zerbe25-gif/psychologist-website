@@ -271,7 +271,11 @@ window.toggleDevPanelSection = function(section) {
     animation: "animation-control-panel",
     cost: "cost-control-panel",
     theme: "theme-control-panel",
-    spot: "spot-control-panel"
+    spot: "spot-control-panel",
+    "hero-mask": "hero-mask-control-panel",
+    "hero-light": "hero-light-control-panel",
+    "hero-photo": "hero-photo-control-panel",
+    "hero-divider": "hero-divider-control-panel"
   };
   const panelId = sectionIds[section];
   if (panelId) setDeveloperPanel(panelId);
@@ -537,7 +541,7 @@ window.closeDeveloperPanel = function() {
 
 
 // ЛАБОРАТОРИЯ ФОНА: независимое раскрытие модулей (этапная интеграция)
-const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','theme-control-panel','spot-control-panel'];
+const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','theme-control-panel','spot-control-panel','hero-mask-control-panel','hero-light-control-panel','hero-photo-control-panel','hero-divider-control-panel'];
 
 function setDeveloperPanel(sectionId, button) {
   const content = document.getElementById('developer-panel-content');
@@ -1116,4 +1120,227 @@ function setDeveloperPanel(sectionId, button) {
   applyAll();
   syncControls();
   syncSpotToggle();
+})();
+
+
+/* =========================================================
+   HOMEPAGE HERO — MASK, LIGHT, PHOTO AND DIVIDER CONTROLS
+   One shared alpha mask is applied to both the portrait and
+   the room background; the modes never stack or compete.
+========================================================= */
+(function initHeroVisualControls() {
+  const root = document.querySelector('html.home-page');
+  const portrait = document.querySelector('html.home-page .hero-portrait');
+  const background = document.querySelector('html.home-page .hero-background');
+  const visual = document.querySelector('html.home-page .hero-visual');
+  if (!root || !portrait || !background || !visual) return;
+
+  const defaults = {
+    left: 38, top: 24, rough: 22, frequency: 34, soft: 15,
+    light: 42, grain: 10, grainEnabled: true,
+    scale: 100, x: 0, y: 0, mode: 'organic', divider: 'fade'
+  };
+  const storageKey = 'psychologistHeroVisualControlsV1';
+  let state = { ...defaults };
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    if (saved && typeof saved === 'object') state = { ...defaults, ...saved };
+  } catch (error) {}
+
+  const inputIds = {
+    left: 'hero-mask-left',
+    top: 'hero-mask-top',
+    rough: 'hero-mask-rough',
+    frequency: 'hero-mask-frequency',
+    soft: 'hero-mask-soft',
+    light: 'hero-light-strength',
+    grain: 'hero-grain-strength',
+    scale: 'hero-photo-scale',
+    x: 'hero-photo-x',
+    y: 'hero-photo-y'
+  };
+  const outputIds = {
+    left: 'hero-mask-left-value',
+    top: 'hero-mask-top-value',
+    rough: 'hero-mask-rough-value',
+    frequency: 'hero-mask-frequency-value',
+    soft: 'hero-mask-soft-value',
+    light: 'hero-light-strength-value',
+    grain: 'hero-grain-strength-value',
+    scale: 'hero-photo-scale-value',
+    x: 'hero-photo-x-value',
+    y: 'hero-photo-y-value'
+  };
+  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const smoothstep = (a, b, x) => {
+    const t = clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+  const hash = (x, y, seed) => {
+    const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453;
+    return n - Math.floor(n);
+  };
+  function noise(x, y, seed) {
+    const ix = Math.floor(x), iy = Math.floor(y);
+    let fx = x - ix, fy = y - iy;
+    fx = fx * fx * (3 - 2 * fx);
+    fy = fy * fy * (3 - 2 * fy);
+    const a = hash(ix, iy, seed), b = hash(ix + 1, iy, seed);
+    const c = hash(ix, iy + 1, seed), d = hash(ix + 1, iy + 1, seed);
+    return (a + (b - a) * fx) * (1 - fy) + (c + (d - c) * fx) * fy;
+  }
+  function fbm(x, y, seed) {
+    return noise(x, y, seed) * .55 +
+      noise(x * 2.03, y * 2.03, seed + 7) * .29 +
+      noise(x * 4.11, y * 4.11, seed + 19) * .16;
+  }
+
+  let maskUrl = '';
+  function buildMask() {
+    const width = 480, height = 640;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    const pixels = context.createImageData(width, height);
+    const data = pixels.data;
+    const left = Number(state.left) / 100;
+    const top = Number(state.top) / 100;
+    const organic = state.mode === 'organic';
+    const rough = organic ? Number(state.rough) / 100 : 0;
+    const frequency = Number(state.frequency) / 100;
+    const softness = Number(state.soft) / 1000 + .004;
+
+    for (let y = 0; y < height; y++) {
+      const v = y / height;
+      for (let x = 0; x < width; x++) {
+        const u = x / width;
+        const index = (y * width + x) * 4;
+        const broad = fbm(u * frequency * 8 + 2, v * frequency * 8 + 4, 17.3) - .5;
+        const fine = fbm(u * frequency * 17 + 11, v * frequency * 17 + 3, 50.3) - .5;
+        const leftShift = (broad * .78 + fine * .22) * rough * .30;
+        const topNoise = fbm(u * frequency * 7 + 19, v * frequency * 7 + 13, 98.3) - .5;
+        const topShift = topNoise * rough * .24;
+        const leftAlpha = smoothstep(left + leftShift - softness, left + leftShift + softness, u);
+        const topAlpha = smoothstep(top + topShift - softness, top + topShift + softness, v);
+        let alpha = Math.min(leftAlpha, topAlpha);
+        if (u >= .985 || v >= .985) alpha = 1;
+        data[index] = 255;
+        data[index + 1] = 255;
+        data[index + 2] = 255;
+        data[index + 3] = Math.round(alpha * 255);
+      }
+    }
+    context.putImageData(pixels, 0, 0);
+    maskUrl = 'url("' + canvas.toDataURL('image/png') + '")';
+    [portrait, background].forEach(element => {
+      element.style.setProperty('mask-image', maskUrl, 'important');
+      element.style.setProperty('-webkit-mask-image', maskUrl, 'important');
+      element.style.setProperty('mask-repeat', 'no-repeat', 'important');
+      element.style.setProperty('-webkit-mask-repeat', 'no-repeat', 'important');
+      element.style.setProperty('mask-size', '100% 100%', 'important');
+      element.style.setProperty('-webkit-mask-size', '100% 100%', 'important');
+      element.style.setProperty('mask-mode', 'alpha', 'important');
+    });
+  }
+
+  function save() {
+    try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) {}
+  }
+  function syncInputs() {
+    Object.entries(inputIds).forEach(([key, id]) => {
+      const input = document.getElementById(id);
+      const output = document.getElementById(outputIds[key]);
+      if (!input) return;
+      input.value = state[key];
+      if (!output) return;
+      const unit = ['left', 'top', 'light', 'grain', 'scale'].includes(key) ? '%' :
+        (key === 'x' || key === 'y' ? ' px' : '');
+      output.textContent = String(state[key]) + unit;
+    });
+    const texture = document.getElementById('hero-grain-enabled');
+    if (texture) texture.checked = Boolean(state.grainEnabled);
+  }
+  function applyPhoto() {
+    portrait.style.setProperty('--hero-photo-scale', String(Number(state.scale) / 100));
+    portrait.style.setProperty('--hero-photo-offset-x', Number(state.x) + 'px');
+    portrait.style.setProperty('--hero-photo-offset-y', Number(state.y) + 'px');
+  }
+  function applyAtmosphere() {
+    visual.style.setProperty('--hero-light-strength', String(Number(state.light) / 100));
+    visual.style.setProperty('--hero-grain-strength',
+      state.grainEnabled ? String(Number(state.grain) / 100) : '0');
+  }
+  function applyDivider(styleName) {
+    const divider = document.querySelector('.hero-nav-divider');
+    if (!divider) return;
+    const safeStyle = ['fade', 'glow', 'mist'].includes(styleName) ? styleName : 'fade';
+    divider.classList.remove('divider-fade', 'divider-glow', 'divider-mist');
+    divider.classList.add('divider-' + safeStyle);
+    document.querySelectorAll('[data-hero-divider-style]').forEach(button => {
+      const active = button.dataset.heroDividerStyle === safeStyle;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    state.divider = safeStyle;
+  }
+  function setMode(mode) {
+    state.mode = mode === 'simple' ? 'simple' : 'organic';
+    const organicButton = document.getElementById('hero-mask-organic');
+    const simpleButton = document.getElementById('hero-mask-simple');
+    if (organicButton) {
+      organicButton.classList.toggle('is-active', state.mode === 'organic');
+      organicButton.setAttribute('aria-pressed', String(state.mode === 'organic'));
+    }
+    if (simpleButton) {
+      simpleButton.classList.toggle('is-active', state.mode === 'simple');
+      simpleButton.setAttribute('aria-pressed', String(state.mode === 'simple'));
+    }
+    document.querySelectorAll('[data-organic-only]').forEach(row => {
+      const disabled = state.mode !== 'organic';
+      const slider = row.querySelector('input');
+      if (slider) slider.disabled = disabled;
+      row.classList.toggle('is-disabled', disabled);
+    });
+    buildMask();
+    save();
+  }
+
+  Object.entries(inputIds).forEach(([key, id]) => {
+    const input = document.getElementById(id);
+    if (!input) return;
+    input.addEventListener('input', () => {
+      state[key] = Number(input.value);
+      syncInputs();
+      if (['left', 'top', 'rough', 'frequency', 'soft'].includes(key)) buildMask();
+      else if (['scale', 'x', 'y'].includes(key)) applyPhoto();
+      else if (['light', 'grain'].includes(key)) applyAtmosphere();
+      save();
+    });
+  });
+
+  const grainToggle = document.getElementById('hero-grain-enabled');
+  if (grainToggle) grainToggle.addEventListener('change', () => {
+    state.grainEnabled = grainToggle.checked;
+    applyAtmosphere();
+    save();
+  });
+
+  const organicButton = document.getElementById('hero-mask-organic');
+  const simpleButton = document.getElementById('hero-mask-simple');
+  if (organicButton) organicButton.addEventListener('click', () => setMode('organic'));
+  if (simpleButton) simpleButton.addEventListener('click', () => setMode('simple'));
+
+  document.querySelectorAll('[data-hero-divider-style]').forEach(button => {
+    button.addEventListener('click', () => {
+      applyDivider(button.dataset.heroDividerStyle);
+      save();
+    });
+  });
+
+  syncInputs();
+  applyPhoto();
+  applyAtmosphere();
+  applyDivider(state.divider);
+  setMode(state.mode);
 })();
