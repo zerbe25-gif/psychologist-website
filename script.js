@@ -1298,6 +1298,12 @@ function setDeveloperPanel(sectionId, button) {
       simpleButton.classList.toggle('is-active', state.mode === 'simple');
       simpleButton.setAttribute('aria-pressed', String(state.mode === 'simple'));
     }
+    document.querySelectorAll('[data-organic-only]').forEach(row => {
+      const disabled = state.mode !== 'organic';
+      const slider = row.querySelector('input');
+      if (slider) slider.disabled = disabled;
+      row.classList.toggle('is-disabled', disabled);
+    });
     buildMask();
     save();
   }
