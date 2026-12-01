@@ -9632,3 +9632,57 @@ html.home-page .hero-portrait {
     filter: brightness(1.133) contrast(.94) saturate(.72) !important;
   }
 }
+
+
+/* HERO SPOT STACK — background < spots < portrait < editorial copy. */
+/* Remove the visual wrapper's stacking context so the full-width spots can sit
+   between the room background and the portrait without covering the person. */
+html.home-page .hero-visual {
+  z-index: auto !important;
+  isolation: unset !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+html.home-page .hero-background,
+html.home-page .hero-visual::before,
+html.home-page .hero-visual::after,
+html.home-page .hero-underlight {
+  z-index: 0 !important;
+}
+html.home-page .hero-spot-wrapper,
+html.home-page .hero-editorial > .hero-spot-wrapper {
+  z-index: 1 !important;
+}
+html.home-page .hero-portrait {
+  z-index: 2 !important;
+}
+html.home-page .hero-editorial-copy,
+html.home-page .hero-editorial-topline {
+  z-index: 3 !important;
+}
+@media (min-width: 901px) {
+  /* Preserve the previous 2 cm visual shift without transforming its parent. */
+  html.home-page .hero-background,
+  html.home-page .hero-underlight {
+    transform: translateX(-2cm) !important;
+  }
+  html.home-page .hero-portrait {
+    transform: translateX(-2cm) translateY(1.2%) scale(1.05) !important;
+    transform-origin: right bottom !important;
+  }
+}
+@media (max-width: 900px) {
+  /* Preserve the previous 1 cm mobile shift at the individual image layers. */
+  html.home-page .hero-background,
+  html.home-page .hero-underlight {
+    transform: translateX(-1cm) !important;
+  }
+  html.home-page .hero-portrait {
+    transform: translateX(-1cm) translateY(.6%) scale(1.05) !important;
+    z-index: 2 !important;
+  }
+  html.home-page .hero-editorial-copy,
+  html.home-page .hero-editorial-topline {
+    z-index: 3 !important;
+  }
+}
