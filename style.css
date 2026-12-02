@@ -9046,7 +9046,8 @@ html.home-page .hero-editorial-rule {
 
 /* Усиливаем нейтральное осветление портрета отдельно от фона. */
 html.home-page .hero-portrait {
-  filter: brightness(1.19) contrast(.94) saturate(.72) !important;
+
+
 }
 
 /* Нижний слой не рисует поверхность: он постепенно переводит
@@ -9078,7 +9079,8 @@ html.home-page .hero-underlight {
 
 @media (max-width: 900px) {
   html.home-page .hero-portrait {
-    filter: brightness(1.19) contrast(.94) saturate(.72) !important;
+
+
   }
 
   html.home-page .hero-underlight {
@@ -9619,7 +9621,8 @@ html.home-page .hero-background::before {
 /* Legacy portrait color correction removed; live adjustments are controlled in the developer panel. */
 @media (max-width: 900px) {
   html.home-page .hero-portrait {
-    filter: brightness(1.133) contrast(.94) saturate(.72) !important;
+
+
   }
 }
 
