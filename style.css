@@ -10384,3 +10384,29 @@ html.home-page .hero-background {
 @media(max-width:560px){
   #spot-control-panel .spot-controls-grid{grid-template-columns:1fr!important}
 }
+
+
+/* Use the full spot editor width: five columns for ten sliders in two rows. */
+#spot-control-panel .spot-controls-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  column-gap:12px!important;
+  row-gap:6px!important;
+}
+#spot-control-panel .spot-control{
+  width:100%!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+}
+#spot-control-panel .spot-control input[type="range"]{
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+}
+@media(max-width:1100px){
+  #spot-control-panel .spot-controls-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:900px){
+  #spot-control-panel .spot-controls-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+  #spot-control-panel .spot-controls-grid{grid-template-columns:1fr!important}
+}
