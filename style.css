@@ -10419,4 +10419,4 @@ html.home-page .hero-visual > .hero-spot-wrapper{
   pointer-events:none!important;
   overflow:visible!important;
 }
-html.home-page .hero-visual > .hero-portrait{position:relative;z-index:2!important;}
+html.home-page .hero-visual > .hero-portrait{z-index:2!important;}
