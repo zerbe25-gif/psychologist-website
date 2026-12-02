@@ -9997,7 +9997,7 @@ html.home-page .hero-portrait {
 @media (min-width: 901px) {
   html.home-page .hero-visual {
     left: calc(45% + 5cm) !important;
-    right: 6cm !important;
+    right: 0 !important;
     overflow: hidden !important;
   }
 }
