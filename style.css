@@ -10410,3 +10410,13 @@ html.home-page .hero-background {
 @media(max-width:560px){
   #spot-control-panel .spot-controls-grid{grid-template-columns:1fr!important}
 }
+
+
+/* SPOT POSITIONING FIX: place each light effect inside the hero image stage. */
+html.home-page .hero-visual > .hero-spot-wrapper{
+  position:absolute!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  overflow:visible!important;
+}
+html.home-page .hero-visual > .hero-portrait{position:relative;z-index:2!important;}
