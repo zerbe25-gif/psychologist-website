@@ -10230,3 +10230,110 @@ html.home-page .hero-photo-light {
 html.home-page .hero-edge-mist {
   display: none !important;
 }
+
+
+/* Background image starts 2px above the header edge; cover preserves image proportions. */
+html.home-page .hero-background {
+  top: -2px !important;
+  height: calc(100% + 2px) !important;
+  background-size: cover, cover !important;
+}
+
+
+/* Compact spot editor: 12 controls arranged in 3 rows across the panel. */
+#spot-control-panel {
+  padding: 6px 9px !important;
+  max-height: none !important;
+}
+#spot-control-panel .spot-panel-topline {
+  min-height: 22px !important;
+  margin: 0 0 4px !important;
+}
+#spot-control-panel .spot-panel-heading {
+  font-size: 10px !important;
+  line-height: 1.1 !important;
+}
+#spot-control-panel .spot-toggle-button {
+  padding: 3px 7px !important;
+  font-size: 9px !important;
+}
+#spot-control-panel .spot-effect-tabs {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin: 0 0 5px !important;
+}
+#spot-control-panel .spot-effect-tab {
+  min-height: 20px !important;
+  padding: 2px 8px !important;
+  font-size: 9px !important;
+}
+#spot-control-panel .spot-effect-enable {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  margin-right: 12px !important;
+  font-size: 9px !important;
+  white-space: nowrap !important;
+}
+#spot-control-panel .spot-effect-enable input {
+  width: 11px !important;
+  height: 11px !important;
+  margin: 0 !important;
+}
+#spot-control-panel .spot-controls-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  gap: 4px 10px !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+#spot-control-panel .spot-control {
+  display: grid !important;
+  grid-template-columns: minmax(68px, auto) minmax(22px, 1fr) 34px !important;
+  align-items: center !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 1px 0 !important;
+  font-size: 8px !important;
+  line-height: 1.1 !important;
+}
+#spot-control-panel .spot-control input[type="range"] {
+  width: 100% !important;
+  min-width: 20px !important;
+  max-width: 4cm !important;
+  height: 12px !important;
+  margin: 0 !important;
+}
+#spot-control-panel .spot-control output {
+  font-size: 8px !important;
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+#spot-control-panel .spot-control input[type="color"],
+#spot-control-panel .spot-control select {
+  max-width: 70px !important;
+  min-width: 0 !important;
+  height: 20px !important;
+}
+#spot-control-panel .spot-panel-actions {
+  margin-top: 4px !important;
+  padding: 0 !important;
+}
+#spot-control-panel .spot-panel-actions button {
+  padding: 3px 7px !important;
+  font-size: 8px !important;
+}
+@media (max-width: 900px) {
+  #spot-control-panel .spot-controls-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 560px) {
+  #spot-control-panel .spot-controls-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
