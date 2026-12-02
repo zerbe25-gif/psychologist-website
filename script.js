@@ -989,6 +989,7 @@ function setDeveloperPanel(sectionId, button) {
   const defaults={x:16,y:10,w:520,h:620,arch:190,skew:0,blur:14,top:72,mid:48,rim:55,color:'#A3AD8A',blend:'normal'};
   const key='psychologistHeroSpotSettingsV2';
   const enabledKey='psychologistHeroSpotsEnabled';
+  const individualEnabledKey='psychologistHeroSpotsIndividualEnabled';
   const clamp=(v,min,max)=>Math.min(max,Math.max(min,Number(v)));
   let spotsEnabled=true;
   try{const savedEnabled=localStorage.getItem(enabledKey);if(savedEnabled!==null)spotsEnabled=savedEnabled==='true';}catch(e){}
@@ -996,6 +997,8 @@ function setDeveloperPanel(sectionId, button) {
   try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}
   if(!saved[1]){try{saved[1]=JSON.parse(localStorage.getItem('psychologistHeroSpotSettings')||'{}')||{};}catch(e){}}
   const effects=[1,2,3].map(id=>({...defaults,...(saved[id]||{})}));
+  let individualEnabled=[true,true,true];
+  try{const savedIndividual=JSON.parse(localStorage.getItem(individualEnabledKey)||'null');if(Array.isArray(savedIndividual))individualEnabled=savedIndividual.map(Boolean).slice(0,3).concat([true,true,true]).slice(0,3);}catch(e){}
   const wrappers=[firstWrapper];
   firstWrapper.id='hero-spot-wrapper-1';
 
@@ -1045,7 +1048,7 @@ function setDeveloperPanel(sectionId, button) {
     wrapper.style.top=state.y+'%';
     wrapper.style.width='min('+state.w+'px, 100%)';
     wrapper.style.height=clamp(state.h,220,1400)+'px';
-    wrapper.style.visibility=spotsEnabled?'visible':'hidden';
+    wrapper.style.visibility=(spotsEnabled && individualEnabled[id-1])?'visible':'hidden';
     wrapper.style.mixBlendMode=state.blend;
 
     const a=clamp(state.arch,60,300),skew=clamp(state.skew,-90,90);
@@ -1088,6 +1091,7 @@ function setDeveloperPanel(sectionId, button) {
     });
   }
   function applyAll(){wrappers.forEach((_,i)=>applyEffect(i+1));save();}
+  function syncIndividualToggles(){individualEnabled.forEach((enabled,i)=>{const input=document.getElementById('spot-enabled-'+(i+1));if(input)input.checked=enabled;});}
   window.updateHeroSpot=(name,value)=>{
     if(!(name in defaults))return;
     effects[active-1][name]=['color','blend'].includes(name)?value:Number(value);
@@ -1100,6 +1104,7 @@ function setDeveloperPanel(sectionId, button) {
     active=Number(button.dataset.spotEffect);
     syncControls();
   }));
+  [1,2,3].forEach(id=>{const input=document.getElementById('spot-enabled-'+id);if(input)input.addEventListener('change',()=>{individualEnabled[id-1]=input.checked;applyEffect(id);try{localStorage.setItem(individualEnabledKey,JSON.stringify(individualEnabled));}catch(e){}});});
   const toggle=document.getElementById('spot-toggle');
   function syncSpotToggle(){
     if(!toggle)return;
@@ -1122,6 +1127,7 @@ function setDeveloperPanel(sectionId, button) {
   applyAll();
   syncControls();
   syncSpotToggle();
+  syncIndividualToggles();
 })();
 
 
