@@ -10195,6 +10195,38 @@ html.home-page .hero-edge-mist {
   background: none !important;
 }
 html.home-page .hero-photo-light {
-  opacity: 0 !important;
-  background: none !important;
+  display: block !important;
+  opacity: var(--hero-light-strength, .42) !important;
+  mix-blend-mode: soft-light !important;
+  background:
+    radial-gradient(ellipse 34% 30% at 8% 24%, rgba(226,216,198,.34), transparent 100%),
+    radial-gradient(ellipse 38% 28% at 22% 12%, rgba(244,237,224,.42), transparent 100%),
+    radial-gradient(ellipse 32% 36% at 10% 76%, rgba(211,202,184,.24), transparent 100%),
+    radial-gradient(ellipse 36% 24% at 36% 54%, rgba(235,226,211,.20), transparent 100%) !important;
+}
+
+
+/* IVORY transition: neutral warm limestone/champagne, not pink.
+   This layer is separate from the page surface palette and adapts to other themes. */
+html.home-page .hero-background {
+  background-image:
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent calc(100% - 5mm),
+      color-mix(in srgb, var(--hero-transition-color, #E6DED2) 28%, transparent) calc(100% - 3.5mm),
+      color-mix(in srgb, var(--hero-transition-color, #E6DED2) 68%, transparent) calc(100% - 1.5mm),
+      var(--hero-transition-color, #E6DED2) 100%
+    ),
+    url("images/photos/Fond-3.png") !important;
+}
+
+/* The light slider controls the live multi-layer light overlay again. */
+html.home-page .hero-photo-light {
+  display: block !important;
+  opacity: var(--hero-light-strength, .42) !important;
+  mix-blend-mode: soft-light !important;
+}
+html.home-page .hero-edge-mist {
+  display: none !important;
 }
