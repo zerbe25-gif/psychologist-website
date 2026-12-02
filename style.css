@@ -10098,6 +10098,11 @@ html.home-page .hero-nav-divider {
 
 /* Keep every color slider, comparison toggle and reset action on one compact row. */
 .hero-color-control-panel {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
   width: 100% !important;
   max-width: 100% !important;
   padding: 3px 4px !important;
