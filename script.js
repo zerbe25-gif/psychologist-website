@@ -543,7 +543,7 @@ window.closeDeveloperPanel = function() {
 
 
 // ЛАБОРАТОРИЯ ФОНА: независимое раскрытие модулей (этапная интеграция)
-const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','theme-control-panel','spot-control-panel','hero-mask-control-panel','hero-light-control-panel','hero-photo-control-panel','hero-divider-control-panel'];
+const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','theme-control-panel','spot-control-panel','hero-mask-control-panel','hero-light-control-panel','hero-photo-control-panel','hero-divider-control-panel','hero-background-color-panel','hero-portrait-color-panel'];
 
 function setDeveloperPanel(sectionId, button) {
   const content = document.getElementById('developer-panel-content');
