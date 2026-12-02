@@ -1001,6 +1001,15 @@ function setDeveloperPanel(sectionId, button) {
   try{const savedIndividual=JSON.parse(localStorage.getItem(individualEnabledKey)||'null');if(Array.isArray(savedIndividual))individualEnabled=savedIndividual.map(Boolean).slice(0,3).concat([true,true,true]).slice(0,3);}catch(e){}
   const wrappers=[firstWrapper];
   firstWrapper.id='hero-spot-wrapper-1';
+  /* Keep spot coordinates in the same visual stage as the room background.
+     The wrapper used to be a sibling of .hero-visual, so its percentages were
+     measured against the editorial section instead of the image stage. */
+  const visual=document.querySelector('html.home-page .hero-visual');
+  const portrait=visual&&visual.querySelector('.hero-portrait');
+  if(visual){
+    if(portrait)visual.insertBefore(firstWrapper,portrait);
+    else visual.appendChild(firstWrapper);
+  }
 
   function cloneEffect(source,id){
     const clone=source.cloneNode(true);
