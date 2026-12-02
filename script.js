@@ -275,7 +275,9 @@ window.toggleDevPanelSection = function(section) {
     "hero-mask": "hero-mask-control-panel",
     "hero-light": "hero-light-control-panel",
     "hero-photo": "hero-photo-control-panel",
-    "hero-divider": "hero-divider-control-panel"
+    "hero-divider": "hero-divider-control-panel",
+    "hero-background-color": "hero-background-color-panel",
+    "hero-portrait-color": "hero-portrait-color-panel"
   };
   const panelId = sectionIds[section];
   if (panelId) setDeveloperPanel(panelId);
@@ -1136,9 +1138,11 @@ function setDeveloperPanel(sectionId, button) {
   if (!root || !portrait || !background || !visual) return;
 
   const defaults = {
-    left: 38, top: 24, rough: 22, frequency: 34, soft: 15,
+    left: 38, rough: 22, frequency: 34, soft: 15,
     light: 42, grain: 10, grainEnabled: true,
-    scale: 100, x: 0, y: 0, mode: 'organic', divider: 'fade'
+    scale: 100, x: 0, y: 0, mode: 'organic', divider: 'fade',
+    bgBrightness: 100, bgContrast: 100, bgSaturation: 100, bgWarmth: 0, bgBlur: 0, bgOriginal: false,
+    portraitBrightness: 100, portraitContrast: 100, portraitSaturation: 100, portraitWarmth: 0, portraitOriginal: false
   };
   const storageKey = 'psychologistHeroVisualControlsV1';
   let state = { ...defaults };
@@ -1149,7 +1153,6 @@ function setDeveloperPanel(sectionId, button) {
 
   const inputIds = {
     left: 'hero-mask-left',
-    top: 'hero-mask-top',
     rough: 'hero-mask-rough',
     frequency: 'hero-mask-frequency',
     soft: 'hero-mask-soft',
@@ -1161,7 +1164,6 @@ function setDeveloperPanel(sectionId, button) {
   };
   const outputIds = {
     left: 'hero-mask-left-value',
-    top: 'hero-mask-top-value',
     rough: 'hero-mask-rough-value',
     frequency: 'hero-mask-frequency-value',
     soft: 'hero-mask-soft-value',
@@ -1205,7 +1207,6 @@ function setDeveloperPanel(sectionId, button) {
     const pixels = context.createImageData(width, height);
     const data = pixels.data;
     const left = Number(state.left) / 100;
-    const top = Number(state.top) / 100;
     const organic = state.mode === 'organic';
     const rough = organic ? Number(state.rough) / 100 : 0;
     const frequency = Number(state.frequency) / 100;
@@ -1219,12 +1220,9 @@ function setDeveloperPanel(sectionId, button) {
         const broad = fbm(u * frequency * 8 + 2, v * frequency * 8 + 4, 17.3) - .5;
         const fine = fbm(u * frequency * 17 + 11, v * frequency * 17 + 3, 50.3) - .5;
         const leftShift = (broad * .78 + fine * .22) * rough * .30;
-        const topNoise = fbm(u * frequency * 7 + 19, v * frequency * 7 + 13, 98.3) - .5;
-        const topShift = topNoise * rough * .24;
         const leftAlpha = smoothstep(left + leftShift - softness, left + leftShift + softness, u);
-        const topAlpha = smoothstep(top + topShift - softness, top + topShift + softness, v);
-        let alpha = Math.min(leftAlpha, topAlpha);
-        if (u >= .985 || v >= .985) alpha = 1;
+        let alpha = leftAlpha;
+        if (u >= .985) alpha = 1;
         data[index] = 255;
         data[index + 1] = 255;
         data[index + 2] = 255;
@@ -1254,7 +1252,7 @@ function setDeveloperPanel(sectionId, button) {
       if (!input) return;
       input.value = state[key];
       if (!output) return;
-      const unit = ['left', 'top', 'light', 'grain', 'scale'].includes(key) ? '%' :
+      const unit = ['left', 'light', 'grain', 'scale'].includes(key) ? '%' :
         (key === 'x' || key === 'y' ? ' px' : '');
       output.textContent = String(state[key]) + unit;
     });
@@ -1312,11 +1310,80 @@ function setDeveloperPanel(sectionId, button) {
     input.addEventListener('input', () => {
       state[key] = Number(input.value);
       syncInputs();
-      if (['left', 'top', 'rough', 'frequency', 'soft'].includes(key)) buildMask();
+      if (['left', 'rough', 'frequency', 'soft'].includes(key)) buildMask();
       else if (['scale', 'x', 'y'].includes(key)) applyPhoto();
       else if (['light', 'grain'].includes(key)) applyAtmosphere();
       save();
     });
+  });
+
+
+  const colorInputs = {
+    bgBrightness: 'hero-bg-brightness', bgContrast: 'hero-bg-contrast',
+    bgSaturation: 'hero-bg-saturation', bgWarmth: 'hero-bg-warmth', bgBlur: 'hero-bg-blur',
+    portraitBrightness: 'hero-portrait-brightness', portraitContrast: 'hero-portrait-contrast',
+    portraitSaturation: 'hero-portrait-saturation', portraitWarmth: 'hero-portrait-warmth'
+  };
+  const colorOutputs = {
+    bgBrightness: 'hero-bg-brightness-value', bgContrast: 'hero-bg-contrast-value',
+    bgSaturation: 'hero-bg-saturation-value', bgWarmth: 'hero-bg-warmth-value', bgBlur: 'hero-bg-blur-value',
+    portraitBrightness: 'hero-portrait-brightness-value', portraitContrast: 'hero-portrait-contrast-value',
+    portraitSaturation: 'hero-portrait-saturation-value', portraitWarmth: 'hero-portrait-warmth-value'
+  };
+  function colorFilter(prefix, original) {
+    if (original) return 'none';
+    const brightness = Number(state[prefix + 'Brightness']) / 100;
+    const contrast = Number(state[prefix + 'Contrast']) / 100;
+    const saturation = Number(state[prefix + 'Saturation']) / 100;
+    const warmth = Number(state[prefix + 'Warmth']) / 100;
+    const blur = prefix === 'bg' ? Number(state.bgBlur) : 0;
+    return 'brightness(' + brightness + ') contrast(' + contrast + ') saturate(' + saturation + ') sepia(' + warmth + ')' + (blur ? ' blur(' + blur + 'px)' : '');
+  }
+  function applyColorCorrection() {
+    background.style.setProperty('filter', colorFilter('bg', state.bgOriginal), 'important');
+    portrait.style.setProperty('filter', colorFilter('portrait', state.portraitOriginal), 'important');
+  }
+  function syncColorControls() {
+    Object.entries(colorInputs).forEach(([key, id]) => {
+      const input = document.getElementById(id);
+      const output = document.getElementById(colorOutputs[key]);
+      if (!input) return;
+      input.value = state[key];
+      if (output) output.textContent = String(state[key]) + (key === 'bgBlur' ? ' px' : '%');
+    });
+    const bgOriginal = document.getElementById('hero-bg-original');
+    const portraitOriginal = document.getElementById('hero-portrait-original');
+    if (bgOriginal) bgOriginal.checked = Boolean(state.bgOriginal);
+    if (portraitOriginal) portraitOriginal.checked = Boolean(state.portraitOriginal);
+  }
+  function resetBackgroundColor() {
+    Object.assign(state, { bgBrightness: 100, bgContrast: 100, bgSaturation: 100, bgWarmth: 0, bgBlur: 0, bgOriginal: false });
+    syncColorControls(); applyColorCorrection(); save();
+  }
+  function resetPortraitColor() {
+    Object.assign(state, { portraitBrightness: 100, portraitContrast: 100, portraitSaturation: 100, portraitWarmth: 0, portraitOriginal: false });
+    syncColorControls(); applyColorCorrection(); save();
+  }
+  Object.entries(colorInputs).forEach(([key, id]) => {
+    const input = document.getElementById(id);
+    if (!input) return;
+    input.addEventListener('input', () => {
+      state[key] = Number(input.value);
+      if (key.startsWith('bg')) state.bgOriginal = false;
+      else state.portraitOriginal = false;
+      syncColorControls(); applyColorCorrection(); save();
+    });
+  });
+  document.getElementById('hero-bg-original')?.addEventListener('change', event => {
+    state.bgOriginal = event.target.checked; applyColorCorrection(); save();
+  });
+  document.getElementById('hero-portrait-original')?.addEventListener('change', event => {
+    state.portraitOriginal = event.target.checked; applyColorCorrection(); save();
+  });
+  document.getElementById('hero-bg-reset')?.addEventListener('click', resetBackgroundColor);
+  document.getElementById('hero-portrait-reset')?.addEventListener('click', resetPortraitColor);
+  document.getElementById('hero-color-original-reset')?.addEventListener('click', () => {
+    resetBackgroundColor(); resetPortraitColor();
   });
 
   const grainToggle = document.getElementById('hero-grain-enabled');
@@ -1339,6 +1406,8 @@ function setDeveloperPanel(sectionId, button) {
   });
 
   syncInputs();
+  syncColorControls();
+  applyColorCorrection();
   applyPhoto();
   applyAtmosphere();
   applyDivider(state.divider);
