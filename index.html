@@ -64,6 +64,8 @@
       <button type="button" class="hero-mode-button" id="hero-mask-simple" aria-pressed="false">ОБЫЧНАЯ</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-photo" aria-controls="hero-photo-control-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-photo')">ПОЛОЖЕНИЕ ФОТО</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-divider" aria-controls="hero-divider-control-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-divider')">РАЗДЕЛИТЕЛЬ</button>
+      <button type="button" class="developer-panel-tab" data-panel-section="hero-background-color" aria-controls="hero-background-color-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-background-color')">ЦВЕТ ФОНА</button>
+      <button type="button" class="developer-panel-tab" data-panel-section="hero-portrait-color" aria-controls="hero-portrait-color-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-portrait-color')">ЦВЕТ ПОРТРЕТА</button>
     </div>
     <div id="developer-panel-content" hidden>
       <div id="theme-control-panel" hidden>
@@ -111,7 +113,6 @@
         <div class="hero-control-panel-title">ГРАНИЦА МАСКИ</div>
         <div class="hero-dev-controls">
           <label class="hero-dev-control"><span>Переход слева</span><input id="hero-mask-left" type="range" min="5" max="75" value="38"><output id="hero-mask-left-value">38%</output></label>
-          <label class="hero-dev-control"><span>Переход сверху</span><input id="hero-mask-top" type="range" min="2" max="65" value="24"><output id="hero-mask-top-value">24%</output></label>
           <label class="hero-dev-control" data-organic-only><span>Органичность края</span><input id="hero-mask-rough" type="range" min="0" max="55" value="22"><output id="hero-mask-rough-value">22</output></label>
           <label class="hero-dev-control" data-organic-only><span>Масштаб деформации</span><input id="hero-mask-frequency" type="range" min="8" max="90" value="34"><output id="hero-mask-frequency-value">34</output></label>
           <label class="hero-dev-control" data-organic-only><span>Мягкость края</span><input id="hero-mask-soft" type="range" min="3" max="40" value="15"><output id="hero-mask-soft-value">15</output></label>
@@ -131,6 +132,35 @@
           <label class="hero-dev-control"><span>Масштаб фото</span><input id="hero-photo-scale" type="range" min="90" max="125" value="100"><output id="hero-photo-scale-value">100%</output></label>
           <label class="hero-dev-control"><span>Смещение по горизонтали</span><input id="hero-photo-x" type="range" min="-100" max="100" value="0"><output id="hero-photo-x-value">0 px</output></label>
           <label class="hero-dev-control"><span>Смещение по вертикали</span><input id="hero-photo-y" type="range" min="-100" max="100" value="0"><output id="hero-photo-y-value">0 px</output></label>
+        </div>
+      </section>
+
+      <section id="hero-background-color-panel" class="hero-visual-control-panel hero-color-control-panel" hidden aria-label="Цветокоррекция фоновой фотографии">
+        <div class="hero-control-panel-title">ЦВЕТОКОРРЕКЦИЯ ФОНОВОЙ ФОТОГРАФИИ · FOND-3.PNG</div>
+        <div class="hero-color-controls">
+          <label class="hero-color-control"><span>Яркость</span><input id="hero-bg-brightness" type="range" min="80" max="120" value="100"><output id="hero-bg-brightness-value">100%</output></label>
+          <label class="hero-color-control"><span>Контраст</span><input id="hero-bg-contrast" type="range" min="80" max="120" value="100"><output id="hero-bg-contrast-value">100%</output></label>
+          <label class="hero-color-control"><span>Насыщенность</span><input id="hero-bg-saturation" type="range" min="50" max="120" value="100"><output id="hero-bg-saturation-value">100%</output></label>
+          <label class="hero-color-control"><span>Теплота</span><input id="hero-bg-warmth" type="range" min="0" max="30" value="0"><output id="hero-bg-warmth-value">0%</output></label>
+          <label class="hero-color-control"><span>Размытие</span><input id="hero-bg-blur" type="range" min="0" max="8" step="0.5" value="0"><output id="hero-bg-blur-value">0 px</output></label>
+        </div>
+        <div class="hero-color-actions">
+          <label class="hero-original-toggle"><input id="hero-bg-original" type="checkbox"> Показать исходный фон</label>
+          <button type="button" id="hero-bg-reset">Сбросить настройки фона</button>
+        </div>
+      </section>
+      <section id="hero-portrait-color-panel" class="hero-visual-control-panel hero-color-control-panel" hidden aria-label="Цветокоррекция портрета">
+        <div class="hero-control-panel-title">ЦВЕТОКОРРЕКЦИЯ ПОРТРЕТА · PHOTO-2.PNG</div>
+        <div class="hero-color-controls">
+          <label class="hero-color-control"><span>Яркость</span><input id="hero-portrait-brightness" type="range" min="80" max="120" value="100"><output id="hero-portrait-brightness-value">100%</output></label>
+          <label class="hero-color-control"><span>Контраст</span><input id="hero-portrait-contrast" type="range" min="80" max="120" value="100"><output id="hero-portrait-contrast-value">100%</output></label>
+          <label class="hero-color-control"><span>Насыщенность</span><input id="hero-portrait-saturation" type="range" min="50" max="120" value="100"><output id="hero-portrait-saturation-value">100%</output></label>
+          <label class="hero-color-control"><span>Теплота</span><input id="hero-portrait-warmth" type="range" min="0" max="30" value="0"><output id="hero-portrait-warmth-value">0%</output></label>
+        </div>
+        <div class="hero-color-actions">
+          <label class="hero-original-toggle"><input id="hero-portrait-original" type="checkbox"> Показать исходный портрет</label>
+          <button type="button" id="hero-portrait-reset">Сбросить настройки портрета</button>
+          <button type="button" id="hero-color-original-reset">Вернуть исходный цвет</button>
         </div>
       </section>
       <section id="hero-divider-control-panel" class="hero-visual-control-panel" hidden aria-label="Стиль разделителя">
