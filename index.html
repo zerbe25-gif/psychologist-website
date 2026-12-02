@@ -41,7 +41,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261202-ivory-transition-light-v7">
+  <link rel="stylesheet" href="style.css?v=20261202-spot-controls-header-ivory-v8">
 </head>
 
 <body id="top">
@@ -83,10 +83,13 @@
           <div class="spot-panel-heading">СВЕТОВЫЕ ЭФФЕКТЫ</div>
           <button type="button" id="spot-toggle" class="spot-toggle-button" aria-pressed="true">Выключить пятна</button>
         </div>
-        <div class="spot-effect-tabs" role="group" aria-label="Выбор свечения">
-          <button type="button" class="spot-effect-tab is-active" data-spot-effect="1" aria-pressed="true">1</button>
-          <button type="button" class="spot-effect-tab" data-spot-effect="2" aria-pressed="false">2</button>
-          <button type="button" class="spot-effect-tab" data-spot-effect="3" aria-pressed="false">3</button>
+        <div class="spot-effect-tabs" role="group" aria-label="Выбор и включение световых пятен">
+          <button type="button" class="spot-effect-tab is-active" data-spot-effect="1" aria-pressed="true">Настроить 1</button>
+          <label class="spot-effect-enable"><input type="checkbox" id="spot-enabled-1" checked> Вкл.</label>
+          <button type="button" class="spot-effect-tab" data-spot-effect="2" aria-pressed="false">Настроить 2</button>
+          <label class="spot-effect-enable"><input type="checkbox" id="spot-enabled-2" checked> Вкл.</label>
+          <button type="button" class="spot-effect-tab" data-spot-effect="3" aria-pressed="false">Настроить 3</button>
+          <label class="spot-effect-enable"><input type="checkbox" id="spot-enabled-3" checked> Вкл.</label>
         </div>
         <div class="spot-controls-grid">
           <label class="spot-control">Положение по X <output id="spot-val-x">16%</output><input id="spot-x" type="range" min="0" max="100" value="16" oninput="updateHeroSpot('x',this.value)"></label>
@@ -881,8 +884,8 @@
 <!-- /ЦЕНТРАЛЬНОЕ ОКНО ЗАПИСИ -->
   <!-- ФАЙЛ С ФУНКЦИЯМИ САЙТА -->
 
-  <script src="script.js?v=20261202-panel-layout-v5"></script>
-  <script src="theme-switcher.js?v=20261202-ivory-transition-light-v7"></script>
+  <script src="script.js?v=20261202-spot-controls-header-ivory-v8"></script>
+  <script src="theme-switcher.js?v=20261202-spot-controls-header-ivory-v8"></script>
 
   <script src="page-transition.js?v=20261117-curtain-dom1"></script>
   <script src="initial-load.js?v=20261128-olive-background-v1"></script>
