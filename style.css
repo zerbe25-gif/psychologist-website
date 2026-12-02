@@ -10174,3 +10174,27 @@ html.home-page .hero-nav-divider {
     flex: 0 0 118px !important;
   }
 }
+
+
+/* HERO FINAL ADJUSTMENT: shift only the room photograph 4.5 cm to the right.
+   The first background layer is the bottom fade; the second is Fond-3.png. */
+html.home-page .hero-background {
+  background-position: center center, calc(100% + 4.5cm) center !important;
+}
+@media (max-width: 900px) {
+  html.home-page .hero-background {
+    background-position: center center, calc(100% + 4.5cm) center !important;
+  }
+}
+
+/* Remove the olive/sand colored haze at the organic transition.
+   Keep the organic alpha mask itself intact. */
+html.home-page .hero-edge-mist {
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+}
+html.home-page .hero-photo-light {
+  opacity: 0 !important;
+  background: none !important;
+}
