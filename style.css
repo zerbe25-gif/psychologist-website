@@ -10431,3 +10431,23 @@ html.home-page .hero-visual > .hero-spot-wrapper{
   overflow:visible!important;
 }
 html.home-page .hero-visual > .hero-portrait{z-index:2!important;}
+
+/* FINAL HEADER BLEED FIX:
+   The background is positioned 2px above the header bottom.
+   Allow the visual wrapper to expose that overflow instead of clipping it. */
+@media (min-width: 901px) {
+  html.home-page .hero-visual {
+    overflow: visible !important;
+  }
+  html.home-page .hero-background {
+    top: calc(
+      var(--developer-panel-height, 36px) +
+      56px -
+      var(--hero-stage-top, 98px) -
+      2mm -
+      2px
+    ) !important;
+    bottom: -1px !important;
+    height: auto !important;
+  }
+}
