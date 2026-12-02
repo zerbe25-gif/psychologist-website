@@ -9987,3 +9987,41 @@ html.home-page .hero-portrait {
     translate: 0 0 !important;
   }
 }
+
+
+/* =========================================================
+   HERO — PHOTO POSITION CONTROLS + NARROWER VIEWPORT
+   The horizontal/vertical sliders affect only the portrait.
+   The room background stays in its own fixed position.
+========================================================= */
+@media (min-width: 901px) {
+  html.home-page .hero-visual {
+    left: calc(45% + 5cm) !important;
+    right: 6cm !important;
+    overflow: hidden !important;
+  }
+}
+html.home-page .hero-portrait {
+  /* Keep the established 5% enlargement while exposing the
+     independent scale slider and the portrait-only X/Y offsets. */
+  scale: calc(var(--hero-photo-scale, 1) * 1.05) !important;
+  transform: translate(
+    var(--hero-photo-offset-x, 0px),
+    calc(1.2% + var(--hero-photo-offset-y, 0px))
+  ) !important;
+  transform-origin: right bottom !important;
+  filter: none !important;
+}
+@media (max-width: 900px) {
+  html.home-page .hero-visual {
+    left: 0 !important;
+    right: 0 !important;
+    overflow: hidden !important;
+  }
+  html.home-page .hero-portrait {
+    transform: translate(
+      var(--hero-photo-offset-x, 0px),
+      calc(.6% + var(--hero-photo-offset-y, 0px))
+    ) !important;
+  }
+}
