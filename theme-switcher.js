@@ -9,16 +9,16 @@
   if (!content || !themePanel || !themeTab || !paletteButtons.length) return;
 
   const palettes = {
-    ivory: { bg: "#F8F3EC", left: "#F8F3EC", deep: "#F1E8DD", right: "#EADCC8", surface: "#F1E8DD", text: "#393531", muted: "#77766D", accent: "#7F4628", accentText: "#FFFFFF", line: "#C9BFB2" },
-    taupe: { bg: "#E9E1D7", left: "#E9E1D7", deep: "#DCD0C2", right: "#EADCC8", surface: "#DCD0C2", text: "#393632", muted: "#777168", accent: "#7F4628", accentText: "#FFFFFF", line: "#BDB2A5" },
-    sage:  { bg: "#E7E8DF", left: "#E7E8DF", deep: "#D7DCCF", right: "#F3EAE1", surface: "#D7DCCF", text: "#363A34", muted: "#72786D", accent: "#7F4628", accentText: "#FFFFFF", line: "#B9BEB1" },
-    olive: { bg: "#D8D8CD", left: "#D8D8CD", deep: "#C4C8B9", right: "#EADCC8", surface: "#C4C8B9", text: "#30342F", muted: "#656C60", accent: "#7F4628", accentText: "#FFFFFF", line: "#AEB2A5" }
+    ivory: { bg: "#F8F3EC", left: "#F8F3EC", deep: "#F1E8DD", right: "#EADCC8", transition: "#E6DED2", surface: "#F1E8DD", text: "#393531", muted: "#77766D", accent: "#7F4628", accentText: "#FFFFFF", line: "#C9BFB2" },
+    taupe: { bg: "#E9E1D7", left: "#E9E1D7", deep: "#DCD0C2", right: "#EADCC8", transition: "#DED5C9", surface: "#DCD0C2", text: "#393632", muted: "#777168", accent: "#7F4628", accentText: "#FFFFFF", line: "#BDB2A5" },
+    sage:  { bg: "#E7E8DF", left: "#E7E8DF", deep: "#D7DCCF", right: "#F3EAE1", transition: "#E3E5DA", surface: "#D7DCCF", text: "#363A34", muted: "#72786D", accent: "#7F4628", accentText: "#FFFFFF", line: "#B9BEB1" },
+    olive: { bg: "#D8D8CD", left: "#D8D8CD", deep: "#C4C8B9", right: "#EADCC8", transition: "#D9DCCF", surface: "#C4C8B9", text: "#30342F", muted: "#656C60", accent: "#7F4628", accentText: "#FFFFFF", line: "#AEB2A5" }
   };
 
   function applyPalette(name) {
     const palette = palettes[name] || palettes.ivory;
     root.dataset.theme = name in palettes ? name : "ivory";
-    Object.entries(palette).forEach(([key, value]) => root.style.setProperty("--theme-" + ({left:"left",deep:"left-deep",right:"right",accentText:"accent-text"}[key] || key), value));
+    Object.entries(palette).forEach(([key, value]) => root.style.setProperty(key === "transition" ? "--hero-transition-color" : "--theme-" + ({left:"left",deep:"left-deep",right:"right",accentText:"accent-text"}[key] || key), value));
     if (document.body) {
       document.body.style.removeProperty("background");
       document.body.style.setProperty("color", palette.text, "important");
