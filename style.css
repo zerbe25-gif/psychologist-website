@@ -10232,11 +10232,22 @@ html.home-page .hero-edge-mist {
 }
 
 
-/* Background image starts 2px above the header edge; cover preserves image proportions. */
-html.home-page .hero-background {
-  top: -2px !important;
-  height: calc(100% + 2px) !important;
-  background-size: cover, cover !important;
+/* Align the room photo to the header's lower edge, bleeding 2px behind it.
+   The visual stage starts higher than the header bottom, so compensate for
+   the stage offset and the visual's own 2mm top inset. */
+@media (min-width: 901px) {
+  html.home-page .hero-background {
+    top: calc(
+      var(--developer-panel-height, 36px) +
+      56px -
+      var(--hero-stage-top, 1.5cm) -
+      2mm -
+      2px
+    ) !important;
+    bottom: 0 !important;
+    height: auto !important;
+    background-size: cover, cover !important;
+  }
 }
 
 
