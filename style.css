@@ -10061,3 +10061,111 @@ html.home-page .hero-background {
   .hero-color-control { grid-template-columns: 86px minmax(80px, 1fr) 38px; }
   .hero-color-actions { flex-wrap: wrap; justify-content: flex-start; }
 }
+
+
+/* FIX: isolate each developer panel; hidden panels must never be revived by layout rules. */
+#developer-panel-content > [hidden],
+#developer-panel-content [hidden] {
+  display: none !important;
+}
+
+/* FIX: the room photo fills the visual stage and its image edge is anchored right. */
+html.home-page .hero-visual {
+  right: 0 !important;
+}
+html.home-page .hero-background {
+  left: 0 !important;
+  right: 0 !important;
+  width: auto !important;
+  max-width: 100% !important;
+  transform: none !important;
+  translate: 0 0 !important;
+  background-position: center center, right center !important;
+  background-size: cover, cover !important;
+}
+@media (max-width: 900px) {
+  html.home-page .hero-background {
+    left: 0 !important;
+    right: 0 !important;
+    background-position: center center, right center !important;
+  }
+}
+
+/* Move the vertical divider closer to the navigation column. */
+html.home-page .hero-nav-divider {
+  left: 22.5% !important;
+}
+
+/* Keep every color slider, comparison toggle and reset action on one compact row. */
+.hero-color-control-panel {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 3px 4px !important;
+  min-height: 0 !important;
+}
+.hero-color-control-panel .hero-control-panel-title {
+  display: none !important;
+}
+.hero-color-controls {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.hero-color-control {
+  display: grid !important;
+  grid-template-columns: 48px minmax(24px, 1fr) 28px !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  gap: 3px !important;
+  font-size: 8px !important;
+}
+.hero-color-control input[type="range"] {
+  width: 100% !important;
+  min-width: 22px !important;
+  max-width: none !important;
+  height: 12px !important;
+}
+.hero-color-control output {
+  font-size: 8px !important;
+}
+.hero-color-actions {
+  display: flex !important;
+  flex-flow: row nowrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+}
+.hero-color-control-panel .hero-color-controls,
+.hero-color-control-panel .hero-color-actions {
+  display: contents !important;
+}
+.hero-original-toggle {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  font-size: 8px !important;
+}
+.hero-color-actions button {
+  flex: 0 0 auto !important;
+  padding: 3px 5px !important;
+  font-size: 8px !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 900px) {
+  .hero-color-control-panel .hero-color-controls,
+  .hero-color-control-panel .hero-color-actions {
+    display: contents !important;
+  }
+  .hero-color-control-panel {
+    overflow-x: auto !important;
+  }
+  .hero-color-control {
+    flex: 0 0 118px !important;
+  }
+}
