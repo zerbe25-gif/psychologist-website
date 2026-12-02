@@ -9616,10 +9616,7 @@ html.home-page .hero-spot-svg{
 html.home-page .hero-background::before {
   background: rgba(255,255,255,.154) !important;
 }
-/* Reduce only the added brightness above the portrait's natural exposure by 30%. */
-html.home-page .hero-portrait {
-  filter: brightness(1.133) contrast(.94) saturate(.72) !important;
-}
+/* Legacy portrait color correction removed; live adjustments are controlled in the developer panel. */
 @media (max-width: 900px) {
   html.home-page .hero-portrait {
     filter: brightness(1.133) contrast(.94) saturate(.72) !important;
@@ -10024,4 +10021,40 @@ html.home-page .hero-portrait {
       calc(.6% + var(--hero-photo-offset-y, 0px))
     ) !important;
   }
+}
+
+/* HERO FINAL: background image is anchored to the viewport's right edge. */
+html.home-page .hero-background {
+  translate: 0 0 !important;
+  background-position: center center, center center, right center !important;
+}
+@media (max-width: 900px) {
+  html.home-page .hero-background {
+    background-position: center center, center center, right center !important;
+  }
+}
+
+/* Compact horizontal color-correction controls. */
+.hero-color-control-panel { padding-top: 5px !important; padding-bottom: 5px !important; }
+.hero-color-control-panel .hero-control-panel-title { margin-bottom: 5px !important; font-size: 8px !important; }
+.hero-color-controls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; align-items: center; }
+.hero-color-control {
+  display: grid; grid-template-columns: 58px minmax(48px, 1fr) 34px;
+  gap: 5px; align-items: center; min-width: 0; white-space: nowrap;
+  color: #55584c; font: 500 9px/1.1 Inter, Arial, sans-serif;
+}
+.hero-color-control input[type="range"] { width: 100%; min-width: 0; max-width: 4cm; height: 13px; margin: 0; accent-color: #858d6d; }
+.hero-color-control output { color: #858d6d; font-size: 9px; text-align: right; font-variant-numeric: tabular-nums; }
+.hero-color-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 5px; min-height: 18px; }
+.hero-original-toggle { display: inline-flex; align-items: center; gap: 4px; margin-right: auto; color: #65685b; font: 500 9px/1.2 Inter, Arial, sans-serif; white-space: nowrap; }
+.hero-original-toggle input { width: 11px; height: 11px; accent-color: #858d6d; }
+.hero-color-actions button { padding: 3px 7px; border: 1px solid rgba(133,141,109,.3); border-radius: 5px; background: #f7f5ef; color: #59604b; font: 500 8px/1.2 Inter, Arial, sans-serif; cursor: pointer; }
+@media (max-width: 900px) {
+  .hero-color-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-color-control { grid-template-columns: 64px minmax(55px, 1fr) 34px; }
+}
+@media (max-width: 560px) {
+  .hero-color-controls { grid-template-columns: 1fr; gap: 5px; }
+  .hero-color-control { grid-template-columns: 86px minmax(80px, 1fr) 38px; }
+  .hero-color-actions { flex-wrap: wrap; justify-content: flex-start; }
 }
