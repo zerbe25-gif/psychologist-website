@@ -10537,3 +10537,21 @@ html.home-page .hero-background {
     background-repeat: no-repeat, no-repeat !important;
   }
 }
+
+
+/* FILL THE ASSIGNED RIGHT-HAND PHOTO FRAME EDGE TO EDGE.
+   Cropping is intentional: preserve aspect ratio while covering the whole box. */
+html.home-page .hero-background {
+  background-size: auto, cover !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position:
+    center center,
+    calc(50% + 1cm + var(--hero-bg-photo-x, 0px))
+    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
+}
+@media (max-width: 900px) {
+  html.home-page .hero-background {
+    background-size: auto, cover !important;
+    background-repeat: no-repeat, no-repeat !important;
+  }
+}
