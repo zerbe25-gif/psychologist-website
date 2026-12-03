@@ -1155,7 +1155,7 @@ function setDeveloperPanel(sectionId, button) {
   const defaults = {
     left: 38, rough: 22, frequency: 34, soft: 15,
     light: 42, grain: 10, grainEnabled: true,
-    scale: 100, x: 0, y: 0, mode: 'organic', divider: 'fade',
+    scale: 100, x: 0, y: 0, bgMoveRight: 0, bgMoveLeft: 0, bgMoveDown: 0, bgMoveUp: 0, mode: 'organic', divider: 'fade',
     bgBrightness: 100, bgContrast: 100, bgSaturation: 100, bgWarmth: 0, bgBlur: 0, bgOriginal: false,
     portraitBrightness: 100, portraitContrast: 100, portraitSaturation: 100, portraitWarmth: 0, portraitOriginal: false
   };
@@ -1279,6 +1279,47 @@ function setDeveloperPanel(sectionId, button) {
     portrait.style.setProperty('--hero-photo-offset-x', Number(state.x) + 'px');
     portrait.style.setProperty('--hero-photo-offset-y', Number(state.y) + 'px');
   }
+
+  /* Move only the room photograph in the right-hand background layer.
+     The left/right and up/down sliders combine into independent X/Y offsets. */
+  function applyBackgroundPhotoPosition() {
+    const x = Number(state.bgMoveRight) - Number(state.bgMoveLeft);
+    const y = Number(state.bgMoveDown) - Number(state.bgMoveUp);
+    background.style.setProperty(
+      'background-position',
+      'center center, calc(50% + 1cm + ' + x + 'px) calc(50% + ' + y + 'px)',
+      'important'
+    );
+  }
+  function syncBackgroundMoveControls() {
+    const controls = [
+      ['bgMoveRight', 'hero-bg-move-right', 'hero-bg-move-right-value'],
+      ['bgMoveLeft', 'hero-bg-move-left', 'hero-bg-move-left-value'],
+      ['bgMoveDown', 'hero-bg-move-down', 'hero-bg-move-down-value'],
+      ['bgMoveUp', 'hero-bg-move-up', 'hero-bg-move-up-value']
+    ];
+    controls.forEach(([key, inputId, outputId]) => {
+      const input = document.getElementById(inputId);
+      const output = document.getElementById(outputId);
+      if (input) input.value = state[key];
+      if (output) output.textContent = state[key] + ' px';
+    });
+  }
+  [
+    ['bgMoveRight', 'hero-bg-move-right'],
+    ['bgMoveLeft', 'hero-bg-move-left'],
+    ['bgMoveDown', 'hero-bg-move-down'],
+    ['bgMoveUp', 'hero-bg-move-up']
+  ].forEach(([key, id]) => {
+    const input = document.getElementById(id);
+    if (!input) return;
+    input.addEventListener('input', () => {
+      state[key] = Number(input.value);
+      syncBackgroundMoveControls();
+      applyBackgroundPhotoPosition();
+      save();
+    });
+  });
   function applyAtmosphere() {
     visual.style.setProperty('--hero-light-strength', String(Number(state.light) / 100));
     visual.style.setProperty('--hero-grain-strength',
@@ -1424,6 +1465,8 @@ function setDeveloperPanel(sectionId, button) {
   syncColorControls();
   applyColorCorrection();
   applyPhoto();
+  syncBackgroundMoveControls();
+  applyBackgroundPhotoPosition();
   applyAtmosphere();
   applyDivider(state.divider);
   setMode(state.mode);
