@@ -10500,3 +10500,5 @@ html.home-page .hero-visual > .hero-portrait{z-index:2!important;}
   .hero-background-move-control { grid-template-columns: 1fr; gap: 0; font-size: 8px; }
   .hero-background-move-control output { display: none; }
 }
+
+.hero-background-move-panel[hidden] { display: none !important; }
