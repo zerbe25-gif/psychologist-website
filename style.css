@@ -10451,3 +10451,52 @@ html.home-page .hero-visual > .hero-portrait{z-index:2!important;}
     height: auto !important;
   }
 }
+
+
+/* Dedicated one-centimetre control strip for moving only the right-side
+   room/background photograph. The four directions remain on one line. */
+.hero-background-move-panel {
+  height: 1cm !important;
+  min-height: 1cm !important;
+  max-height: 1cm !important;
+  padding: 3px 9px !important;
+  overflow: hidden !important;
+  display: flex;
+  align-items: center;
+}
+.hero-background-move-controls {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+}
+.hero-background-move-control {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(28px, 1fr) 28px;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  color: #55584c;
+  font: 500 9px/1 Inter, Arial, sans-serif;
+}
+.hero-background-move-control input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  height: 13px;
+  margin: 0;
+  accent-color: #858d6d;
+}
+.hero-background-move-control output {
+  color: #858d6d;
+  text-align: right;
+  font-size: 8px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 700px) {
+  .hero-background-move-controls { gap: 5px; }
+  .hero-background-move-control { grid-template-columns: 1fr; gap: 0; font-size: 8px; }
+  .hero-background-move-control output { display: none; }
+}
