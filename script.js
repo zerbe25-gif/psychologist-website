@@ -1246,8 +1246,7 @@ function setDeveloperPanel(sectionId, button) {
 })();
 
 
-Reliable, standalone binding for the four background-photo movement sliders.
-   This runs independently of the portrait/mask controls above. */
+/* Standalone binding for the four room-photo movement sliders. */
 (function bindHeroBackgroundPhotoMovement() {
   const background = document.querySelector('html.home-page .hero-background');
   if (!background) return;
