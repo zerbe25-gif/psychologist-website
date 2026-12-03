@@ -1050,10 +1050,17 @@ function setDeveloperPanel(sectionId, button) {
     wrapper.style.position='absolute';
     wrapper.style.zIndex='6';
     wrapper.style.opacity='1';
-    wrapper.style.left=state.x+'%';
-    wrapper.style.top=state.y+'%';
+    /* X is a viewport-wide position, not a percentage of the narrower
+       .hero-visual stage. Treat x as the spot's center: -50 = left edge,
+       150 = right edge, allowing half of the spot to sit beyond either edge. */
     wrapper.style.width='min('+state.w+'px, 100%)';
     wrapper.style.height=clamp(state.h,220,1400)+'px';
+    const stageRect=visual ? visual.getBoundingClientRect() : {left:0};
+    const viewportWidth=Math.max(document.documentElement.clientWidth,window.innerWidth||0);
+    const spotWidth=wrapper.offsetWidth || Math.min(state.w,visual ? visual.clientWidth : state.w);
+    const centerX=viewportWidth*((clamp(state.x,-50,150)+50)/200);
+    wrapper.style.left=(centerX-spotWidth/2-stageRect.left)+'px';
+    wrapper.style.top=state.y+'%';
     wrapper.style.visibility=(spotsEnabled && individualEnabled[id-1])?'visible':'hidden';
     wrapper.style.mixBlendMode=state.blend;
     const topAlpha=Math.round(clamp(state.top,0,100)*.48);
@@ -1118,6 +1125,7 @@ function setDeveloperPanel(sectionId, button) {
     });
   }
   function applyAll(){wrappers.forEach((_,i)=>applyEffect(i+1));save();}
+  window.addEventListener('resize',()=>{wrappers.forEach((_,i)=>applyEffect(i+1));});
   function syncIndividualToggles(){individualEnabled.forEach((enabled,i)=>{const input=document.getElementById('spot-enabled-'+(i+1));if(input)input.checked=enabled;});}
   window.updateHeroSpot=(name,value)=>{
     if(!(name in defaults))return;
