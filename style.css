@@ -10408,3 +10408,85 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     background: transparent !important;
   }
 }
+
+
+/* NAVIGATION POLISH — larger type, soft left-side glow and blue-grey divider. */
+html.home-page .main-content .menu-section {
+  position: relative !important;
+  isolation: isolate !important;
+}
+html.home-page .main-content .menu-section::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  inset: -2% auto -2% -10% !important;
+  width: 58% !important;
+  border-radius: 50% !important;
+  background:
+    radial-gradient(
+      ellipse 70% 58% at 0% 50%,
+      rgba(82, 107, 130, .19) 0%,
+      rgba(132, 143, 96, .13) 36%,
+      rgba(238, 240, 232, .08) 62%,
+      transparent 100%
+    ) !important;
+  filter: blur(18px) !important;
+}
+html.home-page .main-content .menu-section > .menu-label,
+html.home-page .main-content .menu-section > .section-menu {
+  position: relative !important;
+  z-index: 1 !important;
+}
+html.home-page .main-content .menu-section .section-menu > .menu-item {
+  font-size: 22px !important;
+}
+
+/* Desktop divider: 2 px thick, 1 cm longer, in #526B82. */
+@media (min-width: 901px) {
+  html.home-page .hero-nav-divider,
+  html.home-page .hero-nav-divider.divider-fade,
+  html.home-page .hero-nav-divider.divider-glow,
+  html.home-page .hero-nav-divider.divider-mist {
+    width: 2px !important;
+    height: calc(72% + 1cm) !important;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(82, 107, 130, .78) 15%,
+      #526B82 50%,
+      rgba(82, 107, 130, .78) 85%,
+      transparent 100%
+    ) !important;
+    box-shadow: none !important;
+    filter: none !important;
+    margin: 0 !important;
+  }
+  html.home-page .hero-nav-divider.divider-glow::after {
+    display: none !important;
+  }
+}
+
+/* Keep the same color and 2 px thickness when the divider becomes horizontal. */
+@media (max-width: 900px) {
+  html.home-page .hero-nav-divider,
+  html.home-page .hero-nav-divider.divider-fade,
+  html.home-page .hero-nav-divider.divider-glow,
+  html.home-page .hero-nav-divider.divider-mist {
+    width: calc(86% + 1cm) !important;
+    height: 2px !important;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(82, 107, 130, .78) 15%,
+      #526B82 50%,
+      rgba(82, 107, 130, .78) 85%,
+      transparent 100%
+    ) !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+  html.home-page .hero-nav-divider.divider-glow::after {
+    display: none !important;
+  }
+}
