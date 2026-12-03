@@ -1044,39 +1044,43 @@ function setDeveloperPanel(sectionId, button) {
   function applyEffect(id){
     const state=effects[id-1], wrapper=wrappers[id-1];
     if(!wrapper)return;
-    const path=wrapper.querySelector('[id^="heroSpotPath"]');
-    const rim=wrapper.querySelector('path[id^="heroSpotRim"]');
-    const gradient=wrapper.querySelector('linearGradient[id*="Dissolve"]');
-    const rimGradient=wrapper.querySelector('linearGradient[id*="RimGradient"]');
-    const blur=wrapper.querySelector('filter[id*="Blur"] feGaussianBlur');
-    if(!path||!rim||!gradient||!rimGradient||!blur)return;
 
-    /* Keep every generated spot visibly mounted in the hero image stage. */
+    /* Always mount a visible CSS haze as a fallback; the SVG adds the curved rim. */
     wrapper.style.display='block';
     wrapper.style.position='absolute';
     wrapper.style.zIndex='6';
     wrapper.style.opacity='1';
-    const svg=wrapper.querySelector('svg');
-    if(svg){svg.style.display='block';svg.style.opacity='1';svg.setAttribute('width','100%');svg.setAttribute('height','100%');}
-    const filter=blur.closest('filter');
-    if(filter)path.setAttribute('filter','url(#'+filter.id+')');
-    path.style.opacity='1';
-
-    path.setAttribute('fill','url(#'+gradient.id+')');
-    rim.setAttribute('stroke','url(#'+rimGradient.id+')');
     wrapper.style.left=state.x+'%';
     wrapper.style.top=state.y+'%';
     wrapper.style.width='min('+state.w+'px, 100%)';
     wrapper.style.height=clamp(state.h,220,1400)+'px';
     wrapper.style.visibility=(spotsEnabled && individualEnabled[id-1])?'visible':'hidden';
     wrapper.style.mixBlendMode=state.blend;
+    const topAlpha=Math.round(clamp(state.top,0,100)*.48);
+    const midAlpha=Math.round(clamp(state.mid,0,100)*.28);
+    wrapper.style.background='radial-gradient(ellipse 82% 76% at 50% 26%, '+
+      'color-mix(in srgb, '+state.color+' '+topAlpha+'%, transparent) 0%, '+
+      'color-mix(in srgb, '+state.color+' '+midAlpha+'%, transparent) 52%, transparent 84%)';
 
-    const a=clamp(state.arch,60,300),skew=clamp(state.skew,-90,90);
-    /* A closed, curved blob: no flat bottom edge or fixed lower anchor.
-       The tilt shifts both sides and both curves, so the whole shape deforms. */
+    const svg=wrapper.querySelector('svg');
+    if(svg){svg.style.display='block';svg.style.opacity='1';svg.setAttribute('width','100%');svg.setAttribute('height','100%');}
+    const path=wrapper.querySelector('path[id*="heroSpotPath"]');
+    const rim=wrapper.querySelector('path[id*="heroSpotRim"]');
+    const gradient=wrapper.querySelector('[id*="Dissolve"]');
+    const rimGradient=wrapper.querySelector('[id*="RimGradient"]');
+    const blur=wrapper.querySelector('feGaussianBlur');
+    if(!path||!rim||!gradient||!rimGradient||!blur)return;
+
+    const filter=blur.closest('filter');
+    if(filter)path.setAttribute('filter','url(#'+filter.id+')');
+    path.style.opacity='1';
+    path.setAttribute('fill','url(#'+gradient.id+')');
+    rim.setAttribute('stroke','url(#'+rimGradient.id+')');
+
+    const arch=clamp(state.arch,60,300),skew=clamp(state.skew,-90,90);
     const leftY=300+skew*.35,rightY=300-skew*.35;
-    const topY=300-a*1.3,bottomY=300+a*1.3;
-    const topControl=300-a*1.05,bottomControl=300+a*1.05;
+    const topY=300-arch*1.3,bottomY=300+arch*1.3;
+    const topControl=300-arch*1.05,bottomControl=300+arch*1.05;
     const d='M 250,'+topY+
       ' C '+(250+160+skew*.35)+','+topControl+' 485,'+(topControl+45)+' 485,'+rightY+
       ' C 485,'+(bottomControl-45)+' '+(250+160-skew*.35)+','+bottomControl+' 250,'+bottomY+
@@ -1089,7 +1093,10 @@ function setDeveloperPanel(sectionId, button) {
       stop.setAttribute('stop-opacity',i===0?state.top/100:(i===1?state.mid/100:0));
     });
     blur.setAttribute('stdDeviation',state.blur);
-    rimGradient.querySelectorAll('stop').forEach((stop,i)=>{stop.setAttribute('stop-color','#F6F3EC');stop.setAttribute('stop-opacity',i===0?'0.95':'0');});
+    rimGradient.querySelectorAll('stop').forEach((stop,i)=>{
+      stop.setAttribute('stop-color','#F6F3EC');
+      stop.setAttribute('stop-opacity',i===0?'0.95':'0');
+    });
     rim.setAttribute('opacity',state.rim/100);
   }
   function syncControls(){
