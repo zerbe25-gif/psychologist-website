@@ -273,7 +273,6 @@ window.toggleDevPanelSection = function(section) {
     spot: "spot-control-panel",
     "hero-mask": "hero-mask-control-panel",
     "hero-light": "hero-light-control-panel",
-    "hero-photo": "hero-photo-control-panel",
     "hero-background-move": "hero-background-move-panel",
     "hero-divider": "hero-divider-control-panel",
     "hero-background-color": "hero-background-color-panel",
