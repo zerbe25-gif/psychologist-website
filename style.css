@@ -10490,3 +10490,11 @@ html.home-page .main-content .menu-section .section-menu > .menu-item {
     display: none !important;
   }
 }
+
+
+/* Remove only the small sage rectangle directly behind the navigation links. */
+html.home-page .main-content .menu-section > .section-menu {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
