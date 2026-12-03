@@ -1285,11 +1285,8 @@ function setDeveloperPanel(sectionId, button) {
   function applyBackgroundPhotoPosition() {
     const x = Number(state.bgMoveRight) - Number(state.bgMoveLeft);
     const y = Number(state.bgMoveDown) - Number(state.bgMoveUp);
-    background.style.setProperty(
-      'background-position',
-      'center center, calc(50% + 1cm + ' + x + 'px) calc(50% + ' + y + 'px)',
-      'important'
-    );
+    background.style.setProperty('--hero-bg-photo-x', x + 'px');
+    background.style.setProperty('--hero-bg-photo-y', y + 'px');
   }
   function syncBackgroundMoveControls() {
     const controls = [
@@ -1305,21 +1302,6 @@ function setDeveloperPanel(sectionId, button) {
       if (output) output.textContent = state[key] + ' px';
     });
   }
-  [
-    ['bgMoveRight', 'hero-bg-move-right'],
-    ['bgMoveLeft', 'hero-bg-move-left'],
-    ['bgMoveDown', 'hero-bg-move-down'],
-    ['bgMoveUp', 'hero-bg-move-up']
-  ].forEach(([key, id]) => {
-    const input = document.getElementById(id);
-    if (!input) return;
-    input.addEventListener('input', () => {
-      state[key] = Number(input.value);
-      syncBackgroundMoveControls();
-      applyBackgroundPhotoPosition();
-      save();
-    });
-  });
   function applyAtmosphere() {
     visual.style.setProperty('--hero-light-strength', String(Number(state.light) / 100));
     visual.style.setProperty('--hero-grain-strength',
@@ -1470,4 +1452,51 @@ function setDeveloperPanel(sectionId, button) {
   applyAtmosphere();
   applyDivider(state.divider);
   setMode(state.mode);
+})();
+
+
+/* Reliable, standalone binding for the four background-photo movement sliders.
+   This runs independently of the portrait/mask controls above. */
+(function bindHeroBackgroundPhotoMovement() {
+  const background = document.querySelector('html.home-page .hero-background');
+  if (!background) return;
+  const storageKey = 'psychologistHeroVisualControlsV1';
+  const controls = [
+    ['bgMoveRight', 'hero-bg-move-right', 'hero-bg-move-right-value'],
+    ['bgMoveLeft', 'hero-bg-move-left', 'hero-bg-move-left-value'],
+    ['bgMoveDown', 'hero-bg-move-down', 'hero-bg-move-down-value'],
+    ['bgMoveUp', 'hero-bg-move-up', 'hero-bg-move-up-value']
+  ];
+  let saved = {};
+  try {
+    const parsed = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    if (parsed && typeof parsed === 'object') saved = parsed;
+  } catch (error) {}
+  const values = {};
+  controls.forEach(([key, inputId, outputId]) => {
+    const input = document.getElementById(inputId);
+    const output = document.getElementById(outputId);
+    const value = Math.max(0, Math.min(200, Number(saved[key]) || 0));
+    values[key] = value;
+    if (input) input.value = String(value);
+    if (output) output.textContent = value + ' px';
+    if (!input) return;
+    input.addEventListener('input', () => {
+      values[key] = Number(input.value);
+      if (output) output.textContent = values[key] + ' px';
+      apply();
+      try {
+        const current = JSON.parse(localStorage.getItem(storageKey) || '{}');
+        current[key] = values[key];
+        localStorage.setItem(storageKey, JSON.stringify(current));
+      } catch (error) {}
+    });
+  });
+  function apply() {
+    const x = values.bgMoveRight - values.bgMoveLeft;
+    const y = values.bgMoveDown - values.bgMoveUp;
+    background.style.setProperty('--hero-bg-photo-x', x + 'px');
+    background.style.setProperty('--hero-bg-photo-y', y + 'px');
+  }
+  apply();
 })();
