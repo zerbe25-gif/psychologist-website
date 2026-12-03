@@ -41,7 +41,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261202-header-bleed-overflow-v12">
+  <link rel="stylesheet" href="style.css?v=20261203-background-photo-move-v1">
 </head>
 
 <body id="top">
@@ -63,6 +63,7 @@
       <button type="button" class="hero-mode-button is-active" id="hero-mask-organic" aria-pressed="true">ОРГАНИЧЕСКАЯ</button>
       <button type="button" class="hero-mode-button" id="hero-mask-simple" aria-pressed="false">ОБЫЧНАЯ</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-photo" aria-controls="hero-photo-control-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-photo')">ПОЛОЖЕНИЕ ФОТО</button>
+      <button type="button" class="developer-panel-tab" data-panel-section="hero-background-move" aria-controls="hero-background-move-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-background-move')">ДВИЖЕНИЕ ФОНА</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-divider" aria-controls="hero-divider-control-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-divider')">РАЗДЕЛИТЕЛЬ</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-background-color" aria-controls="hero-background-color-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-background-color')">ЦВЕТ ФОНА</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-portrait-color" aria-controls="hero-portrait-color-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-portrait-color')">ЦВЕТ ПОРТРЕТА</button>
@@ -132,6 +133,15 @@
           <label class="hero-dev-control"><span>Масштаб фото</span><input id="hero-photo-scale" type="range" min="90" max="125" value="100"><output id="hero-photo-scale-value">100%</output></label>
           <label class="hero-dev-control"><span>Смещение по горизонтали</span><input id="hero-photo-x" type="range" min="-100" max="100" value="0"><output id="hero-photo-x-value">0 px</output></label>
           <label class="hero-dev-control"><span>Смещение по вертикали</span><input id="hero-photo-y" type="range" min="-100" max="100" value="0"><output id="hero-photo-y-value">0 px</output></label>
+        </div>
+      </section>
+
+      <section id="hero-background-move-panel" class="hero-visual-control-panel hero-background-move-panel" hidden aria-label="Движение фоновой фотографии в правом блоке">
+        <div class="hero-background-move-controls">
+          <label class="hero-background-move-control"><span>Вправо</span><input id="hero-bg-move-right" type="range" min="0" max="200" value="0"><output id="hero-bg-move-right-value">0</output></label>
+          <label class="hero-background-move-control"><span>Влево</span><input id="hero-bg-move-left" type="range" min="0" max="200" value="0"><output id="hero-bg-move-left-value">0</output></label>
+          <label class="hero-background-move-control"><span>Ниже</span><input id="hero-bg-move-down" type="range" min="0" max="200" value="0"><output id="hero-bg-move-down-value">0</output></label>
+          <label class="hero-background-move-control"><span>Выше</span><input id="hero-bg-move-up" type="range" min="0" max="200" value="0"><output id="hero-bg-move-up-value">0</output></label>
         </div>
       </section>
 
