@@ -10496,3 +10496,22 @@ html.home-page body > .header .nav-button {
     left: calc(32.5% - 4cm) !important;
   }
 }
+
+
+/* HERO SPOT: the positioning wrapper must never paint a rectangular surface. */
+html.home-page .hero-spot-wrapper,
+html.home-page .hero-spot-wrapper::before,
+html.home-page .hero-spot-wrapper::after {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+html.home-page .hero-spot-wrapper {
+  overflow: visible !important;
+}
+html.home-page .hero-spot-svg {
+  overflow: visible !important;
+  background: transparent !important;
+}
