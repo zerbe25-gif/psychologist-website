@@ -10555,3 +10555,57 @@ html.home-page .hero-background {
     background-repeat: no-repeat, no-repeat !important;
   }
 }
+
+
+/* FINAL HERO PHOTO / SPOT / MIST REPAIR
+   The room photo is the THIRD background-image layer (the first two are veils).
+   Address all three layers explicitly so movement affects the actual photograph. */
+html.home-page .hero-background {
+  background-size: auto, auto, cover !important;
+  background-repeat: no-repeat, no-repeat, no-repeat !important;
+  background-position:
+    center center,
+    center center,
+    calc(50% + var(--hero-bg-photo-x, 0px))
+    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
+}
+
+/* Re-enable the transition haze: a soft, translucent veil at the text/photo seam.
+   It gently mutes the photo without creating a hard vertical boundary. */
+html.home-page .hero-visual .hero-edge-mist {
+  display: block !important;
+  position: absolute !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  inset: 0 auto 0 0 !important;
+  width: 48% !important;
+  opacity: .72 !important;
+  filter: blur(15px) !important;
+  mix-blend-mode: normal !important;
+  background:
+    linear-gradient(90deg,
+      rgba(232, 230, 219, .52) 0%,
+      rgba(232, 230, 219, .34) 24%,
+      rgba(232, 230, 219, .16) 58%,
+      rgba(232, 230, 219, 0) 100%),
+    radial-gradient(ellipse 75% 82% at 0% 50%,
+      rgba(205, 207, 190, .30) 0%,
+      rgba(226, 225, 211, .16) 48%,
+      transparent 100%) !important;
+}
+html.home-page .hero-spot-wrapper {
+  display: block !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+}
+html.home-page .hero-spot-wrapper svg {
+  display: block !important;
+  opacity: 1 !important;
+}
+@media (max-width: 900px) {
+  html.home-page .hero-visual .hero-edge-mist {
+    width: 56% !important;
+    opacity: .62 !important;
+    filter: blur(12px) !important;
+  }
+}
