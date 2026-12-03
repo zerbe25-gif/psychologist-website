@@ -9,6 +9,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap');
 
 @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500&display=swap');
 
 
 :root {
@@ -160,33 +161,6 @@ body {
   padding-top: 25px;
 }
 
-
-.menu-item {
-    font-family: 'Montserrat', 'Arial', sans-serif;
-    font-size: clamp(34px, 2.6vw, 60px);
-    font-weight: 800;
-    font-style: normal;
-    text-transform: uppercase;
-    color: #C5C5C5;
-    line-height: 0.78;
-    letter-spacing: -0.045em;
-    text-decoration: none;
-    display: block;
-    margin-bottom: 0;
-  transition: transform 0.5s ease-out;
-}
-
-
-.menu-item:hover {
-  color: var(--accent-color);
-}
-
-
-.menu-item-method { margin-left: 0; }
-.menu-item-1 { margin-left: 0; }
-.menu-item-2 { margin-left: 38px; }
-.menu-item-3 { margin-left: 83px; }
-.menu-item-4 { margin-left: 180px; }
 
 .social-links {
   display: flex;
@@ -477,25 +451,6 @@ body {
     white-space: normal;
   }
 
-  .menu-item-1,
-  .menu-item-2,
-  .menu-item-3,
-  .menu-item-4 {
-    margin-left: 0;
-  }
-
-  .menu-item-2 {
-    padding-left: 10px;
-  }
-
-  .menu-item-3 {
-    padding-left: 5px;
-  }
-
-  .menu-item-4 {
-    padding-left: 15px;
-  }
-
   .social-links {
     order: 2;
     margin-top: 25px;
@@ -642,39 +597,6 @@ body {
     color: #64748B;
 }
 
-/* =========================================
-   НАЗВАНИЯ РАЗДЕЛОВ
-========================================= */
-
-.menu-item {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(65px, 5vw, 80px);
-    font-weight: 700;
-    font-style: normal;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    text-transform: uppercase;
-
-    color: #1C1917;
-    background: none;
-    border: none;
-    box-shadow: none;
-    outline: none;
-    text-decoration: none;
-
-    display: block;
-    margin-bottom: 0;
-    transform-origin: left center;
-
-    opacity: 0;
-    animation: categoryRise 0.8s ease-out backwards;
-
-    transition:
-        transform 0.5s ease,
-        color 0.5s ease,
-        -webkit-text-stroke 0.5s ease;
-}
-
 /* Последовательное появление разделов */
 
 .menu-item:nth-child(1) {
@@ -705,30 +627,6 @@ body {
     }
 }
 
-
-/* Планшеты */
-
-@media (min-width: 601px) and (max-width: 900px) {
-    .menu-item {
-        font-size: clamp(42px, 6vw, 60px);
-    }
-}
-
-/* Телефоны */
-
-@media (max-width: 600px) {
-    .menu-item {
-        font-size: clamp(18px, 4.5vw, 24px);
-    }
-}
-
-/* Невысокие окна ноутбуков */
-
-@media (min-width: 901px) and (max-height: 720px) {
-    .menu-item {
-        font-size: clamp(52px, 4vw, 65px);
-    }
-}
 
 /* Контейнеры слов обрезают текст по его границам */
 
@@ -813,13 +711,6 @@ body {
     animation-delay: 0.6s;
 }
 
-/* Увеличение заголовка при наведении */
-
-.menu-item:hover {
-    transform: scale(1.05);
-    color: #334155;
-}
-
 /* Два слова в одной строке */
 .menu-item-2 {
     white-space: nowrap;
@@ -843,48 +734,6 @@ body {
     animation: none;
 }
 
-.menu-item-3 {
-    position: relative;
-    left: 100px;
-}
-
-.menu-item-4 {
-    margin-top: 35px;
-   position: relative;
-    left: 0px;
-}
-
-/* Межстрочный интервал */
-.menu-item-1 {
-    margin-bottom: -30px;
-}
-
-.menu-item-2 {
-    margin-bottom: -30px;
-}
-
-.menu-item-3 {
-    margin-bottom: -30px;
-}
-
-
-/* Базовое состояние заголовков */
-.menu-item-1,
-.menu-item-2,
-.menu-item-3,
-.menu-item-4 {
-    transition: transform 0.4s ease, color 0.4s ease;
-}
-
-/* Увеличение при наведении */
-.menu-item-1:hover,
-.menu-item-2:hover,
-.menu-item-3:hover,
-.menu-item-4:hover {
-    transform: scale(1.03);
-    color: #334155;
-    -webkit-text-stroke: 0.25px rgba(15, 23, 42, 0.22);
-}
 
 /* Область, из которой появляется текст */
 .word-mask {
@@ -9129,41 +8978,17 @@ html.home-page body > .header .nav-button {
   html.home-page body > .header .nav-button {
     font-size: 15px !important;
   }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item {
-    font-size: clamp(62.5px, calc(4.675vw + 2px), 76.8px) !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
-    font-size: 48.75px !important;
-  }
 }
 
 @media (min-width: 601px) and (max-width: 900px) {
   html.home-page body > .header .nav-button {
     font-size: 9px !important;
   }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item {
-    font-size: clamp(37px, calc(5.1vw + 2px), 53px) !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
-    font-size: 38px !important;
-  }
 }
 
 @media (max-width: 600px) {
   html.home-page body > .header .nav-button {
     font-size: 12px !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item {
-    font-size: clamp(17.3px, calc(3.825vw + 2px), 22.4px) !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
-    font-size: 20.7px !important;
   }
 }
 
@@ -9242,13 +9067,6 @@ html.home-page .hero-portrait {
   html.home-page .hero-portrait {
     transform: translateY(.6%) scale(1.05) !important;
   }
-}
-
-
-/* NAVIGATION SECTION — unify every heading at 20px on all screens. */
-html.home-page .main-content .menu-section .section-menu > .menu-item,
-html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
-  font-size: 20px !important;
 }
 
 
@@ -10511,4 +10329,44 @@ html.home-page .hero-background {
     center center,
     calc(50% + 1cm + var(--hero-bg-photo-x, 0px))
     calc(50% + var(--hero-bg-photo-y, 0px)) !important;
+}
+
+
+/* FINAL SECTION NAVIGATION — Manrope Medium, subtle Sage surface.
+   The article link keeps its existing animated underline and does not slide. */
+html.home-page .main-content .menu-section > .section-menu {
+  gap: 4px !important;
+  padding: 10px 14px 10px 0 !important;
+  border-radius: 12px !important;
+  background: rgba(238, 240, 232, .42) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item {
+  font-family: 'Manrope', sans-serif !important;
+  font-size: 21px !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  line-height: 1.35 !important;
+  letter-spacing: .35px !important;
+  text-transform: none !important;
+  transform-origin: left center !important;
+  transition:
+    color .24s ease,
+    transform .24s ease !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:not(.menu-item-4):hover,
+html.home-page .main-content .menu-section .section-menu > .menu-item:not(.menu-item-4):focus-visible {
+  transform: translateX(3px) scale(1.025) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible {
+  transform: scale(1.025) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.home-page .main-content .menu-section .section-menu > .menu-item {
+    transition: none !important;
+  }
 }
