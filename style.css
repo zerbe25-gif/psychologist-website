@@ -10509,3 +10509,13 @@ html.home-page .main-content .menu-section > .section-menu {
     box-shadow: none !important;
   }
 }
+
+
+/* Give the room photo a larger movable canvas and a much wider horizontal travel range. */
+html.home-page .hero-background {
+  background-size: auto, auto 180% !important;
+  background-position:
+    center center,
+    calc(50% + 1cm + var(--hero-bg-photo-x, 0px))
+    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
+}
