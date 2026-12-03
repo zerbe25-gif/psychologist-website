@@ -270,7 +270,6 @@ window.toggleDevPanelSection = function(section) {
   const sectionIds = {
     animation: "animation-control-panel",
     cost: "cost-control-panel",
-    theme: "theme-control-panel",
     spot: "spot-control-panel",
     "hero-mask": "hero-mask-control-panel",
     "hero-light": "hero-light-control-panel",
@@ -278,7 +277,6 @@ window.toggleDevPanelSection = function(section) {
     "hero-background-move": "hero-background-move-panel",
     "hero-divider": "hero-divider-control-panel",
     "hero-background-color": "hero-background-color-panel",
-    "hero-portrait-color": "hero-portrait-color-panel"
   };
   const panelId = sectionIds[section];
   if (panelId) {
@@ -547,7 +545,7 @@ window.closeDeveloperPanel = function() {
 
 
 // ЛАБОРАТОРИЯ ФОНА: независимое раскрытие модулей (этапная интеграция)
-const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','theme-control-panel','spot-control-panel','hero-mask-control-panel','hero-light-control-panel','hero-photo-control-panel','hero-background-move-panel','hero-divider-control-panel','hero-background-color-panel','hero-portrait-color-panel'];
+const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','spot-control-panel','hero-mask-control-panel','hero-light-control-panel','hero-background-move-panel','hero-divider-control-panel','hero-background-color-panel'];
 
 function setDeveloperPanel(sectionId, button) {
   const content = document.getElementById('developer-panel-content');
@@ -986,7 +984,7 @@ function setDeveloperPanel(sectionId, button) {
 })();
 
 
-/* HERO SPOT — три независимых световых эффекта с отдельным сохранением настроек. */
+/* HERO SPOT — three editable light overlays. */
 (function initHeroSpotControls(){
   const firstWrapper=document.querySelector('.hero-spot-wrapper');
   if(!firstWrapper)return;
@@ -1009,10 +1007,9 @@ function setDeveloperPanel(sectionId, button) {
      The wrapper used to be a sibling of .hero-visual, so its percentages were
      measured against the editorial section instead of the image stage. */
   const visual=document.querySelector('html.home-page .hero-visual');
-  const portrait=visual&&visual.querySelector('.hero-portrait');
+  if(visual){visual.style.position='absolute';visual.style.isolation='isolate';}
   if(visual){
-    if(portrait)visual.insertBefore(firstWrapper,portrait);
-    else visual.appendChild(firstWrapper);
+    visual.appendChild(firstWrapper);
   }
 
   function cloneEffect(source,id){
@@ -1058,10 +1055,12 @@ function setDeveloperPanel(sectionId, button) {
     /* Keep every generated spot visibly mounted in the hero image stage. */
     wrapper.style.display='block';
     wrapper.style.position='absolute';
-    wrapper.style.zIndex='1';
+    wrapper.style.zIndex='6';
     wrapper.style.opacity='1';
     const svg=wrapper.querySelector('svg');
-    if(svg){svg.style.display='block';svg.style.opacity='1';}
+    if(svg){svg.style.display='block';svg.style.opacity='1';svg.setAttribute('width','100%');svg.setAttribute('height','100%');}
+    const filter=blur.closest('filter');
+    if(filter)path.setAttribute('filter','url(#'+filter.id+')');
     path.style.opacity='1';
 
     path.setAttribute('fill','url(#'+gradient.id+')');
@@ -1153,322 +1152,102 @@ function setDeveloperPanel(sectionId, button) {
 })();
 
 
-/* =========================================================
-   HOMEPAGE HERO — MASK, LIGHT, PHOTO AND DIVIDER CONTROLS
-   One shared alpha mask is applied to both the portrait and
-   the room background; the modes never stack or compete.
-========================================================= */
+/* HOMEPAGE HERO — BACKGROUND-ONLY CONTROLS.
+   The portrait layer was removed; the shared alpha mask applies only to the room photo. */
 (function initHeroVisualControls() {
   const root = document.querySelector('html.home-page');
-  const portrait = document.querySelector('html.home-page .hero-portrait');
-  const background = document.querySelector('html.home-page .hero-background');
-  const visual = document.querySelector('html.home-page .hero-visual');
-  if (!root || !portrait || !background || !visual) return;
-
+  const background = root && root.querySelector('.hero-background');
+  const visual = root && root.querySelector('.hero-visual');
+  if (!root || !background || !visual) return;
   const defaults = {
-    left: 38, rough: 22, frequency: 34, soft: 15,
-    light: 42, grain: 10, grainEnabled: true,
-    scale: 100, x: 0, y: 0, bgMoveRight: 0, bgMoveLeft: 0, bgMoveDown: 0, bgMoveUp: 0, mode: 'organic', divider: 'fade',
-    bgBrightness: 100, bgContrast: 100, bgSaturation: 100, bgWarmth: 0, bgBlur: 0, bgOriginal: false,
-    portraitBrightness: 100, portraitContrast: 100, portraitSaturation: 100, portraitWarmth: 0, portraitOriginal: false
+    left:38, rough:22, frequency:34, soft:15, light:42, grain:10, grainEnabled:true,
+    bgMoveRight:0, bgMoveLeft:0, bgMoveDown:0, bgMoveUp:0, mode:'organic', divider:'fade',
+    bgBrightness:100, bgContrast:100, bgSaturation:100, bgWarmth:0, bgBlur:0, bgOriginal:false
   };
-  const storageKey = 'psychologistHeroVisualControlsV1';
-  let state = { ...defaults };
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-    if (saved && typeof saved === 'object') state = { ...defaults, ...saved };
-  } catch (error) {}
-
-  const inputIds = {
-    left: 'hero-mask-left',
-    rough: 'hero-mask-rough',
-    frequency: 'hero-mask-frequency',
-    soft: 'hero-mask-soft',
-    light: 'hero-light-strength',
-    grain: 'hero-grain-strength',
-    scale: 'hero-photo-scale',
-    x: 'hero-photo-x',
-    y: 'hero-photo-y'
-  };
-  const outputIds = {
-    left: 'hero-mask-left-value',
-    rough: 'hero-mask-rough-value',
-    frequency: 'hero-mask-frequency-value',
-    soft: 'hero-mask-soft-value',
-    light: 'hero-light-strength-value',
-    grain: 'hero-grain-strength-value',
-    scale: 'hero-photo-scale-value',
-    x: 'hero-photo-x-value',
-    y: 'hero-photo-y-value'
-  };
-  const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-  const smoothstep = (a, b, x) => {
-    const t = clamp((x - a) / (b - a), 0, 1);
-    return t * t * (3 - 2 * t);
-  };
-  const hash = (x, y, seed) => {
-    const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453;
-    return n - Math.floor(n);
-  };
-  function noise(x, y, seed) {
-    const ix = Math.floor(x), iy = Math.floor(y);
-    let fx = x - ix, fy = y - iy;
-    fx = fx * fx * (3 - 2 * fx);
-    fy = fy * fy * (3 - 2 * fy);
-    const a = hash(ix, iy, seed), b = hash(ix + 1, iy, seed);
-    const c = hash(ix, iy + 1, seed), d = hash(ix + 1, iy + 1, seed);
-    return (a + (b - a) * fx) * (1 - fy) + (c + (d - c) * fx) * fy;
+  const storageKey='psychologistHeroVisualControlsV1';
+  let state={...defaults};
+  try { const saved=JSON.parse(localStorage.getItem(storageKey)||'{}'); if(saved&&typeof saved==='object') state={...defaults,...saved}; } catch(e) {}
+  const inputs={left:'hero-mask-left',rough:'hero-mask-rough',frequency:'hero-mask-frequency',soft:'hero-mask-soft',light:'hero-light-strength',grain:'hero-grain-strength'};
+  const outputs={left:'hero-mask-left-value',rough:'hero-mask-rough-value',frequency:'hero-mask-frequency-value',soft:'hero-mask-soft-value',light:'hero-light-strength-value',grain:'hero-grain-strength-value'};
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+  const hash=(x,y,s)=>{const n=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return n-Math.floor(n);};
+  function noise(x,y,s){
+    const ix=Math.floor(x),iy=Math.floor(y);let fx=x-ix,fy=y-iy;
+    fx*=fx*(3-2*fx);fy*=fy*(3-2*fy);
+    const a=hash(ix,iy,s),b=hash(ix+1,iy,s),c=hash(ix,iy+1,s),d=hash(ix+1,iy+1,s);
+    return (a+(b-a)*fx)*(1-fy)+(c+(d-c)*fx)*fy;
   }
-  function fbm(x, y, seed) {
-    return noise(x, y, seed) * .55 +
-      noise(x * 2.03, y * 2.03, seed + 7) * .29 +
-      noise(x * 4.11, y * 4.11, seed + 19) * .16;
+  const fbm=(x,y,s)=>noise(x,y,s)*.55+noise(x*2.03,y*2.03,s+7)*.29+noise(x*4.11,y*4.11,s+19)*.16;
+  function buildMask(){
+    const w=480,h=640,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true}),pixels=ctx.createImageData(w,h),data=pixels.data;
+    const left=Number(state.left)/100,rough=state.mode==='organic'?Number(state.rough)/100:0;
+    const freq=Number(state.frequency)/100,soft=Number(state.soft)/1000+.004;
+    for(let y=0;y<h;y++){const v=y/h;for(let x=0;x<w;x++){
+      const u=x/w,i=(y*w+x)*4;
+      const broad=fbm(u*freq*8+2,v*freq*8+4,17.3)-.5;
+      const fine=fbm(u*freq*17+11,v*freq*17+3,50.3)-.5;
+      let alpha=smooth(left+(broad*.78+fine*.22)*rough*.30-soft,left+(broad*.78+fine*.22)*rough*.30+soft,u);
+      if(u>=.985)alpha=1;data[i]=data[i+1]=data[i+2]=255;data[i+3]=Math.round(alpha*255);
+    }}
+    ctx.putImageData(pixels,0,0);
+    const mask='url("'+canvas.toDataURL('image/png')+'")';
+    ['mask-image','-webkit-mask-image'].forEach(p=>background.style.setProperty(p,mask,'important'));
+    ['mask-repeat','-webkit-mask-repeat'].forEach(p=>background.style.setProperty(p,'no-repeat','important'));
+    ['mask-size','-webkit-mask-size'].forEach(p=>background.style.setProperty(p,'100% 100%','important'));
+    background.style.setProperty('mask-mode','alpha','important');
   }
-
-  let maskUrl = '';
-  function buildMask() {
-    const width = 480, height = 640;
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const context = canvas.getContext('2d', { willReadFrequently: true });
-    const pixels = context.createImageData(width, height);
-    const data = pixels.data;
-    const left = Number(state.left) / 100;
-    const organic = state.mode === 'organic';
-    const rough = organic ? Number(state.rough) / 100 : 0;
-    const frequency = Number(state.frequency) / 100;
-    const softness = Number(state.soft) / 1000 + .004;
-
-    for (let y = 0; y < height; y++) {
-      const v = y / height;
-      for (let x = 0; x < width; x++) {
-        const u = x / width;
-        const index = (y * width + x) * 4;
-        const broad = fbm(u * frequency * 8 + 2, v * frequency * 8 + 4, 17.3) - .5;
-        const fine = fbm(u * frequency * 17 + 11, v * frequency * 17 + 3, 50.3) - .5;
-        const leftShift = (broad * .78 + fine * .22) * rough * .30;
-        const leftAlpha = smoothstep(left + leftShift - softness, left + leftShift + softness, u);
-        let alpha = leftAlpha;
-        if (u >= .985) alpha = 1;
-        data[index] = 255;
-        data[index + 1] = 255;
-        data[index + 2] = 255;
-        data[index + 3] = Math.round(alpha * 255);
-      }
-    }
-    context.putImageData(pixels, 0, 0);
-    maskUrl = 'url("' + canvas.toDataURL('image/png') + '")';
-    [portrait, background].forEach(element => {
-      element.style.setProperty('mask-image', maskUrl, 'important');
-      element.style.setProperty('-webkit-mask-image', maskUrl, 'important');
-      element.style.setProperty('mask-repeat', 'no-repeat', 'important');
-      element.style.setProperty('-webkit-mask-repeat', 'no-repeat', 'important');
-      element.style.setProperty('mask-size', '100% 100%', 'important');
-      element.style.setProperty('-webkit-mask-size', '100% 100%', 'important');
-      element.style.setProperty('mask-mode', 'alpha', 'important');
-    });
+  function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){}}
+  function syncInputs(){
+    Object.entries(inputs).forEach(([k,id])=>{const el=document.getElementById(id),out=document.getElementById(outputs[k]);if(el)el.value=state[k];if(out)out.textContent=state[k]+(['left','light','grain'].includes(k)?'%':'');});
+    const grain=document.getElementById('hero-grain-enabled');if(grain)grain.checked=Boolean(state.grainEnabled);
   }
-
-  function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) {}
+  function applyMove(){
+    background.style.setProperty('--hero-bg-photo-x',(Number(state.bgMoveRight)-Number(state.bgMoveLeft))+'px');
+    background.style.setProperty('--hero-bg-photo-y',(Number(state.bgMoveDown)-Number(state.bgMoveUp))+'px');
   }
-  function syncInputs() {
-    Object.entries(inputIds).forEach(([key, id]) => {
-      const input = document.getElementById(id);
-      const output = document.getElementById(outputIds[key]);
-      if (!input) return;
-      input.value = state[key];
-      if (!output) return;
-      const unit = ['left', 'light', 'grain', 'scale'].includes(key) ? '%' :
-        (key === 'x' || key === 'y' ? ' px' : '');
-      output.textContent = String(state[key]) + unit;
-    });
-    const texture = document.getElementById('hero-grain-enabled');
-    if (texture) texture.checked = Boolean(state.grainEnabled);
+  function applyAtmosphere(){
+    visual.style.setProperty('--hero-light-strength',String(Number(state.light)/100));
+    visual.style.setProperty('--hero-grain-strength',state.grainEnabled?String(Number(state.grain)/100):'0');
   }
-  function applyPhoto() {
-    portrait.style.setProperty('--hero-photo-scale', String(Number(state.scale) / 100));
-    portrait.style.setProperty('--hero-photo-offset-x', Number(state.x) + 'px');
-    portrait.style.setProperty('--hero-photo-offset-y', Number(state.y) + 'px');
+  function applyDivider(name){
+    const divider=document.querySelector('.hero-nav-divider');if(!divider)return;
+    const safe=['fade','glow','mist'].includes(name)?name:'fade';
+    divider.classList.remove('divider-fade','divider-glow','divider-mist');divider.classList.add('divider-'+safe);state.divider=safe;
+    document.querySelectorAll('[data-hero-divider-style]').forEach(b=>{const active=b.dataset.heroDividerStyle===safe;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
   }
-
-  /* Move only the room photograph in the right-hand background layer.
-     The left/right and up/down sliders combine into independent X/Y offsets. */
-  function applyBackgroundPhotoPosition() {
-    const x = Number(state.bgMoveRight) - Number(state.bgMoveLeft);
-    const y = Number(state.bgMoveDown) - Number(state.bgMoveUp);
-    background.style.setProperty('--hero-bg-photo-x', x + 'px');
-    background.style.setProperty('--hero-bg-photo-y', y + 'px');
+  function setMode(name){
+    state.mode=name==='simple'?'simple':'organic';
+    [['hero-mask-organic','organic'],['hero-mask-simple','simple']].forEach(([id,v])=>{const b=document.getElementById(id);if(b){b.classList.toggle('is-active',state.mode===v);b.setAttribute('aria-pressed',String(state.mode===v));}});
+    document.querySelectorAll('[data-organic-only]').forEach(row=>{const off=state.mode!=='organic',input=row.querySelector('input');if(input)input.disabled=off;row.classList.toggle('is-disabled',off);});
+    buildMask();save();
   }
-  function syncBackgroundMoveControls() {
-    const controls = [
-      ['bgMoveRight', 'hero-bg-move-right', 'hero-bg-move-right-value'],
-      ['bgMoveLeft', 'hero-bg-move-left', 'hero-bg-move-left-value'],
-      ['bgMoveDown', 'hero-bg-move-down', 'hero-bg-move-down-value'],
-      ['bgMoveUp', 'hero-bg-move-up', 'hero-bg-move-up-value']
-    ];
-    controls.forEach(([key, inputId, outputId]) => {
-      const input = document.getElementById(inputId);
-      const output = document.getElementById(outputId);
-      if (input) input.value = state[key];
-      if (output) output.textContent = state[key] + ' px';
-    });
+  Object.entries(inputs).forEach(([k,id])=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('input',()=>{state[k]=Number(el.value);syncInputs();if(['left','rough','frequency','soft'].includes(k))buildMask();else applyAtmosphere();save();});});
+  const colorInputs={bgBrightness:'hero-bg-brightness',bgContrast:'hero-bg-contrast',bgSaturation:'hero-bg-saturation',bgWarmth:'hero-bg-warmth',bgBlur:'hero-bg-blur'};
+  const colorOutputs={bgBrightness:'hero-bg-brightness-value',bgContrast:'hero-bg-contrast-value',bgSaturation:'hero-bg-saturation-value',bgWarmth:'hero-bg-warmth-value',bgBlur:'hero-bg-blur-value'};
+  function applyColor(){
+    if(state.bgOriginal){background.style.setProperty('filter','none','important');return;}
+    const blur=Number(state.bgBlur);
+    background.style.setProperty('filter','brightness('+Number(state.bgBrightness)/100+') contrast('+Number(state.bgContrast)/100+') saturate('+Number(state.bgSaturation)/100+') sepia('+Number(state.bgWarmth)/100+')'+(blur?' blur('+blur+'px)':''),'important');
   }
-  function applyAtmosphere() {
-    visual.style.setProperty('--hero-light-strength', String(Number(state.light) / 100));
-    visual.style.setProperty('--hero-grain-strength',
-      state.grainEnabled ? String(Number(state.grain) / 100) : '0');
+  function syncColor(){
+    Object.entries(colorInputs).forEach(([k,id])=>{const el=document.getElementById(id),out=document.getElementById(colorOutputs[k]);if(el)el.value=state[k];if(out)out.textContent=state[k]+(k==='bgBlur'?' px':'%');});
+    const original=document.getElementById('hero-bg-original');if(original)original.checked=Boolean(state.bgOriginal);
   }
-  function applyDivider(styleName) {
-    const divider = document.querySelector('.hero-nav-divider');
-    if (!divider) return;
-    const safeStyle = ['fade', 'glow', 'mist'].includes(styleName) ? styleName : 'fade';
-    divider.classList.remove('divider-fade', 'divider-glow', 'divider-mist');
-    divider.classList.add('divider-' + safeStyle);
-    document.querySelectorAll('[data-hero-divider-style]').forEach(button => {
-      const active = button.dataset.heroDividerStyle === safeStyle;
-      button.classList.toggle('is-active', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
-    state.divider = safeStyle;
-  }
-  function setMode(mode) {
-    state.mode = mode === 'simple' ? 'simple' : 'organic';
-    const organicButton = document.getElementById('hero-mask-organic');
-    const simpleButton = document.getElementById('hero-mask-simple');
-    if (organicButton) {
-      organicButton.classList.toggle('is-active', state.mode === 'organic');
-      organicButton.setAttribute('aria-pressed', String(state.mode === 'organic'));
-    }
-    if (simpleButton) {
-      simpleButton.classList.toggle('is-active', state.mode === 'simple');
-      simpleButton.setAttribute('aria-pressed', String(state.mode === 'simple'));
-    }
-    document.querySelectorAll('[data-organic-only]').forEach(row => {
-      const disabled = state.mode !== 'organic';
-      const slider = row.querySelector('input');
-      if (slider) slider.disabled = disabled;
-      row.classList.toggle('is-disabled', disabled);
-    });
-    buildMask();
-    save();
-  }
-
-  Object.entries(inputIds).forEach(([key, id]) => {
-    const input = document.getElementById(id);
-    if (!input) return;
-    input.addEventListener('input', () => {
-      state[key] = Number(input.value);
-      syncInputs();
-      if (['left', 'rough', 'frequency', 'soft'].includes(key)) buildMask();
-      else if (['scale', 'x', 'y'].includes(key)) applyPhoto();
-      else if (['light', 'grain'].includes(key)) applyAtmosphere();
-      save();
-    });
-  });
-
-
-  const colorInputs = {
-    bgBrightness: 'hero-bg-brightness', bgContrast: 'hero-bg-contrast',
-    bgSaturation: 'hero-bg-saturation', bgWarmth: 'hero-bg-warmth', bgBlur: 'hero-bg-blur',
-    portraitBrightness: 'hero-portrait-brightness', portraitContrast: 'hero-portrait-contrast',
-    portraitSaturation: 'hero-portrait-saturation', portraitWarmth: 'hero-portrait-warmth'
-  };
-  const colorOutputs = {
-    bgBrightness: 'hero-bg-brightness-value', bgContrast: 'hero-bg-contrast-value',
-    bgSaturation: 'hero-bg-saturation-value', bgWarmth: 'hero-bg-warmth-value', bgBlur: 'hero-bg-blur-value',
-    portraitBrightness: 'hero-portrait-brightness-value', portraitContrast: 'hero-portrait-contrast-value',
-    portraitSaturation: 'hero-portrait-saturation-value', portraitWarmth: 'hero-portrait-warmth-value'
-  };
-  function colorFilter(prefix, original) {
-    if (original) return 'none';
-    const brightness = Number(state[prefix + 'Brightness']) / 100;
-    const contrast = Number(state[prefix + 'Contrast']) / 100;
-    const saturation = Number(state[prefix + 'Saturation']) / 100;
-    const warmth = Number(state[prefix + 'Warmth']) / 100;
-    const blur = prefix === 'bg' ? Number(state.bgBlur) : 0;
-    return 'brightness(' + brightness + ') contrast(' + contrast + ') saturate(' + saturation + ') sepia(' + warmth + ')' + (blur ? ' blur(' + blur + 'px)' : '');
-  }
-  function applyColorCorrection() {
-    background.style.setProperty('filter', colorFilter('bg', state.bgOriginal), 'important');
-    portrait.style.setProperty('filter', colorFilter('portrait', state.portraitOriginal), 'important');
-  }
-  function syncColorControls() {
-    Object.entries(colorInputs).forEach(([key, id]) => {
-      const input = document.getElementById(id);
-      const output = document.getElementById(colorOutputs[key]);
-      if (!input) return;
-      input.value = state[key];
-      if (output) output.textContent = String(state[key]) + (key === 'bgBlur' ? ' px' : '%');
-    });
-    const bgOriginal = document.getElementById('hero-bg-original');
-    const portraitOriginal = document.getElementById('hero-portrait-original');
-    if (bgOriginal) bgOriginal.checked = Boolean(state.bgOriginal);
-    if (portraitOriginal) portraitOriginal.checked = Boolean(state.portraitOriginal);
-  }
-  function resetBackgroundColor() {
-    Object.assign(state, { bgBrightness: 100, bgContrast: 100, bgSaturation: 100, bgWarmth: 0, bgBlur: 0, bgOriginal: false });
-    syncColorControls(); applyColorCorrection(); save();
-  }
-  function resetPortraitColor() {
-    Object.assign(state, { portraitBrightness: 100, portraitContrast: 100, portraitSaturation: 100, portraitWarmth: 0, portraitOriginal: false });
-    syncColorControls(); applyColorCorrection(); save();
-  }
-  Object.entries(colorInputs).forEach(([key, id]) => {
-    const input = document.getElementById(id);
-    if (!input) return;
-    input.addEventListener('input', () => {
-      state[key] = Number(input.value);
-      if (key.startsWith('bg')) state.bgOriginal = false;
-      else state.portraitOriginal = false;
-      syncColorControls(); applyColorCorrection(); save();
-    });
-  });
-  document.getElementById('hero-bg-original')?.addEventListener('change', event => {
-    state.bgOriginal = event.target.checked; applyColorCorrection(); save();
-  });
-  document.getElementById('hero-portrait-original')?.addEventListener('change', event => {
-    state.portraitOriginal = event.target.checked; applyColorCorrection(); save();
-  });
-  document.getElementById('hero-bg-reset')?.addEventListener('click', resetBackgroundColor);
-  document.getElementById('hero-portrait-reset')?.addEventListener('click', resetPortraitColor);
-  document.getElementById('hero-color-original-reset')?.addEventListener('click', () => {
-    resetBackgroundColor(); resetPortraitColor();
-  });
-
-  const grainToggle = document.getElementById('hero-grain-enabled');
-  if (grainToggle) grainToggle.addEventListener('change', () => {
-    state.grainEnabled = grainToggle.checked;
-    applyAtmosphere();
-    save();
-  });
-
-  const organicButton = document.getElementById('hero-mask-organic');
-  const simpleButton = document.getElementById('hero-mask-simple');
-  if (organicButton) organicButton.addEventListener('click', () => setMode('organic'));
-  if (simpleButton) simpleButton.addEventListener('click', () => setMode('simple'));
-
-  document.querySelectorAll('[data-hero-divider-style]').forEach(button => {
-    button.addEventListener('click', () => {
-      applyDivider(button.dataset.heroDividerStyle);
-      save();
-    });
-  });
-
-  syncInputs();
-  syncColorControls();
-  applyColorCorrection();
-  applyPhoto();
-  syncBackgroundMoveControls();
-  applyBackgroundPhotoPosition();
-  applyAtmosphere();
-  applyDivider(state.divider);
-  setMode(state.mode);
+  function resetColor(){Object.assign(state,{bgBrightness:100,bgContrast:100,bgSaturation:100,bgWarmth:0,bgBlur:0,bgOriginal:false});syncColor();applyColor();save();}
+  Object.entries(colorInputs).forEach(([k,id])=>{const el=document.getElementById(id);if(el)el.addEventListener('input',()=>{state[k]=Number(el.value);state.bgOriginal=false;syncColor();applyColor();save();});});
+  document.getElementById('hero-bg-original')?.addEventListener('change',e=>{state.bgOriginal=e.target.checked;applyColor();save();});
+  document.getElementById('hero-bg-reset')?.addEventListener('click',resetColor);
+  document.getElementById('hero-grain-enabled')?.addEventListener('change',e=>{state.grainEnabled=e.target.checked;applyAtmosphere();save();});
+  document.getElementById('hero-mask-organic')?.addEventListener('click',()=>setMode('organic'));
+  document.getElementById('hero-mask-simple')?.addEventListener('click',()=>setMode('simple'));
+  document.querySelectorAll('[data-hero-divider-style]').forEach(b=>b.addEventListener('click',()=>{applyDivider(b.dataset.heroDividerStyle);save();}));
+  syncInputs();syncColor();applyColor();applyMove();applyAtmosphere();applyDivider(state.divider);setMode(state.mode);
 })();
 
 
-/* Reliable, standalone binding for the four background-photo movement sliders.
+Reliable, standalone binding for the four background-photo movement sliders.
    This runs independently of the portrait/mask controls above. */
 (function bindHeroBackgroundPhotoMovement() {
   const background = document.querySelector('html.home-page .hero-background');
