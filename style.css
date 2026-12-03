@@ -10498,3 +10498,14 @@ html.home-page .main-content .menu-section > .section-menu {
   background-color: transparent !important;
   box-shadow: none !important;
 }
+
+
+/* Remove the separate pale olive panel behind the left navigation.
+   Keep the page background and all navigation typography/positioning unchanged. */
+@media (min-width: 901px) {
+  html.home-page .main-content .menu-section {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+}
