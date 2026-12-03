@@ -10370,3 +10370,41 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     transition: none !important;
   }
 }
+
+
+/* NEXT HOMEPAGE ALIGNMENT — title, divider and full-height navigation field. */
+@media (min-width: 901px) {
+  /* Move the hero heading 1 cm up and 0.5 cm right from its current position. */
+  html.home-page .hero-editorial-copy {
+    left: calc(32.5% - 2cm) !important;
+    top: calc(50% - 2cm) !important;
+  }
+
+  /* The divider marks the left edge of the navigation field. */
+  html.home-page .hero-nav-divider {
+    left: calc(22.5% - 0.5cm) !important;
+  }
+
+  /* Extend the soft sage surface over the entire navigation block,
+     from its top to its bottom, with a gradual horizontal/vertical blend. */
+  html.home-page .main-content .menu-section {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(238, 240, 232, .24) 0%,
+        rgba(238, 240, 232, .40) 48%,
+        rgba(238, 240, 232, .30) 100%
+      ),
+      linear-gradient(
+        90deg,
+        rgba(238, 240, 232, .12) 0%,
+        rgba(238, 240, 232, .34) 38%,
+        rgba(238, 240, 232, .44) 100%
+      ) !important;
+    border-radius: 0 16px 16px 0 !important;
+  }
+
+  html.home-page .main-content .menu-section > .section-menu {
+    background: transparent !important;
+  }
+}
