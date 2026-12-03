@@ -10502,3 +10502,13 @@ html.home-page .hero-visual > .hero-portrait{z-index:2!important;}
 }
 
 .hero-background-move-panel[hidden] { display: none !important; }
+
+
+/* The actual room photograph is the second background layer (Fond-3.png).
+   These live variables move that layer only; the gradient overlay stays fixed. */
+html.home-page .hero-background {
+  background-position:
+    center center,
+    calc(50% + 1cm + var(--hero-bg-photo-x, 0px))
+    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
+}
