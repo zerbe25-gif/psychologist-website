@@ -41,7 +41,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261203-sage-only-no-portrait-spot-fix-v3">
+  <link rel="stylesheet" href="style.css?v=20261203-background-fill-movement-divider-v1">
 </head>
 
 <body id="top">
@@ -115,12 +115,10 @@
         <label class="hero-dev-texture-toggle"><input id="hero-grain-enabled" type="checkbox" checked> Текстурный слой поверх фотографии</label>
       </section>
 
-      <section id="hero-background-move-panel" class="hero-visual-control-panel hero-background-move-panel" hidden aria-label="Движение фоновой фотографии в правом блоке">
+      <section id="hero-background-move-panel" class="hero-visual-control-panel hero-background-move-panel" hidden aria-label="Положение фоновой фотографии">
         <div class="hero-background-move-controls">
-          <label class="hero-background-move-control"><span>Вправо</span><input id="hero-bg-move-right" type="range" min="0" max="5000" value="0"><output id="hero-bg-move-right-value">0</output></label>
-          <label class="hero-background-move-control"><span>Влево</span><input id="hero-bg-move-left" type="range" min="0" max="5000" value="0"><output id="hero-bg-move-left-value">0</output></label>
-          <label class="hero-background-move-control"><span>Ниже</span><input id="hero-bg-move-down" type="range" min="0" max="200" value="0"><output id="hero-bg-move-down-value">0</output></label>
-          <label class="hero-background-move-control"><span>Выше</span><input id="hero-bg-move-up" type="range" min="0" max="200" value="0"><output id="hero-bg-move-up-value">0</output></label>
+          <label class="hero-background-move-control"><span>По горизонтали</span><input id="hero-bg-move-horizontal" type="range" min="-5000" max="5000" step="10" value="0"><output id="hero-bg-move-horizontal-value">0 px</output></label>
+          <label class="hero-background-move-control"><span>По вертикали</span><input id="hero-bg-move-vertical" type="range" min="-1500" max="1500" step="5" value="0"><output id="hero-bg-move-vertical-value">0 px</output></label>
         </div>
       </section>
 
@@ -851,7 +849,7 @@
 <!-- /ЦЕНТРАЛЬНОЕ ОКНО ЗАПИСИ -->
   <!-- ФАЙЛ С ФУНКЦИЯМИ САЙТА -->
 
-  <script src="script.js?v=20261203-sage-only-no-portrait-spot-fix-v3"></script>
+  <script src="script.js?v=20261203-background-fill-movement-divider-v1"></script>
 
   <script src="page-transition.js?v=20261117-curtain-dom1"></script>
   <script src="initial-load.js?v=20261128-olive-background-v1"></script>
