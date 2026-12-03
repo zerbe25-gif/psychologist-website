@@ -9433,7 +9433,6 @@ html.home-page .hero-nav-divider.divider-mist {
 /* Developer-panel controls: label — slider — numeric value on one line. */
 #hero-mask-control-panel,
 #hero-light-control-panel,
-#hero-photo-control-panel,
 #hero-divider-control-panel {
   width: min(100%, 1120px);
   padding: 8px 4px 10px;
