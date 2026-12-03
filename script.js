@@ -1065,9 +1065,9 @@ function setDeveloperPanel(sectionId, button) {
     wrapper.style.mixBlendMode=state.blend;
     const topAlpha=Math.round(clamp(state.top,0,100)*.48);
     const midAlpha=Math.round(clamp(state.mid,0,100)*.28);
-    wrapper.style.background='radial-gradient(ellipse 82% 76% at 50% 26%, '+
-      'color-mix(in srgb, '+state.color+' '+topAlpha+'%, transparent) 0%, '+
-      'color-mix(in srgb, '+state.color+' '+midAlpha+'%, transparent) 52%, transparent 84%)';
+    /* The wrapper is only a transparent positioning layer.
+       Render the light solely through the SVG paths to prevent any rectangular haze. */
+    wrapper.style.background='transparent';
 
     const svg=wrapper.querySelector('svg');
     if(svg){svg.style.display='block';svg.style.opacity='1';svg.setAttribute('width','100%');svg.setAttribute('height','100%');}
