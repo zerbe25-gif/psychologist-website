@@ -1253,48 +1253,52 @@ function setDeveloperPanel(sectionId, button) {
 })();
 
 
-/* Standalone binding for the four room-photo movement sliders. */
+/* Two-axis controller for the room photograph. The horizontal axis is signed,
+   so one slider can move the photo either direction across the full frame. */
 (function bindHeroBackgroundPhotoMovement() {
   const background = document.querySelector('html.home-page .hero-background');
   if (!background) return;
-  const storageKey = 'psychologistHeroVisualControlsV1';
+
+  const storageKey = 'psychologistHeroPhotoPositionV2';
   const controls = [
-    ['bgMoveRight', 'hero-bg-move-right', 'hero-bg-move-right-value'],
-    ['bgMoveLeft', 'hero-bg-move-left', 'hero-bg-move-left-value'],
-    ['bgMoveDown', 'hero-bg-move-down', 'hero-bg-move-down-value'],
-    ['bgMoveUp', 'hero-bg-move-up', 'hero-bg-move-up-value']
+    { key: 'x', inputId: 'hero-bg-move-horizontal', outputId: 'hero-bg-move-horizontal-value', min: -5000, max: 5000 },
+    { key: 'y', inputId: 'hero-bg-move-vertical', outputId: 'hero-bg-move-vertical-value', min: -1500, max: 1500 }
   ];
+
   let saved = {};
   try {
     const parsed = JSON.parse(localStorage.getItem(storageKey) || '{}');
     if (parsed && typeof parsed === 'object') saved = parsed;
   } catch (error) {}
-  const values = {};
-  controls.forEach(([key, inputId, outputId]) => {
-    const input = document.getElementById(inputId);
-    const output = document.getElementById(outputId);
-    const maxValue = (key === "bgMoveRight" || key === "bgMoveLeft") ? 5000 : 200;
-    const value = Math.max(0, Math.min(maxValue, Number(saved[key]) || 0));
-    values[key] = value;
+
+  const values = { x: 0, y: 0 };
+  controls.forEach((control) => {
+    const input = document.getElementById(control.inputId);
+    const output = document.getElementById(control.outputId);
+    const raw = Number(saved[control.key]);
+    const value = Number.isFinite(raw)
+      ? Math.max(control.min, Math.min(control.max, raw))
+      : 0;
+
+    values[control.key] = value;
     if (input) input.value = String(value);
     if (output) output.textContent = value + ' px';
     if (!input) return;
+
     input.addEventListener('input', () => {
-      values[key] = Number(input.value);
-      if (output) output.textContent = values[key] + ' px';
+      values[control.key] = Number(input.value);
+      if (output) output.textContent = values[control.key] + ' px';
       apply();
       try {
-        const current = JSON.parse(localStorage.getItem(storageKey) || '{}');
-        current[key] = values[key];
-        localStorage.setItem(storageKey, JSON.stringify(current));
+        localStorage.setItem(storageKey, JSON.stringify(values));
       } catch (error) {}
     });
   });
+
   function apply() {
-    const x = values.bgMoveRight - values.bgMoveLeft;
-    const y = values.bgMoveDown - values.bgMoveUp;
-    background.style.setProperty('--hero-bg-photo-x', x + 'px');
-    background.style.setProperty('--hero-bg-photo-y', y + 'px');
+    background.style.setProperty('--hero-bg-photo-x', values.x + 'px');
+    background.style.setProperty('--hero-bg-photo-y', values.y + 'px');
   }
+
   apply();
 })();
