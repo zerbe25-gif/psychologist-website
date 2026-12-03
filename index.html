@@ -41,7 +41,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261203-background-fill-movement-divider-v1">
+  <link rel="stylesheet" href="style.css?v=20261203-cormorant-capsules-spot-range-v1">
 </head>
 
 <body id="top">
@@ -84,7 +84,7 @@
           </label>
         </div>
         <div class="spot-controls-grid">
-          <label class="spot-control">Положение по X <output id="spot-val-x">16%</output><input id="spot-x" type="range" min="0" max="100" value="16" oninput="updateHeroSpot('x',this.value)"></label>
+          <label class="spot-control">Положение по X <output id="spot-val-x">16%</output><input id="spot-x" type="range" min="-50" max="150" step="1" value="16" oninput="updateHeroSpot('x',this.value)"></label>
           <label class="spot-control">Положение по Y <output id="spot-val-y">10%</output><input id="spot-y" type="range" min="-25" max="100" value="10" oninput="updateHeroSpot('y',this.value)"></label>
           <label class="spot-control">Непрозрачность центра <output id="spot-val-mid">48%</output><input id="spot-mid" type="range" min="0" max="100" value="48" oninput="updateHeroSpot('mid',this.value)"></label>
           <label class="spot-control">Яркость контура <output id="spot-val-rim">55%</output><input id="spot-rim" type="range" min="0" max="100" value="55" oninput="updateHeroSpot('rim',this.value)"></label>
@@ -849,7 +849,7 @@
 <!-- /ЦЕНТРАЛЬНОЕ ОКНО ЗАПИСИ -->
   <!-- ФАЙЛ С ФУНКЦИЯМИ САЙТА -->
 
-  <script src="script.js?v=20261203-background-fill-movement-divider-v1"></script>
+  <script src="script.js?v=20261203-cormorant-capsules-spot-range-v1"></script>
 
   <script src="page-transition.js?v=20261117-curtain-dom1"></script>
   <script src="initial-load.js?v=20261128-olive-background-v1"></script>
