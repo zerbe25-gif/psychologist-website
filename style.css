@@ -7398,219 +7398,43 @@ html.home-page .hero-editorial-secondary {
 }
 
 
-/* =========================================================
-   HOMEPAGE — ЧЕТЫРЕ ЦВЕТОВЫЕ КОНЦЕПЦИИ
-   Цветовая схема переносит исходные пары оттенков и градиент.
-   Фото не добавляется: меняется только фон существующей страницы.
-========================================================= */
+/* HOMEPAGE — SINGLE PALETTE: SAGE. */
 html.home-page {
-  --theme-left: #F8F3EC;
-  --theme-left-deep: #F1E8DD;
-  --theme-right: #EADCC8;
-  --theme-bg: #F8F3EC;
-  --theme-surface: #F1E8DD;
-  --theme-text: #393531;
-  --theme-muted: #77766D;
-  --theme-accent: #7F4628;
-  --theme-accent-text: #FFFFFF;
-  --theme-line: #C9BFB2;
+  --theme-left:#E7E8DF; --theme-left-deep:#D7DCCF; --theme-right:#F3EAE1;
+  --theme-bg:#E7E8DF; --theme-surface:#D7DCCF; --theme-text:#363A34;
+  --theme-muted:#72786D; --theme-accent:#7F4628; --theme-accent-text:#FFFFFF;
+  --theme-line:#B9BEB1; --hero-transition-color:#E3E5DA;
 }
-html.home-page[data-theme="taupe"] {
-  --theme-left: #E9E1D7;
-  --theme-left-deep: #DCD0C2;
-  --theme-right: #EADCC8;
-  --theme-bg: #E9E1D7;
-  --theme-surface: #DCD0C2;
-  --theme-text: #393632;
-  --theme-muted: #777168;
-  --theme-accent: #7F4628;
-  --theme-accent-text: #FFFFFF;
-  --theme-line: #BDB2A5;
-}
-html.home-page[data-theme="sage"] {
-  --theme-left: #E7E8DF;
-  --theme-left-deep: #D7DCCF;
-  --theme-right: #F3EAE1;
-  --theme-bg: #E7E8DF;
-  --theme-surface: #D7DCCF;
-  --theme-text: #363A34;
-  --theme-muted: #72786D;
-  --theme-accent: #7F4628;
-  --theme-accent-text: #FFFFFF;
-  --theme-line: #B9BEB1;
-}
-html.home-page[data-theme="olive"] {
-  --theme-left: #D8D8CD;
-  --theme-left-deep: #C4C8B9;
-  --theme-right: #EADCC8;
-  --theme-bg: #D8D8CD;
-  --theme-surface: #C4C8B9;
-  --theme-text: #30342F;
-  --theme-muted: #656C60;
-  --theme-accent: #7F4628;
-  --theme-accent-text: #FFFFFF;
-  --theme-line: #AEB2A5;
-}
-
-/* Основной фон: два оттенка палитры + тёплая правая зона,
-   между ними — тот же мягкий многоточечный переход из прототипа. */
-html.home-page {
-  background: var(--theme-right) !important;
-  color: var(--theme-text) !important;
-}
+html.home-page { background:var(--theme-right)!important; color:var(--theme-text)!important; }
 html.home-page body {
-  background:
-    linear-gradient(
-      90deg,
-      var(--theme-left) 0%,
-      var(--theme-left) 34%,
-      color-mix(in srgb, var(--theme-left) 94%, transparent) 45%,
-      color-mix(in srgb, var(--theme-left-deep) 72%, transparent) 56%,
-      var(--theme-right) 100%
-    ) !important;
-  background-color: var(--theme-right) !important;
-  background-attachment: fixed !important;
-  color: var(--theme-text) !important;
+  background:linear-gradient(90deg,var(--theme-left) 0%,var(--theme-left) calc(34% - 2cm),
+    color-mix(in srgb,var(--theme-left) 94%,transparent) calc(45% - 2cm),
+    color-mix(in srgb,var(--theme-left-deep) 72%,transparent) calc(56% - 2cm),var(--theme-right) 100%)!important;
+  background-color:var(--theme-right)!important;background-attachment:fixed!important;color:var(--theme-text)!important;
 }
-html.home-page body > .main-content,
-html.home-page .hero-editorial,
-html.home-page .main-content .menu-section {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
+html.home-page body > .main-content,html.home-page .hero-editorial,html.home-page .main-content .menu-section {
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
 }
-html.home-page .header .site-name,
-html.home-page .header .nav-button,
-html.home-page .hero-editorial,
-html.home-page .hero-editorial-title,
-html.home-page .hero-editorial-lead,
-html.home-page .main-content .menu-section .menu-item {
-  color: var(--theme-text) !important;
+html.home-page .header .site-name,html.home-page .header .nav-button,html.home-page .hero-editorial,
+html.home-page .hero-editorial-title,html.home-page .hero-editorial-lead,
+html.home-page .main-content .menu-section .menu-item { color:var(--theme-text)!important; }
+html.home-page .hero-editorial-topline,html.home-page .hero-editorial-description { color:var(--theme-muted)!important; }
+html.home-page .hero-editorial-topline { border-bottom-color:var(--theme-line)!important; }
+html.home-page .hero-editorial-kicker { color:var(--theme-accent)!important;background:transparent!important; }
+html.home-page .hero-editorial-rule { background:var(--theme-accent)!important;opacity:.8; }
+html.home-page .hero-editorial-primary,html.home-page .header .appointment-button {
+  background:var(--theme-accent)!important;border-color:var(--theme-accent)!important;color:var(--theme-accent-text)!important;
 }
-html.home-page .hero-editorial-topline,
-html.home-page .hero-editorial-description {
-  color: var(--theme-muted) !important;
+html.home-page .hero-editorial-primary:hover,html.home-page .header .appointment-button:hover {
+  background:var(--theme-text)!important;border-color:var(--theme-text)!important;color:var(--theme-accent-text)!important;
 }
-html.home-page .hero-editorial-topline {
-  border-bottom-color: var(--theme-line) !important;
+html.home-page .hero-editorial-secondary { color:var(--theme-text)!important;border-color:var(--theme-line)!important;background:transparent!important; }
+html.home-page .hero-editorial-secondary:hover { color:var(--theme-text)!important;background:var(--theme-surface)!important;border-color:var(--theme-accent)!important; }
+html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
+@media(max-width:760px) {
+  html.home-page body { background:linear-gradient(180deg,var(--theme-left) 0%,var(--theme-left) 42%,
+    color-mix(in srgb,var(--theme-left) 75%,transparent) 62%,var(--theme-right) 100%)!important;background-attachment:scroll!important; }
 }
-html.home-page .hero-editorial-kicker {
-  color: var(--theme-accent) !important;
-  background: transparent !important;
-}
-html.home-page .hero-editorial-rule {
-  background: var(--theme-accent) !important;
-  opacity: .8;
-}
-html.home-page .hero-editorial-primary {
-  background: var(--theme-accent) !important;
-  border-color: var(--theme-accent) !important;
-  color: var(--theme-accent-text) !important;
-}
-html.home-page .hero-editorial-primary:hover {
-  background: var(--theme-text) !important;
-  border-color: var(--theme-text) !important;
-  color: var(--theme-accent-text) !important;
-}
-html.home-page .hero-editorial-secondary {
-  color: var(--theme-text) !important;
-  border-color: var(--theme-line) !important;
-  background: transparent !important;
-}
-html.home-page .hero-editorial-secondary:hover {
-  color: var(--theme-text) !important;
-  background: var(--theme-surface) !important;
-  border-color: var(--theme-accent) !important;
-}
-html.home-page .menu-item:hover {
-  color: var(--theme-accent) !important;
-}
-html.home-page .header .appointment-button {
-  background: var(--theme-accent) !important;
-  border-color: var(--theme-accent) !important;
-  color: var(--theme-accent-text) !important;
-}
-html.home-page .header .appointment-button:hover {
-  background: var(--theme-text) !important;
-  border-color: var(--theme-text) !important;
-  color: var(--theme-accent-text) !important;
-}
-@media (max-width: 760px) {
-  html.home-page body {
-    background:
-      linear-gradient(
-        180deg,
-        var(--theme-left) 0%,
-        var(--theme-left) 42%,
-        color-mix(in srgb, var(--theme-left) 75%, transparent) 62%,
-        var(--theme-right) 100%
-      ) !important;
-    background-attachment: scroll !important;
-  }
-}
-
-/* Компактное окно выбора палитры: четыре кнопки в одной горизонтальной строке */
-#theme-control-panel[hidden] { display: none !important; }
-#theme-control-panel {
-  width: min(100%, 360px);
-  padding: 11px 12px 10px;
-  margin: 0;
-  border: 1px solid rgba(75,70,62,.14);
-  border-radius: 10px;
-  background: rgba(255,255,255,.82);
-  box-shadow: 0 5px 18px rgba(48,44,38,.06);
-  font-family: 'Inter', Arial, sans-serif;
-}
-.theme-control-title {
-  margin-bottom: 9px;
-  color: #59564F;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .13em;
-}
-.theme-choice-row {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-}
-.theme-choice {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 31px;
-  padding: 6px 5px;
-  border: 1px solid #D4CCC1;
-  border-radius: 6px;
-  background: #F8F3EC;
-  color: #514D46;
-  font: 600 9px/1 'Inter', Arial, sans-serif;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
-}
-.theme-choice[data-theme-choice="taupe"] { background: #E9E1D7; }
-.theme-choice[data-theme-choice="sage"] { background: #E7E8DF; }
-.theme-choice[data-theme-choice="olive"] { background: #D8D8CD; }
-.theme-choice:hover { transform: translateY(-1px); border-color: #8A877D; }
-.theme-choice.is-active {
-  border-color: #565B50;
-  box-shadow: inset 0 0 0 1px #565B50;
-  color: #34372F;
-}
-.theme-control-note {
-  margin-top: 8px;
-  color: #77736D;
-  font-size: 9px;
-  line-height: 1.4;
-}
-@media (max-width: 600px) {
-  #theme-control-panel { width: min(100%, 340px); padding: 10px; }
-  .theme-choice-row { gap: 5px; }
-  .theme-choice { min-height: 30px; font-size: 8px; }
-}
-
 
 /* =========================================================
    HOMEPAGE — ЛЕВАЯ НАВИГАЦИЯ «ТОНКАЯ ВЕРТИКАЛЬНАЯ ЛИНИЯ»
@@ -10609,3 +10433,12 @@ html.home-page .hero-spot-wrapper svg {
     filter: blur(12px) !important;
   }
 }
+
+
+/* Portrait image removed; disable any legacy portrait frame styles. */
+html.home-page .hero-portrait { display:none!important;border:0!important;outline:0!important;box-shadow:none!important; }
+
+/* Spot SVG is a foreground overlay on the room-photo stage. */
+html.home-page .hero-visual { position:absolute!important;isolation:isolate!important;overflow:visible!important; }
+html.home-page .hero-visual > .hero-spot-wrapper { position:absolute!important;display:block!important;z-index:6!important;pointer-events:none!important; }
+html.home-page .hero-visual > .hero-spot-wrapper svg { display:block!important;width:100%!important;height:100%!important;overflow:visible!important; }
