@@ -1055,6 +1055,15 @@ function setDeveloperPanel(sectionId, button) {
     const blur=wrapper.querySelector('filter[id*="Blur"] feGaussianBlur');
     if(!path||!rim||!gradient||!rimGradient||!blur)return;
 
+    /* Keep every generated spot visibly mounted in the hero image stage. */
+    wrapper.style.display='block';
+    wrapper.style.position='absolute';
+    wrapper.style.zIndex='1';
+    wrapper.style.opacity='1';
+    const svg=wrapper.querySelector('svg');
+    if(svg){svg.style.display='block';svg.style.opacity='1';}
+    path.style.opacity='1';
+
     path.setAttribute('fill','url(#'+gradient.id+')');
     rim.setAttribute('stroke','url(#'+rimGradient.id+')');
     wrapper.style.left=state.x+'%';
