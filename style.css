@@ -4,7 +4,7 @@
    ========================================= */
 
 /* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap');
 
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap');
 
@@ -10458,5 +10458,41 @@ html.home-page .hero-background {
 @media (min-width: 901px) {
   html.home-page .hero-nav-divider {
     left: calc(32.5% - 3cm) !important;
+  }
+}
+
+
+/* FINAL EDITORIAL REFINEMENTS — header typography, capsule geometry and hero alignment. */
+
+/* Header actions use the true Regular cut of Cormorant Garamond. */
+html.home-page body > .header .nav-button {
+  font-family: "Cormorant Garamond", Georgia, serif !important;
+  font-weight: 400 !important;
+}
+
+/* More restrained 10px corners on the Cost and Contacts capsules. */
+#costModal,
+#contactsModal {
+  border-radius: 10px !important;
+}
+@media (max-width: 600px) {
+  #costModal,
+  #contactsModal {
+    border-radius: 10px !important;
+  }
+}
+
+/* Remove the duplicate lower rule immediately above the signature. */
+#contactsModal .contacts-footer {
+  border-top: 0 !important;
+}
+
+/* Shift the heading and its adjacent divider left together, preserving their gap. */
+@media (min-width: 901px) {
+  html.home-page .hero-editorial-copy {
+    left: calc(32.5% - 3cm) !important;
+  }
+  html.home-page .hero-nav-divider {
+    left: calc(32.5% - 4cm) !important;
   }
 }
