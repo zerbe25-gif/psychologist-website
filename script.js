@@ -275,12 +275,16 @@ window.toggleDevPanelSection = function(section) {
     "hero-mask": "hero-mask-control-panel",
     "hero-light": "hero-light-control-panel",
     "hero-photo": "hero-photo-control-panel",
+    "hero-background-move": "hero-background-move-panel",
     "hero-divider": "hero-divider-control-panel",
     "hero-background-color": "hero-background-color-panel",
     "hero-portrait-color": "hero-portrait-color-panel"
   };
   const panelId = sectionIds[section];
-  if (panelId) setDeveloperPanel(panelId);
+  if (panelId) {
+    const trigger = document.querySelector(`.developer-panel-tab[data-panel-section="${section}"]`);
+    setDeveloperPanel(panelId, trigger);
+  }
 };
 
 
@@ -543,7 +547,7 @@ window.closeDeveloperPanel = function() {
 
 
 // ЛАБОРАТОРИЯ ФОНА: независимое раскрытие модулей (этапная интеграция)
-const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','theme-control-panel','spot-control-panel','hero-mask-control-panel','hero-light-control-panel','hero-photo-control-panel','hero-divider-control-panel','hero-background-color-panel','hero-portrait-color-panel'];
+const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','theme-control-panel','spot-control-panel','hero-mask-control-panel','hero-light-control-panel','hero-photo-control-panel','hero-background-move-panel','hero-divider-control-panel','hero-background-color-panel','hero-portrait-color-panel'];
 
 function setDeveloperPanel(sectionId, button) {
   const content = document.getElementById('developer-panel-content');
