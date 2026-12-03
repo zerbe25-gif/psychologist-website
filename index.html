@@ -26,7 +26,7 @@
         }
       } catch (error) {}
     </script>
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#E7E8DF">
 
   <title>Сергей Цербе — психологическое консультирование</title>
 
@@ -41,7 +41,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261203-hero-mist-spot-left-shift-v1">
+  <link rel="stylesheet" href="style.css?v=20261203-sage-only-no-portrait-spot-fix-v2">
 </head>
 
 <body id="top">
@@ -56,30 +56,17 @@
       <button type="button" class="developer-panel-tab" data-panel-section="animation" onclick="toggleDevPanelSection('animation')">АНИМАЦИЯ</button>
 
       <button type="button" class="developer-panel-tab" data-panel-section="cost" onclick="toggleDevPanelSection('cost')">ОКНА</button>
-      <button type="button" class="developer-panel-tab" data-panel-section="theme" aria-controls="theme-control-panel" aria-expanded="false">ЦВЕТ</button>
       <button type="button" class="developer-panel-tab" data-panel-section="spot" aria-controls="spot-control-panel" aria-expanded="false" onclick="toggleDevPanelSection('spot')">ПЯТНО</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-mask" aria-controls="hero-mask-control-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-mask')">ГРАНИЦА МАСКИ</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-light" aria-controls="hero-light-control-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-light')">СВЕТ И ФАКТУРА</button>
       <button type="button" class="hero-mode-button is-active" id="hero-mask-organic" aria-pressed="true">ОРГАНИЧЕСКАЯ</button>
       <button type="button" class="hero-mode-button" id="hero-mask-simple" aria-pressed="false">ОБЫЧНАЯ</button>
-      <button type="button" class="developer-panel-tab" data-panel-section="hero-photo" aria-controls="hero-photo-control-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-photo')">ПОЛОЖЕНИЕ ФОТО</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-background-move" aria-controls="hero-background-move-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-background-move')">ДВИЖЕНИЕ ФОНА</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-divider" aria-controls="hero-divider-control-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-divider')">РАЗДЕЛИТЕЛЬ</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-background-color" aria-controls="hero-background-color-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-background-color')">ЦВЕТ ФОНА</button>
-      <button type="button" class="developer-panel-tab" data-panel-section="hero-portrait-color" aria-controls="hero-portrait-color-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-portrait-color')">ЦВЕТ ПОРТРЕТА</button>
     </div>
     <div id="developer-panel-content" hidden>
-      <div id="theme-control-panel" hidden>
-        <div class="theme-control-title">ЦВЕТОВАЯ КОНЦЕПЦИЯ</div>
-        <div class="theme-choice-row" role="group" aria-label="Выбор цветовой концепции">
-          <button type="button" class="theme-choice is-active" data-theme-choice="ivory" aria-pressed="true">Ivory</button>
-          <button type="button" class="theme-choice" data-theme-choice="taupe" aria-pressed="false">Taupe</button>
-          <button type="button" class="theme-choice" data-theme-choice="sage" aria-pressed="false">Sage</button>
-          <button type="button" class="theme-choice" data-theme-choice="olive" aria-pressed="false">Olive</button>
-        </div>
-        <p class="theme-control-note">Выбранная палитра применяется к главной странице и сохраняется при следующем посещении.</p>
-      </div>
-      <div id="spot-control-panel" hidden>
+      <div id="spot-control-panel hidden>
         <div class="spot-effect-toolbar" role="group" aria-label="Управление световыми пятнами">
           <button type="button" class="spot-effect-tab is-active" data-spot-effect="1" aria-pressed="true">Настроить 1</button>
           <label class="spot-effect-enable"><input type="checkbox" id="spot-enabled-1" checked> Вкл.</label>
@@ -127,14 +114,6 @@
         </div>
         <label class="hero-dev-texture-toggle"><input id="hero-grain-enabled" type="checkbox" checked> Текстурный слой поверх фотографии</label>
       </section>
-      <section id="hero-photo-control-panel" class="hero-visual-control-panel" hidden aria-label="Положение фотографии">
-        <div class="hero-control-panel-title">ПОЛОЖЕНИЕ ФОТОГРАФИИ</div>
-        <div class="hero-dev-controls">
-          <label class="hero-dev-control"><span>Масштаб фото</span><input id="hero-photo-scale" type="range" min="90" max="125" value="100"><output id="hero-photo-scale-value">100%</output></label>
-          <label class="hero-dev-control"><span>Смещение по горизонтали</span><input id="hero-photo-x" type="range" min="-100" max="100" value="0"><output id="hero-photo-x-value">0 px</output></label>
-          <label class="hero-dev-control"><span>Смещение по вертикали</span><input id="hero-photo-y" type="range" min="-100" max="100" value="0"><output id="hero-photo-y-value">0 px</output></label>
-        </div>
-      </section>
 
       <section id="hero-background-move-panel" class="hero-visual-control-panel hero-background-move-panel" hidden aria-label="Движение фоновой фотографии в правом блоке">
         <div class="hero-background-move-controls">
@@ -157,20 +136,6 @@
         <div class="hero-color-actions">
           <label class="hero-original-toggle"><input id="hero-bg-original" type="checkbox"> Показать исходный фон</label>
           <button type="button" id="hero-bg-reset">Сбросить настройки фона</button>
-        </div>
-      </section>
-      <section id="hero-portrait-color-panel" class="hero-visual-control-panel hero-color-control-panel" hidden aria-label="Цветокоррекция портрета">
-        <div class="hero-control-panel-title">ЦВЕТОКОРРЕКЦИЯ ПОРТРЕТА · PHOTO-2.PNG</div>
-        <div class="hero-color-controls">
-          <label class="hero-color-control"><span>Яркость</span><input id="hero-portrait-brightness" type="range" min="80" max="120" value="100"><output id="hero-portrait-brightness-value">100%</output></label>
-          <label class="hero-color-control"><span>Контраст</span><input id="hero-portrait-contrast" type="range" min="80" max="120" value="100"><output id="hero-portrait-contrast-value">100%</output></label>
-          <label class="hero-color-control"><span>Насыщенность</span><input id="hero-portrait-saturation" type="range" min="50" max="120" value="100"><output id="hero-portrait-saturation-value">100%</output></label>
-          <label class="hero-color-control"><span>Теплота</span><input id="hero-portrait-warmth" type="range" min="0" max="30" value="0"><output id="hero-portrait-warmth-value">0%</output></label>
-        </div>
-        <div class="hero-color-actions">
-          <label class="hero-original-toggle"><input id="hero-portrait-original" type="checkbox"> Показать исходный портрет</label>
-          <button type="button" id="hero-portrait-reset">Сбросить настройки портрета</button>
-          <button type="button" id="hero-color-original-reset">Вернуть исходный цвет</button>
         </div>
       </section>
       <section id="hero-divider-control-panel" class="hero-visual-control-panel" hidden aria-label="Стиль разделителя">
@@ -317,12 +282,7 @@
         <div class="hero-background"></div>
         <div class="hero-underlight" aria-hidden="true"></div>
 
-        <img
-          class="hero-portrait"
-          src="images/photos/Photo-2.png"
-          alt=""
-          decoding="async"
-          fetchpriority="high">
+
         <div class="hero-photo-light" aria-hidden="true"></div>
         <div class="hero-photo-grain" aria-hidden="true"></div>
         <div class="hero-edge-mist" aria-hidden="true"></div>
@@ -891,8 +851,7 @@
 <!-- /ЦЕНТРАЛЬНОЕ ОКНО ЗАПИСИ -->
   <!-- ФАЙЛ С ФУНКЦИЯМИ САЙТА -->
 
-  <script src="script.js?v=20261203-spot-render-guard-v1"></script>
-  <script src="theme-switcher.js?v=20261202-spot-controls-header-ivory-v8"></script>
+  <script src="script.js?v=20261203-sage-only-no-portrait-spot-fix-v2"></script>
 
   <script src="page-transition.js?v=20261117-curtain-dom1"></script>
   <script src="initial-load.js?v=20261128-olive-background-v1"></script>
