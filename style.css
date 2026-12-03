@@ -10519,3 +10519,21 @@ html.home-page .hero-background {
     calc(50% + 1cm + var(--hero-bg-photo-x, 0px))
     calc(50% + var(--hero-bg-photo-y, 0px)) !important;
 }
+
+
+/* FIT THE COMPLETE ROOM PHOTO INSIDE THE RIGHT HERO BLOCK.
+   Keep the image proportional and show the whole frame instead of enlarging/cropping it. */
+html.home-page .hero-background {
+  background-size: auto, contain !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position:
+    center center,
+    calc(50% + 1cm + var(--hero-bg-photo-x, 0px))
+    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
+}
+@media (max-width: 900px) {
+  html.home-page .hero-background {
+    background-size: auto, contain !important;
+    background-repeat: no-repeat, no-repeat !important;
+  }
+}
