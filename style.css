@@ -10441,3 +10441,22 @@ html.home-page .hero-portrait { display:none!important;border:0!important;outlin
 html.home-page .hero-visual { position:absolute!important;isolation:isolate!important;overflow:visible!important; }
 html.home-page .hero-visual > .hero-spot-wrapper { position:absolute!important;display:block!important;z-index:6!important;pointer-events:none!important; }
 html.home-page .hero-visual > .hero-spot-wrapper svg { display:block!important;width:100%!important;height:100%!important;overflow:visible!important; }
+
+
+/* FINAL PHOTO POSITIONING — exactly two background layers: bottom fade + room photo.
+   Keep the room photo covering the full visual stage and bind movement to layer 2. */
+html.home-page .hero-background {
+  background-size: auto, cover !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position:
+    center center,
+    calc(50% + var(--hero-bg-photo-x, 0px))
+    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
+}
+
+/* Place the vertical divider 1 cm before the "Психологическая помощь" heading. */
+@media (min-width: 901px) {
+  html.home-page .hero-nav-divider {
+    left: calc(32.5% - 3cm) !important;
+  }
+}
