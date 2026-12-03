@@ -989,8 +989,8 @@ function setDeveloperPanel(sectionId, button) {
   if(!firstWrapper)return;
   const defaults={x:16,y:10,w:520,h:620,arch:190,skew:0,blur:14,top:72,mid:48,rim:55,color:'#A3AD8A',blend:'normal'};
   const key='psychologistHeroSpotSettingsV2';
-  const enabledKey='psychologistHeroSpotsEnabled';
-  const individualEnabledKey='psychologistHeroSpotsIndividualEnabled';
+  const enabledKey='psychologistHeroSpotsEnabledV2';
+  const individualEnabledKey='psychologistHeroSpotsIndividualEnabledV2';
   const clamp=(v,min,max)=>Math.min(max,Math.max(min,Number(v)));
   let spotsEnabled=true;
   try{const savedEnabled=localStorage.getItem(enabledKey);if(savedEnabled!==null)spotsEnabled=savedEnabled==='true';}catch(e){}
