@@ -1480,7 +1480,7 @@ function setDeveloperPanel(sectionId, button) {
   controls.forEach(([key, inputId, outputId]) => {
     const input = document.getElementById(inputId);
     const output = document.getElementById(outputId);
-    const maxValue = (key === "bgMoveRight" || key === "bgMoveLeft") ? 1200 : 200;
+    const maxValue = (key === "bgMoveRight" || key === "bgMoveLeft") ? 5000 : 200;
     const value = Math.max(0, Math.min(maxValue, Number(saved[key]) || 0));
     values[key] = value;
     if (input) input.value = String(value);
