@@ -9134,3 +9134,11 @@ html.home-page .hero-background {
   background-blend-mode:normal !important; filter:none !important;
   mask-image:none !important; -webkit-mask-image:none !important;
 }
+
+/* Extend the left-side photo visibility by exactly 2 cm on desktop. */
+@media (min-width: 901px) {
+  html.home-page .hero-visual {
+    left: calc(45% + 3cm) !important;
+    right: 0 !important;
+  }
+}
