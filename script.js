@@ -1030,7 +1030,16 @@ function setDeveloperPanel(sectionId, button) {
   if (!stage) return;
 
   const storageKey = 'psychologistHeroWallAtmosphereV1';
-  const defaults = { paper: 22, tile: 180, edge: 95, halo: 42, air: 45, shade: 11, blur: 56 };
+  const palettes = {
+    sage: ['#E8E6DC', '#E1DDD0', '#D9D2C2'],
+    olive: ['#E6E2D8', '#DFD8CA', '#D5CBB9'],
+    linen: ['#EAE8DE', '#E3E0D2', '#D9D4C3'],
+    parchment: ['#F3ECE0', '#ECE2D2', '#E3D7C3'],
+    sand: ['#F2E7D5', '#EADBC4', '#E0CCB0'],
+    terracotta: ['#F1E5DC', '#EAD9CC', '#E0CBB9'],
+    stone: ['#ECEAE6', '#E5E2DC', '#DBD7D0']
+  };
+  const defaults = { paper: 22, tile: 180, edge: 95, halo: 42, air: 45, shade: 11, blur: 56, palette: 'sage' };
   const controls = {
     paper: { input: 'wall-paper', output: 'wall-paper-value', unit: '%' },
     tile: { input: 'wall-tile', output: 'wall-tile-value', unit: 'px' },
@@ -1051,7 +1060,30 @@ function setDeveloperPanel(sectionId, button) {
     }
   } catch (error) {}
 
+  function applyPalette() {
+    const colors = palettes[state.palette] || palettes.sage;
+    const root = document.documentElement.style;
+    root.setProperty('--wall-base-1', colors[0]);
+    root.setProperty('--wall-base-2', colors[1]);
+    root.setProperty('--wall-base-3', colors[2]);
+    document.querySelectorAll('[data-wall-palette]').forEach(button => {
+      const active = button.dataset.wallPalette === state.palette;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  document.querySelectorAll('[data-wall-palette]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (!palettes[button.dataset.wallPalette]) return;
+      state.palette = button.dataset.wallPalette;
+      applyPalette();
+      try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) {}
+    });
+  });
+
   function apply() {
+    applyPalette();
     const root = document.documentElement.style;
     root.setProperty('--wall-paper-opacity', String(state.paper / 100));
     root.setProperty('--wall-paper-tile', state.tile + 'px');
