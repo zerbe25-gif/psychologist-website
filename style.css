@@ -9154,7 +9154,7 @@ html.home-page .hero-visual {
 }
 html.home-page .hero-background {
   z-index: 0 !important;
-  background-color: var(--wall-base-1) !important;
+  background-color: transparent !important;
 }
 html.home-page .hero-wall-light-layer,
 html.home-page .hero-wall-paper-layer,
@@ -9331,7 +9331,8 @@ html.home-page .hero-wall-edge-layer::after {
   border: 1px solid rgba(255,255,255,.45) !important; border-radius: 50% !important;
 }
 html.home-page .hero-visual {
-  background: linear-gradient(95deg,var(--wall-base-1,#E8E6DC) 0%,var(--wall-base-2,#E1DDD0) 56%,var(--wall-base-3,#D9D2C2) 100%) !important;
+  background: transparent !important;
+  background-image: none !important;
 }
 html.home-page .hero-wall-color-layer {
   position: absolute !important; z-index: 1 !important;
@@ -9345,15 +9346,16 @@ html.home-page .hero-wall-paper-layer, html.home-page .hero-wall-edge-layer { z-
 @media (max-width: 900px) { .wall-palette { gap: 6px !important; } .wall-palette-btn { padding: 6px 8px !important; } }
 
 
-/* Единственное правило геометрии цветового слоя:
-   от левого края сайта до середины страницы. */
+/* ЕДИНСТВЕННЫЙ ЦВЕТОВОЙ СЛОЙ:
+   начинается у левого края окна и заканчивается ровно на середине экрана.
+   Фото и родительский контейнер остаются без собственной цветной заливки. */
 @media (min-width: 901px) {
   html.home-page .hero-wall-color-layer {
     top: 0 !important;
     bottom: 0 !important;
-    left: -82% !important;
+    left: calc(-45vw - 3cm) !important;
     right: auto !important;
-    width: 91% !important;
+    width: 50vw !important;
   }
   html.home-page .hero-editorial-copy {
     position: absolute !important;
