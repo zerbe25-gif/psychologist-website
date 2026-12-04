@@ -9238,8 +9238,7 @@ html.home-page .hero-background::before {
 
 
 
-/* Remove the visual wrapper's stacking context so the full-width spots can sit
-   between the room background and the portrait without covering the person. */
+
 html.home-page .hero-visual {
   z-index: auto !important;
   isolation: unset !important;
@@ -10226,9 +10225,7 @@ html.home-page .hero-background {
 }
 
 
-/* FINAL HERO PHOTO / SPOT / MIST REPAIR
-   The room photo is the THIRD background-image layer (the first two are veils).
-   Address all three layers explicitly so movement affects the actual photograph. */
+/* FINAL HERO PHOTO / MIST REPAIR */
 html.home-page .hero-background {
   background-size: auto, auto, cover !important;
   background-repeat: no-repeat, no-repeat, no-repeat !important;
