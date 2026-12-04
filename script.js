@@ -1181,6 +1181,8 @@ function setDeveloperPanel(sectionId, button) {
   const storageKey='psychologistHeroVisualControlsV1';
   let state={...defaults};
   try { const saved=JSON.parse(localStorage.getItem(storageKey)||'{}'); if(saved&&typeof saved==='object') state={...defaults,...saved}; } catch(e) {}
+  // Always start the room photo uncorrected; old persisted color values must not affect it.
+  Object.assign(state,{bgBrightness:100,bgContrast:100,bgSaturation:100,bgWarmth:0,bgBlur:0,bgOriginal:false});
   const inputs={left:'hero-mask-left',rough:'hero-mask-rough',frequency:'hero-mask-frequency',soft:'hero-mask-soft',light:'hero-light-strength',grain:'hero-grain-strength'};
   const outputs={left:'hero-mask-left-value',rough:'hero-mask-rough-value',frequency:'hero-mask-frequency-value',soft:'hero-mask-soft-value',light:'hero-light-strength-value',grain:'hero-grain-strength-value'};
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1257,7 +1259,7 @@ function setDeveloperPanel(sectionId, button) {
   document.getElementById('hero-mask-organic')?.addEventListener('click',()=>setMode('organic'));
   document.getElementById('hero-mask-simple')?.addEventListener('click',()=>setMode('simple'));
   document.querySelectorAll('[data-hero-divider-style]').forEach(b=>b.addEventListener('click',()=>{applyDivider(b.dataset.heroDividerStyle);save();}));
-  syncInputs();syncColor();applyColor();applyMove();applyAtmosphere();applyDivider(state.divider);setMode(state.mode);
+  syncInputs();syncColor();applyMove();applyAtmosphere();applyDivider(state.divider);setMode(state.mode);
 })();
 
 
