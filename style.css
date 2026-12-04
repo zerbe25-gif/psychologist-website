@@ -9149,52 +9149,36 @@ html.home-page .hero-underlight::before {
 
 
 
-/* =========================================================
-   HERO SPOT — GEMINI MAIN SHAPE (NO CLOUD BLOCK / NO BOTTOM HAZE)
-   Uses the existing hero background, portrait and pearl underlight.
-========================================================= */
-html.home-page .hero-spot-wrapper{
-  position:absolute!important;
-  pointer-events:none!important;
-  overflow:visible!important;
-}
-html.home-page .hero-spot-svg{
-  display:block!important;width:100%!important;height:100%!important;
-  overflow:visible!important;
-}
-#spot-control-panel[hidden]{display:none!important}
-#spot-control-panel{
-  width:min(100%,1040px);padding:7px 4px 5px;
-  color:#45483d;font-family:Inter,Arial,sans-serif;
-}
+
+
+
+
+
  
-.spot-panel-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 7px}
-.spot-toggle-button{flex:0 0 auto;border:1px solid #c9cbbd;border-radius:5px;background:#f7f5ef;color:#606650;padding:5px 10px;font:600 10px Inter,Arial,sans-serif;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
-.spot-toggle-button:hover{background:#e9eadf;border-color:#aeb39b}
-.spot-toggle-button[aria-pressed="false"]{background:#858d6d;border-color:#858d6d;color:#fff}
-.spot-panel-heading{margin:0;font-size:9px;font-weight:650;letter-spacing:.13em;color:#737b61}
-.spot-controls-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));
-  gap:7px 14px;align-items:end;
-}
-.spot-control{display:grid;grid-template-columns:1fr auto;gap:3px 7px;min-width:0;font-size:10px;color:#56594e}
-.spot-control output{font-variant-numeric:tabular-nums;color:#81866f;font-size:10px}
-.spot-control input[type=range]{grid-column:1/-1;width:100%;height:13px;margin:0;accent-color:#858d6d}
-.spot-control input[type=color]{grid-column:1/-1;width:100%;height:22px;border:1px solid #d6d1c5;border-radius:4px;background:transparent;padding:1px}
-.spot-control select{grid-column:1/-1;width:100%;height:24px;border:1px solid #d6d1c5;border-radius:4px;background:#faf8f3;color:#4b4d43;font:10px Inter,Arial,sans-serif}
-.spot-panel-actions{display:flex;justify-content:flex-end;margin-top:7px}
-.spot-panel-actions button{border:1px solid #d5d1c5;border-radius:5px;background:#f7f5ef;color:#666b58;padding:5px 10px;font:10px Inter,Arial,sans-serif;cursor:pointer}
+
+
+
+
+
+
+
+
+
+
+
+
+
 @media(max-width:700px){
- .spot-controls-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px}
+ 
 }
 
 
-.spot-effect-tabs{display:flex;gap:5px;margin:0 0 8px}
-.spot-effect-tab{min-width:28px;height:24px;border:1px solid #d5d1c5;border-radius:4px;background:#f7f5ef;color:#666b58;font:600 10px Inter,Arial,sans-serif;cursor:pointer}
-.spot-effect-tab.is-active{background:#858d6d;border-color:#858d6d;color:#fff}
 
 
-/* HERO SPOTS — full-width coordinates without changing the original hero layout. */
+
+
+
+
 @media(min-width:901px){
   html.home-page .hero-editorial{
     position:absolute!important;
@@ -9253,7 +9237,7 @@ html.home-page .hero-background::before {
 }
 
 
-/* HERO SPOT STACK — background < spots < portrait < editorial copy. */
+
 /* Remove the visual wrapper's stacking context so the full-width spots can sit
    between the room background and the portrait without covering the person. */
 html.home-page .hero-visual {
@@ -9268,10 +9252,7 @@ html.home-page .hero-visual::after,
 html.home-page .hero-underlight {
   z-index: 0 !important;
 }
-html.home-page .hero-spot-wrapper,
-html.home-page .hero-editorial > .hero-spot-wrapper {
-  z-index: 1 !important;
-}
+
 html.home-page .hero-portrait {
   z-index: 2 !important;
 }
@@ -9876,185 +9857,66 @@ html.home-page .hero-edge-mist {
 }
 
 
-/* Compact spot editor: 12 controls arranged in 3 rows across the panel. */
-#spot-control-panel {
-  padding: 6px 9px !important;
-  max-height: none !important;
-}
-#spot-control-panel .spot-panel-topline {
-  min-height: 22px !important;
-  margin: 0 0 4px !important;
-}
-#spot-control-panel .spot-panel-heading {
-  font-size: 10px !important;
-  line-height: 1.1 !important;
-}
-#spot-control-panel .spot-toggle-button {
-  padding: 3px 7px !important;
-  font-size: 9px !important;
-}
-#spot-control-panel .spot-effect-tabs {
-  display: flex !important;
-  flex-flow: row nowrap !important;
-  align-items: center !important;
-  gap: 5px !important;
-  margin: 0 0 5px !important;
-}
-#spot-control-panel .spot-effect-tab {
-  min-height: 20px !important;
-  padding: 2px 8px !important;
-  font-size: 9px !important;
-}
-#spot-control-panel .spot-effect-enable {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 3px !important;
-  margin-right: 12px !important;
-  font-size: 9px !important;
-  white-space: nowrap !important;
-}
-#spot-control-panel .spot-effect-enable input {
-  width: 11px !important;
-  height: 11px !important;
-  margin: 0 !important;
-}
-#spot-control-panel .spot-controls-grid {
-  display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  grid-auto-flow: row !important;
-  gap: 4px 10px !important;
-  align-items: center !important;
-  width: 100% !important;
-}
-#spot-control-panel .spot-control {
-  display: grid !important;
-  grid-template-columns: minmax(68px, auto) minmax(22px, 1fr) 34px !important;
-  align-items: center !important;
-  gap: 3px !important;
-  min-width: 0 !important;
-  margin: 0 !important;
-  padding: 1px 0 !important;
-  font-size: 8px !important;
-  line-height: 1.1 !important;
-}
-#spot-control-panel .spot-control input[type="range"] {
-  width: 100% !important;
-  min-width: 20px !important;
-  max-width: 4cm !important;
-  height: 12px !important;
-  margin: 0 !important;
-}
-#spot-control-panel .spot-control output {
-  font-size: 8px !important;
-  text-align: right !important;
-  white-space: nowrap !important;
-}
-#spot-control-panel .spot-control input[type="color"],
-#spot-control-panel .spot-control select {
-  max-width: 70px !important;
-  min-width: 0 !important;
-  height: 20px !important;
-}
-#spot-control-panel .spot-panel-actions {
-  margin-top: 4px !important;
-  padding: 0 !important;
-}
-#spot-control-panel .spot-panel-actions button {
-  padding: 3px 7px !important;
-  font-size: 8px !important;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 @media (max-width: 900px) {
-  #spot-control-panel .spot-controls-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
+  
 }
 @media (max-width: 560px) {
-  #spot-control-panel .spot-controls-grid {
-    grid-template-columns: 1fr !important;
-  }
+  
 }
 
 
-/* Spot panel layout: one compact toolbar and a dedicated first row of four sliders. */
-#spot-control-panel .spot-effect-toolbar{
-  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
-  gap:5px!important;margin:0 0 7px!important;white-space:nowrap!important;
-  overflow-x:auto!important;padding:1px 0 3px!important;
-}
-#spot-control-panel .spot-effect-toolbar .spot-effect-tab,
-#spot-control-panel .spot-effect-toolbar .spot-toolbar-button,
-#spot-control-panel .spot-effect-toolbar .spot-toggle-button,
-#spot-control-panel .spot-color-picker-button{
-  flex:0 0 auto!important;min-height:23px!important;padding:3px 8px!important;
-  border:1px solid #d5d1c5!important;border-radius:5px!important;
-  background:#f7f5ef!important;color:#666b58!important;
-  font:600 9px Inter,Arial,sans-serif!important;cursor:pointer!important;
-}
-#spot-control-panel .spot-effect-toolbar .spot-effect-tab.is-active{
-  background:#858d6d!important;border-color:#858d6d!important;color:#fff!important;
-}
-#spot-control-panel .spot-effect-toolbar .spot-effect-enable{
-  flex:0 0 auto!important;margin:0 4px 0 -3px!important;font-size:8px!important;
-}
-#spot-control-panel .spot-color-picker-button{position:relative!important;display:inline-flex!important;align-items:center!important;overflow:hidden!important}
-#spot-control-panel .spot-color-picker-button input[type="color"]{
-  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
-  opacity:0!important;cursor:pointer!important;max-width:none!important;
-}
-#spot-control-panel .spot-blend-control{
-  display:flex!important;align-items:center!important;gap:5px!important;flex:0 0 auto!important;
-  color:#56594e!important;font:8px Inter,Arial,sans-serif!important;
-}
-#spot-control-panel .spot-blend-control select{
-  width:82px!important;height:23px!important;padding:2px 4px!important;
-  border:1px solid #d5d1c5!important;border-radius:4px!important;
-  background:#faf8f3!important;color:#4b4d43!important;font:9px Inter,Arial,sans-serif!important;
-}
-#spot-control-panel .spot-controls-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-#spot-control-panel .spot-panel-heading,
-#spot-control-panel .spot-panel-topline,
-#spot-control-panel .spot-panel-actions{display:none!important}
+
+
+
+
+
+
+
+
+
+
+
 @media(max-width:900px){
-  #spot-control-panel .spot-controls-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  
 }
 @media(max-width:560px){
-  #spot-control-panel .spot-controls-grid{grid-template-columns:1fr!important}
+  
 }
 
 
-/* Use the full spot editor width: five columns for ten sliders in two rows. */
-#spot-control-panel .spot-controls-grid{
-  grid-template-columns:repeat(5,minmax(0,1fr))!important;
-  column-gap:12px!important;
-  row-gap:6px!important;
-}
-#spot-control-panel .spot-control{
-  width:100%!important;
-  grid-template-columns:minmax(0,1fr) auto!important;
-}
-#spot-control-panel .spot-control input[type="range"]{
-  width:100%!important;
-  max-width:none!important;
-  min-width:0!important;
-}
+
+
+
+
 @media(max-width:1100px){
-  #spot-control-panel .spot-controls-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  
 }
 @media(max-width:900px){
-  #spot-control-panel .spot-controls-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  
 }
 @media(max-width:560px){
-  #spot-control-panel .spot-controls-grid{grid-template-columns:1fr!important}
+  
 }
 
 
-/* SPOT POSITIONING FIX: place each light effect inside the hero image stage. */
-html.home-page .hero-visual > .hero-spot-wrapper{
-  position:absolute!important;
-  z-index:1!important;
-  pointer-events:none!important;
-  overflow:visible!important;
-}
+
+
 html.home-page .hero-visual > .hero-portrait{z-index:2!important;}
 
 /* FINAL HEADER BLEED FIX:
@@ -10400,15 +10262,8 @@ html.home-page .hero-visual .hero-edge-mist {
       rgba(226, 225, 211, .16) 48%,
       transparent 100%) !important;
 }
-html.home-page .hero-spot-wrapper {
-  display: block !important;
-  opacity: 1 !important;
-  pointer-events: none !important;
-}
-html.home-page .hero-spot-wrapper svg {
-  display: block !important;
-  opacity: 1 !important;
-}
+
+
 @media (max-width: 900px) {
   html.home-page .hero-visual .hero-edge-mist {
     width: 56% !important;
@@ -10421,10 +10276,10 @@ html.home-page .hero-spot-wrapper svg {
 /* Portrait image removed; disable any legacy portrait frame styles. */
 html.home-page .hero-portrait { display:none!important;border:0!important;outline:0!important;box-shadow:none!important; }
 
-/* Spot SVG is a foreground overlay on the room-photo stage. */
+
 html.home-page .hero-visual { position:absolute!important;isolation:isolate!important;overflow:visible!important; }
-html.home-page .hero-visual > .hero-spot-wrapper { position:absolute!important;display:block!important;z-index:6!important;pointer-events:none!important; }
-html.home-page .hero-visual > .hero-spot-wrapper svg { display:block!important;width:100%!important;height:100%!important;overflow:visible!important; }
+
+
 
 
 /* FINAL PHOTO POSITIONING — exactly two background layers: bottom fade + room photo.
@@ -10482,23 +10337,10 @@ html.home-page body > .header .nav-button {
 }
 
 
-/* HERO SPOT: the positioning wrapper must never paint a rectangular surface. */
-html.home-page .hero-spot-wrapper,
-html.home-page .hero-spot-wrapper::before,
-html.home-page .hero-spot-wrapper::after {
-  background: transparent !important;
-  background-color: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  outline: 0 !important;
-}
-html.home-page .hero-spot-wrapper {
-  overflow: visible !important;
-}
-html.home-page .hero-spot-svg {
-  overflow: visible !important;
-  background: transparent !important;
-}
+
+
+
+
 
 
 /* BACKGROUND PHOTO CLEANUP — preserve only the original image and the left seam alpha mask. */
