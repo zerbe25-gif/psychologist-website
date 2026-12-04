@@ -9343,3 +9343,19 @@ html.home-page .hero-wall-color-layer {
 html.home-page .hero-wall-light-layer { z-index: 2 !important; }
 html.home-page .hero-wall-paper-layer, html.home-page .hero-wall-edge-layer { z-index: 3 !important; }
 @media (max-width: 900px) { .wall-palette { gap: 6px !important; } .wall-palette-btn { padding: 6px 8px !important; } }
+
+
+/* WALL PALETTE BLEED — extend the color wash 2 cm left of the photo,
+   into the adjacent navigation / editorial-help area. Text stays above it. */
+@media (min-width: 901px) {
+  html.home-page .hero-wall-color-layer {
+    left: -2cm !important;
+    right: 0 !important;
+    width: auto !important;
+    inset: 0 0 0 -2cm !important;
+  }
+  html.home-page .hero-editorial-copy {
+    position: absolute !important;
+    z-index: 3 !important;
+  }
+}
