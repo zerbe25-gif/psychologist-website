@@ -274,6 +274,7 @@ window.toggleDevPanelSection = function(section) {
     "hero-background-move": "hero-background-move-panel",
     "hero-divider": "hero-divider-control-panel",
     "hero-background-color": "hero-background-color-panel",
+    "hero-wall-atmosphere": "hero-wall-atmosphere-panel",
   };
   const panelId = sectionIds[section];
   if (panelId) {
@@ -1023,6 +1024,70 @@ function setDeveloperPanel(sectionId, button) {
   sync();
 })();
  
+/* Wall atmosphere controls: paper texture, lamp glow, air, edges and soft shadows. */
+(function initHeroWallAtmosphereControls() {
+  const stage = document.querySelector('html.home-page .hero-visual');
+  if (!stage) return;
+
+  const storageKey = 'psychologistHeroWallAtmosphereV1';
+  const defaults = { paper: 22, tile: 180, edge: 95, halo: 42, air: 45, shade: 11, blur: 56 };
+  const controls = {
+    paper: { input: 'wall-paper', output: 'wall-paper-value', unit: '%' },
+    tile: { input: 'wall-tile', output: 'wall-tile-value', unit: 'px' },
+    edge: { input: 'wall-edge', output: 'wall-edge-value', unit: 'px' },
+    halo: { input: 'wall-halo', output: 'wall-halo-value', unit: '%' },
+    air: { input: 'wall-air', output: 'wall-air-value', unit: '%' },
+    shade: { input: 'wall-shade', output: 'wall-shade-value', unit: '%' },
+    blur: { input: 'wall-blur', output: 'wall-blur-value', unit: 'px' }
+  };
+  let state = { ...defaults };
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    if (saved && typeof saved === 'object') {
+      Object.keys(defaults).forEach(key => {
+        const value = Number(saved[key]);
+        if (Number.isFinite(value)) state[key] = value;
+      });
+    }
+  } catch (error) {}
+
+  function apply() {
+    const root = document.documentElement.style;
+    root.setProperty('--wall-paper-opacity', String(state.paper / 100));
+    root.setProperty('--wall-paper-tile', state.tile + 'px');
+    root.setProperty('--wall-edge-feather', state.edge + 'px');
+    root.setProperty('--wall-lamp-halo-opacity', String(state.halo / 100));
+    root.setProperty('--wall-lamp-core-opacity', String(Math.min(0.85, state.halo / 100 * 1.25)));
+    root.setProperty('--wall-air-glow-opacity', String(state.air / 100));
+    root.setProperty('--wall-soft-shadow-opacity', String(state.shade / 100));
+    root.setProperty('--wall-light-blur', state.blur + 'px');
+  }
+
+  function sync() {
+    Object.entries(controls).forEach(([key, config]) => {
+      const input = document.getElementById(config.input);
+      const output = document.getElementById(config.output);
+      if (input) input.value = String(state[key]);
+      if (output) output.textContent = state[key] + config.unit;
+    });
+    apply();
+  }
+
+  Object.entries(controls).forEach(([key, config]) => {
+    const input = document.getElementById(config.input);
+    if (!input) return;
+    input.addEventListener('input', () => {
+      state[key] = Number(input.value);
+      const output = document.getElementById(config.output);
+      if (output) output.textContent = state[key] + config.unit;
+      apply();
+      try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) {}
+    });
+  });
+
+  sync();
+})();
+
 /* Two-axis controller for the room photograph. The horizontal axis is signed,
    so one slider can move the photo either direction across the full frame. */
 (function bindHeroBackgroundPhotoMovement() {
