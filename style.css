@@ -9337,7 +9337,8 @@ html.home-page .hero-wall-color-layer {
   position: absolute !important; inset: 0 !important; z-index: 1 !important;
   pointer-events: none !important;
   background: linear-gradient(95deg,var(--wall-base-1,#E8E6DC) 0%,var(--wall-base-2,#E1DDD0) 56%,var(--wall-base-3,#D9D2C2) 100%) !important;
-  opacity: .22 !important; mix-blend-mode: soft-light !important;
+  opacity: .38 !important;
+  mix-blend-mode: multiply !important;
 }
 html.home-page .hero-wall-light-layer { z-index: 2 !important; }
 html.home-page .hero-wall-paper-layer, html.home-page .hero-wall-edge-layer { z-index: 3 !important; }
