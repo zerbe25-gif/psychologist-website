@@ -8054,13 +8054,6 @@ html.home-page .hero-portrait {
 html.home-page .hero-visual::after {
   background: rgba(255, 253, 251, .23) !important;
 }
-
-/* Фото немного светлее, мягче по контрасту и менее насыщенное.
-   Это уменьшает красно-оранжевую интенсивность без ретуши исходника. */
-html.home-page .hero-portrait {
-  filter: brightness(1.04) contrast(.96) saturate(.86) !important;
-}
-
 @media (max-width: 900px) {
   html.home-page .hero-visual {
     right: -1cm !important;
@@ -8094,13 +8087,6 @@ html.home-page .hero-portrait {
     top: calc(50% - 1cm) !important;
   }
 }
-
-/* Человек становится светлее и менее красным:
-   без hue-rotate и без изменения самого файла Photo-2. */
-html.home-page .hero-portrait {
-  filter: brightness(1.10) contrast(.93) saturate(.78) !important;
-}
-
 @media (max-width: 900px) {
   html.home-page .hero-portrait {
     bottom: -1cm !important;
@@ -8583,9 +8569,7 @@ html.home-page #appointmentModal .appointment-submit {
       rgba(0,0,0,.42) 93%,
       transparent 100%
     ) !important;
-    /* Чуть более выраженная белая коррекция, чем у интерьера. */
-    filter: brightness(1.15) contrast(.93) saturate(.76) !important;
-  }
+}
 }
 
 /* Отдельная нейтральная белая вуаль только на фоновом фото.
@@ -10514,4 +10498,35 @@ html.home-page .hero-spot-wrapper {
 html.home-page .hero-spot-svg {
   overflow: visible !important;
   background: transparent !important;
+}
+
+
+/* BACKGROUND PHOTO CLEANUP — preserve only the original image and the left seam alpha mask. */
+html.home-page .hero-background {
+  background-image: url("images/photos/Fond-3.png") !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position:
+    calc(50% + var(--hero-bg-photo-x, 0px))
+    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
+  background-color: transparent !important;
+  background-blend-mode: normal !important;
+  filter: none !important;
+}
+html.home-page .hero-background::before,
+html.home-page .hero-background::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  filter: none !important;
+}
+html.home-page .hero-photo-light,
+html.home-page .hero-photo-grain,
+html.home-page .hero-edge-mist,
+html.home-page .hero-underlight {
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
 }
