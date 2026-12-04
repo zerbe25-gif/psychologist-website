@@ -9345,17 +9345,16 @@ html.home-page .hero-wall-paper-layer, html.home-page .hero-wall-edge-layer { z-
 @media (max-width: 900px) { .wall-palette { gap: 6px !important; } .wall-palette-btn { padding: 6px 8px !important; } }
 
 
-/* WALL PALETTE BLEED — a narrow 4 cm strip straddles the photo's left edge:
-   2 cm covers the page area to the left, 2 cm covers only the photo's left edge.
-   The rest of the photograph remains free of the palette overlay. */
+/* WALL PALETTE — fills the entire left half of the hero:
+   from the site's left edge to the page midpoint. */
 @media (min-width: 901px) {
   html.home-page .hero-wall-color-layer {
     top: 0 !important;
     bottom: 0 !important;
-    left: -2cm !important;
+    left: -82% !important;
     right: auto !important;
-    width: 4cm !important;
-    inset: 0 auto 0 -2cm !important;
+    width: 91% !important;
+    inset: 0 auto 0 -82% !important;
   }
   html.home-page .hero-editorial-copy {
     position: absolute !important;
