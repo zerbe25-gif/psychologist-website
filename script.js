@@ -270,7 +270,7 @@ window.toggleDevPanelSection = function(section) {
   const sectionIds = {
     animation: "animation-control-panel",
     cost: "cost-control-panel",
-    spot: "spot-control-panel",
+
     "hero-mask": "hero-mask-control-panel",
     "hero-light": "hero-light-control-panel",
     "hero-background-move": "hero-background-move-panel",
@@ -544,7 +544,7 @@ window.closeDeveloperPanel = function() {
 
 
 // ЛАБОРАТОРИЯ ФОНА: независимое раскрытие модулей (этапная интеграция)
-const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','spot-control-panel','hero-mask-control-panel','hero-light-control-panel','hero-background-move-panel','hero-divider-control-panel','hero-background-color-panel'];
+const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','hero-mask-control-panel','hero-light-control-panel','hero-background-move-panel','hero-divider-control-panel','hero-background-color-panel'];
 
 function setDeveloperPanel(sectionId, button) {
   const content = document.getElementById('developer-panel-content');
@@ -983,188 +983,12 @@ function setDeveloperPanel(sectionId, button) {
 })();
 
 
-/* HERO SPOT — three editable light overlays. */
-(function initHeroSpotControls(){
-  const firstWrapper=document.querySelector('.hero-spot-wrapper');
-  if(!firstWrapper)return;
-  const defaults={x:16,y:10,w:520,h:620,arch:190,skew:0,blur:14,top:72,mid:48,rim:55,color:'#A3AD8A',blend:'normal'};
-  const key='psychologistHeroSpotSettingsV2';
-  const enabledKey='psychologistHeroSpotsEnabledV2';
-  const individualEnabledKey='psychologistHeroSpotsIndividualEnabledV2';
-  const clamp=(v,min,max)=>Math.min(max,Math.max(min,Number(v)));
-  let spotsEnabled=true;
-  try{const savedEnabled=localStorage.getItem(enabledKey);if(savedEnabled!==null)spotsEnabled=savedEnabled==='true';}catch(e){}
-  let saved={};
-  try{saved=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){}
-  if(!saved[1]){try{saved[1]=JSON.parse(localStorage.getItem('psychologistHeroSpotSettings')||'{}')||{};}catch(e){}}
-  const effects=[1,2,3].map(id=>({...defaults,...(saved[id]||{})}));
-  let individualEnabled=[true,true,true];
-  try{const savedIndividual=JSON.parse(localStorage.getItem(individualEnabledKey)||'null');if(Array.isArray(savedIndividual))individualEnabled=savedIndividual.map(Boolean).slice(0,3).concat([true,true,true]).slice(0,3);}catch(e){}
-  const wrappers=[firstWrapper];
-  firstWrapper.id='hero-spot-wrapper-1';
-  /* Keep spot coordinates in the same visual stage as the room background.
-     The wrapper used to be a sibling of .hero-visual, so its percentages were
-     measured against the editorial section instead of the image stage. */
-  const visual=document.querySelector('html.home-page .hero-visual');
-  if(visual){visual.style.position='absolute';visual.style.isolation='isolate';}
-  if(visual){
-    visual.appendChild(firstWrapper);
-  }
-
-  function cloneEffect(source,id){
-    const clone=source.cloneNode(true);
-    clone.id='hero-spot-wrapper-'+id;
-    const idMap=new Map();
-    clone.querySelectorAll('[id]').forEach(node=>{
-      const oldId=node.id, newId=oldId+'-'+id;
-      idMap.set(oldId,newId);
-      node.id=newId;
-    });
-    clone.querySelectorAll('*').forEach(node=>{
-      Array.from(node.attributes).forEach(attr=>{
-        if(attr.name==='id')return;
-        let value=attr.value;
-        idMap.forEach((newId,oldId)=>{
-          value=value.replaceAll('url(#'+oldId+')','url(#'+newId+')');
-          if(value==='#'+oldId)value='#'+newId;
-        });
-        if(value!==attr.value)node.setAttribute(attr.name,value);
-      });
-    });
-    source.parentNode.insertBefore(clone,source.nextSibling);
-    return clone;
-  }
-  wrappers.push(cloneEffect(firstWrapper,2));
-  wrappers.push(cloneEffect(firstWrapper,3));
-
-  let active=1;
-  function save(){
-    try{localStorage.setItem(key,JSON.stringify(Object.fromEntries(effects.map((v,i)=>[i+1,v]))));}catch(e){}
-  }
-  function applyEffect(id){
-    const state=effects[id-1], wrapper=wrappers[id-1];
-    if(!wrapper)return;
-
-    /* Always mount a visible CSS haze as a fallback; the SVG adds the curved rim. */
-    wrapper.style.display='block';
-    wrapper.style.position='absolute';
-    wrapper.style.zIndex='6';
-    wrapper.style.opacity='1';
-    /* X is a viewport-wide position, not a percentage of the narrower
-       .hero-visual stage. Treat x as the spot's center: -50 = left edge,
-       150 = right edge, allowing half of the spot to sit beyond either edge. */
-    wrapper.style.width='min('+state.w+'px, 100%)';
-    wrapper.style.height=clamp(state.h,220,1400)+'px';
-    const stageRect=visual ? visual.getBoundingClientRect() : {left:0};
-    const viewportWidth=Math.max(document.documentElement.clientWidth,window.innerWidth||0);
-    const spotWidth=wrapper.offsetWidth || Math.min(state.w,visual ? visual.clientWidth : state.w);
-    const centerX=viewportWidth*((clamp(state.x,-50,150)+50)/200);
-    wrapper.style.left=(centerX-spotWidth/2-stageRect.left)+'px';
-    wrapper.style.top=state.y+'%';
-    wrapper.style.visibility=(spotsEnabled && individualEnabled[id-1])?'visible':'hidden';
-    wrapper.style.mixBlendMode=state.blend;
-    const topAlpha=Math.round(clamp(state.top,0,100)*.48);
-    const midAlpha=Math.round(clamp(state.mid,0,100)*.28);
-    /* The wrapper is only a transparent positioning layer.
-       Render the light solely through the SVG paths to prevent any rectangular haze. */
-    wrapper.style.background='transparent';
-
-    const svg=wrapper.querySelector('svg');
-    if(svg){svg.style.display='block';svg.style.opacity='1';svg.setAttribute('width','100%');svg.setAttribute('height','100%');}
-    const path=wrapper.querySelector('path[id*="heroSpotPath"]');
-    const rim=wrapper.querySelector('path[id*="heroSpotRim"]');
-    const gradient=wrapper.querySelector('[id*="Dissolve"]');
-    const rimGradient=wrapper.querySelector('[id*="RimGradient"]');
-    const blur=wrapper.querySelector('feGaussianBlur');
-    if(!path||!rim||!gradient||!rimGradient||!blur)return;
-
-    const filter=blur.closest('filter');
-    if(filter)path.setAttribute('filter','url(#'+filter.id+')');
-    path.style.opacity='1';
-    path.setAttribute('fill','url(#'+gradient.id+')');
-    rim.setAttribute('stroke','url(#'+rimGradient.id+')');
-
-    const arch=clamp(state.arch,60,300),skew=clamp(state.skew,-90,90);
-    const leftY=300+skew*.35,rightY=300-skew*.35;
-    const topY=300-arch*1.3,bottomY=300+arch*1.3;
-    const topControl=300-arch*1.05,bottomControl=300+arch*1.05;
-    const d='M 250,'+topY+
-      ' C '+(250+160+skew*.35)+','+topControl+' 485,'+(topControl+45)+' 485,'+rightY+
-      ' C 485,'+(bottomControl-45)+' '+(250+160-skew*.35)+','+bottomControl+' 250,'+bottomY+
-      ' C '+(250-160-skew*.35)+','+bottomControl+' 15,'+(bottomControl-45)+' 15,'+leftY+
-      ' C 15,'+(topControl+45)+' '+(250-160+skew*.35)+','+topControl+' 250,'+topY+' Z';
-    path.setAttribute('d',d);
-    rim.setAttribute('d','M 15,'+leftY+' C '+(15+skew)+','+topControl+' '+(485+skew)+','+topControl+' 485,'+rightY);
-    gradient.querySelectorAll('stop').forEach((stop,i)=>{
-      stop.setAttribute('stop-color',state.color);
-      stop.setAttribute('stop-opacity',i===0?state.top/100:(i===1?state.mid/100:0));
-    });
-    blur.setAttribute('stdDeviation',state.blur);
-    rimGradient.querySelectorAll('stop').forEach((stop,i)=>{
-      stop.setAttribute('stop-color','#F6F3EC');
-      stop.setAttribute('stop-opacity',i===0?'0.95':'0');
-    });
-    rim.setAttribute('opacity',state.rim/100);
-  }
-  function syncControls(){
-    const state=effects[active-1];
-    const fields={x:['%',-50,150],y:['%',-25,100],w:[' px',260,720],h:[' px',220,1400],arch:['',60,300],skew:['',-90,90],blur:[' px',0,40],top:['%',0,100],mid:['%',0,100],rim:['%',0,100]};
-    Object.entries(fields).forEach(([k,[unit,min,max]])=>{
-      const input=document.getElementById('spot-'+k),out=document.getElementById('spot-val-'+k);
-      if(input)input.value=clamp(state[k],min,max);
-      if(out)out.textContent=Math.round(state[k])+unit;
-    });
-    const color=document.getElementById('spot-color'),colorOut=document.getElementById('spot-val-color'),blend=document.getElementById('spot-blend');
-    if(color)color.value=state.color;
-    if(colorOut)colorOut.textContent=state.color.toUpperCase();
-    if(blend)blend.value=state.blend;
-    document.querySelectorAll('[data-spot-effect]').forEach(button=>{
-      const selected=Number(button.dataset.spotEffect)===active;
-      button.classList.toggle('is-active',selected);
-      button.setAttribute('aria-pressed',String(selected));
-    });
-  }
-  function applyAll(){wrappers.forEach((_,i)=>applyEffect(i+1));save();}
-  window.addEventListener('resize',()=>{wrappers.forEach((_,i)=>applyEffect(i+1));});
-  function syncIndividualToggles(){individualEnabled.forEach((enabled,i)=>{const input=document.getElementById('spot-enabled-'+(i+1));if(input)input.checked=enabled;});}
-  window.updateHeroSpot=(name,value)=>{
-    if(!(name in defaults))return;
-    effects[active-1][name]=['color','blend'].includes(name)?value:Number(value);
-    applyEffect(active);
-    save();
-    const out=document.getElementById('spot-val-'+name);
-    if(out&&name==='color')out.textContent=value.toUpperCase();
-  };
-  document.querySelectorAll('[data-spot-effect]').forEach(button=>button.addEventListener('click',()=>{
-    active=Number(button.dataset.spotEffect);
-    syncControls();
-  }));
-  [1,2,3].forEach(id=>{const input=document.getElementById('spot-enabled-'+id);if(input)input.addEventListener('change',()=>{individualEnabled[id-1]=input.checked;applyEffect(id);try{localStorage.setItem(individualEnabledKey,JSON.stringify(individualEnabled));}catch(e){}});});
-  const toggle=document.getElementById('spot-toggle');
-  function syncSpotToggle(){
-    if(!toggle)return;
-    toggle.textContent=spotsEnabled?'Выключить пятна':'Включить пятна';
-    toggle.setAttribute('aria-pressed',String(spotsEnabled));
-  }
-  if(toggle)toggle.addEventListener('click',()=>{
-    spotsEnabled=!spotsEnabled;
-    wrappers.forEach((_,i)=>applyEffect(i+1));
-    try{localStorage.setItem(enabledKey,String(spotsEnabled));}catch(e){}
-    syncSpotToggle();
-  });
-  const reset=document.getElementById('spot-reset');
-  if(reset)reset.addEventListener('click',()=>{
-    effects[active-1]={...defaults};
-    applyEffect(active);
-    syncControls();
-    save();
-  });
-  applyAll();
-  syncControls();
-  syncSpotToggle();
-  syncIndividualToggles();
+/* Remove persisted settings for the retired light-spot feature. */
+(function clearRetiredHeroSpotSettings() {
+  ['psychologistHeroSpotSettingsV2','psychologistHeroSpotSettings',
+   'psychologistHeroSpotsEnabledV2','psychologistHeroSpotsIndividualEnabledV2']
+    .forEach(key => { try { localStorage.removeItem(key); } catch (e) {} });
 })();
-
 
 /* HOMEPAGE HERO — BACKGROUND-ONLY CONTROLS.
    The portrait layer was removed; the shared alpha mask applies only to the room photo. */
