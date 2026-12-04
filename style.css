@@ -8621,7 +8621,7 @@ html.home-page .hero-visual::after {
       rgba(0,0,0,.62) 92%,
       transparent 100%
     ) !important;
-    filter: brightness(1.15) contrast(.93) saturate(.76) !important;
+
   }
 
   html.home-page .hero-background::before {
