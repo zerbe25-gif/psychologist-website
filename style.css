@@ -3782,8 +3782,6 @@ html.initial-load-reveal .header {
 
 /* Небольшие экраны ноутбуков и мониторов: контент не обрезается, прокручивается внутри раздела */
 @media (min-width: 1025px) {
-  #sideDrawer {
-  }
   #sideDrawer .block-section {
     padding-left: clamp(2rem, 3vw, 3rem) !important;
     padding-right: clamp(2rem, 3vw, 3rem) !important;
@@ -7305,8 +7303,6 @@ body > .main-content {
     gap:16px !important;
   }
   .hero-editorial-primary span { font-size:20px !important; line-height:1 !important; }
-  .hero-editorial-secondary {
-  }
   
   
   
@@ -7350,27 +7346,8 @@ body > .main-content {
   
 }
 
-
-
-
-/* HOMEPAGE — NEUTRAL WHITE BASE, READY FOR THE NEW BACKGROUND */
-html.home-page,
-html.home-page body {
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
-  background-image: none !important;
-}
-
 html.home-page body {
   color: #393632 !important;
-}
-
-html.home-page body > .main-content,
-html.home-page .hero-editorial,
-html.home-page .main-content .menu-section {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
 }
 
 html.home-page .header .site-name,
@@ -7406,14 +7383,7 @@ html.home-page {
   --theme-line:#B9BEB1; --hero-transition-color:#E3E5DA;
 }
 html.home-page { background:var(--theme-right)!important; color:var(--theme-text)!important; }
-html.home-page body {
-  background:linear-gradient(90deg,var(--theme-left) 0%,var(--theme-left) calc(34% - 2cm),
-    color-mix(in srgb,var(--theme-left) 94%,transparent) calc(45% - 2cm),
-    color-mix(in srgb,var(--theme-left-deep) 72%,transparent) calc(56% - 2cm),var(--theme-right) 100%)!important;
-  background-color:var(--theme-right)!important;background-attachment:fixed!important;color:var(--theme-text)!important;
-}
-html.home-page body > .main-content,html.home-page .hero-editorial,html.home-page .main-content .menu-section {
-  background:transparent!important;background-color:transparent!important;background-image:none!important;
+html.home-page body {color:var(--theme-text)!important;
 }
 html.home-page .header .site-name,html.home-page .header .nav-button,html.home-page .hero-editorial,
 html.home-page .hero-editorial-title,html.home-page .hero-editorial-lead,
@@ -7431,10 +7401,6 @@ html.home-page .hero-editorial-primary:hover,html.home-page .header .appointment
 html.home-page .hero-editorial-secondary { color:var(--theme-text)!important;border-color:var(--theme-line)!important;background:transparent!important; }
 html.home-page .hero-editorial-secondary:hover { color:var(--theme-text)!important;background:var(--theme-surface)!important;border-color:var(--theme-accent)!important; }
 html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
-@media(max-width:760px) {
-  html.home-page body { background:linear-gradient(180deg,var(--theme-left) 0%,var(--theme-left) 42%,
-    color-mix(in srgb,var(--theme-left) 75%,transparent) 62%,var(--theme-right) 100%)!important;background-attachment:scroll!important; }
-}
 
 /* =========================================================
    HOMEPAGE — ЛЕВАЯ НАВИГАЦИЯ «ТОНКАЯ ВЕРТИКАЛЬНАЯ ЛИНИЯ»
@@ -7723,32 +7689,6 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
     z-index: 0 !important;
     overflow: hidden !important;
     pointer-events: none !important;
-    background-image: url("images/photos/Fond-1.jpeg") !important;
-    background-repeat: no-repeat !important;
-    background-size: cover !important;
-    background-position: center center !important;
-  }
-
-  html.home-page .hero-visual::before {
-    content: "" !important;
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 2 !important;
-    pointer-events: none !important;
-    background:
-      linear-gradient(
-        90deg,
-        var(--theme-left) 0%,
-        var(--theme-left) 5%,
-        color-mix(in srgb, var(--theme-left) 92%, transparent) 23%,
-        color-mix(in srgb, var(--theme-left-deep) 72%, transparent) 48%,
-        transparent 82%
-      ),
-      linear-gradient(
-        0deg,
-        color-mix(in srgb, var(--theme-right) 16%, transparent) 0%,
-        transparent 28%
-      ) !important;
   }
 
   html.home-page .hero-portrait {
@@ -7847,25 +7787,6 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
     height: 47% !important;
     overflow: hidden !important;
     pointer-events: none !important;
-    background-image: url("images/photos/Fond-1.jpeg") !important;
-    background-repeat: no-repeat !important;
-    background-size: cover !important;
-    background-position: center center !important;
-  }
-
-  html.home-page .hero-visual::before {
-    content: "" !important;
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 2 !important;
-    pointer-events: none !important;
-    background: linear-gradient(
-      180deg,
-      var(--theme-left) 0%,
-      color-mix(in srgb, var(--theme-left) 82%, transparent) 34%,
-      color-mix(in srgb, var(--theme-left-deep) 38%, transparent) 59%,
-      transparent 88%
-    ) !important;
   }
 
   html.home-page .hero-portrait {
@@ -7946,12 +7867,6 @@ html.home-page .hero-portrait {
     drop-shadow(0 8px 18px rgba(55,43,30,.055)) !important;
 }
 
-/* Градиент не должен накладываться на человека:
-   он расположен ниже портрета и обрабатывает только фон. */
-html.home-page .hero-visual::before {
-  z-index: 0 !important;
-}
-
 html.home-page .hero-portrait {
   z-index: 1 !important;
 }
@@ -7990,9 +7905,6 @@ html.home-page .main-content .menu-section .section-menu > .menu-item::before {
 /* На узких экранах сохраняем прежнее положение текстового блока,
    но применяем ту же корректную очередность слоёв. */
 @media (max-width: 900px) {
-  html.home-page .hero-visual::before {
-    z-index: 0 !important;
-  }
 
   html.home-page .hero-portrait {
     z-index: 1 !important;
@@ -8013,18 +7925,6 @@ html.home-page .main-content .menu-section .section-menu > .menu-item::before {
   }
 }
 
-/* Небольшая бело-кремовая вуаль осветляет только фоновое изображение.
-   Тёплый розово-персиковый оттенок сохраняется; портрет выше этого слоя. */
-html.home-page .hero-visual::after {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 0 !important;
-  display: block !important;
-  background: rgba(255, 252, 249, .16) !important;
-  pointer-events: none !important;
-}
-
 /* Новая фотография остаётся без фильтров и цветовых эффектов. */
 html.home-page .hero-portrait {
   filter: none !important;
@@ -8042,23 +7942,16 @@ html.home-page .hero-portrait {
   html.home-page .hero-visual {
     right: -1cm !important;
     transform: translateX(-1cm) !important;
-    background-position: calc(50% - .5cm) center !important;
   }
 
   html.home-page .hero-portrait {
     right: calc(clamp(0px, 1.8vw, 32px) + 1cm) !important;
   }
 }
-
-/* Фон становится светлее, но сохраняет тёплый персиково-розовый оттенок. */
-html.home-page .hero-visual::after {
-  background: rgba(255, 253, 251, .23) !important;
-}
 @media (max-width: 900px) {
   html.home-page .hero-visual {
     right: -1cm !important;
     transform: translateX(-1cm) !important;
-    background-position: calc(50% - .5cm) center !important;
   }
 
   html.home-page .hero-portrait {
@@ -8108,75 +8001,6 @@ html.home-page .hero-visual::after {
   html.home-page .hero-visual {
     top: 2mm !important;
     bottom: 5mm !important;
-    background: none !important;
-    background-image: none !important;
-  }
-
-  html.home-page .hero-background {
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 0 !important;
-    display: block !important;
-    pointer-events: none !important;
-    background-image:
-      linear-gradient(
-        180deg,
-        transparent 0%,
-        transparent calc(100% - 5mm),
-        color-mix(in srgb, var(--theme-right) 28%, transparent) calc(100% - 3.5mm),
-        color-mix(in srgb, var(--theme-right) 68%, transparent) calc(100% - 1.5mm),
-        var(--theme-right) 100%
-      ),
-      linear-gradient(rgba(255,255,255,.40), rgba(255,255,255,.40)),
-      url("images/photos/Fond-3.png") !important;
-    background-repeat: no-repeat !important;
-    background-size: cover !important;
-    background-position: center center, center center, calc(50% - 1cm) center !important;
-    -webkit-mask-image: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(0,0,0,.025) 9%,
-      rgba(0,0,0,.08) 19%,
-      rgba(0,0,0,.28) 32%,
-      rgba(0,0,0,.68) 47%,
-      #000 62%
-    ) !important;
-    mask-image: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(0,0,0,.025) 9%,
-      rgba(0,0,0,.08) 19%,
-      rgba(0,0,0,.28) 32%,
-      rgba(0,0,0,.68) 47%,
-      #000 62%
-    ) !important;
-  }
-
-  /* Мягкая Sage-подкладка скрывает прямую границу белой части исходника. */
-  html.home-page .hero-background::after {
-    content: "" !important;
-    position: absolute !important;
-    left: -3% !important;
-    top: -2% !important;
-    bottom: -2% !important;
-    width: 63% !important;
-    display: block !important;
-    pointer-events: none !important;
-    background: linear-gradient(
-      90deg,
-      var(--theme-left) 0%,
-      color-mix(in srgb, var(--theme-left) 88%, transparent) 30%,
-      color-mix(in srgb, var(--theme-left) 56%, transparent) 58%,
-      transparent 100%
-    ) !important;
-    filter: blur(13px) !important;
-    opacity: .88 !important;
-  }
-
-  html.home-page .hero-visual::before,
-  html.home-page .hero-visual::after {
-    content: none !important;
-    display: none !important;
   }
 
   html.home-page .hero-portrait {
@@ -8188,64 +8012,6 @@ html.home-page .hero-visual::after {
 @media (max-width: 900px) {
   html.home-page .hero-visual {
     bottom: 5mm !important;
-    background: none !important;
-    background-image: none !important;
-  }
-
-  html.home-page .hero-background {
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 0 !important;
-    display: block !important;
-    pointer-events: none !important;
-    background-image:
-      linear-gradient(
-        180deg,
-        transparent 0%,
-        transparent calc(100% - 5mm),
-        color-mix(in srgb, var(--theme-right) 28%, transparent) calc(100% - 3.5mm),
-        color-mix(in srgb, var(--theme-right) 68%, transparent) calc(100% - 1.5mm),
-        var(--theme-right) 100%
-      ),
-      linear-gradient(rgba(255,255,255,.40), rgba(255,255,255,.40)),
-      url("images/photos/Fond-3.png") !important;
-    background-repeat: no-repeat !important;
-    background-size: cover !important;
-    background-position: center center, center center, calc(50% - 1cm) center !important;
-    -webkit-mask-image: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(0,0,0,.08) 14%,
-      rgba(0,0,0,.34) 34%,
-      #000 63%
-    ) !important;
-    mask-image: linear-gradient(
-      90deg,
-      transparent 0%,
-      rgba(0,0,0,.08) 14%,
-      rgba(0,0,0,.34) 34%,
-      #000 63%
-    ) !important;
-  }
-
-  html.home-page .hero-background::after {
-    content: "" !important;
-    position: absolute !important;
-    inset: -2% auto -2% -4% !important;
-    width: 55% !important;
-    background: linear-gradient(
-      90deg,
-      var(--theme-left) 0%,
-      color-mix(in srgb, var(--theme-left) 72%, transparent) 58%,
-      transparent 100%
-    ) !important;
-    filter: blur(12px) !important;
-  }
-
-  html.home-page .hero-visual::before,
-  html.home-page .hero-visual::after {
-    content: none !important;
-    display: none !important;
   }
 
   html.home-page .hero-portrait {
@@ -8266,11 +8032,6 @@ html.home-page .hero-visual::after {
     overflow: visible !important;
   }
 
-  html.home-page .hero-background {
-    top: calc(-2mm - 2px) !important;
-    bottom: 0 !important;
-  }
-
   /* Сохраняем прежнюю видимую границу портрета после снятия
      обрезки с общего контейнера ради фонового bleed. */
   html.home-page .hero-portrait {
@@ -8280,50 +8041,11 @@ html.home-page .hero-visual::after {
   }
 }
 
-/* Тёплое рассеянное свечение под локтями.
-   Это не плоскость и не имитация предмета: пятно затухает
-   одновременно влево, вправо, вверх и вниз. */
-html.home-page .hero-underlight {
-  position: absolute !important;
-  left: 4% !important;
-  right: -2% !important;
-  bottom: 0 !important;
-  height: 36% !important;
-  z-index: 1 !important;
-  display: block !important;
-  pointer-events: none !important;
-  background: radial-gradient(
-    ellipse 69% 67% at 63% 43%,
-    color-mix(in srgb, var(--theme-right) 38%, transparent) 0%,
-    color-mix(in srgb, #C5AD91 22%, transparent) 43%,
-    color-mix(in srgb, var(--theme-right) 12%, transparent) 63%,
-    transparent 82%
-  ) !important;
-  filter: blur(23px) !important;
-  opacity: .92 !important;
-  transform: translateY(2%) !important;
-}
-
 html.home-page .hero-portrait {
   z-index: 2 !important;
 }
 
 @media (max-width: 900px) {
-  html.home-page .hero-underlight {
-    left: 3% !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    height: 40% !important;
-    background: radial-gradient(
-      ellipse 70% 66% at 61% 42%,
-      color-mix(in srgb, var(--theme-right) 36%, transparent) 0%,
-      color-mix(in srgb, #C5AD91 20%, transparent) 43%,
-      color-mix(in srgb, var(--theme-right) 10%, transparent) 64%,
-      transparent 82%
-    ) !important;
-    filter: blur(17px) !important;
-    opacity: .88 !important;
-  }
 
   html.home-page .hero-portrait {
     z-index: 2 !important;
@@ -8351,18 +8073,6 @@ html.home-page .hero-portrait {
   html.home-page .hero-visual {
     overflow: visible !important;
   }
-
-  /* Main начинается после шапки; фон продолжается за её нижнюю
-     кромку на 2 px. Вычитаются отступ hero и координата сцены. */
-  html.home-page .hero-background {
-    top: calc(
-      var(--developer-panel-height, 36px) +
-      56px -
-      var(--hero-stage-top, 98px) -
-      2mm -
-      2px
-    ) !important;
-  }
 }
 
 
@@ -8383,9 +8093,6 @@ html.home-page {
 
 /* Матовая светло-оливковая шапка — выбранный вариант #D8D8CD. */
 html.home-page body > .header {
-  background: #D8D8CD !important;
-  background-color: #D8D8CD !important;
-  background-image: none !important;
   border-bottom: 1px solid rgba(47,74,99,.20) !important;
   box-shadow: 0 2px 7px rgba(48,52,47,.055) !important;
   backdrop-filter: none !important;
@@ -8400,20 +8107,17 @@ html.home-page body > .header .nav-button {
 
 html.home-page body > .header .nav-button:hover {
   color: var(--brand-accent) !important;
-  background: rgba(127,70,40,.075) !important;
 }
 
 /* В шапке — сине-графитовая кнопка; центральный CTA сохраняет терракоту. */
 html.home-page body > .header .appointment-button {
   color: #FFFFFF !important;
-  background: #425A70 !important;
   border: 1px solid #425A70 !important;
   box-shadow: 0 3px 9px rgba(48,69,87,.16) !important;
 }
 
 html.home-page body > .header .appointment-button:hover {
   color: #FFFFFF !important;
-  background: #526B82 !important;
   border-color: #526B82 !important;
 }
 
@@ -8541,11 +8245,6 @@ html.home-page #appointmentModal .appointment-submit {
     bottom: -1px !important;
   }
 
-  /* Фоновое изображение доходит до самого низа сцены. */
-  html.home-page .hero-background {
-    bottom: -1px !important;
-  }
-
   /* Снимаем старую жёсткую нижнюю обрезку портрета.
      Нижняя часть теперь растворяется маской, а не обрывается. */
   html.home-page .hero-portrait {
@@ -8572,34 +8271,12 @@ html.home-page #appointmentModal .appointment-submit {
 }
 }
 
-/* Отдельная нейтральная белая вуаль только на фоновом фото.
-   Она осветляет интерьер, не добавляя розового оттенка. */
-html.home-page .hero-background::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 1 !important;
-  display: block !important;
-  pointer-events: none !important;
-  background: rgba(255,255,255,.22) !important;
-}
-
-/* Общий световой слой на фоне делаем нейтрально-белым.
-   Портрет находится выше него и получает свою более сильную коррекцию. */
-html.home-page .hero-visual::after {
-  background: rgba(255,255,255,.30) !important;
-}
-
 /* На мобильных сохраняем ту же логику, но не выталкиваем
    портрет за пределы узкой композиции на целый сантиметр дополнительно. */
 @media (max-width: 900px) {
   html.home-page .hero-visual {
     bottom: -1px !important;
     transform: translateX(-1cm) !important;
-  }
-
-  html.home-page .hero-background {
-    bottom: -1px !important;
   }
 
   html.home-page .hero-portrait {
@@ -8623,10 +8300,6 @@ html.home-page .hero-visual::after {
     ) !important;
 
   }
-
-  html.home-page .hero-background::before {
-    background: rgba(255,255,255,.22) !important;
-  }
 }
 
 
@@ -8646,19 +8319,6 @@ html.home-page .hero-visual::after {
   html.home-page .hero-visual {
     transform: translateX(0) !important;
   }
-}
-
-/* Сдвигаем границу перехода от оливковой левой зоны к тёплой
-   правой зоне примерно на 2 см влево, не меняя сами цвета. */
-html.home-page body {
-  background-image: linear-gradient(
-    90deg,
-    var(--theme-left) 0%,
-    var(--theme-left) calc(34% - 2cm),
-    color-mix(in srgb, var(--theme-left) 94%, transparent) calc(45% - 2cm),
-    color-mix(in srgb, var(--theme-left-deep) 72%, transparent) calc(56% - 2cm),
-    var(--theme-right) 100%
-  ) !important;
 }
 
 /* Едва заметная светлая кромка/свечение под шапкой. */
@@ -8692,76 +8352,6 @@ html.home-page .hero-editorial-kicker {
 
 html.home-page .hero-editorial-rule {
   background: var(--brand-accent) !important;
-}
-
-
-/* =========================================================
-   HERO — LOWER CURTAIN BLEND, HEADER CLEANUP, NAV SCALE
-   Тёплая оливково-бежёвая вуаль перекрывает остаток шторы
-   под растворяющимся портретом; стол и новые предметы не добавляются.
-========================================================= */
-
-/* Усиливаем нейтральное осветление портрета отдельно от фона. */
-html.home-page .hero-portrait {
-
-
-}
-
-/* Нижний слой не рисует поверхность: он постепенно переводит
-   видимую штору в оттенок общей оливковой палитры страницы. */
-html.home-page .hero-underlight {
-  left: -3% !important;
-  right: -3% !important;
-  bottom: -1px !important;
-  height: 38% !important;
-  z-index: 1 !important;
-  background:
-    radial-gradient(
-      ellipse 72% 54% at 64% 24%,
-      color-mix(in srgb, #C5AD91 34%, transparent) 0%,
-      color-mix(in srgb, var(--theme-left) 25%, transparent) 58%,
-      transparent 100%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 0%,
-      color-mix(in srgb, var(--theme-left) 34%, transparent) 24%,
-      color-mix(in srgb, var(--theme-left) 76%, var(--theme-right) 24%) 58%,
-      color-mix(in srgb, var(--theme-left) 88%, #F8F6F1 12%) 100%
-    ) !important;
-  filter: blur(18px) !important;
-  opacity: .96 !important;
-  transform: none !important;
-}
-
-@media (max-width: 900px) {
-  html.home-page .hero-portrait {
-
-
-  }
-
-  html.home-page .hero-underlight {
-    left: -3% !important;
-    right: -3% !important;
-    bottom: -1px !important;
-    height: 40% !important;
-    background:
-      radial-gradient(
-        ellipse 72% 54% at 64% 24%,
-        color-mix(in srgb, #C5AD91 30%, transparent) 0%,
-        color-mix(in srgb, var(--theme-left) 22%, transparent) 58%,
-        transparent 100%
-      ),
-      linear-gradient(
-        to bottom,
-        transparent 0%,
-        color-mix(in srgb, var(--theme-left) 34%, transparent) 24%,
-        color-mix(in srgb, var(--theme-left) 76%, var(--theme-right) 24%) 58%,
-        color-mix(in srgb, var(--theme-left) 88%, #F8F6F1 12%) 100%
-      ) !important;
-    filter: blur(15px) !important;
-    opacity: .96 !important;
-  }
 }
 
 /* Убираем добавленную ранее подсветку под шапкой полностью. */
@@ -8811,44 +8401,6 @@ html.home-page .hero-visual {
   overflow: visible !important;
 }
 
-html.home-page .hero-underlight {
-  position: absolute !important;
-  left: -14% !important;
-  right: -7% !important;
-  bottom: -5% !important;
-  height: 56% !important;
-  z-index: 1 !important;
-  display: block !important;
-  pointer-events: none !important;
-  background:
-    radial-gradient(
-      ellipse 78% 78% at 73% 70%,
-      color-mix(in srgb, #C5AD91 42%, transparent) 0%,
-      color-mix(in srgb, var(--theme-right) 38%, transparent) 36%,
-      color-mix(in srgb, var(--theme-left) 25%, transparent) 60%,
-      transparent 84%
-    ) !important;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0,0,0,.10) 13%,
-    rgba(0,0,0,.46) 31%,
-    rgba(0,0,0,.86) 49%,
-    #000 67%
-  ) !important;
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0,0,0,.10) 13%,
-    rgba(0,0,0,.46) 31%,
-    rgba(0,0,0,.86) 49%,
-    #000 67%
-  ) !important;
-  filter: blur(25px) !important;
-  opacity: .94 !important;
-  transform: none !important;
-}
-
 html.home-page .hero-portrait {
   z-index: 2 !important;
   transform: translateY(1.2%) scale(1.05) !important;
@@ -8856,21 +8408,6 @@ html.home-page .hero-portrait {
 }
 
 @media (max-width: 900px) {
-  html.home-page .hero-underlight {
-    left: -8% !important;
-    right: -4% !important;
-    bottom: -3% !important;
-    height: 48% !important;
-    background:
-      radial-gradient(
-        ellipse 80% 78% at 72% 72%,
-        color-mix(in srgb, #C5AD91 36%, transparent) 0%,
-        color-mix(in srgb, var(--theme-right) 32%, transparent) 39%,
-        color-mix(in srgb, var(--theme-left) 20%, transparent) 63%,
-        transparent 85%
-      ) !important;
-    filter: blur(19px) !important;
-  }
 
   html.home-page .hero-portrait {
     transform: translateY(.6%) scale(1.05) !important;
@@ -8891,80 +8428,15 @@ html.home-page .hero-visual {
   isolation: isolate;
 }
 
-/* Тёплая световая подложка остаётся под портретом и не образует пола. */
-html.home-page .hero-underlight {
-  position: absolute !important;
-  left: -8% !important;
-  right: -5% !important;
-  bottom: -1% !important;
-  height: 43% !important;
-  z-index: 1 !important;
-  display: block !important;
-  pointer-events: none !important;
-  transform: none !important;
-  opacity: .94 !important;
-  filter: blur(25px) saturate(.88) !important;
-  mix-blend-mode: normal !important;
-  background:
-    radial-gradient(ellipse 66% 58% at 76% 75%,
-      rgba(197,173,145,.43) 0%,
-      rgba(234,220,200,.30) 34%,
-      rgba(243,234,225,.16) 58%,
-      transparent 83%),
-    radial-gradient(ellipse 48% 46% at 88% 84%,
-      rgba(139,154,165,.16) 0%,
-      rgba(139,154,165,.07) 47%,
-      transparent 78%) !important;
-  -webkit-mask-image: linear-gradient(90deg,
-    transparent 0%, rgba(0,0,0,.10) 13%,
-    rgba(0,0,0,.48) 34%, #000 62%);
-  mask-image: linear-gradient(90deg,
-    transparent 0%, rgba(0,0,0,.10) 13%,
-    rgba(0,0,0,.48) 34%, #000 62%);
-}
-
-/* Векторный слой: неровная световая кромка + редкая минеральная пыль. */
-html.home-page .hero-atmosphere {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  height: 100% !important;
-  display: block !important;
-  z-index: 2 !important;
-  overflow: visible !important;
-  pointer-events: none !important;
-  opacity: .92 !important;
-  mix-blend-mode: screen !important;
-}
-
 html.home-page .hero-portrait {
   position: absolute !important;
   z-index: 3 !important;
 }
 
 @media (max-width: 900px) {
-  html.home-page .hero-underlight {
-    left: -7% !important;
-    right: -4% !important;
-    bottom: -2% !important;
-    height: 41% !important;
-    opacity: .86 !important;
-    filter: blur(19px) saturate(.86) !important;
-  }
-
-  html.home-page .hero-atmosphere {
-    opacity: .78 !important;
-  }
 
   html.home-page .hero-portrait {
     z-index: 3 !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.home-page .hero-atmosphere {
-    transition: none !important;
-    animation: none !important;
   }
 }
 
@@ -8979,23 +8451,6 @@ html.home-page .hero-portrait {
 html.home-page .hero-visual {
   isolation: isolate !important;
   overflow: visible !important;
-}
-
-html.home-page .hero-underlight {
-  z-index: 1 !important;
-}
-
-/* Visible over the opaque lower part of the photograph. */
-html.home-page .hero-atmosphere {
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 4 !important;
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  pointer-events: none !important;
-  opacity: 1 !important;
-  mix-blend-mode: screen !important;
 }
 
 /* Keep the portrait itself crisp and above the background,
@@ -9018,78 +8473,6 @@ html.home-page .hero-visual {
   isolation: isolate !important;
 }
 
-/* Real, visible pearl illumination over the lower-right photo area.
-   The layered gradients create a broad luminous body, a soft edge
-   and a restrained cool reflection. The mask lets it dissolve left. */
-html.home-page .hero-underlight {
-  position: absolute !important;
-  left: -9% !important;
-  right: -5% !important;
-  bottom: -1% !important;
-  height: 48% !important;
-  z-index: 4 !important;
-  display: block !important;
-  pointer-events: none !important;
-  transform: none !important;
-  opacity: 1 !important;
-  filter: blur(21px) saturate(1.02) !important;
-  mix-blend-mode: screen !important;
-  background:
-    radial-gradient(ellipse 52% 62% at 79% 77%,
-      rgba(255,246,232,.86) 0%,
-      rgba(238,226,210,.64) 27%,
-      rgba(204,182,157,.46) 48%,
-      rgba(204,182,157,.18) 68%,
-      transparent 88%),
-    radial-gradient(ellipse 38% 46% at 91% 87%,
-      rgba(211,224,233,.39) 0%,
-      rgba(139,154,165,.26) 44%,
-      rgba(139,154,165,.09) 68%,
-      transparent 86%),
-    radial-gradient(ellipse 76% 38% at 69% 100%,
-      rgba(243,234,225,.46) 0%,
-      rgba(243,234,225,.20) 48%,
-      transparent 82%) !important;
-  -webkit-mask-image:
-    linear-gradient(to right,
-      transparent 0%,
-      rgba(0,0,0,.08) 13%,
-      rgba(0,0,0,.42) 30%,
-      rgba(0,0,0,.82) 48%,
-      #000 68%),
-    linear-gradient(to top,
-      #000 0%,
-      rgba(0,0,0,.94) 46%,
-      rgba(0,0,0,.55) 76%,
-      transparent 100%) !important;
-  mask-image:
-    linear-gradient(to right,
-      transparent 0%,
-      rgba(0,0,0,.08) 13%,
-      rgba(0,0,0,.42) 30%,
-      rgba(0,0,0,.82) 48%,
-      #000 68%),
-    linear-gradient(to top,
-      #000 0%,
-      rgba(0,0,0,.94) 46%,
-      rgba(0,0,0,.55) 76%,
-      transparent 100%) !important;
-}
-
-/* SVG stays above the light field: delicate irregular edge and dust.
-   Disable the overly destructive blend mode; keep its own SVG filters. */
-html.home-page .hero-atmosphere {
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 5 !important;
-  display: block !important;
-  width: 100% !important;
-  height: 100% !important;
-  pointer-events: none !important;
-  opacity: 1 !important;
-  mix-blend-mode: normal !important;
-}
-
 /* The photograph remains sharp and below the light treatment. */
 html.home-page .hero-portrait {
   position: absolute !important;
@@ -9097,79 +8480,10 @@ html.home-page .hero-portrait {
 }
 
 @media (max-width: 900px) {
-  html.home-page .hero-underlight {
-    left: -6% !important;
-    right: -3% !important;
-    bottom: -1% !important;
-    height: 44% !important;
-    opacity: .96 !important;
-    filter: blur(17px) saturate(.98) !important;
-  }
-
-  html.home-page .hero-atmosphere {
-    z-index: 5 !important;
-    opacity: .92 !important;
-  }
 
   html.home-page .hero-portrait {
     z-index: 3 !important;
   }
-}
-
-
-/* FINAL TUNING — slightly brighter pearl and a restrained midnight-blue note. */
-html.home-page .hero-background::before {
-  background: rgba(255,255,255,.26) !important;
-}
-html.home-page .hero-underlight {
-  filter: blur(21px) saturate(1.08) !important;
-}
-html.home-page .hero-underlight::before {
-  content: "" !important;
-  position: absolute !important;
-  inset: 5% 2% 0 16% !important;
-  display: block !important;
-  pointer-events: none !important;
-  background: radial-gradient(ellipse 34% 48% at 82% 66%,
-    rgba(48,70,101,.20) 0%,
-    rgba(48,70,101,.12) 42%,
-    rgba(48,70,101,.035) 68%,
-    transparent 86%) !important;
-  filter: blur(12px) !important;
-  mix-blend-mode: multiply !important;
-  opacity: .9 !important;
-}
-@media (max-width: 900px) {
-  html.home-page .hero-underlight::before {
-    inset: 4% 1% 0 12% !important;
-    opacity: .82 !important;
-  }
-}
-
-
-
-
-
-
-
-
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-@media(max-width:700px){
- 
 }
 
 
@@ -9193,50 +8507,6 @@ html.home-page .hero-underlight::before {
 }
 
 
-/* HERO WHITE VEIL — reduce neutral white lift by 30% on portrait and room background. */
-/* The background image carries a 40% white wash; reduce it to 28%. */
-@media (min-width: 901px) {
-  html.home-page .hero-background {
-    background-image:
-      linear-gradient(
-        180deg,
-        transparent 0%,
-        transparent calc(100% - 5mm),
-        color-mix(in srgb, var(--theme-right) 28%, transparent) calc(100% - 3.5mm),
-        color-mix(in srgb, var(--theme-right) 68%, transparent) calc(100% - 1.5mm),
-        var(--theme-right) 100%
-      ),
-      linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.28)),
-      url("images/photos/Fond-3.png") !important;
-  }
-}
-@media (max-width: 900px) {
-  html.home-page .hero-background {
-    background-image:
-      linear-gradient(
-        180deg,
-        transparent 0%,
-        transparent calc(100% - 5mm),
-        color-mix(in srgb, var(--theme-right) 28%, transparent) calc(100% - 3.5mm),
-        color-mix(in srgb, var(--theme-right) 68%, transparent) calc(100% - 1.5mm),
-        var(--theme-right) 100%
-      ),
-      linear-gradient(rgba(255,255,255,.28), rgba(255,255,255,.28)),
-      url("images/photos/Fond-3.png") !important;
-  }
-}
-html.home-page .hero-background::before {
-  background: rgba(255,255,255,.154) !important;
-}
-/* Legacy portrait color correction removed; live adjustments are controlled in the developer panel. */
-@media (max-width: 900px) {
-  html.home-page .hero-portrait {
-
-
-  }
-}
-
-
 
 
 html.home-page .hero-visual {
@@ -9244,12 +8514,6 @@ html.home-page .hero-visual {
   isolation: unset !important;
   transform: none !important;
   overflow: visible !important;
-}
-html.home-page .hero-background,
-html.home-page .hero-visual::before,
-html.home-page .hero-visual::after,
-html.home-page .hero-underlight {
-  z-index: 0 !important;
 }
 
 html.home-page .hero-portrait {
@@ -9260,22 +8524,12 @@ html.home-page .hero-editorial-topline {
   z-index: 3 !important;
 }
 @media (min-width: 901px) {
-  /* Preserve the previous 2 cm visual shift without transforming its parent. */
-  html.home-page .hero-background,
-  html.home-page .hero-underlight {
-    transform: translateX(-2cm) !important;
-  }
   html.home-page .hero-portrait {
     transform: translateX(-2cm) translateY(1.2%) scale(1.05) !important;
     transform-origin: right bottom !important;
   }
 }
 @media (max-width: 900px) {
-  /* Preserve the previous 1 cm mobile shift at the individual image layers. */
-  html.home-page .hero-background,
-  html.home-page .hero-underlight {
-    transform: translateX(-1cm) !important;
-  }
   html.home-page .hero-portrait {
     transform: translateX(-1cm) translateY(.6%) scale(1.05) !important;
     z-index: 2 !important;
@@ -9285,82 +8539,10 @@ html.home-page .hero-editorial-topline {
     z-index: 3 !important;
   }
 }
-
-
-/* =========================================================
-   HERO VISUAL CONTROLS — unified controls for mask, atmosphere,
-   portrait positioning and the divider between hero and navigation.
-========================================================= */
-
-/* Remove the legacy white wash and photo color correction.
-   Original image colors remain in control; atmosphere is handled
-   by the dedicated olive/sand layers below. */
-html.home-page .hero-visual::after {
-  background: transparent !important;
-  opacity: 0 !important;
-}
-html.home-page .hero-background {
-  background-image:
-    linear-gradient(
-      180deg,
-      transparent 0%,
-      transparent calc(100% - 5mm),
-      color-mix(in srgb, var(--theme-right) 28%, transparent) calc(100% - 3.5mm),
-      color-mix(in srgb, var(--theme-right) 68%, transparent) calc(100% - 1.5mm),
-      var(--theme-right) 100%
-    ),
-    url("images/photos/Fond-3.png") !important;
-  background-size: cover, cover !important;
-  background-position: center center, calc(50% - 1cm) center !important;
-}
-html.home-page .hero-background::before {
-  background: transparent !important;
-  opacity: 0 !important;
-}
 html.home-page .hero-portrait {
   filter: none !important;
   scale: var(--hero-photo-scale, 1) !important;
   transform-origin: right bottom !important;
-}
-
-/* Subtle olive/sand light, fine grain and irregular edge haze.
-   No white overlay is used on the portrait or room photograph. */
-html.home-page .hero-photo-light,
-html.home-page .hero-photo-grain,
-html.home-page .hero-edge-mist {
-  position: absolute !important;
-  inset: 0 !important;
-  pointer-events: none !important;
-}
-html.home-page .hero-photo-light {
-  z-index: 3 !important;
-  opacity: var(--hero-light-strength, .42) !important;
-  mix-blend-mode: soft-light !important;
-  background:
-    radial-gradient(ellipse 32% 28% at 3% 26%, rgba(132,143,96,.30), transparent 100%),
-    radial-gradient(ellipse 38% 24% at 18% 8%, rgba(211,194,158,.28), transparent 100%),
-    radial-gradient(ellipse 30% 34% at 8% 76%, rgba(132,143,96,.22), transparent 100%),
-    radial-gradient(ellipse 34% 22% at 34% 53%, rgba(213,198,168,.14), transparent 100%) !important;
-}
-html.home-page .hero-photo-grain {
-  z-index: 4 !important;
-  opacity: var(--hero-grain-strength, .10) !important;
-  mix-blend-mode: soft-light !important;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.48'/%3E%3C/svg%3E") !important;
-}
-html.home-page .hero-edge-mist {
-  z-index: 5 !important;
-  left: 0 !important;
-  right: auto !important;
-  width: 38% !important;
-  opacity: .78 !important;
-  mix-blend-mode: soft-light !important;
-  filter: blur(8px) !important;
-  background:
-    radial-gradient(ellipse 42% 12% at 2% 17%, rgba(133,143,96,.48), transparent 100%),
-    radial-gradient(ellipse 48% 10% at 8% 37%, rgba(216,200,166,.58), transparent 100%),
-    radial-gradient(ellipse 36% 14% at 1% 58%, rgba(133,143,96,.40), transparent 100%),
-    radial-gradient(ellipse 44% 11% at 7% 80%, rgba(216,200,166,.52), transparent 100%) !important;
 }
 
 /* Divider is vertical on desktop: it fades at both ends and separates
@@ -9409,59 +8591,6 @@ html.home-page .hero-nav-divider.divider-mist {
   font-size: 9px;
   font-weight: 650;
   letter-spacing: .14em;
-}
-.hero-dev-controls {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(280px, 1fr));
-  gap: 7px 22px;
-}
-.hero-dev-control {
-  display: grid;
-  grid-template-columns: minmax(130px, 178px) minmax(90px, 1fr) 48px;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-  color: #55584c;
-  font-size: 10px;
-  line-height: 1.3;
-}
-.hero-dev-control input[type="range"] {
-  width: 100%;
-  min-width: 0;
-  height: 14px;
-  margin: 0;
-  accent-color: #858d6d;
-}
-.hero-dev-control output {
-  color: #858d6d;
-  font-size: 10px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.hero-dev-texture-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 12px;
-  color: #65685b;
-  font-size: 10px;
-}
-.hero-dev-texture-toggle input { accent-color: #858d6d; }
-.hero-mode-button {
-  padding: 8px 11px;
-  border: 1px solid rgba(133,141,109,.34);
-  border-radius: 8px;
-  background: #f3efe4;
-  color: #59604b;
-  font: 600 10px Inter, Arial, sans-serif;
-  letter-spacing: .05em;
-  cursor: pointer;
-  transition: background .2s ease, color .2s ease, border-color .2s ease;
-}
-.hero-mode-button.is-active {
-  background: #858d6d;
-  border-color: #858d6d;
-  color: #fff;
 }
 .hero-divider-choices {
   display: grid;
@@ -9517,28 +8646,12 @@ html.home-page .hero-nav-divider.divider-mist {
     width: 86% !important; height: 1px !important;
     margin: 2px auto 24px !important;
   }
-  .hero-dev-controls { grid-template-columns: minmax(0,1fr); }
   .hero-divider-choices { grid-template-columns: 1fr; }
-}
-@media (max-width: 560px) {
-  .hero-dev-control {
-    grid-template-columns: minmax(112px, 42%) minmax(70px,1fr) 44px;
-    gap: 6px;
-    font-size: 9px;
-  }
-}
-
-/* Move the complete portrait/background composition 1 cm right from its previous placement. */
-html.home-page .hero-background {
-  translate: 1cm 0 !important;
 }
 html.home-page .hero-portrait {
   translate: calc(1cm + var(--hero-photo-offset-x, 0px)) var(--hero-photo-offset-y, 0px) !important;
 }
-.hero-dev-control.is-disabled { opacity: .42; }
-.hero-dev-control.is-disabled input { cursor: not-allowed; }
 @media (max-width: 900px) {
-  html.home-page .hero-background { translate: 1cm 0 !important; }
   html.home-page .hero-portrait {
     translate: calc(1cm + var(--hero-photo-offset-x, 0px)) var(--hero-photo-offset-y, 0px) !important;
   }
@@ -9553,20 +8666,6 @@ html.home-page .hero-portrait {
 html.home-page .hero-visual {
   transform: none !important;
 }
-html.home-page .hero-background,
-html.home-page .hero-underlight {
-  transform: none !important;
-  translate: 0 0 !important;
-}
-html.home-page .hero-background {
-  background-position: center center, calc(50% + 1cm) center !important;
-}
-html.home-page .hero-visual::after,
-html.home-page .hero-background::before {
-  background: transparent !important;
-  opacity: 0 !important;
-  content: none !important;
-}
 html.home-page .hero-portrait {
   right: -1cm !important;
   filter: none !important;
@@ -9576,14 +8675,6 @@ html.home-page .hero-portrait {
 @media (max-width: 900px) {
   html.home-page .hero-visual {
     transform: none !important;
-  }
-  html.home-page .hero-background,
-  html.home-page .hero-underlight {
-    transform: none !important;
-    translate: 0 0 !important;
-  }
-  html.home-page .hero-background {
-    background-position: center center, calc(50% + 1cm) center !important;
   }
   html.home-page .hero-portrait {
     right: -1cm !important;
@@ -9631,17 +8722,6 @@ html.home-page .hero-portrait {
   }
 }
 
-/* HERO FINAL: background image is anchored to the viewport's right edge. */
-html.home-page .hero-background {
-  translate: 0 0 !important;
-  background-position: center center, center center, right center !important;
-}
-@media (max-width: 900px) {
-  html.home-page .hero-background {
-    background-position: center center, center center, right center !important;
-  }
-}
-
 /* Compact horizontal color-correction controls. */
 .hero-color-control-panel { padding-top: 5px !important; padding-bottom: 5px !important; }
 .hero-color-control-panel .hero-control-panel-title { margin-bottom: 5px !important; font-size: 8px !important; }
@@ -9677,23 +8757,6 @@ html.home-page .hero-background {
 /* FIX: the room photo fills the visual stage and its image edge is anchored right. */
 html.home-page .hero-visual {
   right: 0 !important;
-}
-html.home-page .hero-background {
-  left: 0 !important;
-  right: 0 !important;
-  width: auto !important;
-  max-width: 100% !important;
-  transform: none !important;
-  translate: 0 0 !important;
-  background-position: center center, right center !important;
-  background-size: cover, cover !important;
-}
-@media (max-width: 900px) {
-  html.home-page .hero-background {
-    left: 0 !important;
-    right: 0 !important;
-    background-position: center center, right center !important;
-  }
 }
 
 /* Move the vertical divider closer to the navigation column. */
@@ -9781,139 +8844,6 @@ html.home-page .hero-nav-divider {
 }
 
 
-/* HERO FINAL ADJUSTMENT: shift only the room photograph 4.5 cm to the right.
-   The first background layer is the bottom fade; the second is Fond-3.png. */
-html.home-page .hero-background {
-  background-position: center center, calc(100% + 4.5cm) center !important;
-}
-@media (max-width: 900px) {
-  html.home-page .hero-background {
-    background-position: center center, calc(100% + 4.5cm) center !important;
-  }
-}
-
-/* Remove the olive/sand colored haze at the organic transition.
-   Keep the organic alpha mask itself intact. */
-html.home-page .hero-edge-mist {
-  display: none !important;
-  opacity: 0 !important;
-  background: none !important;
-}
-html.home-page .hero-photo-light {
-  display: block !important;
-  opacity: var(--hero-light-strength, .42) !important;
-  mix-blend-mode: soft-light !important;
-  background:
-    radial-gradient(ellipse 34% 30% at 8% 24%, rgba(226,216,198,.34), transparent 100%),
-    radial-gradient(ellipse 38% 28% at 22% 12%, rgba(244,237,224,.42), transparent 100%),
-    radial-gradient(ellipse 32% 36% at 10% 76%, rgba(211,202,184,.24), transparent 100%),
-    radial-gradient(ellipse 36% 24% at 36% 54%, rgba(235,226,211,.20), transparent 100%) !important;
-}
-
-
-/* IVORY transition: neutral warm limestone/champagne, not pink.
-   This layer is separate from the page surface palette and adapts to other themes. */
-html.home-page .hero-background {
-  background-image:
-    linear-gradient(
-      180deg,
-      transparent 0%,
-      transparent calc(100% - 5mm),
-      color-mix(in srgb, var(--hero-transition-color, #E6DED2) 28%, transparent) calc(100% - 3.5mm),
-      color-mix(in srgb, var(--hero-transition-color, #E6DED2) 68%, transparent) calc(100% - 1.5mm),
-      var(--hero-transition-color, #E6DED2) 100%
-    ),
-    url("images/photos/Fond-3.png") !important;
-}
-
-/* The light slider controls the live multi-layer light overlay again. */
-html.home-page .hero-photo-light {
-  display: block !important;
-  opacity: var(--hero-light-strength, .42) !important;
-  mix-blend-mode: soft-light !important;
-}
-html.home-page .hero-edge-mist {
-  display: none !important;
-}
-
-
-/* Align the room photo to the header's lower edge, bleeding 2px behind it.
-   The visual stage starts higher than the header bottom, so compensate for
-   the stage offset and the visual's own 2mm top inset. */
-@media (min-width: 901px) {
-  html.home-page .hero-background {
-    top: calc(
-      var(--developer-panel-height, 36px) +
-      56px -
-      var(--hero-stage-top, 1.5cm) -
-      2mm -
-      2px
-    ) !important;
-    bottom: 0 !important;
-    height: auto !important;
-    background-size: cover, cover !important;
-  }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@media (max-width: 900px) {
-  
-}
-@media (max-width: 560px) {
-  
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-@media(max-width:900px){
-  
-}
-@media(max-width:560px){
-  
-}
-
-
-
-
-
-
-@media(max-width:1100px){
-  
-}
-@media(max-width:900px){
-  
-}
-@media(max-width:560px){
-  
-}
-
-
 
 
 html.home-page .hero-visual > .hero-portrait{z-index:2!important;}
@@ -9924,17 +8854,6 @@ html.home-page .hero-visual > .hero-portrait{z-index:2!important;}
 @media (min-width: 901px) {
   html.home-page .hero-visual {
     overflow: visible !important;
-  }
-  html.home-page .hero-background {
-    top: calc(
-      var(--developer-panel-height, 36px) +
-      56px -
-      var(--hero-stage-top, 98px) -
-      2mm -
-      2px
-    ) !important;
-    bottom: -1px !important;
-    height: auto !important;
   }
 }
 
@@ -9988,16 +8907,6 @@ html.home-page .hero-visual > .hero-portrait{z-index:2!important;}
 }
 
 .hero-background-move-panel[hidden] { display: none !important; }
-
-
-/* The actual room photograph is the second background layer (Fond-3.png).
-   These live variables move that layer only; the gradient overlay stays fixed. */
-html.home-page .hero-background {
-  background-position:
-    center center,
-    calc(50% + 1cm + var(--hero-bg-photo-x, 0px))
-    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
-}
 
 
 /* FINAL SECTION NAVIGATION — Manrope Medium, subtle Sage surface.
@@ -10083,24 +8992,6 @@ html.home-page .main-content .menu-section {
   position: relative !important;
   isolation: isolate !important;
 }
-html.home-page .main-content .menu-section::before {
-  content: "" !important;
-  position: absolute !important;
-  z-index: 0 !important;
-  pointer-events: none !important;
-  inset: -2% auto -2% -10% !important;
-  width: 58% !important;
-  border-radius: 50% !important;
-  background:
-    radial-gradient(
-      ellipse 70% 58% at 0% 50%,
-      rgba(82, 107, 130, .19) 0%,
-      rgba(132, 143, 96, .13) 36%,
-      rgba(238, 240, 232, .08) 62%,
-      transparent 100%
-    ) !important;
-  filter: blur(18px) !important;
-}
 html.home-page .main-content .menu-section > .menu-label,
 html.home-page .main-content .menu-section > .section-menu {
   position: relative !important;
@@ -10179,116 +9070,11 @@ html.home-page .main-content .menu-section > .section-menu {
 }
 
 
-/* Give the room photo a larger movable canvas and a much wider horizontal travel range. */
-html.home-page .hero-background {
-  background-size: auto, auto 180% !important;
-  background-position:
-    center center,
-    calc(50% + 1cm + var(--hero-bg-photo-x, 0px))
-    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
-}
-
-
-/* FIT THE COMPLETE ROOM PHOTO INSIDE THE RIGHT HERO BLOCK.
-   Keep the image proportional and show the whole frame instead of enlarging/cropping it. */
-html.home-page .hero-background {
-  background-size: auto, contain !important;
-  background-repeat: no-repeat, no-repeat !important;
-  background-position:
-    center center,
-    calc(50% + 1cm + var(--hero-bg-photo-x, 0px))
-    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
-}
-@media (max-width: 900px) {
-  html.home-page .hero-background {
-    background-size: auto, contain !important;
-    background-repeat: no-repeat, no-repeat !important;
-  }
-}
-
-
-/* FILL THE ASSIGNED RIGHT-HAND PHOTO FRAME EDGE TO EDGE.
-   Cropping is intentional: preserve aspect ratio while covering the whole box. */
-html.home-page .hero-background {
-  background-size: auto, cover !important;
-  background-repeat: no-repeat, no-repeat !important;
-  background-position:
-    center center,
-    calc(50% + 1cm + var(--hero-bg-photo-x, 0px))
-    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
-}
-@media (max-width: 900px) {
-  html.home-page .hero-background {
-    background-size: auto, cover !important;
-    background-repeat: no-repeat, no-repeat !important;
-  }
-}
-
-
-/* FINAL HERO PHOTO / MIST REPAIR */
-html.home-page .hero-background {
-  background-size: auto, auto, cover !important;
-  background-repeat: no-repeat, no-repeat, no-repeat !important;
-  background-position:
-    center center,
-    center center,
-    calc(50% + var(--hero-bg-photo-x, 0px))
-    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
-}
-
-/* Re-enable the transition haze: a soft, translucent veil at the text/photo seam.
-   It gently mutes the photo without creating a hard vertical boundary. */
-html.home-page .hero-visual .hero-edge-mist {
-  display: block !important;
-  position: absolute !important;
-  z-index: 1 !important;
-  pointer-events: none !important;
-  inset: 0 auto 0 0 !important;
-  width: 48% !important;
-  opacity: .72 !important;
-  filter: blur(15px) !important;
-  mix-blend-mode: normal !important;
-  background:
-    linear-gradient(90deg,
-      rgba(232, 230, 219, .52) 0%,
-      rgba(232, 230, 219, .34) 24%,
-      rgba(232, 230, 219, .16) 58%,
-      rgba(232, 230, 219, 0) 100%),
-    radial-gradient(ellipse 75% 82% at 0% 50%,
-      rgba(205, 207, 190, .30) 0%,
-      rgba(226, 225, 211, .16) 48%,
-      transparent 100%) !important;
-}
-
-
-@media (max-width: 900px) {
-  html.home-page .hero-visual .hero-edge-mist {
-    width: 56% !important;
-    opacity: .62 !important;
-    filter: blur(12px) !important;
-  }
-}
-
-
 /* Portrait image removed; disable any legacy portrait frame styles. */
 html.home-page .hero-portrait { display:none!important;border:0!important;outline:0!important;box-shadow:none!important; }
 
 
 html.home-page .hero-visual { position:absolute!important;isolation:isolate!important;overflow:visible!important; }
-
-
-
-
-/* FINAL PHOTO POSITIONING — exactly two background layers: bottom fade + room photo.
-   Keep the room photo covering the full visual stage and bind movement to layer 2. */
-html.home-page .hero-background {
-  background-size: auto, cover !important;
-  background-repeat: no-repeat, no-repeat !important;
-  background-position:
-    center center,
-    calc(50% + var(--hero-bg-photo-x, 0px))
-    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
-}
 
 /* Place the vertical divider 1 cm before the "Психологическая помощь" heading. */
 @media (min-width: 901px) {
@@ -10334,38 +9120,17 @@ html.home-page body > .header .nav-button {
 }
 
 
-
-
-
-
-
-
-/* BACKGROUND PHOTO CLEANUP — preserve only the original image and the left seam alpha mask. */
+/* CLEAN PHOTO STAGE — only the source photograph remains. */
+html.home-page body { background:#fff !important; background-color:#fff !important; background-image:none !important; background-attachment:scroll !important; }
+html.home-page body > .header { background:#fff !important; background-color:#fff !important; background-image:none !important; }
+html.home-page .hero-visual { background:transparent !important; background-image:none !important; isolation:isolate !important; }
 html.home-page .hero-background {
-  background-image: url("images/photos/Fond-3.png") !important;
-  background-size: cover !important;
-  background-repeat: no-repeat !important;
-  background-position:
-    calc(50% + var(--hero-bg-photo-x, 0px))
-    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
-  background-color: transparent !important;
-  background-blend-mode: normal !important;
-  filter: none !important;
-}
-html.home-page .hero-background::before,
-html.home-page .hero-background::after {
-  content: none !important;
-  display: none !important;
-  background: none !important;
-  filter: none !important;
-}
-html.home-page .hero-photo-light,
-html.home-page .hero-photo-grain,
-html.home-page .hero-edge-mist,
-html.home-page .hero-underlight {
-  display: none !important;
-  opacity: 0 !important;
-  background: none !important;
-  filter: none !important;
-  mix-blend-mode: normal !important;
+  position:absolute !important; inset:0 !important; z-index:0 !important;
+  display:block !important; pointer-events:none !important;
+  background-color:transparent !important;
+  background-image:url("images/photos/Fond-3.png") !important;
+  background-repeat:no-repeat !important; background-size:cover !important;
+  background-position:calc(50% + var(--hero-bg-photo-x, 0px)) calc(50% + var(--hero-bg-photo-y, 0px)) !important;
+  background-blend-mode:normal !important; filter:none !important;
+  mask-image:none !important; -webkit-mask-image:none !important;
 }
