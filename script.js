@@ -543,7 +543,7 @@ window.closeDeveloperPanel = function() {
 
 
 // ЛАБОРАТОРИЯ ФОНА: независимое раскрытие модулей (этапная интеграция)
-const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','hero-background-move-panel','hero-divider-control-panel','hero-background-color-panel'];
+const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','hero-background-move-panel','hero-divider-control-panel','hero-background-color-panel','hero-wall-atmosphere-panel'];
 
 function setDeveloperPanel(sectionId, button) {
   const content = document.getElementById('developer-panel-content');
@@ -1054,6 +1054,12 @@ function setDeveloperPanel(sectionId, button) {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
     if (saved && typeof saved === 'object') {
       Object.keys(defaults).forEach(key => {
+        if (key === 'palette') {
+          if (typeof saved.palette === 'string' && Object.prototype.hasOwnProperty.call(palettes, saved.palette)) {
+            state.palette = saved.palette;
+          }
+          return;
+        }
         const value = Number(saved[key]);
         if (Number.isFinite(value)) state[key] = value;
       });
@@ -1062,10 +1068,9 @@ function setDeveloperPanel(sectionId, button) {
 
   function applyPalette() {
     const colors = palettes[state.palette] || palettes.sage;
-    const root = document.documentElement.style;
-    root.setProperty('--wall-base-1', colors[0]);
-    root.setProperty('--wall-base-2', colors[1]);
-    root.setProperty('--wall-base-3', colors[2]);
+    stage.style.setProperty('--wall-base-1', colors[0]);
+    stage.style.setProperty('--wall-base-2', colors[1]);
+    stage.style.setProperty('--wall-base-3', colors[2]);
     document.querySelectorAll('[data-wall-palette]').forEach(button => {
       const active = button.dataset.wallPalette === state.palette;
       button.classList.toggle('is-active', active);
