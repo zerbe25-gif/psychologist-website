@@ -271,8 +271,6 @@ window.toggleDevPanelSection = function(section) {
     animation: "animation-control-panel",
     cost: "cost-control-panel",
 
-    "hero-mask": "hero-mask-control-panel",
-    "hero-light": "hero-light-control-panel",
     "hero-background-move": "hero-background-move-panel",
     "hero-divider": "hero-divider-control-panel",
     "hero-background-color": "hero-background-color-panel",
@@ -544,7 +542,7 @@ window.closeDeveloperPanel = function() {
 
 
 // ЛАБОРАТОРИЯ ФОНА: независимое раскрытие модулей (этапная интеграция)
-const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','hero-mask-control-panel','hero-light-control-panel','hero-background-move-panel','hero-divider-control-panel','hero-background-color-panel'];
+const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','hero-background-move-panel','hero-divider-control-panel','hero-background-color-panel'];
 
 function setDeveloperPanel(sectionId, button) {
   const content = document.getElementById('developer-panel-content');
@@ -990,103 +988,41 @@ function setDeveloperPanel(sectionId, button) {
     .forEach(key => { try { localStorage.removeItem(key); } catch (e) {} });
 })();
 
-/* HOMEPAGE HERO — BACKGROUND-ONLY CONTROLS.
-   The portrait layer was removed; the shared alpha mask applies only to the room photo. */
-(function initHeroVisualControls() {
-  const root = document.querySelector('html.home-page');
-  const background = root && root.querySelector('.hero-background');
-  const visual = root && root.querySelector('.hero-visual');
-  if (!root || !background || !visual) return;
-  const defaults = {
-    left:38, rough:22, frequency:34, soft:15, light:42, grain:10, grainEnabled:true,
-    bgMoveRight:0, bgMoveLeft:0, bgMoveDown:0, bgMoveUp:0, mode:'organic', divider:'fade',
-    bgBrightness:100, bgContrast:100, bgSaturation:100, bgWarmth:0, bgBlur:0, bgOriginal:false
+/* Photo-only color controls; no mask, atmosphere or grain processing. */
+(function initHeroPhotoColorControls() {
+  const background = document.querySelector('html.home-page .hero-background');
+  if (!background) return;
+  const storageKey = 'psychologistHeroVisualControlsV1';
+  const defaults = { bgBrightness:100, bgContrast:100, bgSaturation:100, bgWarmth:0, bgBlur:0, bgOriginal:false };
+  let state = { ...defaults };
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    if (saved && typeof saved === 'object') Object.keys(defaults).forEach(k => { if (saved[k] !== undefined) state[k] = saved[k]; });
+  } catch (error) {}
+  const controls = {
+    bgBrightness:['hero-bg-brightness','hero-bg-brightness-value'],
+    bgContrast:['hero-bg-contrast','hero-bg-contrast-value'],
+    bgSaturation:['hero-bg-saturation','hero-bg-saturation-value'],
+    bgWarmth:['hero-bg-warmth','hero-bg-warmth-value'],
+    bgBlur:['hero-bg-blur','hero-bg-blur-value']
   };
-  const storageKey='psychologistHeroVisualControlsV1';
-  let state={...defaults};
-  try { const saved=JSON.parse(localStorage.getItem(storageKey)||'{}'); if(saved&&typeof saved==='object') state={...defaults,...saved}; } catch(e) {}
-  // Always start the room photo uncorrected; old persisted color values must not affect it.
-  Object.assign(state,{bgBrightness:100,bgContrast:100,bgSaturation:100,bgWarmth:0,bgBlur:0,bgOriginal:false});
-  const inputs={left:'hero-mask-left',rough:'hero-mask-rough',frequency:'hero-mask-frequency',soft:'hero-mask-soft',light:'hero-light-strength',grain:'hero-grain-strength'};
-  const outputs={left:'hero-mask-left-value',rough:'hero-mask-rough-value',frequency:'hero-mask-frequency-value',soft:'hero-mask-soft-value',light:'hero-light-strength-value',grain:'hero-grain-strength-value'};
-  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  const smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
-  const hash=(x,y,s)=>{const n=Math.sin(x*127.1+y*311.7+s*74.7)*43758.5453;return n-Math.floor(n);};
-  function noise(x,y,s){
-    const ix=Math.floor(x),iy=Math.floor(y);let fx=x-ix,fy=y-iy;
-    fx*=fx*(3-2*fx);fy*=fy*(3-2*fy);
-    const a=hash(ix,iy,s),b=hash(ix+1,iy,s),c=hash(ix,iy+1,s),d=hash(ix+1,iy+1,s);
-    return (a+(b-a)*fx)*(1-fy)+(c+(d-c)*fx)*fy;
-  }
-  const fbm=(x,y,s)=>noise(x,y,s)*.55+noise(x*2.03,y*2.03,s+7)*.29+noise(x*4.11,y*4.11,s+19)*.16;
-  function buildMask(){
-    const w=480,h=640,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
-    const ctx=canvas.getContext('2d',{willReadFrequently:true}),pixels=ctx.createImageData(w,h),data=pixels.data;
-    const left=Number(state.left)/100,rough=state.mode==='organic'?Number(state.rough)/100:0;
-    const freq=Number(state.frequency)/100,soft=Number(state.soft)/1000+.004;
-    for(let y=0;y<h;y++){const v=y/h;for(let x=0;x<w;x++){
-      const u=x/w,i=(y*w+x)*4;
-      const broad=fbm(u*freq*8+2,v*freq*8+4,17.3)-.5;
-      const fine=fbm(u*freq*17+11,v*freq*17+3,50.3)-.5;
-      let alpha=smooth(left+(broad*.78+fine*.22)*rough*.30-soft,left+(broad*.78+fine*.22)*rough*.30+soft,u);
-      if(u>=.985)alpha=1;data[i]=data[i+1]=data[i+2]=255;data[i+3]=Math.round(alpha*255);
-    }}
-    ctx.putImageData(pixels,0,0);
-    const mask='url("'+canvas.toDataURL('image/png')+'")';
-    ['mask-image','-webkit-mask-image'].forEach(p=>background.style.setProperty(p,mask,'important'));
-    ['mask-repeat','-webkit-mask-repeat'].forEach(p=>background.style.setProperty(p,'no-repeat','important'));
-    ['mask-size','-webkit-mask-size'].forEach(p=>background.style.setProperty(p,'100% 100%','important'));
-    background.style.setProperty('mask-mode','alpha','important');
-  }
-  function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){}}
-  function syncInputs(){
-    Object.entries(inputs).forEach(([k,id])=>{const el=document.getElementById(id),out=document.getElementById(outputs[k]);if(el)el.value=state[k];if(out)out.textContent=state[k]+(['left','light','grain'].includes(k)?'%':'');});
-    const grain=document.getElementById('hero-grain-enabled');if(grain)grain.checked=Boolean(state.grainEnabled);
-  }
-  function applyMove(){
-    background.style.setProperty('--hero-bg-photo-x',(Number(state.bgMoveRight)-Number(state.bgMoveLeft))+'px');
-    background.style.setProperty('--hero-bg-photo-y',(Number(state.bgMoveDown)-Number(state.bgMoveUp))+'px');
-  }
-  function applyAtmosphere(){
-    visual.style.setProperty('--hero-light-strength',String(Number(state.light)/100));
-    visual.style.setProperty('--hero-grain-strength',state.grainEnabled?String(Number(state.grain)/100):'0');
-  }
-  function applyDivider(name){
-    const divider=document.querySelector('.hero-nav-divider');if(!divider)return;
-    const safe=['fade','glow','mist'].includes(name)?name:'fade';
-    divider.classList.remove('divider-fade','divider-glow','divider-mist');divider.classList.add('divider-'+safe);state.divider=safe;
-    document.querySelectorAll('[data-hero-divider-style]').forEach(b=>{const active=b.dataset.heroDividerStyle===safe;b.classList.toggle('is-active',active);b.setAttribute('aria-pressed',String(active));});
-  }
-  function setMode(name){
-    state.mode=name==='simple'?'simple':'organic';
-    [['hero-mask-organic','organic'],['hero-mask-simple','simple']].forEach(([id,v])=>{const b=document.getElementById(id);if(b){b.classList.toggle('is-active',state.mode===v);b.setAttribute('aria-pressed',String(state.mode===v));}});
-    document.querySelectorAll('[data-organic-only]').forEach(row=>{const off=state.mode!=='organic',input=row.querySelector('input');if(input)input.disabled=off;row.classList.toggle('is-disabled',off);});
-    buildMask();save();
-  }
-  Object.entries(inputs).forEach(([k,id])=>{const el=document.getElementById(id);if(!el)return;el.addEventListener('input',()=>{state[k]=Number(el.value);syncInputs();if(['left','rough','frequency','soft'].includes(k))buildMask();else applyAtmosphere();save();});});
-  const colorInputs={bgBrightness:'hero-bg-brightness',bgContrast:'hero-bg-contrast',bgSaturation:'hero-bg-saturation',bgWarmth:'hero-bg-warmth',bgBlur:'hero-bg-blur'};
-  const colorOutputs={bgBrightness:'hero-bg-brightness-value',bgContrast:'hero-bg-contrast-value',bgSaturation:'hero-bg-saturation-value',bgWarmth:'hero-bg-warmth-value',bgBlur:'hero-bg-blur-value'};
+  function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(error){}}
   function applyColor(){
     if(state.bgOriginal){background.style.setProperty('filter','none','important');return;}
     const blur=Number(state.bgBlur);
     background.style.setProperty('filter','brightness('+Number(state.bgBrightness)/100+') contrast('+Number(state.bgContrast)/100+') saturate('+Number(state.bgSaturation)/100+') sepia('+Number(state.bgWarmth)/100+')'+(blur?' blur('+blur+'px)':''),'important');
   }
-  function syncColor(){
-    Object.entries(colorInputs).forEach(([k,id])=>{const el=document.getElementById(id),out=document.getElementById(colorOutputs[k]);if(el)el.value=state[k];if(out)out.textContent=state[k]+(k==='bgBlur'?' px':'%');});
+  function sync(){
+    Object.entries(controls).forEach(([key,ids])=>{const input=document.getElementById(ids[0]),out=document.getElementById(ids[1]);if(input)input.value=state[key];if(out)out.textContent=state[key]+(key==='bgBlur'?' px':'%');});
     const original=document.getElementById('hero-bg-original');if(original)original.checked=Boolean(state.bgOriginal);
   }
-  function resetColor(){Object.assign(state,{bgBrightness:100,bgContrast:100,bgSaturation:100,bgWarmth:0,bgBlur:0,bgOriginal:false});syncColor();applyColor();save();}
-  Object.entries(colorInputs).forEach(([k,id])=>{const el=document.getElementById(id);if(el)el.addEventListener('input',()=>{state[k]=Number(el.value);state.bgOriginal=false;syncColor();applyColor();save();});});
+  function reset(){state={...defaults};sync();applyColor();save();}
+  Object.entries(controls).forEach(([key,ids])=>{const input=document.getElementById(ids[0]);if(input)input.addEventListener('input',()=>{state[key]=Number(input.value);state.bgOriginal=false;sync();applyColor();save();});});
   document.getElementById('hero-bg-original')?.addEventListener('change',e=>{state.bgOriginal=e.target.checked;applyColor();save();});
-  document.getElementById('hero-bg-reset')?.addEventListener('click',resetColor);
-  document.getElementById('hero-grain-enabled')?.addEventListener('change',e=>{state.grainEnabled=e.target.checked;applyAtmosphere();save();});
-  document.getElementById('hero-mask-organic')?.addEventListener('click',()=>setMode('organic'));
-  document.getElementById('hero-mask-simple')?.addEventListener('click',()=>setMode('simple'));
-  document.querySelectorAll('[data-hero-divider-style]').forEach(b=>b.addEventListener('click',()=>{applyDivider(b.dataset.heroDividerStyle);save();}));
-  syncInputs();syncColor();applyMove();applyAtmosphere();applyDivider(state.divider);setMode(state.mode);
+  document.getElementById('hero-bg-reset')?.addEventListener('click',reset);
+  sync();
 })();
-
-
+ 
 /* Two-axis controller for the room photograph. The horizontal axis is signed,
    so one slider can move the photo either direction across the full frame. */
 (function bindHeroBackgroundPhotoMovement() {
