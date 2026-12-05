@@ -1215,6 +1215,11 @@ function setDeveloperPanel(sectionId, button) {
     root.style.setProperty('--transition-edge-blur', state.blur + 'px');
     root.style.setProperty('--transition-veil-strength', (state.veil / 100).toFixed(2));
     root.style.setProperty('--transition-photo-x', state.photoX + '%');
+    // Convert screen percentages to coordinates inside the right-hand photo layer.
+    const localStart = Math.max(0, ((state.start - 45) / 55) * 100);
+    const localEnd = Math.max(8, ((state.end - 45) / 55) * 100);
+    root.style.setProperty('--transition-photo-mask-start', localStart + '%');
+    root.style.setProperty('--transition-photo-mask-end', localEnd + '%');
     try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) {}
   }
 
