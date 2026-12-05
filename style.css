@@ -9364,3 +9364,59 @@ html.home-page .hero-gentle-shade-left {
 html.home-page .hero-gentle-shade-bottom {
   right: calc(14% + 3cm) !important;
 }
+
+
+/* FULL-WIDTH EVENING WALL — shared page surface; photo remains above it. */
+/* One continuous cream gradient is the page surface, including header and navigation. */
+html.home-page body {
+  background: linear-gradient(
+    102deg,
+    var(--wall-base-1, #F5EFE4) 0%,
+    var(--wall-base-2, #EDE3D3) 54%,
+    var(--wall-base-3, #E4D7C2) 100%
+  ) !important;
+  background-attachment: scroll !important;
+}
+html.home-page body > .header {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+html.home-page body > .main-content,
+html.home-page .main-content .menu-section {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* The wall layers now span the complete hero canvas, not just the photo column. */
+@media (min-width: 901px) {
+  html.home-page .hero-visual {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+  html.home-page .hero-evening-base,
+  html.home-page .hero-multi-light-layer,
+  html.home-page .hero-paper-layer,
+  html.home-page .hero-edge-feather-layer {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+  }
+  html.home-page .hero-multi-light-layer {
+    overflow: visible !important;
+  }
+
+  /* Keep the photograph in its existing right-hand area, above every wall layer. */
+  html.home-page .hero-background {
+    left: calc(45% + 3cm) !important;
+    right: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: auto !important;
+    z-index: 5 !important;
+  }
+}
+
+/* Keep the existing lamp and both soft-shadow coordinates unchanged. */
