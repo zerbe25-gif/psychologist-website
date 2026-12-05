@@ -9450,3 +9450,47 @@ html.home-page .hero-background { z-index:5 !important; }
     background-repeat: no-repeat !important;
   }
 }
+
+
+/* FLUID DESKTOP GEOMETRY
+   Replace physical cm/mm offsets with bounded viewport-relative values.
+   The composition keeps the same proportions across desktop monitor sizes.
+   Mobile styles below 900px are intentionally untouched. */
+@media (min-width: 901px) {
+  :root {
+    --hero-stage-top: clamp(92px, 7.5vh, 112px);
+    --hero-stage-height: calc(100dvh - var(--hero-stage-top));
+    --hero-heading-offset-x: clamp(50px, 6vw, 112px);
+    --hero-heading-offset-y: clamp(36px, 5vh, 72px);
+    --hero-divider-offset-x: clamp(70px, 8vw, 150px);
+    --hero-photo-gutter: clamp(48px, 6vw, 112px);
+    --hero-shadow-offset: clamp(48px, 6vw, 112px);
+  }
+
+  html.home-page .hero-editorial-copy {
+    left: calc(32.5% - var(--hero-heading-offset-x)) !important;
+    top: calc(50% - var(--hero-heading-offset-y)) !important;
+  }
+
+  html.home-page .hero-nav-divider {
+    left: calc(32.5% - var(--hero-divider-offset-x)) !important;
+  }
+
+  /* Keep the photograph on the right, with a proportional left boundary. */
+  html.home-page .hero-background {
+    left: calc(45% + var(--hero-photo-gutter)) !important;
+    right: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: auto !important;
+    z-index: 5 !important;
+  }
+
+  html.home-page .hero-gentle-shade-left {
+    left: calc(16% - var(--hero-shadow-offset)) !important;
+  }
+
+  html.home-page .hero-gentle-shade-bottom {
+    right: calc(14% + var(--hero-shadow-offset)) !important;
+  }
+}
