@@ -1125,8 +1125,8 @@ function setDeveloperPanel(sectionId, button) {
 
   const storageKey = 'psychologistHeroPhotoPositionV2';
   const controls = [
-    { key: 'x', inputId: 'hero-bg-move-horizontal', outputId: 'hero-bg-move-horizontal-value', min: -5000, max: 5000 },
-    { key: 'y', inputId: 'hero-bg-move-vertical', outputId: 'hero-bg-move-vertical-value', min: -1500, max: 1500 }
+    { key: 'x', inputId: 'hero-bg-move-horizontal', outputId: 'hero-bg-move-horizontal-value', min: -300, max: 300 },
+    { key: 'y', inputId: 'hero-bg-move-vertical', outputId: 'hero-bg-move-vertical-value', min: -180, max: 180 }
   ];
 
   let saved = {};
@@ -1160,8 +1160,10 @@ function setDeveloperPanel(sectionId, button) {
   });
 
   function apply() {
-    background.style.setProperty('--hero-bg-photo-x', values.x + 'px');
-    background.style.setProperty('--hero-bg-photo-y', values.y + 'px');
+    // Slider values are reference pixels at 1440×900; express them in viewport units
+    // so the same adjustment remains proportional on different monitor/tablet sizes.
+    background.style.setProperty('--hero-bg-photo-x', (values.x / 1440 * 100) + 'vw');
+    background.style.setProperty('--hero-bg-photo-y', (values.y / 900 * 100) + 'vh');
   }
 
   apply();
