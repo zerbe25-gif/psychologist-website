@@ -1099,6 +1099,8 @@ function setDeveloperPanel(sectionId, button) {
       catch(error) { if(status) status.textContent='Текстура применена до закрытия страницы'; }
     }
   }
+  // Repository PNG is the default texture for every visitor; a locally uploaded PNG overrides it.
+  setTexture('images/photos/PNG-Фон-1.png','PNG-Фон-1.png',false);
   try {
     const savedTexture=JSON.parse(localStorage.getItem('psychologistWallTextureV1')||'null');
     if(savedTexture?.dataUrl?.startsWith('data:image/')) setTexture(savedTexture.dataUrl,savedTexture.name||'PNG',false);
