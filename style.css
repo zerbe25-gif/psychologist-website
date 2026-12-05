@@ -9322,3 +9322,45 @@ html.home-page .hero-nav-divider::after { display: none !important; }
     transform: translate(-50%, -50%) !important;
   }
 }
+
+
+/* WALL HALO + SOFT SHADOWS — upper-left placement and 3cm shadow shift. */
+/* The lighting field spans the full hero canvas, independent of the right photo stage. */
+@media (min-width: 901px) {
+  html.home-page .hero-visual { overflow: visible !important; }
+  html.home-page .hero-multi-light-layer {
+    left: calc(-1 * (45% + 3cm)) !important;
+    right: auto !important;
+    width: calc(100% + 45% + 3cm) !important;
+    overflow: visible !important;
+  }
+  html.home-page .hero-lamp-wide-halo {
+    top: 7% !important;
+    left: 11% !important;
+    right: auto !important;
+    transform: translate(-50%, -10%) !important;
+  }
+  html.home-page .hero-lamp-warm-core {
+    top: 7% !important;
+    left: 11% !important;
+    right: auto !important;
+    transform: translate(-50%, -10%) !important;
+  }
+}
+/* Mobile: align the light with the upper-left edge of the visible hero area. */
+@media (max-width: 900px) {
+  html.home-page .hero-lamp-wide-halo,
+  html.home-page .hero-lamp-warm-core {
+    top: 8% !important;
+    left: 14% !important;
+    right: auto !important;
+    transform: translate(-50%, -10%) !important;
+  }
+}
+/* Move both soft-shadow shapes three centimetres toward the left. */
+html.home-page .hero-gentle-shade-left {
+  left: calc(16% - 3cm) !important;
+}
+html.home-page .hero-gentle-shade-bottom {
+  right: calc(14% + 3cm) !important;
+}
