@@ -9435,13 +9435,12 @@ html.home-page .hero-edge-feather-layer { z-index:3 !important; }
 html.home-page .hero-background { z-index:5 !important; }
 
 
-/* PHOTO ON THE LEFT: the previous desktop rule started it at 45% + 3cm,
-   leaving the entire left side as bare wall. Anchor the photo to the left
-   edge and keep the wall atmosphere visible on the right. */
+/* RESTORE ORIGINAL RIGHT-HAND PHOTO POSITION.
+   Keep the photo above the full-width wall and texture layers. */
 @media (min-width: 901px) {
   html.home-page .hero-background {
-    left: 0 !important;
-    right: 45% !important;
+    left: calc(45% + 3cm) !important;
+    right: 0 !important;
     top: 0 !important;
     bottom: 0 !important;
     width: auto !important;
