@@ -9666,21 +9666,21 @@ html.home-page .hero-background {
     -webkit-mask-image: linear-gradient(
       90deg,
       rgba(0,0,0,0) 0%,
-      rgba(0,0,0,0) max(0%, calc((var(--transition-fade-start, 35%) - 45%) * 1.82)),
-      rgba(0,0,0,.18) calc(max(0%, (var(--transition-fade-start, 35%) - 45%) * 1.82) + (max(8%, (var(--transition-fade-end, 60%) - 45%) * 1.82) - max(0%, (var(--transition-fade-start, 35%) - 45%) * 1.82)) * .25),
-      rgba(0,0,0,.56) calc(max(0%, (var(--transition-fade-start, 35%) - 45%) * 1.82) + (max(8%, (var(--transition-fade-end, 60%) - 45%) * 1.82) - max(0%, (var(--transition-fade-start, 35%) - 45%) * 1.82)) * .55),
-      rgba(0,0,0,.88) calc(max(0%, (var(--transition-fade-start, 35%) - 45%) * 1.82) + (max(8%, (var(--transition-fade-end, 60%) - 45%) * 1.82) - max(0%, (var(--transition-fade-start, 35%) - 45%) * 1.82)) * .82),
-      rgba(0,0,0,1) max(8%, calc((var(--transition-fade-end, 60%) - 45%) * 1.82)),
+      rgba(0,0,0,0) max(0%, calc((var(--transition-fade-start, 35%) - 45%) * 0.728)),
+      rgba(0,0,0,.18) calc(max(0%, (var(--transition-fade-start, 35%) - 45%) * 0.728) + (max(8%, (var(--transition-fade-end, 60%) - 45%) * 0.728) - max(0%, (var(--transition-fade-start, 35%) - 45%) * 0.728)) * .25),
+      rgba(0,0,0,.56) calc(max(0%, (var(--transition-fade-start, 35%) - 45%) * 0.728) + (max(8%, (var(--transition-fade-end, 60%) - 45%) * 0.728) - max(0%, (var(--transition-fade-start, 35%) - 45%) * 0.728)) * .55),
+      rgba(0,0,0,.88) calc(max(0%, (var(--transition-fade-start, 35%) - 45%) * 0.728) + (max(8%, (var(--transition-fade-end, 60%) - 45%) * 0.728) - max(0%, (var(--transition-fade-start, 35%) - 45%) * 0.728)) * .82),
+      rgba(0,0,0,1) max(8%, calc((var(--transition-fade-end, 60%) - 45%) * 0.728)),
       rgba(0,0,0,1) 100%
     ) !important;
     mask-image: linear-gradient(
       90deg,
       rgba(0,0,0,0) 0%,
-      rgba(0,0,0,0) max(0%, calc((var(--transition-fade-start, 35%) - 45%) * 1.82)),
-      rgba(0,0,0,.18) calc(max(0%, (var(--transition-fade-start, 35%) - 45%) * 1.82) + (max(8%, (var(--transition-fade-end, 60%) - 45%) * 1.82) - max(0%, (var(--transition-fade-start, 35%) - 45%) * 1.82)) * .25),
-      rgba(0,0,0,.56) calc(max(0%, (var(--transition-fade-start, 35%) - 45%) * 1.82) + (max(8%, (var(--transition-fade-end, 60%) - 45%) * 1.82) - max(0%, (var(--transition-fade-start, 35%) - 45%) * 1.82)) * .55),
-      rgba(0,0,0,.88) calc(max(0%, (var(--transition-fade-start, 35%) - 45%) * 1.82) + (max(8%, (var(--transition-fade-end, 60%) - 45%) * 1.82) - max(0%, (var(--transition-fade-start, 35%) - 45%) * 1.82)) * .82),
-      rgba(0,0,0,1) max(8%, calc((var(--transition-fade-end, 60%) - 45%) * 1.82)),
+      rgba(0,0,0,0) max(0%, calc((var(--transition-fade-start, 35%) - 45%) * 0.728)),
+      rgba(0,0,0,.18) calc(max(0%, (var(--transition-fade-start, 35%) - 45%) * 0.728) + (max(8%, (var(--transition-fade-end, 60%) - 45%) * 0.728) - max(0%, (var(--transition-fade-start, 35%) - 45%) * 0.728)) * .25),
+      rgba(0,0,0,.56) calc(max(0%, (var(--transition-fade-start, 35%) - 45%) * 0.728) + (max(8%, (var(--transition-fade-end, 60%) - 45%) * 0.728) - max(0%, (var(--transition-fade-start, 35%) - 45%) * 0.728)) * .55),
+      rgba(0,0,0,.88) calc(max(0%, (var(--transition-fade-start, 35%) - 45%) * 0.728) + (max(8%, (var(--transition-fade-end, 60%) - 45%) * 0.728) - max(0%, (var(--transition-fade-start, 35%) - 45%) * 0.728)) * .82),
+      rgba(0,0,0,1) max(8%, calc((var(--transition-fade-end, 60%) - 45%) * 0.728)),
       rgba(0,0,0,1) 100%
     ) !important;
   }
