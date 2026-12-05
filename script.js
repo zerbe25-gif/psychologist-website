@@ -989,140 +989,64 @@ function setDeveloperPanel(sectionId, button) {
     .forEach(key => { try { localStorage.removeItem(key); } catch (e) {} });
 })();
 
-/* Photo-only color controls; no mask, atmosphere or grain processing. */
+/* Photo color controls remain available as UI only.
+   Values update locally; they no longer apply filters to the homepage photo. */
 (function initHeroPhotoColorControls() {
-  const background = document.querySelector('html.home-page .hero-background');
-  if (!background) return;
-  const storageKey = 'psychologistHeroVisualControlsV1';
   const defaults = { bgBrightness:100, bgContrast:100, bgSaturation:100, bgWarmth:0, bgBlur:0, bgOriginal:false };
-  let state = { ...defaults };
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-    if (saved && typeof saved === 'object') Object.keys(defaults).forEach(k => { if (saved[k] !== undefined) state[k] = saved[k]; });
-  } catch (error) {}
   const controls = {
-    bgBrightness:['hero-bg-brightness','hero-bg-brightness-value'],
-    bgContrast:['hero-bg-contrast','hero-bg-contrast-value'],
-    bgSaturation:['hero-bg-saturation','hero-bg-saturation-value'],
-    bgWarmth:['hero-bg-warmth','hero-bg-warmth-value'],
-    bgBlur:['hero-bg-blur','hero-bg-blur-value']
+    bgBrightness:['hero-bg-brightness','hero-bg-brightness-value','%'],
+    bgContrast:['hero-bg-contrast','hero-bg-contrast-value','%'],
+    bgSaturation:['hero-bg-saturation','hero-bg-saturation-value','%'],
+    bgWarmth:['hero-bg-warmth','hero-bg-warmth-value','%'],
+    bgBlur:['hero-bg-blur','hero-bg-blur-value',' px']
   };
-  function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(error){}}
-  function applyColor(){
-    if(state.bgOriginal){background.style.setProperty('filter','none','important');return;}
-    const blur=Number(state.bgBlur);
-    background.style.setProperty('filter','brightness('+Number(state.bgBrightness)/100+') contrast('+Number(state.bgContrast)/100+') saturate('+Number(state.bgSaturation)/100+') sepia('+Number(state.bgWarmth)/100+')'+(blur?' blur('+blur+'px)':''),'important');
+  let state = { ...defaults };
+  function sync() {
+    Object.entries(controls).forEach(([key, ids]) => {
+      const input=document.getElementById(ids[0]), output=document.getElementById(ids[1]);
+      if(input) input.value=state[key];
+      if(output) output.textContent=state[key]+ids[2];
+    });
+    const original=document.getElementById('hero-bg-original');
+    if(original) original.checked=Boolean(state.bgOriginal);
   }
-  function sync(){
-    Object.entries(controls).forEach(([key,ids])=>{const input=document.getElementById(ids[0]),out=document.getElementById(ids[1]);if(input)input.value=state[key];if(out)out.textContent=state[key]+(key==='bgBlur'?' px':'%');});
-    const original=document.getElementById('hero-bg-original');if(original)original.checked=Boolean(state.bgOriginal);
-  }
-  function reset(){state={...defaults};sync();applyColor();save();}
-  Object.entries(controls).forEach(([key,ids])=>{const input=document.getElementById(ids[0]);if(input)input.addEventListener('input',()=>{state[key]=Number(input.value);state.bgOriginal=false;sync();applyColor();save();});});
-  document.getElementById('hero-bg-original')?.addEventListener('change',e=>{state.bgOriginal=e.target.checked;applyColor();save();});
-  document.getElementById('hero-bg-reset')?.addEventListener('click',reset);
+  Object.entries(controls).forEach(([key, ids]) => {
+    const input=document.getElementById(ids[0]);
+    if(input) input.addEventListener('input',()=>{ state[key]=Number(input.value); sync(); });
+  });
+  document.getElementById('hero-bg-original')?.addEventListener('change',e=>{state.bgOriginal=e.target.checked;});
+  document.getElementById('hero-bg-reset')?.addEventListener('click',()=>{state={...defaults};sync();});
   sync();
 })();
- 
-/* Wall atmosphere controls: paper texture, lamp glow, air, edges and soft shadows. */
+
+/* Wall atmosphere controls are retained as a disconnected settings UI.
+   Palette buttons and sliders update only their own panel; no page colors/effects are applied. */
 (function initHeroWallAtmosphereControls() {
-  const stage = document.querySelector('html.home-page .hero-visual');
-  if (!stage) return;
-
-  const storageKey = 'psychologistHeroWallAtmosphereV1';
-  const palettes = {
-    sage: ['#E8E6DC', '#E1DDD0', '#D9D2C2'],
-    olive: ['#E6E2D8', '#DFD8CA', '#D5CBB9'],
-    linen: ['#EAE8DE', '#E3E0D2', '#D9D4C3'],
-    parchment: ['#F3ECE0', '#ECE2D2', '#E3D7C3'],
-    sand: ['#F2E7D5', '#EADBC4', '#E0CCB0'],
-    terracotta: ['#F1E5DC', '#EAD9CC', '#E0CBB9'],
-    stone: ['#ECEAE6', '#E5E2DC', '#DBD7D0']
-  };
-  const defaults = { paper: 22, tile: 180, edge: 95, halo: 42, air: 45, shade: 11, blur: 56, palette: 'sage' };
   const controls = {
-    paper: { input: 'wall-paper', output: 'wall-paper-value', unit: '%' },
-    tile: { input: 'wall-tile', output: 'wall-tile-value', unit: 'px' },
-    edge: { input: 'wall-edge', output: 'wall-edge-value', unit: 'px' },
-    halo: { input: 'wall-halo', output: 'wall-halo-value', unit: '%' },
-    air: { input: 'wall-air', output: 'wall-air-value', unit: '%' },
-    shade: { input: 'wall-shade', output: 'wall-shade-value', unit: '%' },
-    blur: { input: 'wall-blur', output: 'wall-blur-value', unit: 'px' }
+    paper: { input:'wall-paper', output:'wall-paper-value', unit:'%' },
+    tile: { input:'wall-tile', output:'wall-tile-value', unit:'px' },
+    edge: { input:'wall-edge', output:'wall-edge-value', unit:'px' },
+    halo: { input:'wall-halo', output:'wall-halo-value', unit:'%' },
+    air: { input:'wall-air', output:'wall-air-value', unit:'%' },
+    shade: { input:'wall-shade', output:'wall-shade-value', unit:'%' },
+    blur: { input:'wall-blur', output:'wall-blur-value', unit:'px' }
   };
-  let state = { ...defaults };
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-    if (saved && typeof saved === 'object') {
-      Object.keys(defaults).forEach(key => {
-        if (key === 'palette') {
-          if (typeof saved.palette === 'string' && Object.prototype.hasOwnProperty.call(palettes, saved.palette)) {
-            state.palette = saved.palette;
-          }
-          return;
-        }
-        const value = Number(saved[key]);
-        if (Number.isFinite(value)) state[key] = value;
-      });
-    }
-  } catch (error) {}
-
-  function applyPalette() {
-    const colors = palettes[state.palette] || palettes.sage;
-    stage.style.setProperty('--wall-base-1', colors[0]);
-    stage.style.setProperty('--wall-base-2', colors[1]);
-    stage.style.setProperty('--wall-base-3', colors[2]);
-    document.querySelectorAll('[data-wall-palette]').forEach(button => {
-      const active = button.dataset.wallPalette === state.palette;
-      button.classList.toggle('is-active', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
-  }
-
+  Object.values(controls).forEach(config => {
+    const input=document.getElementById(config.input);
+    const output=document.getElementById(config.output);
+    if(!input || !output) return;
+    output.textContent=input.value+config.unit;
+    input.addEventListener('input',()=>{output.textContent=input.value+config.unit;});
+  });
   document.querySelectorAll('[data-wall-palette]').forEach(button => {
-    button.addEventListener('click', () => {
-      if (!palettes[button.dataset.wallPalette]) return;
-      state.palette = button.dataset.wallPalette;
-      applyPalette();
-      try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) {}
+    button.addEventListener('click',()=>{
+      document.querySelectorAll('[data-wall-palette]').forEach(item=>{
+        const active=item===button;
+        item.classList.toggle('is-active',active);
+        item.setAttribute('aria-pressed',String(active));
+      });
     });
   });
-
-  function apply() {
-    applyPalette();
-    const root = document.documentElement.style;
-    root.setProperty('--wall-paper-opacity', String(state.paper / 100));
-    root.setProperty('--wall-paper-tile', state.tile + 'px');
-    root.setProperty('--wall-edge-feather', state.edge + 'px');
-    root.setProperty('--wall-lamp-halo-opacity', String(state.halo / 100));
-    root.setProperty('--wall-lamp-core-opacity', String(Math.min(0.85, state.halo / 100 * 1.25)));
-    root.setProperty('--wall-air-glow-opacity', String(state.air / 100));
-    root.setProperty('--wall-soft-shadow-opacity', String(state.shade / 100));
-    root.setProperty('--wall-light-blur', state.blur + 'px');
-  }
-
-  function sync() {
-    Object.entries(controls).forEach(([key, config]) => {
-      const input = document.getElementById(config.input);
-      const output = document.getElementById(config.output);
-      if (input) input.value = String(state[key]);
-      if (output) output.textContent = state[key] + config.unit;
-    });
-    apply();
-  }
-
-  Object.entries(controls).forEach(([key, config]) => {
-    const input = document.getElementById(config.input);
-    if (!input) return;
-    input.addEventListener('input', () => {
-      state[key] = Number(input.value);
-      const output = document.getElementById(config.output);
-      if (output) output.textContent = state[key] + config.unit;
-      apply();
-      try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) {}
-    });
-  });
-
-  sync();
 })();
 
 /* Two-axis controller for the room photograph. The horizontal axis is signed,
