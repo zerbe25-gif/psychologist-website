@@ -9143,121 +9143,6 @@ html.home-page .hero-background {
   }
 }
 
-/* WALL BACKGROUND ATMOSPHERE — adapted from the supplied evening-stage prototype.
-   These layers are confined to the existing right-side photo stage. */
-html.home-page .hero-visual {
-  --wall-base-1: #F5EFE4;
-  --wall-base-2: #EDE3D3;
-  --wall-base-3: #E4D7C2;
-  position: absolute !important;
-  isolation: isolate !important;
-}
-html.home-page .hero-background {
-  z-index: 0 !important;
-  background-color: transparent !important;
-}
-html.home-page .hero-wall-light-layer,
-html.home-page .hero-wall-paper-layer,
-html.home-page .hero-wall-edge-layer {
-  position: absolute !important;
-  inset: 0 !important;
-  pointer-events: none !important;
-}
-html.home-page .hero-wall-light-layer {
-  z-index: 1 !important;
-  overflow: hidden !important;
-}
-html.home-page .hero-wall-air-glow {
-  position: absolute;
-  inset: -8%;
-  background:
-    radial-gradient(ellipse at 72% 38%, rgba(255,244,219,var(--wall-air-glow-opacity,.45)) 0%, rgba(248,232,200,0) 62%),
-    radial-gradient(ellipse at 32% 62%, rgba(255,249,238,calc(var(--wall-air-glow-opacity,.45) * .65)) 0%, rgba(245,239,228,0) 65%);
-  filter: blur(calc(var(--wall-light-blur,56px) * 1.15));
-}
-html.home-page .hero-wall-lamp-halo {
-  position: absolute;
-  top: 8%;
-  right: 12%;
-  width: 44vw;
-  height: 68vh;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 45%,
-    rgba(255,233,191,var(--wall-lamp-halo-opacity,.42)) 0%,
-    rgba(247,217,166,calc(var(--wall-lamp-halo-opacity,.42) * .45)) 48%,
-    rgba(237,227,211,0) 76%);
-  filter: blur(var(--wall-light-blur,56px));
-}
-html.home-page .hero-wall-lamp-core {
-  position: absolute;
-  top: 22%;
-  right: 22%;
-  width: 22vw;
-  height: 36vh;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%,
-    rgba(255,241,210,var(--wall-lamp-core-opacity,.525)) 0%,
-    rgba(252,225,176,calc(var(--wall-lamp-core-opacity,.525) * .42)) 52%,
-    rgba(252,225,176,0) 78%);
-  filter: blur(calc(var(--wall-light-blur,56px) * .75));
-}
-html.home-page .hero-wall-shade-left {
-  position: absolute;
-  top: 12%;
-  left: 16%;
-  width: 26vw;
-  height: 52vh;
-  border-radius: 52% 48% 46% 54% / 55% 45% 55% 45%;
-  background: radial-gradient(circle,
-    rgba(154,134,108,var(--wall-soft-shadow-opacity,.11)) 0%,
-    rgba(154,134,108,calc(var(--wall-soft-shadow-opacity,.11) * .35)) 58%,
-    rgba(154,134,108,0) 80%);
-  filter: blur(calc(var(--wall-light-blur,56px) * 1.1));
-}
-html.home-page .hero-wall-shade-bottom {
-  position: absolute;
-  bottom: -6%;
-  right: 14%;
-  width: 38vw;
-  height: 32vh;
-  border-radius: 55% 45% 50% 50% / 50% 50% 50% 50%;
-  background: radial-gradient(circle,
-    rgba(142,124,100,calc(var(--wall-soft-shadow-opacity,.11) * .85)) 0%,
-    rgba(142,124,100,0) 76%);
-  filter: blur(calc(var(--wall-light-blur,56px) * 1.2));
-}
-html.home-page .hero-wall-paper-layer {
-  z-index: 2 !important;
-  background-image: url("images/photos/PNG-Фон-1.png");
-  background-repeat: repeat;
-  background-size: var(--wall-paper-tile,180px) var(--wall-paper-tile,180px);
-  opacity: var(--wall-paper-opacity,.22);
-  mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 68%, rgba(0,0,0,.35) 90%, transparent 100%);
-  mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 68%, rgba(0,0,0,.35) 90%, transparent 100%);
-}
-html.home-page .hero-wall-edge-layer {
-  z-index: 3 !important;
-  overflow: hidden !important;
-}
-html.home-page .hero-wall-edge-layer::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(245,239,228,.65) 0%, rgba(245,239,228,0) var(--wall-edge-feather,95px)),
-    linear-gradient(0deg, rgba(245,239,228,.75) 0%, rgba(245,239,228,0) calc(var(--wall-edge-feather,95px) * 1.15));
-}
-html.home-page .hero-wall-edge-layer::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 44%;
-  width: 24%;
-  background: linear-gradient(90deg, rgba(237,227,211,0) 0%, rgba(247,240,226,.42) 48%, rgba(237,227,211,0) 100%);
-  filter: blur(22px);
-}
 .hero-wall-atmosphere-panel {
   background: rgba(33,29,25,.95) !important;
   color: #F6F1E7 !important;
@@ -9330,36 +9215,23 @@ html.home-page .hero-wall-edge-layer::after {
   width: 12px !important; height: 12px !important; flex: 0 0 12px !important;
   border: 1px solid rgba(255,255,255,.45) !important; border-radius: 50% !important;
 }
-html.home-page .hero-visual {
-  background: transparent !important;
-  background-image: none !important;
-}
-/* Цветовой градиент расположен в левой текстовой зоне, отдельно от фотосцены. */
-html.home-page .hero-wall-color-layer {
-  position: absolute !important;
-  z-index: 1 !important;
-  top: 0 !important;
-  bottom: 0 !important;
-  left: 0 !important;
-  right: auto !important;
-  width: calc(45% + 3cm) !important;
-  pointer-events: none !important;
-  background: linear-gradient(95deg,var(--wall-base-1,#E8E6DC) 0%,var(--wall-base-2,#E1DDD0) 56%,var(--wall-base-3,#D9D2C2) 100%) !important;
-  opacity: .38 !important;
-  mix-blend-mode: multiply !important;
-}
-@media (max-width: 900px) {
-  html.home-page .hero-wall-color-layer { display: none !important; }
-}
-html.home-page .hero-wall-light-layer { z-index: 2 !important; }
-html.home-page .hero-wall-paper-layer, html.home-page .hero-wall-edge-layer { z-index: 3 !important; }
-@media (max-width: 900px) { .wall-palette { gap: 6px !important; } .wall-palette-btn { padding: 6px 8px !important; } }
+/* Wall atmosphere controls remain visible in the developer panel.
+   Their visual effects are intentionally disconnected from the homepage. */
+html.home-page .hero-wall-color-layer,
+html.home-page .hero-wall-light-layer,
+html.home-page .hero-wall-paper-layer,
+html.home-page .hero-wall-edge-layer { display: none !important; }
+html.home-page .hero-background { filter: none !important; }
 
 
-/* Текстовый блок остаётся поверх отдельной левой цветовой зоны. */
-@media (min-width: 901px) {
-  html.home-page .hero-editorial-copy {
-    position: absolute !important;
-    z-index: 3 !important;
-  }
+
+/* Homepage visual reset: no decorative color effects on the hero divider. */
+html.home-page .hero-nav-divider,
+html.home-page .hero-nav-divider.divider-fade,
+html.home-page .hero-nav-divider.divider-glow,
+html.home-page .hero-nav-divider.divider-mist {
+  background: rgba(80,80,80,.22) !important;
+  box-shadow: none !important;
+  filter: none !important;
 }
+html.home-page .hero-nav-divider::after { display: none !important; }
