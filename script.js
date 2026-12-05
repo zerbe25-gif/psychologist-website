@@ -272,6 +272,7 @@ window.toggleDevPanelSection = function(section) {
     cost: "cost-control-panel",
 
     "hero-background-move": "hero-background-move-panel",
+    "hero-transition": "hero-transition-panel",
     "hero-divider": "hero-divider-control-panel",
     "hero-background-color": "hero-background-color-panel",
     "hero-wall-atmosphere": "hero-wall-atmosphere-panel",
@@ -543,7 +544,7 @@ window.closeDeveloperPanel = function() {
 
 
 // ЛАБОРАТОРИЯ ФОНА: независимое раскрытие модулей (этапная интеграция)
-const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','hero-background-move-panel','hero-divider-control-panel','hero-background-color-panel','hero-wall-atmosphere-panel'];
+const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','hero-background-move-panel','hero-transition-panel','hero-divider-control-panel','hero-background-color-panel','hero-wall-atmosphere-panel'];
 
 function setDeveloperPanel(sectionId, button) {
   const content = document.getElementById('developer-panel-content');
@@ -1165,6 +1166,72 @@ function setDeveloperPanel(sectionId, button) {
     background.style.setProperty('--hero-bg-photo-x', (values.x / 1440 * 100) + 'vw');
     background.style.setProperty('--hero-bg-photo-y', (values.y / 900 * 100) + 'vh');
   }
+
+  apply();
+})();
+
+
+/* Three-layer photo-to-copy transition: sharp masked photo, optical blur and atmospheric veil. */
+(function initHeroPhotoTransition() {
+  const root = document.documentElement;
+  const storageKey = 'psychologistHeroPhotoTransitionV1';
+  const defaults = { start: 35, end: 60, blur: 14, veil: 92, photoX: 68 };
+  const controls = {
+    start: { input: 'hero-transition-start', output: 'hero-transition-start-value', unit: '%' },
+    end: { input: 'hero-transition-end', output: 'hero-transition-end-value', unit: '%' },
+    blur: { input: 'hero-transition-blur', output: 'hero-transition-blur-value', unit: ' px' },
+    veil: { input: 'hero-transition-veil', output: 'hero-transition-veil-value', unit: '%' },
+    photoX: { input: 'hero-transition-photo-x', output: 'hero-transition-photo-x-value', unit: '%' }
+  };
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, Number(value) || 0));
+  let state = { ...defaults };
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    if (saved && typeof saved === 'object') state = { ...state, ...saved };
+  } catch (error) {}
+
+  function apply() {
+    Object.entries(controls).forEach(([key, config]) => {
+      const input = document.getElementById(config.input);
+      const output = document.getElementById(config.output);
+      const min = Number(input?.min ?? 0);
+      const max = Number(input?.max ?? 100);
+      state[key] = clamp(state[key], min, max);
+      if (input) input.value = String(state[key]);
+      if (output) output.textContent = state[key] + config.unit;
+    });
+
+    // Keep at least an 8% transition span, as in the supplied prototype.
+    if (state.end <= state.start + 8) {
+      state.end = Math.min(80, state.start + 8);
+      const endInput = document.getElementById(controls.end.input);
+      if (endInput) endInput.value = String(state.end);
+      const endOutput = document.getElementById(controls.end.output);
+      if (endOutput) endOutput.textContent = state.end + '%';
+    }
+
+    root.style.setProperty('--transition-fade-start', state.start + '%');
+    root.style.setProperty('--transition-fade-end', state.end + '%');
+    root.style.setProperty('--transition-edge-blur', state.blur + 'px');
+    root.style.setProperty('--transition-veil-strength', (state.veil / 100).toFixed(2));
+    root.style.setProperty('--transition-photo-x', state.photoX + '%');
+    try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) {}
+  }
+
+  Object.entries(controls).forEach(([key, config]) => {
+    const input = document.getElementById(config.input);
+    if (!input) return;
+    input.addEventListener('input', () => {
+      state[key] = Number(input.value);
+      if (key === 'start' && state.end <= state.start + 8) {
+        state.end = Math.min(80, state.start + 8);
+      }
+      if (key === 'end' && state.end <= state.start + 8) {
+        state.start = Math.max(15, state.end - 8);
+      }
+      apply();
+    });
+  });
 
   apply();
 })();
