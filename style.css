@@ -9420,3 +9420,16 @@ html.home-page .main-content .menu-section {
 }
 
 /* Keep the existing lamp and both soft-shadow coordinates unchanged. */
+
+
+/* PNG WALL TEXTURE DEFAULT + PHOTO FOREGROUND STACKING.
+   The wall texture and ambient lighting stay behind the room photograph. */
+html.home-page .hero-visual { isolation:isolate !important; }
+html.home-page .hero-evening-base { z-index:0 !important; }
+html.home-page .hero-multi-light-layer { z-index:1 !important; }
+html.home-page .hero-paper-layer {
+  z-index:2 !important;
+  background-image:var(--wall-paper-texture, url("images/photos/PNG-Фон-1.png")) !important;
+}
+html.home-page .hero-edge-feather-layer { z-index:3 !important; }
+html.home-page .hero-background { z-index:5 !important; }
