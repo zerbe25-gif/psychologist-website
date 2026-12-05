@@ -9185,10 +9185,7 @@ html.home-page .hero-background {
   accent-color: #C28B56 !important;
   cursor: pointer !important;
 }
-@media (max-width: 900px) {
-  html.home-page .hero-wall-lamp-halo { width: 58%; height: 58%; }
-  html.home-page .hero-wall-edge-layer::after { display: none; }
-}
+
 
 
 /* Wall color presets — one horizontal row, styled like the supplied swatch bar. */
