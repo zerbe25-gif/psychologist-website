@@ -85,6 +85,10 @@
         </div>
       </section>
       <section id="hero-wall-atmosphere-panel" class="hero-visual-control-panel hero-wall-atmosphere-panel" hidden aria-label="Фактура и свет фоновой стены">
+        <div class="wall-texture-upload-row">
+          <label class="wall-texture-upload">Загрузить PNG-текстуру<input id="wall-texture-input" type="file" accept="image/png" hidden></label>
+          <span id="wall-texture-status" role="status">Текстура не загружена</span>
+        </div>
         <div class="wall-palette" role="group" aria-label="Цветовые сочетания стены">
           <span class="wall-palette-caption">Цвет стены:</span>
           <button type="button" class="wall-palette-btn is-active" data-wall-palette="sage" aria-pressed="true"><span class="wall-palette-dot" style="background:#E8E6DC"></span>Шалфейный туман</button>
@@ -247,7 +251,17 @@
   <main class="main-content">
     <section class="hero-editorial" aria-label="Главная">
       <div class="hero-visual" aria-hidden="true">
+        <div class="hero-evening-base"></div>
         <div class="hero-background"></div>
+        <div class="hero-multi-light-layer">
+          <div class="hero-ambient-air-glow"></div>
+          <div class="hero-lamp-wide-halo"></div>
+          <div class="hero-lamp-warm-core"></div>
+          <div class="hero-gentle-shade-left"></div>
+          <div class="hero-gentle-shade-bottom"></div>
+        </div>
+        <div class="hero-paper-layer"></div>
+        <div class="hero-edge-feather-layer"></div>
       </div>
 
       <div class="hero-editorial-copy">
