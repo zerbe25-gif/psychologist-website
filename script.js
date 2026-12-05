@@ -1019,34 +1019,100 @@ function setDeveloperPanel(sectionId, button) {
   sync();
 })();
 
-/* Wall atmosphere controls are retained as a disconnected settings UI.
-   Palette buttons and sliders update only their own panel; no page colors/effects are applied. */
+/* Wall atmosphere: connect the existing panel to the evening background layers. */
 (function initHeroWallAtmosphereControls() {
+  const root = document.documentElement;
+  const storageKey = 'psychologistWallAtmosphereV1';
+  const defaults = { paper:22, tile:180, edge:95, halo:42, air:45, shade:11, blur:56, palette:'sage' };
   const controls = {
-    paper: { input:'wall-paper', output:'wall-paper-value', unit:'%' },
-    tile: { input:'wall-tile', output:'wall-tile-value', unit:'px' },
-    edge: { input:'wall-edge', output:'wall-edge-value', unit:'px' },
-    halo: { input:'wall-halo', output:'wall-halo-value', unit:'%' },
-    air: { input:'wall-air', output:'wall-air-value', unit:'%' },
-    shade: { input:'wall-shade', output:'wall-shade-value', unit:'%' },
-    blur: { input:'wall-blur', output:'wall-blur-value', unit:'px' }
+    paper:{input:'wall-paper',output:'wall-paper-value',unit:'%'},
+    tile:{input:'wall-tile',output:'wall-tile-value',unit:'px'},
+    edge:{input:'wall-edge',output:'wall-edge-value',unit:'px'},
+    halo:{input:'wall-halo',output:'wall-halo-value',unit:'%'},
+    air:{input:'wall-air',output:'wall-air-value',unit:'%'},
+    shade:{input:'wall-shade',output:'wall-shade-value',unit:'%'},
+    blur:{input:'wall-blur',output:'wall-blur-value',unit:'px'}
   };
-  Object.values(controls).forEach(config => {
-    const input=document.getElementById(config.input);
-    const output=document.getElementById(config.output);
-    if(!input || !output) return;
-    output.textContent=input.value+config.unit;
-    input.addEventListener('input',()=>{output.textContent=input.value+config.unit;});
-  });
-  document.querySelectorAll('[data-wall-palette]').forEach(button => {
-    button.addEventListener('click',()=>{
-      document.querySelectorAll('[data-wall-palette]').forEach(item=>{
-        const active=item===button;
-        item.classList.toggle('is-active',active);
-        item.setAttribute('aria-pressed',String(active));
-      });
+  const palettes = {
+    sage:['#F5EFE4','#EDE3D3','#E4D7C2'],
+    olive:['#F0EEE5','#E5E2D5','#D9D5C5'],
+    linen:['#F3F0E7','#EAE6D9','#DED9C9'],
+    parchment:['#F7F0E4','#EFE3D1','#E5D5BE'],
+    sand:['#F5EBDD','#EBDCC5','#DFCBAE'],
+    terracotta:['#F4E9E0','#EBD9CB','#DFC6B4'],
+    stone:['#F1EFEB','#E5E2DC','#D8D4CC']
+  };
+  let state = {...defaults};
+  try {
+    const saved=JSON.parse(localStorage.getItem(storageKey)||'null');
+    if(saved && typeof saved==='object') state={...state,...saved};
+  } catch(error) {}
+  const clamp=(n,min,max)=>Math.min(max,Math.max(min,Number(n)||0));
+  function apply() {
+    Object.entries(controls).forEach(([key,config])=>{
+      const input=document.getElementById(config.input);
+      const output=document.getElementById(config.output);
+      const value=clamp(state[key],Number(input?.min??0),Number(input?.max??100));
+      state[key]=value;
+      if(input) input.value=String(value);
+      if(output) output.textContent=value+config.unit;
+    });
+    const colors=palettes[state.palette]||palettes.sage;
+    root.style.setProperty('--wall-base-1',colors[0]);
+    root.style.setProperty('--wall-base-2',colors[1]);
+    root.style.setProperty('--wall-base-3',colors[2]);
+    root.style.setProperty('--wall-paper-opacity',(state.paper/100).toFixed(2));
+    root.style.setProperty('--wall-paper-tile',state.tile+'px');
+    root.style.setProperty('--wall-edge-feather',state.edge+'px');
+    root.style.setProperty('--wall-halo-opacity',(state.halo/100).toFixed(2));
+    root.style.setProperty('--wall-core-opacity',Math.min(.85,(state.halo/100)*1.25).toFixed(2));
+    root.style.setProperty('--wall-air-opacity',(state.air/100).toFixed(2));
+    root.style.setProperty('--wall-shade-opacity',(state.shade/100).toFixed(2));
+    root.style.setProperty('--wall-light-blur',state.blur+'px');
+    document.querySelectorAll('[data-wall-palette]').forEach(button=>{
+      const active=button.dataset.wallPalette===state.palette;
+      button.classList.toggle('is-active',active);
+      button.setAttribute('aria-pressed',String(active));
+    });
+    try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch(error) {}
+  }
+  Object.entries(controls).forEach(([key,config])=>{
+    document.getElementById(config.input)?.addEventListener('input',event=>{
+      state[key]=Number(event.currentTarget.value);
+      apply();
     });
   });
+  document.querySelectorAll('[data-wall-palette]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      if(!palettes[button.dataset.wallPalette]) return;
+      state.palette=button.dataset.wallPalette;
+      apply();
+    });
+  });
+  const upload=document.getElementById('wall-texture-input');
+  const status=document.getElementById('wall-texture-status');
+  function setTexture(dataUrl,name,save=true) {
+    root.style.setProperty('--wall-paper-texture','url("'+dataUrl+'")');
+    if(status) status.textContent=name ? 'Загружена: '+name : 'Текстура не загружена';
+    if(save) {
+      try { localStorage.setItem('psychologistWallTextureV1',JSON.stringify({dataUrl,name})); }
+      catch(error) { if(status) status.textContent='Текстура применена до закрытия страницы'; }
+    }
+  }
+  try {
+    const savedTexture=JSON.parse(localStorage.getItem('psychologistWallTextureV1')||'null');
+    if(savedTexture?.dataUrl?.startsWith('data:image/')) setTexture(savedTexture.dataUrl,savedTexture.name||'PNG',false);
+  } catch(error) {}
+  upload?.addEventListener('change',()=>{
+    const file=upload.files?.[0];
+    if(!file) return;
+    if(file.type!=='image/png') { if(status) status.textContent='Выберите файл PNG'; upload.value=''; return; }
+    const reader=new FileReader();
+    reader.onload=()=>setTexture(String(reader.result),file.name,true);
+    reader.onerror=()=>{ if(status) status.textContent='Не удалось прочитать файл'; };
+    reader.readAsDataURL(file);
+  });
+  apply();
 })();
 
 /* Two-axis controller for the room photograph. The horizontal axis is signed,
