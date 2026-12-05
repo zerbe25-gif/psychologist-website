@@ -9259,12 +9259,14 @@ html.home-page .hero-ambient-air-glow {
   filter:blur(calc(var(--wall-light-blur,56px)*1.15));
 }
 html.home-page .hero-lamp-wide-halo {
-  position:absolute; top:8%; right:12%; width:44vw; height:68vh; border-radius:50%;
+  position:absolute; top:50%; left:50%; right:auto; width:35.2vw; height:54.4vh;
+  border-radius:50%; transform:translate(-50%,-50%);
   background:radial-gradient(circle at 50% 45%,rgba(255,233,191,var(--wall-halo-opacity,.42)) 0%,rgba(247,217,166,calc(var(--wall-halo-opacity,.42)*.45)) 48%,transparent 76%);
   filter:blur(var(--wall-light-blur,56px));
 }
 html.home-page .hero-lamp-warm-core {
-  position:absolute; top:22%; right:22%; width:22vw; height:36vh; border-radius:50%;
+  position:absolute; top:50%; left:50%; right:auto; width:17.6vw; height:28.8vh;
+  border-radius:50%; transform:translate(-50%,-50%);
   background:radial-gradient(circle,rgba(255,241,210,var(--wall-core-opacity,.525)) 0%,rgba(252,225,176,calc(var(--wall-core-opacity,.525)*.42)) 52%,transparent 78%);
   filter:blur(calc(var(--wall-light-blur,56px)*.75));
 }
@@ -9283,8 +9285,8 @@ html.home-page .hero-editorial-copy { position:relative; z-index:6 !important; }
 .wall-texture-upload { display:inline-flex; align-items:center; padding:7px 12px; border-radius:6px; background:#C28B56; color:#1C1712; font-weight:600; cursor:pointer; }
 #wall-texture-status { color:#E7BD8E; }
 @media (max-width:900px) {
-  html.home-page .hero-lamp-wide-halo { width:70vw; height:45vh; right:0; }
-  html.home-page .hero-lamp-warm-core { width:38vw; height:28vh; right:12%; }
+  html.home-page .hero-lamp-wide-halo { width:56vw; height:36vh; top:50%; left:50%; right:auto; transform:translate(-50%,-50%); }
+  html.home-page .hero-lamp-warm-core { width:30.4vw; height:22.4vh; top:50%; left:50%; right:auto; transform:translate(-50%,-50%); }
   html.home-page .hero-gentle-shade-left { width:42vw; height:36vh; }
   html.home-page .hero-gentle-shade-bottom { width:55vw; height:24vh; }
   html.home-page .hero-edge-feather-layer::after { display:none; }
