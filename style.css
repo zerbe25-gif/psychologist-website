@@ -9433,3 +9433,21 @@ html.home-page .hero-paper-layer {
 }
 html.home-page .hero-edge-feather-layer { z-index:3 !important; }
 html.home-page .hero-background { z-index:5 !important; }
+
+
+/* PHOTO ON THE LEFT: the previous desktop rule started it at 45% + 3cm,
+   leaving the entire left side as bare wall. Anchor the photo to the left
+   edge and keep the wall atmosphere visible on the right. */
+@media (min-width: 901px) {
+  html.home-page .hero-background {
+    left: 0 !important;
+    right: 45% !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: auto !important;
+    z-index: 5 !important;
+    background-image: url("images/photos/Fond-3.png") !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+  }
+}
