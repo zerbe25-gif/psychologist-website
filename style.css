@@ -9304,3 +9304,21 @@ html.home-page .hero-nav-divider.divider-mist {
   filter: none !important;
 }
 html.home-page .hero-nav-divider::after { display: none !important; }
+
+
+/* WALL HALO POSITION FIX — align the light field to the full hero, not the right photo stage. */
+@media (min-width: 901px) {
+  /* .hero-visual starts at 45% + 3cm; extend only the light layer back
+     across the text column so its 50% coordinate is the hero's true center. */
+  html.home-page .hero-multi-light-layer {
+    left: calc(-1 * (45% + 3cm)) !important;
+    right: auto !important;
+    width: calc(100% + 45% + 3cm) !important;
+  }
+  html.home-page .hero-lamp-wide-halo,
+  html.home-page .hero-lamp-warm-core {
+    left: 50% !important;
+    right: auto !important;
+    transform: translate(-50%, -50%) !important;
+  }
+}
