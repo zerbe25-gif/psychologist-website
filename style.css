@@ -9702,8 +9702,24 @@ html.home-page .hero-background {
     filter: blur(var(--transition-edge-blur, 14px)) brightness(1.03) saturate(.92);
     opacity: .92;
     transform: scale(1.015);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 0%, rgba(0,0,0,.65) 18%, rgba(0,0,0,.35) 72%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, transparent 0%, rgba(0,0,0,.65) 18%, rgba(0,0,0,.35) 72%, transparent 100%);
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent max(0%, calc(var(--transition-photo-mask-start, 0%) - 4%)),
+      rgba(0,0,0,.65) calc(var(--transition-photo-mask-start, 0%) + (var(--transition-photo-mask-end, 27%) - var(--transition-photo-mask-start, 0%)) * .35),
+      rgba(0,0,0,.35) calc(var(--transition-photo-mask-start, 0%) + (var(--transition-photo-mask-end, 27%) - var(--transition-photo-mask-start, 0%)) * .72),
+      transparent calc(var(--transition-photo-mask-end, 27%) + 4%),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent max(0%, calc(var(--transition-photo-mask-start, 0%) - 4%)),
+      rgba(0,0,0,.65) calc(var(--transition-photo-mask-start, 0%) + (var(--transition-photo-mask-end, 27%) - var(--transition-photo-mask-start, 0%)) * .35),
+      rgba(0,0,0,.35) calc(var(--transition-photo-mask-start, 0%) + (var(--transition-photo-mask-end, 27%) - var(--transition-photo-mask-start, 0%)) * .72),
+      transparent calc(var(--transition-photo-mask-end, 27%) + 4%),
+      transparent 100%
+    );
   }
 
   html.home-page .hero-transition-veil {
