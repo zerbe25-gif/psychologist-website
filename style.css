@@ -10434,3 +10434,36 @@ html.home-page .main-content > .col-divider {
     display: none !important;
   }
 }
+
+
+/* FINAL DESKTOP ALIGNMENT — divider on the olive-to-ivory transition seam.
+   Move the hero heading by the same horizontal delta, preserving its gap to the line.
+   Reduce only the warm champagne glow in the header; keep the gradient geometry
+   and the olive navigation palette unchanged. */
+@media (min-width: 901px) {
+  html.home-page .main-content > .col-divider {
+    left: calc(5.5% + clamp(280px, 22.5vw, 420px) - 5.5vw) !important;
+  }
+
+  html.home-page .hero-editorial-copy {
+    left: calc(
+      5.5% + clamp(280px, 22.5vw, 420px) - 5.5vw
+      + clamp(50px, 6vw, 112px)
+      - clamp(70px, 8vw, 150px)
+    ) !important;
+  }
+
+  html.home-page body > .site-header {
+    background:
+      radial-gradient(
+        ellipse 48% 130% at 76% 0%,
+        rgba(255, 233, 190, 0.44) 0%,
+        rgba(255, 233, 190, 0) 76%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(248, 244, 236, 0.44) 0%,
+        rgba(248, 244, 236, 0) 100%
+      ) !important;
+  }
+}
