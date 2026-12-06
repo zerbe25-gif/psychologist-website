@@ -10533,14 +10533,9 @@ html.home-page .hero-transition-v2-ambient {
   inset: 0 !important;
   width: 100% !important;
   height: 100% !important;
-  background-image: url("images/photos/Fond-3.png") !important;
-  background-repeat: no-repeat !important;
-  background-size: cover !important;
-  /* Match the exact framing of .hero-background: the transition is a
-     masked treatment of the same photograph, not a second shifted image. */
-  background-position:
-    calc(50% + var(--hero-bg-photo-x, 0px))
-    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
+  /* Effect overlays only: the sole Fond-3 image lives on .hero-background. */
+  background-image: none !important;
+  background-color: transparent !important;
   transform: none !important;
   transform-origin: 50% 50% !important;
 }
