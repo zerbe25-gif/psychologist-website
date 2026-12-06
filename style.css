@@ -9834,3 +9834,27 @@ html.home-page .hero-background {
   html.home-page .hero-photo-soft-blur { z-index: 6 !important; }
   html.home-page .hero-transition-vertical-feather { z-index: 7 !important; }
 }
+
+/* Live photo color correction for the sharp photo and its transition duplicate. */
+html.home-page .hero-background {
+  filter:
+    brightness(var(--hero-photo-brightness, 1))
+    contrast(var(--hero-photo-contrast, 1))
+    saturate(var(--hero-photo-saturation, 1))
+    sepia(var(--hero-photo-warmth, 0))
+    blur(var(--hero-photo-blur, 0px)) !important;
+}
+html.home-page .hero-photo-soft-blur {
+  filter:
+    blur(var(--transition-edge-blur, 14px))
+    brightness(var(--hero-photo-brightness, 1))
+    contrast(var(--hero-photo-contrast, 1))
+    saturate(var(--hero-photo-saturation, 1))
+    sepia(var(--hero-photo-warmth, 0)) !important;
+}
+html.home-page .hero-photo-original-colors .hero-background {
+  filter: none !important;
+}
+html.home-page .hero-photo-original-colors .hero-photo-soft-blur {
+  filter: blur(var(--transition-edge-blur, 14px)) !important;
+}
