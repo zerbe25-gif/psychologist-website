@@ -1273,13 +1273,14 @@ function setDeveloperPanel(sectionId, button) {
 /* Состояние липкой навигационной шапки внутри информационной шторки. */
 (function initDrawerStickyHeader() {
   const drawer = document.getElementById("sideDrawer");
-  const header = drawer && drawer.querySelector(".drawer-header");
-  if (!drawer || !header) return;
+  const viewport = document.getElementById("drawerViewport");
+  const header = viewport && viewport.querySelector(".drawer-header");
+  if (!drawer || !viewport || !header) return;
 
   const update = () => {
-    header.classList.toggle("is-scrolled", drawer.scrollTop > 24);
+    header.classList.toggle("is-scrolled", viewport.scrollTop > 24);
   };
 
-  drawer.addEventListener("scroll", update, { passive: true });
+  viewport.addEventListener("scroll", update, { passive: true });
   update();
 })();
