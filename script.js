@@ -273,6 +273,7 @@ window.toggleDevPanelSection = function(section) {
 
     "hero-background-move": "hero-background-move-panel",
     "hero-transition": "hero-transition-panel",
+    "hero-transition-v2": "hero-transition-v2-panel",
     "hero-divider": "hero-divider-control-panel",
     "hero-background-color": "hero-background-color-panel",
     "hero-wall-atmosphere": "hero-wall-atmosphere-panel",
@@ -1286,4 +1287,73 @@ function setDeveloperPanel(sectionId, button) {
 
   viewport.addEventListener("scroll", update, { passive: true });
   update();
+})();
+
+/* TRANSITION 1 — independent controller for the supplied stretched four-layer effect. */
+(function initStretchedTransitionV2() {
+  const root = document.documentElement;
+  const storageKey = 'psychologistStretchedTransitionV2';
+  const defaults = { start: 28, end: 74, blur: 18, veil: 94 };
+  const controls = {
+    start: { input: 'transition-v2-start', output: 'transition-v2-start-value', unit: '%' },
+    end: { input: 'transition-v2-end', output: 'transition-v2-end-value', unit: '%' },
+    blur: { input: 'transition-v2-blur', output: 'transition-v2-blur-value', unit: 'px' },
+    veil: { input: 'transition-v2-veil', output: 'transition-v2-veil-value', unit: '%' }
+  };
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, Number(value) || 0));
+  let state = { ...defaults };
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    if (saved && typeof saved === 'object') state = { ...state, ...saved };
+  } catch (error) {}
+
+  function apply(save = true) {
+    Object.entries(controls).forEach(([key, config]) => {
+      const input = document.getElementById(config.input);
+      const output = document.getElementById(config.output);
+      if (!input) return;
+      state[key] = clamp(state[key], Number(input.min), Number(input.max));
+      input.value = String(state[key]);
+      if (output) output.textContent = state[key] + config.unit;
+    });
+
+    // Keep at least the 16% span specified by the supplied prototype.
+    if (state.end - state.start < 16) {
+      state.end = Math.min(92, state.start + 16);
+      const endInput = document.getElementById(controls.end.input);
+      const endOutput = document.getElementById(controls.end.output);
+      if (endInput) endInput.value = String(state.end);
+      if (endOutput) endOutput.textContent = state.end + '%';
+    }
+
+    const span = state.end - state.start;
+    root.style.setProperty('--hero-transition-v2-start', state.start + '%');
+    root.style.setProperty('--hero-transition-v2-p1', (state.start + span * .24).toFixed(1) + '%');
+    root.style.setProperty('--hero-transition-v2-p2', (state.start + span * .52).toFixed(1) + '%');
+    root.style.setProperty('--hero-transition-v2-p3', (state.start + span * .78).toFixed(1) + '%');
+    root.style.setProperty('--hero-transition-v2-end', state.end + '%');
+    root.style.setProperty('--hero-transition-v2-blur', state.blur + 'px');
+    root.style.setProperty('--hero-transition-v2-blur-opacity', '.92');
+    root.style.setProperty('--hero-transition-v2-veil', (state.veil / 100).toFixed(2));
+
+    if (save) {
+      try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) {}
+    }
+  }
+
+  Object.entries(controls).forEach(([key, config]) => {
+    const input = document.getElementById(config.input);
+    if (!input) return;
+    input.addEventListener('input', () => {
+      state[key] = Number(input.value);
+      apply();
+    });
+  });
+
+  document.getElementById('transition-v2-reset')?.addEventListener('click', () => {
+    state = { ...defaults };
+    apply();
+  });
+
+  apply(false);
 })();
