@@ -10467,3 +10467,16 @@ html.home-page .main-content > .col-divider {
       ) !important;
   }
 }
+
+
+/* Keep the complete hero copy safely to the right of the navigation divider. */
+@media (min-width: 901px) {
+  html.home-page .hero-editorial-copy {
+    left: calc(
+      5.5% + clamp(280px, 22.5vw, 420px) - 5.5vw
+      + clamp(28px, 2.5vw, 44px)
+    ) !important;
+    width: min(48%, 720px) !important;
+    max-width: 720px !important;
+  }
+}
