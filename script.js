@@ -1155,8 +1155,9 @@ function setDeveloperPanel(sectionId, button) {
 
   const storageKey = 'psychologistHeroPhotoPositionV2';
   const controls = [
-    { key: 'x', inputId: 'hero-bg-move-horizontal', outputId: 'hero-bg-move-horizontal-value', min: -300, max: 300 },
-    { key: 'y', inputId: 'hero-bg-move-vertical', outputId: 'hero-bg-move-vertical-value', min: -180, max: 180 }
+    { key: 'x', inputId: 'hero-bg-move-horizontal', outputId: 'hero-bg-move-horizontal-value', min: -300, max: 300, unit: ' px' },
+    { key: 'y', inputId: 'hero-bg-move-vertical', outputId: 'hero-bg-move-vertical-value', min: -180, max: 180, unit: ' px' },
+    { key: 'scale', inputId: 'hero-bg-move-scale', outputId: 'hero-bg-move-scale-value', min: 50, max: 180, unit: '%' }
   ];
 
   let saved = {};
@@ -1165,7 +1166,7 @@ function setDeveloperPanel(sectionId, button) {
     if (parsed && typeof parsed === 'object') saved = parsed;
   } catch (error) {}
 
-  const values = { x: 0, y: 0 };
+  const values = { x: 0, y: 0, scale: 100 };
   controls.forEach((control) => {
     const input = document.getElementById(control.inputId);
     const output = document.getElementById(control.outputId);
@@ -1176,12 +1177,12 @@ function setDeveloperPanel(sectionId, button) {
 
     values[control.key] = value;
     if (input) input.value = String(value);
-    if (output) output.textContent = value + ' px';
+    if (output) output.textContent = value + (control.unit || ' px');
     if (!input) return;
 
     input.addEventListener('input', () => {
       values[control.key] = Number(input.value);
-      if (output) output.textContent = values[control.key] + ' px';
+      if (output) output.textContent = values[control.key] + (control.unit || ' px');
       apply();
       try {
         localStorage.setItem(storageKey, JSON.stringify(values));
@@ -1195,6 +1196,7 @@ function setDeveloperPanel(sectionId, button) {
     const root = document.documentElement;
     root.style.setProperty('--hero-bg-photo-x', (values.x / 1440 * 100) + 'vw');
     root.style.setProperty('--hero-bg-photo-y', (values.y / 900 * 100) + 'vh');
+    root.style.setProperty('--hero-bg-photo-scale', String(values.scale / 100));
   }
 
   apply();
