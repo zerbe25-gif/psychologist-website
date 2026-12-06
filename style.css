@@ -10738,3 +10738,70 @@ html.home-page.hero-photo-original-colors .hero-transition-v2-blur {
 html.home-page.hero-photo-original-colors .hero-transition-v2-ambient {
   filter: blur(calc(var(--hero-transition-v2-blur, 18px) * 1.65)) !important;
 }
+
+
+/* PHOTO MOVEMENT PANEL — three compact horizontal controls, 4 cm each. */
+.hero-background-move-panel {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 8px 10px !important;
+  overflow: visible !important;
+}
+.hero-background-move-controls {
+  width: max-content !important;
+  max-width: 100% !important;
+  height: auto !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, 4cm) !important;
+  align-items: end !important;
+  justify-content: start !important;
+  gap: 12px !important;
+}
+.hero-background-move-control {
+  width: 4cm !important;
+  min-width: 4cm !important;
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  grid-template-rows: auto auto !important;
+  gap: 5px 5px !important;
+  white-space: nowrap !important;
+}
+.hero-background-move-control > span {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+}
+.hero-background-move-control input[type="range"] {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  width: 4cm !important;
+  min-width: 4cm !important;
+  max-width: 4cm !important;
+}
+.hero-background-move-control output {
+  grid-column: 1 / -1 !important;
+  grid-row: 3 !important;
+  text-align: right !important;
+}
+@media (max-width: 700px) {
+  .hero-background-move-controls {
+    width: max-content !important;
+    grid-template-columns: repeat(3, 4cm) !important;
+    gap: 8px !important;
+  }
+  .hero-background-move-control { width: 4cm !important; min-width: 4cm !important; }
+  .hero-background-move-control output { display: block !important; }
+}
+
+/* Zoom the same source photo in the hero and all transition layers together. */
+html.home-page .hero-background {
+  transform: scale(var(--hero-bg-photo-scale, 1)) !important;
+  transform-origin: 50% 50% !important;
+  clip-path: inset(0) !important;
+}
+html.home-page .hero-transition-v2-sharp,
+html.home-page .hero-transition-v2-blur,
+html.home-page .hero-transition-v2-ambient {
+  transform: scale(var(--hero-bg-photo-scale, 1)) !important;
+  transform-origin: 50% 50% !important;
+}
