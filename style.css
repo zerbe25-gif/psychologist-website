@@ -9852,9 +9852,9 @@ html.home-page .hero-photo-soft-blur {
     saturate(var(--hero-photo-saturation, 1))
     sepia(var(--hero-photo-warmth, 0)) !important;
 }
-html.home-page .hero-photo-original-colors .hero-background {
+html.home-page.hero-photo-original-colors .hero-background {
   filter: none !important;
 }
-html.home-page .hero-photo-original-colors .hero-photo-soft-blur {
+html.home-page.hero-photo-original-colors .hero-photo-soft-blur {
   filter: blur(var(--transition-edge-blur, 14px)) !important;
 }
