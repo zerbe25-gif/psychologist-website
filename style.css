@@ -10299,3 +10299,72 @@ html.home-page .main-content > .col-divider {
     }
   }
 }
+
+
+/* Refine the navigation edge into three independent transition layers,
+   matching the approved standalone demonstration. */
+@media (min-width: 901px) {
+  html.home-page .main-content .menu-section::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  html.home-page .main-content .menu-section > .nav-transition-wide,
+  html.home-page .main-content .menu-section > .nav-transition-mist,
+  html.home-page .main-content .menu-section > .nav-transition-line {
+    position: absolute !important;
+    top: -100vh !important;
+    bottom: -100vh !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html.home-page .main-content .menu-section > .nav-transition-wide {
+    z-index: -2 !important;
+    left: calc(clamp(280px, 22.5vw, 420px) - 5.5vw - 120px) !important;
+    width: 155px !important;
+    background: linear-gradient(
+      90deg,
+      rgba(233,233,222,0) 0%,
+      rgba(238,237,226,.20) 27%,
+      rgba(246,242,233,.55) 68%,
+      rgba(248,241,232,.88) 100%
+    ) !important;
+    filter: blur(19px) !important;
+    opacity: 1 !important;
+  }
+
+  html.home-page .main-content .menu-section > .nav-transition-mist {
+    z-index: -1 !important;
+    left: calc(clamp(280px, 22.5vw, 420px) - 5.5vw - 65px) !important;
+    width: 65px !important;
+    background: linear-gradient(
+      90deg,
+      rgba(233,233,222,0) 0%,
+      rgba(239,238,229,.30) 38%,
+      rgba(248,241,232,.55) 100%
+    ) !important;
+    filter: blur(8px) !important;
+    opacity: 1 !important;
+  }
+
+  html.home-page .main-content .menu-section > .nav-transition-line {
+    z-index: 0 !important;
+    left: calc(clamp(280px, 22.5vw, 420px) - 5.5vw) !important;
+    width: 1px !important;
+    background: linear-gradient(
+      180deg,
+      rgba(176,138,96,.18) 0%,
+      rgba(176,138,96,.30) 35%,
+      rgba(176,138,96,.16) 78%,
+      rgba(176,138,96,0) 100%
+    ) !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}
