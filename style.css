@@ -10034,7 +10034,7 @@ html.home-page .main-content > .col-divider {
   z-index: 8 !important;
   top: 0 !important;
   bottom: 0 !important;
-  left: calc(32.5% - var(--hero-divider-offset-x, clamp(70px, 8vw, 150px))) !important;
+  left: calc(5.5% + clamp(280px, 22.5vw, 420px) - 5.5vw) !important;
   align-self: stretch !important;
   width: 1px !important;
   min-height: 100% !important;
