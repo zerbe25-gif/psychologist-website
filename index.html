@@ -41,7 +41,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261206-transition1-photo-sync-panel-fix">
+  <link rel="stylesheet" href="style.css?v=20261206-transition1-single-photo-effects-restore">
 </head>
 
 <body id="top">
@@ -279,6 +279,13 @@
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-evening-base"></div>
         <div class="hero-background"></div>
+        <!-- ПЕРЕХОД 1: визуальные слои поверх единственной исходной фотографии .hero-background. -->
+        <div class="hero-transition-v2-stage" aria-hidden="true">
+          <div class="hero-transition-v2-sharp"></div>
+          <div class="hero-transition-v2-blur"></div>
+          <div class="hero-transition-v2-ambient"></div>
+          <div class="hero-transition-v2-veil"></div>
+        </div>
         <div class="hero-multi-light-layer">
           <div class="hero-ambient-air-glow"></div>
           <div class="hero-lamp-wide-halo"></div>
