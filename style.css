@@ -10805,3 +10805,27 @@ html.home-page .hero-transition-v2-ambient {
   transform: scale(var(--hero-bg-photo-scale, 1)) !important;
   transform-origin: 50% 50% !important;
 }
+
+
+/* TRANSITION 1 RESTORE — effects only; .hero-background remains the sole Fond-3 image. */
+html.home-page .hero-transition-v2-sharp,
+html.home-page .hero-transition-v2-blur,
+html.home-page .hero-transition-v2-ambient {
+  background: transparent !important;
+  background-image: none !important;
+  background-color: transparent !important;
+}
+html.home-page .hero-transition-v2-sharp {
+  -webkit-backdrop-filter: contrast(1.015) saturate(1.015);
+  backdrop-filter: contrast(1.015) saturate(1.015);
+}
+html.home-page .hero-transition-v2-blur {
+  filter: none !important;
+  -webkit-backdrop-filter: blur(var(--hero-transition-v2-blur, 18px)) brightness(1.04) saturate(.9);
+  backdrop-filter: blur(var(--hero-transition-v2-blur, 18px)) brightness(1.04) saturate(.9);
+}
+html.home-page .hero-transition-v2-ambient {
+  filter: none !important;
+  -webkit-backdrop-filter: blur(calc(var(--hero-transition-v2-blur, 18px) * 1.65)) brightness(1.05) saturate(.85);
+  backdrop-filter: blur(calc(var(--hero-transition-v2-blur, 18px) * 1.65)) brightness(1.05) saturate(.85);
+}
