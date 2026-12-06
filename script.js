@@ -545,7 +545,7 @@ window.closeDeveloperPanel = function() {
 
 
 // ЛАБОРАТОРИЯ ФОНА: независимое раскрытие модулей (этапная интеграция)
-const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','hero-background-move-panel','hero-transition-panel','hero-divider-control-panel','hero-background-color-panel','hero-wall-atmosphere-panel'];
+const DEVELOPER_PANEL_IDS = ['animation-control-panel','cost-control-panel','appointment-control-panel','hero-background-move-panel','hero-transition-panel','hero-transition-v2-panel','hero-divider-control-panel','hero-background-color-panel','hero-wall-atmosphere-panel'];
 
 function setDeveloperPanel(sectionId, button) {
   const content = document.getElementById('developer-panel-content');
@@ -1192,8 +1192,9 @@ function setDeveloperPanel(sectionId, button) {
   function apply() {
     // Slider values are reference pixels at 1440×900; express them in viewport units
     // so the same adjustment remains proportional on different monitor/tablet sizes.
-    background.style.setProperty('--hero-bg-photo-x', (values.x / 1440 * 100) + 'vw');
-    background.style.setProperty('--hero-bg-photo-y', (values.y / 900 * 100) + 'vh');
+    const root = document.documentElement;
+    root.style.setProperty('--hero-bg-photo-x', (values.x / 1440 * 100) + 'vw');
+    root.style.setProperty('--hero-bg-photo-y', (values.y / 900 * 100) + 'vh');
   }
 
   apply();
