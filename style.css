@@ -9858,3 +9858,60 @@ html.home-page.hero-photo-original-colors .hero-background {
 html.home-page.hero-photo-original-colors .hero-photo-soft-blur {
   filter: blur(var(--transition-edge-blur, 14px)) !important;
 }
+
+
+/* Шапка навигации внутри информационной шторки: прозрачная вверху, кремовая при прокрутке. */
+#sideDrawer .drawer-inner {
+  padding-top: 0;
+}
+#sideDrawer .drawer-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  margin-top: 0;
+  padding: 90px 0 0;
+  background-color: rgba(248, 244, 236, 0);
+  border-bottom: 1px solid rgba(194, 139, 86, 0.16);
+  box-shadow: 0 0 0 rgba(42, 37, 32, 0);
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition:
+    padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-backdrop-filter 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#sideDrawer .drawer-header.is-scrolled {
+  padding-top: 14px;
+  background-color: rgba(248, 244, 236, 0.7);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom-color: rgba(194, 139, 86, 0.35);
+  box-shadow: 0 6px 20px rgba(42, 37, 32, 0.05);
+}
+#sideDrawer .drawer-tabs {
+  margin-bottom: 0;
+  padding-bottom: 18px;
+  transition:
+    padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#sideDrawer .drawer-header.is-scrolled .drawer-tabs {
+  padding-bottom: 10px;
+}
+#sideDrawer .drawer-close {
+  z-index: 60;
+}
+@media (max-width: 700px) {
+  #sideDrawer .drawer-inner {
+    padding: 0 25px 45px;
+  }
+  #sideDrawer .drawer-header {
+    padding-top: 80px;
+  }
+  #sideDrawer .drawer-header.is-scrolled {
+    padding-top: 12px;
+  }
+}
