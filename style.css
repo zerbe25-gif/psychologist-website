@@ -10480,3 +10480,33 @@ html.home-page .main-content > .col-divider {
     max-width: 720px !important;
   }
 }
+
+
+/* TRANSITION V1 PARKED — preserve its source, but remove every visual contribution.
+   V2 has a dedicated mount point and a separate --hero-transition-v2-* namespace. */
+html.home-page.hero-transition-legacy-disabled .hero-background {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+html.home-page.hero-transition-legacy-disabled .hero-photo-soft-blur,
+html.home-page.hero-transition-legacy-disabled .hero-transition-veil,
+html.home-page.hero-transition-legacy-disabled .hero-transition-vertical-feather {
+  display: none !important;
+}
+html.home-page .hero-transition-next {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 8 !important;
+  display: block !important;
+  pointer-events: none !important;
+  background: transparent !important;
+  isolation: isolate !important;
+}
+html.home-page .hero-transition-legacy-tab:disabled {
+  opacity: .48 !important;
+  cursor: not-allowed !important;
+  filter: grayscale(.35);
+}
+#hero-transition-panel {
+  display: none !important;
+}
