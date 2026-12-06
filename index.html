@@ -41,7 +41,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261206-live-photo-color-correction">
+  <link rel="stylesheet" href="style.css?v=20261206-drawer-sticky-glass-fix">
 </head>
 
 <body id="top">
@@ -360,6 +360,7 @@
 <aside id="sideDrawer" role="dialog" aria-modal="true" aria-label="Информационные разделы" aria-hidden="true">
   <button id="drawerClose" class="drawer-close" type="button" aria-label="Закрыть">×</button>
   <div class="drawer-inner">
+    <div class="viewport" id="drawerViewport">
     <header class="drawer-header">
       <nav class="drawer-tabs" aria-label="Информационные разделы">
         <button type="button" data-drawer-tab="method" data-index="0">01. О Методе</button>
@@ -368,7 +369,6 @@
         <button type="button" data-drawer-tab="education" data-index="3">04. Образование</button>
       </nav>
     </header>
-    <div class="viewport" id="drawerViewport">
       <section class="block-section is-current" data-index="0" data-drawer-panel="method" aria-label="О Методе">
   <div class="method-amber-content">
     <header class="method-amber-heading">
@@ -824,7 +824,7 @@
 <!-- /ЦЕНТРАЛЬНОЕ ОКНО ЗАПИСИ -->
   <!-- ФАЙЛ С ФУНКЦИЯМИ САЙТА -->
 
-  <script src="script.js?v=20261205-png-wall-default"></script>
+  <script src="script.js?v=20261206-drawer-sticky-glass-fix"></script>
 
   <script src="page-transition.js?v=20261117-curtain-dom1"></script>
   <script src="initial-load.js?v=20261128-olive-background-v1"></script>
