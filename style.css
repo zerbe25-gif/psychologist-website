@@ -46,18 +46,23 @@ body {
    ШАПКА
 ========================================= */
 
-.header {
+.site-header {
   width: 100%;
   margin: 0;
   min-height: 80px;
-  padding: 12px 3%;
-  background-color: var(--header-color);
-  display: grid;
-  grid-template-columns: minmax(220px, 1fr) auto minmax(190px, 1fr);
+  padding: 19px 5vw;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 1.8vw, 28px);
   position: relative;
-  z-index: 2;
-  border-bottom: 1px solid rgba(255,255,255,0.7);
+  z-index: 20;
+  background:
+    radial-gradient(ellipse 48% 130% at 76% 0%, rgba(255, 233, 190, 0.56) 0%, rgba(255, 233, 190, 0) 76%),
+    linear-gradient(180deg, rgba(248, 244, 236, 0.44) 0%, rgba(248, 244, 236, 0) 100%);
+  border-bottom: 1px solid rgba(194, 139, 86, 0.16);
+  box-shadow: 0 18px 28px -22px rgba(92, 74, 52, 0.35);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .site-name {
@@ -357,7 +362,7 @@ body {
 
 @media (max-width: 900px) {
 
-  .header {
+  .site-header {
     grid-template-columns: 1fr 1fr;
     gap: 15px;
   }
@@ -394,7 +399,7 @@ body {
 
 @media (max-width: 600px) {
 
-  .header {
+  .site-header {
     min-height: auto;
     padding: 17px 5%;
     grid-template-columns: 1fr auto;
@@ -487,7 +492,7 @@ body {
     overflow: hidden;
   }
 
- .header {
+ .site-header {
   height: auto;
   min-height: 82px;
   padding: 12px 3%;
@@ -997,7 +1002,7 @@ body.articles-page {
 }
 
 
-.articles-page .header {
+.articles-page .site-header {
     position: relative;
     z-index: 2;
 }
@@ -2781,7 +2786,7 @@ body.cost-modal-open {
 #appointment-control-panel[hidden] {
   display: none !important;
 }
-.header {
+.site-header {
   z-index: 2;
 }
 
@@ -2810,7 +2815,7 @@ body.cost-modal-open {
   position: fixed !important;
   z-index: 12010 !important;
 }
-body.cost-modal-open .header {
+body.cost-modal-open .site-header {
   z-index: 1 !important;
 }
 body.cost-modal-open #developer-panel {
@@ -3064,7 +3069,7 @@ body.cost-modal-open #developer-panel {
 
 
 /* HEADER REFINEMENT — компактная светлая шапка */
-.header {
+.site-header {
   box-sizing: border-box;
   min-height: 52px !important;
   height: auto !important;
@@ -3079,7 +3084,7 @@ body.cost-modal-open #developer-panel {
   backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(57,71,94,.10) !important;
 }
-.header .site-name {
+.site-header .site-name {
   flex: 1 1 auto;
   min-width: 0;
   color: var(--theme-text, #393632) !important;
@@ -3090,7 +3095,7 @@ body.cost-modal-open #developer-panel {
   letter-spacing: .01em;
   white-space: nowrap;
 }
-.header .site-name span {
+.site-header .site-name span {
   margin-top: 2px;
   color: var(--theme-muted, #777168) !important;
   font-family: "Inter", Arial, sans-serif;
@@ -3098,8 +3103,8 @@ body.cost-modal-open #developer-panel {
   line-height: 1.2;
   letter-spacing: .045em;
 }
-.header .nav-button,
-.header .appointment-button {
+.site-header .nav-button,
+.site-header .appointment-button {
   flex: 0 0 auto;
   justify-self: auto;
   position: static !important;
@@ -3111,32 +3116,32 @@ body.cost-modal-open #developer-panel {
   line-height: 1.15;
   white-space: nowrap;
 }
-.header .appointment-button { letter-spacing: 1px; }
-.header .nav-button:hover,
-.header .appointment-button:hover { background: rgba(220,181,115,.16) !important; }
+.site-header .appointment-button { letter-spacing: 1px; }
+.site-header .nav-button:hover,
+.site-header .appointment-button:hover { background: rgba(220,181,115,.16) !important; }
 
 /* Разделы на 15% компактнее */
 .menu-item { font-size: clamp(55px, 4.25vw, 68px) !important; }
 .menu-item-4 { font-size: 42.5px !important; }
 
 @media (min-width: 601px) and (max-width: 900px) {
-  .header { gap: 7px !important; padding-inline: 2% !important; }
-  .header .site-name { font-size: 15px !important; }
-  .header .site-name span { font-size: 9px !important; }
-  .header .nav-button, .header .appointment-button { padding-inline: 6px !important; font-size: 11px !important; }
+  .site-header { gap: 7px !important; padding-inline: 2% !important; }
+  .site-header .site-name { font-size: 15px !important; }
+  .site-header .site-name span { font-size: 9px !important; }
+  .site-header .nav-button, .site-header .appointment-button { padding-inline: 6px !important; font-size: 11px !important; }
   .menu-item { font-size: clamp(35px, 5.1vw, 51px) !important; }
   .menu-item-4 { font-size: 36px !important; }
 }
 @media (max-width: 600px) {
-  .header {
+  .site-header {
     min-height: 0 !important;
     padding: 7px 3% !important;
     gap: 4px !important;
     overflow-x: auto;
   }
-  .header .site-name { flex: 1 0 112px; font-size: 13px !important; }
-  .header .site-name span { font-size: 8px !important; white-space: normal; }
-  .header .nav-button, .header .appointment-button {
+  .site-header .site-name { flex: 1 0 112px; font-size: 13px !important; }
+  .site-header .site-name span { font-size: 8px !important; white-space: normal; }
+  .site-header .nav-button, .site-header .appointment-button {
     padding: 6px 5px !important;
     font-size: 9px !important;
     letter-spacing: 0 !important;
@@ -3486,18 +3491,18 @@ body.cost-modal-open #developer-panel {
 
 /* FIRST VISIT — soft hybrid reveal (home page only).
    The page background and decorative layers stay visible and untouched. */
-html.initial-load-pending .header,
+html.initial-load-pending .site-header,
 html.initial-load-pending .main-content {
   opacity: 0;
   will-change: opacity, transform, filter;
 }
 
-html.initial-load-reveal .header,
+html.initial-load-reveal .site-header,
 html.initial-load-reveal .main-content {
   animation: initialSoftHybridReveal 980ms cubic-bezier(.16, 1, .3, 1) both;
 }
 
-html.initial-load-reveal .header {
+html.initial-load-reveal .site-header {
   animation-delay: 70ms;
 }
 
@@ -3515,12 +3520,12 @@ html.initial-load-reveal .header {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.initial-load-pending .header,
+  html.initial-load-pending .site-header,
   html.initial-load-pending .main-content {
     opacity: 1;
     will-change: auto;
   }
-  html.initial-load-reveal .header,
+  html.initial-load-reveal .site-header,
   html.initial-load-reveal .main-content {
     animation: none !important;
   }
@@ -5009,7 +5014,7 @@ html.initial-load-reveal .header {
   padding-bottom: 3cm;
 }
 
-.header {
+.site-header {
   margin-top: 5mm;
 }
 
@@ -5641,7 +5646,7 @@ html.initial-load-reveal .header {
 ========================================================= */
 
 /* Шапка использует тот же оттенок бумаги, что и информационная шторка. */
-.header {
+.site-header {
   background-color: #FBFAF7 !important;
 }
 
@@ -6881,11 +6886,11 @@ html.initial-load-reveal .header {
 }
 
 /* Шапка начинается сразу под нижней границей панели управления. */
-.header { margin-top: 0 !important; }
+.site-header { margin-top: 0 !important; }
 
    Вся новая композиция намеренно ограничена настольными экранами. */
 @media (min-width:901px){
- .header{position:relative;z-index:4;background:rgba(246,244,238,.78)!important;backdrop-filter:blur(9px)}.main-content{position:relative;z-index:2;background:transparent!important;isolation:isolate}.main-content::before{content:none!important;display:none!important}
+ .site-header{position:relative;z-index:4;background:rgba(246,244,238,.78)!important;backdrop-filter:blur(9px)}.main-content{position:relative;z-index:2;background:transparent!important;isolation:isolate}.main-content::before{content:none!important;display:none!important}
  .menu-label{color:#46534f!important}.menu-item{color:#243431!important}.menu-item:hover{color:#54786e!important}
 }
 /* =========================================================
@@ -6908,7 +6913,7 @@ body {
 }
 
 body > #developer-panel,
-body > .header {
+body > .site-header {
   flex: 0 0 auto;
 }
 
@@ -6941,7 +6946,7 @@ body > .main-content {
 /* Исправление верхнего положения и компактная настольная панель фона */
 @media (min-width:901px){
  body>#developer-panel{position:sticky!important;top:0!important;align-self:stretch;z-index:2147483647!important;margin:0!important}
- body>.header{position:sticky!important;top:var(--developer-panel-height,36px)!important;z-index:2147483600!important}
+ body>.site-header{position:sticky!important;top:var(--developer-panel-height,36px)!important;z-index:2147483600!important}
  #developer-panel .developer-panel-bar{min-height:32px;gap:6px}
  #developer-panel .developer-panel-tab{padding:6px 10px;font-size:9px}
  #developer-panel-content{padding:5px 7px 6px!important;margin-top:4px!important;max-height:52vh!important;overflow-y:auto!important}
@@ -6961,7 +6966,7 @@ body > .main-content {
     z-index: 2147483647 !important;
   }
 
-  body > .header {
+  body > .site-header {
     position: fixed !important;
     top: var(--developer-panel-height, 36px) !important;
     left: 0 !important;
@@ -7050,7 +7055,7 @@ body > .main-content {
     z-index:2147483647 !important;
   }
 
-  body > .header {
+  body > .site-header {
     position:fixed !important;
     top:var(--developer-panel-height, 36px) !important;
     left:0 !important;
@@ -7149,7 +7154,7 @@ body > .main-content {
   }
 
 
-  body > .header {
+  body > .site-header {
     position:fixed !important;
     top:var(--developer-panel-height,36px) !important;
     left:0 !important; right:0 !important;
@@ -7162,7 +7167,7 @@ body > .main-content {
     gap:clamp(12px,2vw,30px) !important;
     z-index:2147483600 !important;
   }
-  .header .site-name {
+  .site-header .site-name {
     font-family:'Inter',Arial,sans-serif !important;
     font-size:12px !important;
     font-weight:500 !important;
@@ -7171,17 +7176,17 @@ body > .main-content {
     line-height:1.2 !important;
     margin-right:auto !important;
   }
-  .header .site-name span {
+  .site-header .site-name span {
     display:none !important;
   }
-  .header .nav-button {
+  .site-header .nav-button {
     font-family:'Inter',Arial,sans-serif !important;
     font-size:11px !important;
     letter-spacing:.08em !important;
     padding:8px 10px !important;
     border-radius:0 !important;
   }
-  .header .appointment-button {
+  .site-header .appointment-button {
     border-radius:30px !important;
     padding:10px 19px !important;
     font-family:'Inter',Arial,sans-serif !important;
@@ -7350,8 +7355,8 @@ html.home-page body {
   color: #393632 !important;
 }
 
-html.home-page .header .site-name,
-html.home-page .header .nav-button {
+html.home-page .site-header .site-name,
+html.home-page .site-header .nav-button {
   color: #393632 !important;
 }
 
@@ -7385,17 +7390,17 @@ html.home-page {
 html.home-page { background:var(--theme-right)!important; color:var(--theme-text)!important; }
 html.home-page body {color:var(--theme-text)!important;
 }
-html.home-page .header .site-name,html.home-page .header .nav-button,html.home-page .hero-editorial,
+html.home-page .site-header .site-name,html.home-page .site-header .nav-button,html.home-page .hero-editorial,
 html.home-page .hero-editorial-title,html.home-page .hero-editorial-lead,
 html.home-page .main-content .menu-section .menu-item { color:var(--theme-text)!important; }
 html.home-page .hero-editorial-topline,html.home-page .hero-editorial-description { color:var(--theme-muted)!important; }
 html.home-page .hero-editorial-topline { border-bottom-color:var(--theme-line)!important; }
 html.home-page .hero-editorial-kicker { color:var(--theme-accent)!important;background:transparent!important; }
 html.home-page .hero-editorial-rule { background:var(--theme-accent)!important;opacity:.8; }
-html.home-page .hero-editorial-primary,html.home-page .header .appointment-button {
+html.home-page .hero-editorial-primary,html.home-page .site-header .appointment-button {
   background:var(--theme-accent)!important;border-color:var(--theme-accent)!important;color:var(--theme-accent-text)!important;
 }
-html.home-page .hero-editorial-primary:hover,html.home-page .header .appointment-button:hover {
+html.home-page .hero-editorial-primary:hover,html.home-page .site-header .appointment-button:hover {
   background:var(--theme-text)!important;border-color:var(--theme-text)!important;color:var(--theme-accent-text)!important;
 }
 html.home-page .hero-editorial-secondary { color:var(--theme-text)!important;border-color:var(--theme-line)!important;background:transparent!important; }
@@ -8092,7 +8097,7 @@ html.home-page {
 }
 
 /* Матовая светло-оливковая шапка — выбранный вариант #D8D8CD. */
-html.home-page body > .header {
+html.home-page body > .site-header {
   border-bottom: 1px solid rgba(47,74,99,.20) !important;
   box-shadow: 0 2px 7px rgba(48,52,47,.055) !important;
   backdrop-filter: none !important;
@@ -8100,23 +8105,23 @@ html.home-page body > .header {
   opacity: 1 !important;
 }
 
-html.home-page body > .header .site-name,
-html.home-page body > .header .nav-button {
+html.home-page body > .site-header .site-name,
+html.home-page body > .site-header .nav-button {
   color: var(--theme-text) !important;
 }
 
-html.home-page body > .header .nav-button:hover {
+html.home-page body > .site-header .nav-button:hover {
   color: var(--brand-accent) !important;
 }
 
 /* В шапке — сине-графитовая кнопка; центральный CTA сохраняет терракоту. */
-html.home-page body > .header .appointment-button {
+html.home-page body > .site-header .appointment-button {
   color: #FFFFFF !important;
   border: 1px solid #425A70 !important;
   box-shadow: 0 3px 9px rgba(48,69,87,.16) !important;
 }
 
-html.home-page body > .header .appointment-button:hover {
+html.home-page body > .site-header .appointment-button:hover {
   color: #FFFFFF !important;
   border-color: #526B82 !important;
 }
@@ -8322,7 +8327,7 @@ html.home-page #appointmentModal .appointment-submit {
 }
 
 /* Едва заметная светлая кромка/свечение под шапкой. */
-html.home-page body > .header {
+html.home-page body > .site-header {
   box-shadow:
     inset 0 -1px 0 rgba(255,255,255,.34),
     0 1px 2px rgba(255,255,255,.28),
@@ -8355,17 +8360,17 @@ html.home-page .hero-editorial-rule {
 }
 
 /* Убираем добавленную ранее подсветку под шапкой полностью. */
-html.home-page body > .header {
+html.home-page body > .site-header {
   box-shadow: none !important;
 }
 
 /* Навигационные пункты в шапке немного крупнее для читаемости. */
-html.home-page body > .header .nav-button {
+html.home-page body > .site-header .nav-button {
   font-size: 17px !important;
 }
 
 @media (max-width: 600px) {
-  html.home-page body > .header .nav-button {
+  html.home-page body > .site-header .nav-button {
     font-size: 14px !important;
   }
 }
@@ -8373,19 +8378,19 @@ html.home-page body > .header .nav-button {
 
 /* TYPE SCALE CORRECTION — header controls smaller, main section navigation larger. */
 @media (min-width: 901px) {
-  html.home-page body > .header .nav-button {
+  html.home-page body > .site-header .nav-button {
     font-size: 15px !important;
   }
 }
 
 @media (min-width: 601px) and (max-width: 900px) {
-  html.home-page body > .header .nav-button {
+  html.home-page body > .site-header .nav-button {
     font-size: 9px !important;
   }
 }
 
 @media (max-width: 600px) {
-  html.home-page body > .header .nav-button {
+  html.home-page body > .site-header .nav-button {
     font-size: 12px !important;
   }
 }
@@ -9087,7 +9092,7 @@ html.home-page .hero-visual { position:absolute!important;isolation:isolate!impo
 /* FINAL EDITORIAL REFINEMENTS — header typography, capsule geometry and hero alignment. */
 
 /* Header actions use the true Regular cut of Cormorant Garamond. */
-html.home-page body > .header .nav-button {
+html.home-page body > .site-header .nav-button {
   font-family: "Cormorant Garamond", Georgia, serif !important;
   font-weight: 400 !important;
 }
@@ -9122,7 +9127,7 @@ html.home-page body > .header .nav-button {
 
 /* CLEAN PHOTO STAGE — only the source photograph remains. */
 html.home-page body { background:#fff !important; background-color:#fff !important; background-image:none !important; background-attachment:scroll !important; }
-html.home-page body > .header { background:#fff !important; background-color:#fff !important; background-image:none !important; }
+html.home-page body > .site-header { background:#fff !important; background-color:#fff !important; background-image:none !important; }
 html.home-page .hero-visual { background:transparent !important; background-image:none !important; isolation:isolate !important; }
 html.home-page .hero-background {
   position:absolute !important; inset:0 !important; z-index:0 !important;
@@ -9377,7 +9382,7 @@ html.home-page body {
   ) !important;
   background-attachment: scroll !important;
 }
-html.home-page body > .header {
+html.home-page body > .site-header {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
@@ -9632,15 +9637,15 @@ html.home-page .hero-background {
     font-size: clamp(28px, 3.8vw, 36px) !important;
   }
 
-  html.home-page body > .header {
+  html.home-page body > .site-header {
     min-height: clamp(58px, 7vh, 72px) !important;
     height: auto !important;
     padding-inline: clamp(18px, 4vw, 42px) !important;
     gap: clamp(8px, 1.4vw, 16px) !important;
   }
-  html.home-page body > .header .site-name { font-size: clamp(12px, 1.45vw, 16px) !important; }
-  html.home-page body > .header .nav-button,
-  html.home-page body > .header .appointment-button {
+  html.home-page body > .site-header .site-name { font-size: clamp(12px, 1.45vw, 16px) !important; }
+  html.home-page body > .site-header .nav-button,
+  html.home-page body > .site-header .appointment-button {
     font-size: clamp(10px, 1.25vw, 13px) !important;
     padding-inline: clamp(7px, 1.1vw, 13px) !important;
   }
@@ -9985,5 +9990,79 @@ html.home-page.hero-photo-original-colors .hero-photo-soft-blur {
   #sideDrawer #drawerViewport > .drawer-header {
     padding-right: 1rem !important;
     padding-left: 1rem !important;
+  }
+}
+
+
+/* =========================================================
+   HOME — ШАПКА «СВЕТОВАЯ ДЫМКА» И НЕПРЕРЫВНЫЙ РАЗДЕЛИТЕЛЬ
+   Изолировано от информационной шторки; ссылки и кнопки не меняются.
+========================================================= */
+html.home-page body > .site-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: clamp(10px, 1.8vw, 28px) !important;
+  padding: 19px 5vw !important;
+  position: relative !important;
+  z-index: 20 !important;
+  background:
+    radial-gradient(ellipse 48% 130% at 76% 0%, rgba(255, 233, 190, 0.56) 0%, rgba(255, 233, 190, 0) 76%),
+    linear-gradient(180deg, rgba(248, 244, 236, 0.44) 0%, rgba(248, 244, 236, 0) 100%) !important;
+  background-color: transparent !important;
+  border-bottom: 1px solid rgba(194, 139, 86, 0.16) !important;
+  box-shadow: 0 18px 28px -22px rgba(92, 74, 52, 0.35) !important;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+html.home-page body > .site-header .site-name {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin-right: auto !important;
+}
+html.home-page body > .site-header .nav-button,
+html.home-page body > .site-header .appointment-button {
+  flex: 0 0 auto !important;
+  position: static !important;
+  top: auto !important;
+  white-space: nowrap;
+}
+
+/* Линия идёт от самого верха main-content — сразу из-под шапки. */
+html.home-page .main-content > .col-divider {
+  position: absolute !important;
+  z-index: 8 !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: calc(32.5% - var(--hero-divider-offset-x, clamp(70px, 8vw, 150px))) !important;
+  align-self: stretch !important;
+  width: 1px !important;
+  min-height: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    180deg,
+    rgba(176, 138, 96, 0.36) 0%,
+    rgba(176, 138, 96, 0.36) 86%,
+    rgba(176, 138, 96, 0) 100%
+  ) !important;
+  box-shadow: none !important;
+  filter: none !important;
+  transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+@media (max-width: 900px) {
+  html.home-page body > .site-header {
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    padding: 15px 5% !important;
+    gap: 8px 12px !important;
+  }
+  html.home-page body > .site-header .site-name {
+    flex: 1 1 100% !important;
+  }
+  html.home-page .main-content > .col-divider {
+    display: none !important;
   }
 }
