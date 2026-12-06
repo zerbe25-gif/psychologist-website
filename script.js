@@ -1202,6 +1202,9 @@ function setDeveloperPanel(sectionId, button) {
 /* Three-layer photo-to-copy transition: sharp masked photo, optical blur and atmospheric veil. */
 (function initHeroPhotoTransition() {
   const root = document.documentElement;
+  // Legacy transition is parked; the replacement uses its own layer and variables.
+  root.classList.add('hero-transition-legacy-disabled');
+  return;
   const storageKey = 'psychologistHeroPhotoTransitionV1';
   const defaults = { start: 35, end: 60, blur: 14, veil: 92, photoX: 68 };
   const controls = {
