@@ -10510,3 +10510,190 @@ html.home-page .hero-transition-legacy-tab:disabled {
 #hero-transition-panel {
   display: none !important;
 }
+
+
+/* =========================================================
+   TRANSITION 1 — faithful four-layer stretched transition
+   Independent v2 variables; uses only the existing Fond-3 photo.
+   ========================================================= */
+html.home-page .hero-transition-v2-stage {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 8 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  isolation: isolate !important;
+}
+html.home-page .hero-transition-v2-sharp,
+html.home-page .hero-transition-v2-blur,
+html.home-page .hero-transition-v2-ambient {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-image: url("images/photos/Fond-3.png") !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-position:
+    calc(68% + var(--hero-bg-photo-x, 0vw))
+    calc(44% + var(--hero-bg-photo-y, 0vh)) !important;
+  transform: scale(1.04) !important;
+  transform-origin: 72% 45% !important;
+}
+html.home-page .hero-transition-v2-sharp {
+  z-index: 1 !important;
+  filter: contrast(.97) saturate(.95) brightness(1.01) !important;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent var(--hero-transition-v2-start, 28%),
+    rgba(0,0,0,.08) var(--hero-transition-v2-p1, 39.0%),
+    rgba(0,0,0,.34) var(--hero-transition-v2-p2, 51.9%),
+    rgba(0,0,0,.72) var(--hero-transition-v2-p3, 63.9%),
+    #000 var(--hero-transition-v2-end, 74%),
+    #000 100%
+  ) !important;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent var(--hero-transition-v2-start, 28%),
+    rgba(0,0,0,.08) var(--hero-transition-v2-p1, 39.0%),
+    rgba(0,0,0,.34) var(--hero-transition-v2-p2, 51.9%),
+    rgba(0,0,0,.72) var(--hero-transition-v2-p3, 63.9%),
+    #000 var(--hero-transition-v2-end, 74%),
+    #000 100%
+  ) !important;
+}
+html.home-page .hero-transition-v2-blur {
+  z-index: 2 !important;
+  inset: calc(var(--hero-transition-v2-blur, 18px) * -1.2) !important;
+  width: calc(100% + var(--hero-transition-v2-blur, 18px) * 2.4) !important;
+  height: calc(100% + var(--hero-transition-v2-blur, 18px) * 2.4) !important;
+  filter: blur(var(--hero-transition-v2-blur, 18px)) brightness(1.04) saturate(.9) !important;
+  opacity: var(--hero-transition-v2-blur-opacity, .92) !important;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent calc(var(--hero-transition-v2-start, 28%) - 6%),
+    rgba(0,0,0,.45) var(--hero-transition-v2-p1, 39%),
+    rgba(0,0,0,.85) var(--hero-transition-v2-p2, 52%),
+    rgba(0,0,0,.38) var(--hero-transition-v2-p3, 64%),
+    transparent calc(var(--hero-transition-v2-end, 74%) + 4%),
+    transparent 100%
+  ) !important;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent calc(var(--hero-transition-v2-start, 28%) - 6%),
+    rgba(0,0,0,.45) var(--hero-transition-v2-p1, 39%),
+    rgba(0,0,0,.85) var(--hero-transition-v2-p2, 52%),
+    rgba(0,0,0,.38) var(--hero-transition-v2-p3, 64%),
+    transparent calc(var(--hero-transition-v2-end, 74%) + 4%),
+    transparent 100%
+  ) !important;
+}
+html.home-page .hero-transition-v2-ambient {
+  z-index: 3 !important;
+  inset: calc(var(--hero-transition-v2-blur, 18px) * -1.8) !important;
+  width: calc(100% + var(--hero-transition-v2-blur, 18px) * 3.6) !important;
+  height: calc(100% + var(--hero-transition-v2-blur, 18px) * 3.6) !important;
+  filter: blur(calc(var(--hero-transition-v2-blur, 18px) * 1.65)) brightness(1.05) saturate(.85) !important;
+  opacity: calc(var(--hero-transition-v2-blur-opacity, .92) * .65) !important;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent calc(var(--hero-transition-v2-start, 28%) - 10%),
+    rgba(0,0,0,.5) calc(var(--hero-transition-v2-start, 28%) + 2%),
+    rgba(0,0,0,.25) var(--hero-transition-v2-p2, 52%),
+    transparent var(--hero-transition-v2-p3, 64%),
+    transparent 100%
+  ) !important;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent calc(var(--hero-transition-v2-start, 28%) - 10%),
+    rgba(0,0,0,.5) calc(var(--hero-transition-v2-start, 28%) + 2%),
+    rgba(0,0,0,.25) var(--hero-transition-v2-p2, 52%),
+    transparent var(--hero-transition-v2-p3, 64%),
+    transparent 100%
+  ) !important;
+}
+html.home-page .hero-transition-v2-veil {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 4 !important;
+  background: linear-gradient(
+    90deg,
+    rgba(245,239,228,var(--hero-transition-v2-veil, .94)) 0%,
+    rgba(243,236,223,calc(var(--hero-transition-v2-veil, .94) * .96)) var(--hero-transition-v2-start, 28%),
+    rgba(240,231,215,calc(var(--hero-transition-v2-veil, .94) * .78)) var(--hero-transition-v2-p1, 39%),
+    rgba(236,226,209,calc(var(--hero-transition-v2-veil, .94) * .46)) var(--hero-transition-v2-p2, 52%),
+    rgba(232,221,202,calc(var(--hero-transition-v2-veil, .94) * .16)) var(--hero-transition-v2-p3, 64%),
+    rgba(226,213,192,0) var(--hero-transition-v2-end, 74%),
+    rgba(226,213,192,0) 100%
+  ) !important;
+}
+
+/* Settings panel styled after the supplied dark lab control bar; no photo picker. */
+.hero-transition-v2-panel {
+  background: #201C18 !important;
+  color: #F6F1E7 !important;
+  border: 1px solid rgba(182,135,86,.35) !important;
+  border-radius: 7px !important;
+  padding: 10px 14px !important;
+  box-shadow: 0 12px 30px rgba(32,28,24,.18) !important;
+}
+.hero-transition-v2-heading {
+  color: #EBC18E !important;
+  font-size: 9px !important;
+  letter-spacing: .16em !important;
+  margin: 0 0 9px !important;
+}
+.hero-transition-v2-controls {
+  display: grid !important;
+  grid-template-columns: repeat(4,minmax(120px,1fr)) !important;
+  gap: 12px 16px !important;
+}
+.hero-transition-v2-control {
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  gap: 5px 8px !important;
+  align-items: center !important;
+  color: #E7DFD1 !important;
+  font-size: 10px !important;
+}
+.hero-transition-v2-control output {
+  color: #EBC18E !important;
+  font-size: 10px !important;
+  font-variant-numeric: tabular-nums !important;
+}
+.hero-transition-v2-control input[type="range"] {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  accent-color: #C28B56 !important;
+  cursor: pointer !important;
+}
+.hero-transition-v2-actions {
+  display: flex !important;
+  justify-content: flex-end !important;
+  margin-top: 8px !important;
+}
+.hero-transition-v2-reset {
+  background: rgba(255,255,255,.1) !important;
+  color: #F6F1E7 !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  border-radius: 6px !important;
+  padding: 5px 11px !important;
+  font-size: 10px !important;
+  cursor: pointer !important;
+}
+.hero-transition-v2-reset:hover { background: rgba(194,139,86,.35) !important; }
+@media (max-width: 900px) {
+  .hero-transition-v2-controls { grid-template-columns: repeat(2,minmax(120px,1fr)) !important; }
+}
+@media (max-width: 560px) {
+  .hero-transition-v2-controls { grid-template-columns: 1fr !important; }
+}
