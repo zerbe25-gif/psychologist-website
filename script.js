@@ -990,9 +990,10 @@ function setDeveloperPanel(sectionId, button) {
     .forEach(key => { try { localStorage.removeItem(key); } catch (e) {} });
 })();
 
-/* Photo color controls remain available as UI only.
-   Values update locally; they no longer apply filters to the homepage photo. */
+/* Live photo color correction: apply the existing controls to both photo layers. */
 (function initHeroPhotoColorControls() {
+  const root = document.documentElement;
+  const storageKey = 'psychologistHeroPhotoColorV1';
   const defaults = { bgBrightness:100, bgContrast:100, bgSaturation:100, bgWarmth:0, bgBlur:0, bgOriginal:false };
   const controls = {
     bgBrightness:['hero-bg-brightness','hero-bg-brightness-value','%'],
@@ -1002,22 +1003,49 @@ function setDeveloperPanel(sectionId, button) {
     bgBlur:['hero-bg-blur','hero-bg-blur-value',' px']
   };
   let state = { ...defaults };
-  function sync() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    if (saved && typeof saved === 'object') state = { ...state, ...saved };
+  } catch (error) {}
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, Number(value) || 0));
+
+  function apply() {
     Object.entries(controls).forEach(([key, ids]) => {
-      const input=document.getElementById(ids[0]), output=document.getElementById(ids[1]);
-      if(input) input.value=state[key];
-      if(output) output.textContent=state[key]+ids[2];
+      const input = document.getElementById(ids[0]);
+      const output = document.getElementById(ids[1]);
+      const min = Number(input?.min ?? 0);
+      const max = Number(input?.max ?? 100);
+      state[key] = clamp(state[key], min, max);
+      if (input) input.value = String(state[key]);
+      if (output) output.textContent = state[key] + ids[2];
     });
-    const original=document.getElementById('hero-bg-original');
-    if(original) original.checked=Boolean(state.bgOriginal);
+    const original = document.getElementById('hero-bg-original');
+    if (original) original.checked = Boolean(state.bgOriginal);
+    root.classList.toggle('hero-photo-original-colors', Boolean(state.bgOriginal));
+    root.style.setProperty('--hero-photo-brightness', (state.bgBrightness / 100).toFixed(2));
+    root.style.setProperty('--hero-photo-contrast', (state.bgContrast / 100).toFixed(2));
+    root.style.setProperty('--hero-photo-saturation', (state.bgSaturation / 100).toFixed(2));
+    root.style.setProperty('--hero-photo-warmth', (state.bgWarmth / 100).toFixed(2));
+    root.style.setProperty('--hero-photo-blur', state.bgBlur + 'px');
+    try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) {}
   }
+
   Object.entries(controls).forEach(([key, ids]) => {
-    const input=document.getElementById(ids[0]);
-    if(input) input.addEventListener('input',()=>{ state[key]=Number(input.value); sync(); });
+    const input = document.getElementById(ids[0]);
+    if (input) input.addEventListener('input', () => {
+      state[key] = Number(input.value);
+      apply();
+    });
   });
-  document.getElementById('hero-bg-original')?.addEventListener('change',e=>{state.bgOriginal=e.target.checked;});
-  document.getElementById('hero-bg-reset')?.addEventListener('click',()=>{state={...defaults};sync();});
-  sync();
+  document.getElementById('hero-bg-original')?.addEventListener('change', event => {
+    state.bgOriginal = event.target.checked;
+    apply();
+  });
+  document.getElementById('hero-bg-reset')?.addEventListener('click', () => {
+    state = { ...defaults };
+    apply();
+  });
+  apply();
 })();
 
 /* Wall atmosphere: connect the existing panel to the evening background layers. */
