@@ -10536,11 +10536,13 @@ html.home-page .hero-transition-v2-ambient {
   background-image: url("images/photos/Fond-3.png") !important;
   background-repeat: no-repeat !important;
   background-size: cover !important;
+  /* Match the exact framing of .hero-background: the transition is a
+     masked treatment of the same photograph, not a second shifted image. */
   background-position:
-    calc(68% + var(--hero-bg-photo-x, 0vw))
-    calc(44% + var(--hero-bg-photo-y, 0vh)) !important;
-  transform: scale(1.04) !important;
-  transform-origin: 72% 45% !important;
+    calc(50% + var(--hero-bg-photo-x, 0px))
+    calc(50% + var(--hero-bg-photo-y, 0px)) !important;
+  transform: none !important;
+  transform-origin: 50% 50% !important;
 }
 html.home-page .hero-transition-v2-sharp {
   z-index: 1 !important;
