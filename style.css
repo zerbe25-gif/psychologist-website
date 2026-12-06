@@ -10368,3 +10368,69 @@ html.home-page .main-content > .col-divider {
     opacity: 1 !important;
   }
 }
+
+
+/* =========================================================
+   HOMEPAGE — SINGLE FADING NAVIGATION DIVIDER + MATCHED CTA
+   Retires the duplicate navigation-edge rule and old header CTA color.
+========================================================= */
+@media (min-width: 901px) {
+  /* The single retained separator uses the same warm fade as the former divider. */
+  html.home-page .main-content > .col-divider {
+    display: block !important;
+    position: absolute !important;
+    z-index: 8 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    left: calc(32.5% - var(--hero-divider-offset-x, clamp(70px, 8vw, 150px))) !important;
+    width: 1px !important;
+    min-height: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    pointer-events: none !important;
+    background: linear-gradient(
+      180deg,
+      rgba(176, 138, 96, 0.36) 0%,
+      rgba(176, 138, 96, 0.36) 86%,
+      rgba(176, 138, 96, 0) 100%
+    ) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    filter: none !important;
+    transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  /* Disable the second, older edge line: the retained .col-divider is the only rule. */
+  html.home-page .main-content .menu-section > .nav-transition-line {
+    display: none !important;
+    content: none !important;
+  }
+
+  /* Header booking button now exactly follows the hero booking CTA palette. */
+  html.home-page body > .site-header .appointment-button {
+    color: #FFFFFF !important;
+    background: var(--brand-accent, #7F4628) !important;
+    border: 1px solid var(--brand-accent, #7F4628) !important;
+    box-shadow: 0 3px 9px rgba(76, 42, 24, .13) !important;
+    transition:
+      color .32s cubic-bezier(.22, 1, .36, 1),
+      background-color .32s cubic-bezier(.22, 1, .36, 1),
+      border-color .32s cubic-bezier(.22, 1, .36, 1),
+      box-shadow .32s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+
+  html.home-page body > .site-header .appointment-button:hover,
+  html.home-page body > .site-header .appointment-button:focus-visible {
+    color: #FFFFFF !important;
+    background: var(--brand-accent-hover, #69391F) !important;
+    border-color: var(--brand-accent-hover, #69391F) !important;
+    box-shadow: 0 4px 12px rgba(76, 42, 24, .17) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  html.home-page .main-content > .col-divider {
+    display: none !important;
+  }
+}
