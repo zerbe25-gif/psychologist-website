@@ -41,7 +41,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261206-nav-divider-fade-header-cta">
+  <link rel="stylesheet" href="style.css?v=20261206-transition-v1-paused-v2-slot">
 </head>
 
 <body id="top">
@@ -58,7 +58,7 @@
       <button type="button" class="developer-panel-tab" data-panel-section="cost" onclick="toggleDevPanelSection('cost')">ОКНА</button>
 
       <button type="button" class="developer-panel-tab" data-panel-section="hero-background-move" aria-controls="hero-background-move-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-background-move')">ДВИЖЕНИЕ ФОНА</button>
-      <button type="button" class="developer-panel-tab" data-panel-section="hero-transition" aria-controls="hero-transition-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-transition')">ПЕРЕХОД</button>
+      <button type="button" class="developer-panel-tab hero-transition-legacy-tab" data-panel-section="hero-transition" aria-controls="hero-transition-panel" aria-expanded="false" disabled aria-disabled="true" title="Старый эффект временно отключён">ПЕРЕХОД — ПАУЗА</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-divider" aria-controls="hero-divider-control-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-divider')">РАЗДЕЛИТЕЛЬ</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-background-color" aria-controls="hero-background-color-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-background-color')">ЦВЕТ ФОНА</button>
       <button type="button" class="developer-panel-tab" data-panel-section="hero-wall-atmosphere" aria-controls="hero-wall-atmosphere-panel" aria-expanded="false" onclick="toggleDevPanelSection('hero-wall-atmosphere')">ФОН СТЕНЫ</button>
@@ -268,6 +268,8 @@
         <div class="hero-photo-soft-blur" aria-hidden="true"></div>
         <div class="hero-transition-veil" aria-hidden="true"></div>
         <div class="hero-transition-vertical-feather" aria-hidden="true"></div>
+        <!-- Изолированная точка подключения нового эффекта перехода (v2). -->
+        <div class="hero-transition-next" data-transition-engine="v2" aria-hidden="true"></div>
         <div class="hero-multi-light-layer">
           <div class="hero-ambient-air-glow"></div>
           <div class="hero-lamp-wide-halo"></div>
