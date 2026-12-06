@@ -1268,3 +1268,18 @@ function setDeveloperPanel(sectionId, button) {
 
   apply();
 })();
+
+
+/* Состояние липкой навигационной шапки внутри информационной шторки. */
+(function initDrawerStickyHeader() {
+  const drawer = document.getElementById("sideDrawer");
+  const header = drawer && drawer.querySelector(".drawer-header");
+  if (!drawer || !header) return;
+
+  const update = () => {
+    header.classList.toggle("is-scrolled", drawer.scrollTop > 24);
+  };
+
+  drawer.addEventListener("scroll", update, { passive: true });
+  update();
+})();
