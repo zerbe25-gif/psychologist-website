@@ -9915,3 +9915,75 @@ html.home-page.hero-photo-original-colors .hero-photo-soft-blur {
     padding-top: 12px;
   }
 }
+
+
+/* FIX: настоящая липкая шапка внутри прокручиваемой области шторки. */
+#sideDrawer #drawerViewport {
+  position: relative !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scroll-padding-top: 0;
+}
+#sideDrawer #drawerViewport > .drawer-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 90px 3rem 12px !important;
+  background: rgba(248, 244, 236, 0) !important;
+  background-color: rgba(248, 244, 236, 0) !important;
+  background-image: none !important;
+  border-bottom: 1px solid rgba(194, 139, 86, 0.16) !important;
+  box-shadow: 0 0 0 rgba(42, 37, 32, 0) !important;
+  -webkit-backdrop-filter: blur(0) !important;
+  backdrop-filter: blur(0) !important;
+  transition:
+    padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    -webkit-backdrop-filter 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#sideDrawer #drawerViewport > .drawer-header.is-scrolled {
+  padding-top: 14px !important;
+  padding-bottom: 8px !important;
+  background: rgba(248, 244, 236, 0.7) !important;
+  background-color: rgba(248, 244, 236, 0.7) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+  border-bottom-color: rgba(194, 139, 86, 0.35) !important;
+  box-shadow: 0 6px 20px rgba(42, 37, 32, 0.05) !important;
+}
+#sideDrawer #drawerViewport > .drawer-header .drawer-tabs {
+  margin: 0 !important;
+  padding: 4px 0 12px !important;
+  border: 0 !important;
+  background: transparent !important;
+  transition: padding 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#sideDrawer #drawerViewport > .drawer-header.is-scrolled .drawer-tabs {
+  padding-bottom: 2px !important;
+}
+#sideDrawer #drawerViewport > .block-section {
+  scroll-margin-top: 0;
+}
+@media (max-width: 1024px) {
+  #sideDrawer #drawerViewport > .drawer-header {
+    padding: 80px 1.4rem 10px !important;
+  }
+  #sideDrawer #drawerViewport > .drawer-header.is-scrolled {
+    padding-top: 12px !important;
+    padding-bottom: 7px !important;
+  }
+}
+@media (max-width: 600px) {
+  #sideDrawer #drawerViewport > .drawer-header {
+    padding-right: 1rem !important;
+    padding-left: 1rem !important;
+  }
+}
