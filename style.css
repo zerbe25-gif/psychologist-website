@@ -9822,3 +9822,15 @@ html.home-page .hero-background {
   .hero-transition-controls { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .hero-transition-control { font-size: 10px; }
 }
+
+/* Restore the wall-atmosphere stack beneath the photo transition.
+   The veil tints the wall base; lighting, paper and edge texture remain visible above it. */
+@media (min-width: 601px) {
+  html.home-page .hero-transition-veil { z-index: 1 !important; }
+  html.home-page .hero-multi-light-layer { z-index: 2 !important; }
+  html.home-page .hero-paper-layer { z-index: 3 !important; }
+  html.home-page .hero-edge-feather-layer { z-index: 4 !important; }
+  html.home-page .hero-background { z-index: 5 !important; }
+  html.home-page .hero-photo-soft-blur { z-index: 6 !important; }
+  html.home-page .hero-transition-vertical-feather { z-index: 7 !important; }
+}
