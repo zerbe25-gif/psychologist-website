@@ -11047,3 +11047,14 @@ html.home-page .site-header .appointment-button:hover {
   color: var(--theme-accent-text, #FFFFFF) !important;
   filter: brightness(.94);
 }
+
+
+/* TEMPORARILY DISABLE THE WALL LAMP HALO EFFECT.
+   Keep the settings panel and all other wall atmosphere controls intact. */
+html.home-page .hero-wall-halo-layer,
+html.home-page .hero-lamp-wide-halo,
+html.home-page .hero-lamp-warm-core {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
