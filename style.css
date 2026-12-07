@@ -10995,3 +10995,28 @@ html.home-page body > .site-header {
     left: calc(clamp(30%, 37vw, 42%) - var(--hero-photo-left-extension) - var(--transition-blur-radius,18px) * 1.8) !important;
   }
 }
+
+
+/* NEUTRALIZE THE WARM LIGHT CAST.
+   The restored lamp halo and ambient air glow were adding a broad peach/rose
+   tint over the neutral wall. Keep the wall texture and soft shadow shapes. */
+@media (min-width: 601px) {
+  html.home-page .hero-wall-halo-layer {
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+  html.home-page .hero-ambient-air-glow {
+    background: none !important;
+    filter: none !important;
+    opacity: 0 !important;
+  }
+  html.home-page .hero-edge-feather-layer::after {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(241,241,235,.18) 48%,
+      transparent 100%
+    ) !important;
+    filter: blur(22px) !important;
+  }
+}
