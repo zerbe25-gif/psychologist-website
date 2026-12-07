@@ -1246,22 +1246,36 @@ function setDeveloperPanel(sectionId, button) {
     set('--transition-blur-opacity', '0.92');
     set('--transition-veil-strength', (veilPct / 100).toFixed(2));
 
-    // The existing photograph occupies the right-hand part of the hero.
-    // Convert full-stage positions to coordinates within that photo area.
+    // Map the transition onto the photograph's own coordinate system.
+    // This prevents early stages from collapsing together when the global
+    // start/end values fall to the left of the photo boundary.
     const toPhotoPercent = value => Math.max(0, Math.min(100, ((value - 45) / 55) * 100));
-    set('--transition-local-start', toPhotoPercent(startVal) + '%');
-    set('--transition-local-p1', toPhotoPercent(p1) + '%');
-    set('--transition-local-p2', toPhotoPercent(p2) + '%');
-    set('--transition-local-p3', toPhotoPercent(p3) + '%');
-    set('--transition-local-p4', toPhotoPercent(p4) + '%');
-    set('--transition-local-p5', toPhotoPercent(p5) + '%');
-    set('--transition-local-end', toPhotoPercent(endVal) + '%');
-    set('--transition-blur-local-start', toPhotoPercent(startVal - 6) + '%');
-    // Give both blur layers a long, gradual fade after the main transition endpoint.
-    set('--transition-blur-local-end', toPhotoPercent(endVal + 18) + '%');
-    set('--transition-ambient-local-start', toPhotoPercent(startVal - 10) + '%');
-    set('--transition-ambient-local-end', toPhotoPercent(endVal + 24) + '%');
-    set('--transition-ambient-local-p1', toPhotoPercent(startVal + 2) + '%');
+    const photoStart = toPhotoPercent(startVal);
+    const photoEnd = toPhotoPercent(endVal);
+    const photoSpan = Math.max(0, photoEnd - photoStart);
+    const photoPoints = [1, 2, 3, 4, 5].map(part =>
+      photoStart + photoSpan * (part / 6)
+    );
+    const fadeSpan = Math.min(33, 100 - photoEnd);
+    const fadePoints = [1, 2, 3, 4].map(part =>
+      photoEnd + fadeSpan * (part / 5)
+    );
+    set('--transition-local-start', photoStart + '%');
+    photoPoints.forEach((point, index) =>
+      set('--transition-local-p' + (index + 1), point.toFixed(2) + '%')
+    );
+    set('--transition-local-end', photoEnd + '%');
+
+    // Blur fades out over at most one third of the photo width. The fade
+    // has its own intermediate stops, independent of the global veil curve.
+    set('--transition-blur-local-start', photoStart + '%');
+    fadePoints.forEach((point, index) =>
+      set('--transition-blur-fade-' + (index + 1), point.toFixed(2) + '%')
+    );
+    set('--transition-blur-local-end', (photoEnd + fadeSpan) + '%');
+    set('--transition-ambient-local-start', photoStart + '%');
+    set('--transition-ambient-local-p1', photoStart + photoSpan * 0.12 + '%');
+    set('--transition-ambient-local-end', (photoEnd + fadeSpan) + '%');
 
     Object.entries(controls).forEach(([key, config]) => {
       const input = document.getElementById(config.input);
