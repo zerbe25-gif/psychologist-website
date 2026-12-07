@@ -10949,3 +10949,31 @@ html.home-page body > .site-header {
   --wall-base-2: #EEEAE1;
   --wall-base-3: #E6E0D5;
 }
+
+
+/* PHOTO VISIBILITY — extend the left edge responsively.
+   5.25vw corresponds to roughly 2cm on a 1440px-wide viewport and scales
+   proportionally on other screen sizes; the same offset is applied to every
+   V2 photo layer so their edges remain aligned. */
+:root {
+  --hero-photo-left-extension: 5.25vw;
+}
+@media (min-width: 901px) {
+  html.home-page .hero-background {
+    left: calc(45% + var(--hero-photo-gutter, clamp(48px, 6vw, 112px)) - var(--hero-photo-left-extension)) !important;
+  }
+  html.home-page .hero-transition-blur-layer {
+    left: calc(45% + var(--hero-photo-gutter, clamp(48px, 6vw, 112px)) - var(--hero-photo-left-extension) - var(--transition-blur-radius,18px) * 1.2) !important;
+  }
+  html.home-page .hero-transition-ambient-layer {
+    left: calc(45% + var(--hero-photo-gutter, clamp(48px, 6vw, 112px)) - var(--hero-photo-left-extension) - var(--transition-blur-radius,18px) * 1.8) !important;
+  }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  html.home-page .hero-transition-blur-layer {
+    left: calc(clamp(30%, 37vw, 42%) - var(--hero-photo-left-extension) - var(--transition-blur-radius,18px) * 1.2) !important;
+  }
+  html.home-page .hero-transition-ambient-layer {
+    left: calc(clamp(30%, 37vw, 42%) - var(--hero-photo-left-extension) - var(--transition-blur-radius,18px) * 1.8) !important;
+  }
+}
