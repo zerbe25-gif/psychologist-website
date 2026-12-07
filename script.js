@@ -1097,7 +1097,6 @@ function setDeveloperPanel(sectionId, button) {
     }
     root.style.setProperty('--wall-base-1',colors[0]);
     root.style.setProperty('--wall-base-2',colors[1]);
-    root.style.setProperty('--wall-boundary-color',state.paletteEnabled ? colors[0] : '#F4F2EB');
     root.style.setProperty('--wall-base-3',colors[2]);
     root.style.setProperty('--wall-paper-opacity',(state.paper/100).toFixed(2));
     root.style.setProperty('--wall-paper-tile',state.tile+'px');
