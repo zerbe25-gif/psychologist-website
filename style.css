@@ -9239,18 +9239,8 @@ html.home-page .hero-ambient-air-glow {
     radial-gradient(ellipse at 32% 62%,rgba(255,249,238,calc(var(--wall-air-opacity,.45)*.65)) 0%,rgba(245,239,228,0) 65%);
   filter:blur(calc(var(--wall-light-blur,56px)*1.15));
 }
-html.home-page .hero-lamp-wide-halo {
-  position:absolute; top:50%; left:50%; right:auto; width:35.2vw; height:54.4vh;
-  border-radius:50%; transform:translate(-50%,-50%);
-  background:radial-gradient(circle at 50% 45%,rgba(255,233,191,var(--wall-halo-opacity,.42)) 0%,rgba(247,217,166,calc(var(--wall-halo-opacity,.42)*.45)) 48%,transparent 76%);
-  filter:blur(var(--wall-light-blur,56px));
-}
-html.home-page .hero-lamp-warm-core {
-  position:absolute; top:50%; left:50%; right:auto; width:17.6vw; height:28.8vh;
-  border-radius:50%; transform:translate(-50%,-50%);
-  background:radial-gradient(circle,rgba(255,241,210,var(--wall-core-opacity,.525)) 0%,rgba(252,225,176,calc(var(--wall-core-opacity,.525)*.42)) 52%,transparent 78%);
-  filter:blur(calc(var(--wall-light-blur,56px)*.75));
-}
+html.home-page 
+html.home-page 
 html.home-page .hero-gentle-shade-left {
   position:absolute; top:12%; left:16%; width:26vw; height:52vh; border-radius:52% 48% 46% 54% / 55% 45% 55% 45%;
   background:radial-gradient(circle,rgba(154,134,108,var(--wall-shade-opacity,.11)) 0%,rgba(154,134,108,calc(var(--wall-shade-opacity,.11)*.35)) 58%,transparent 80%);
@@ -9266,8 +9256,8 @@ html.home-page .hero-editorial-copy { position:relative; z-index:6 !important; }
 .wall-texture-upload { display:inline-flex; align-items:center; padding:7px 12px; border-radius:6px; background:#C28B56; color:#1C1712; font-weight:600; cursor:pointer; }
 #wall-texture-status { color:#E7BD8E; }
 @media (max-width:900px) {
-  html.home-page .hero-lamp-wide-halo { width:56vw; height:36vh; top:50%; left:50%; right:auto; transform:translate(-50%,-50%); }
-  html.home-page .hero-lamp-warm-core { width:30.4vw; height:22.4vh; top:50%; left:50%; right:auto; transform:translate(-50%,-50%); }
+  html.home-page 
+  html.home-page 
   html.home-page .hero-gentle-shade-left { width:42vw; height:36vh; }
   html.home-page .hero-gentle-shade-bottom { width:55vw; height:24vh; }
   html.home-page .hero-edge-feather-layer::after { display:none; }
@@ -9296,12 +9286,7 @@ html.home-page .hero-nav-divider::after { display: none !important; }
     right: auto !important;
     width: calc(100% + 45% + 3cm) !important;
   }
-  html.home-page .hero-lamp-wide-halo,
-  html.home-page .hero-lamp-warm-core {
-    left: 50% !important;
-    right: auto !important;
-    transform: translate(-50%, -50%) !important;
-  }
+  html.home-page 
 }
 
 
@@ -9315,28 +9300,12 @@ html.home-page .hero-nav-divider::after { display: none !important; }
     width: calc(100% + 45% + 3cm) !important;
     overflow: visible !important;
   }
-  html.home-page .hero-lamp-wide-halo {
-    top: 7% !important;
-    left: 11% !important;
-    right: auto !important;
-    transform: translate(-50%, -10%) !important;
-  }
-  html.home-page .hero-lamp-warm-core {
-    top: 7% !important;
-    left: 11% !important;
-    right: auto !important;
-    transform: translate(-50%, -10%) !important;
-  }
+  html.home-page 
+  html.home-page 
 }
 /* Mobile: align the light with the upper-left edge of the visible hero area. */
 @media (max-width: 900px) {
-  html.home-page .hero-lamp-wide-halo,
-  html.home-page .hero-lamp-warm-core {
-    top: 8% !important;
-    left: 14% !important;
-    right: auto !important;
-    transform: translate(-50%, -10%) !important;
-  }
+  html.home-page 
 }
 /* Move both soft-shadow shapes three centimetres toward the left. */
 html.home-page .hero-gentle-shade-left {
@@ -10849,25 +10818,11 @@ html.home-page body > .site-header {
    Keep the original gradient/filter/position rules; only separate the lamp
    from the other ambient effects so this first pass changes just two controls. */
 @media (min-width: 601px) {
-  html.home-page .hero-wall-halo-layer {
-    position: absolute !important;
-    inset: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: auto !important;
-    z-index: 9 !important;
-    pointer-events: none !important;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 39%, rgba(0,0,0,.72) 48%, transparent 59%, transparent 100%) !important;
-    mask-image: linear-gradient(90deg, #000 0%, #000 39%, rgba(0,0,0,.72) 48%, transparent 59%, transparent 100%) !important;
-  }
+  html.home-page 
 
   /* Match the former light-field canvas so the lamp keeps its exact anchor. */
   @media (min-width: 901px) {
-    html.home-page .hero-wall-halo-layer {
-      left: calc(-1 * (45% + 3cm)) !important;
-      right: auto !important;
-      width: calc(100% + 45% + 3cm) !important;
-    }
+    html.home-page 
   }
 
   html.home-page .hero-edge-feather-layer {
@@ -10889,26 +10844,9 @@ html.home-page body > .site-header {
 @media (min-width: 601px) {
   /* The lamp field follows the full hero canvas, like the final original
      multi-light layer. Do not apply the retired negative-left extension. */
-  html.home-page .hero-wall-halo-layer {
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    z-index: 9 !important;
-    --wall-halo-visible-opacity: min(.88, calc(var(--wall-halo-opacity, .42) * 1.35));
-    --wall-core-visible-opacity: min(.9, calc(var(--wall-core-opacity, .525) * 1.2));
-  }
-  html.home-page .hero-lamp-wide-halo {
-    background: radial-gradient(circle at 50% 45%,
-      rgba(255,233,191,var(--wall-halo-visible-opacity,.567)) 0%,
-      rgba(247,217,166,calc(var(--wall-halo-visible-opacity,.567)*.45)) 48%,
-      transparent 76%) !important;
-  }
-  html.home-page .hero-lamp-warm-core {
-    background: radial-gradient(circle,
-      rgba(255,241,210,var(--wall-core-visible-opacity,.63)) 0%,
-      rgba(252,225,176,calc(var(--wall-core-visible-opacity,.63)*.42)) 52%,
-      transparent 78%) !important;
-  }
+  html.home-page 
+  html.home-page 
+  html.home-page 
 
   /* Same original two shadow shapes, now independently stacked over the veil. */
   html.home-page .hero-wall-shadow-layer {
@@ -11001,10 +10939,7 @@ html.home-page body > .site-header {
    The restored lamp halo and ambient air glow were adding a broad peach/rose
    tint over the neutral wall. Keep the wall texture and soft shadow shapes. */
 @media (min-width: 601px) {
-  html.home-page .hero-wall-halo-layer {
-    opacity: 0 !important;
-    visibility: hidden !important;
-  }
+  html.home-page 
   html.home-page .hero-ambient-air-glow {
     background: none !important;
     filter: none !important;
@@ -11057,4 +10992,42 @@ html.home-page .hero-lamp-warm-core {
   display: none !important;
   visibility: hidden !important;
   opacity: 0 !important;
+}
+
+
+/* NAVIGATION DIVIDER — no warm glow on the navigation side; a restrained
+   neutral-white reflection falls only into the ivory content area. */
+@media (min-width: 901px) {
+  html.home-page .main-content .menu-section > .nav-transition-wide,
+  html.home-page .main-content .menu-section > .nav-transition-mist {
+    display: none !important;
+    content: none !important;
+  }
+  html.home-page .main-content > .col-divider {
+    background: linear-gradient(
+      180deg,
+      rgba(214, 215, 207, .52) 0%,
+      rgba(214, 215, 207, .52) 86%,
+      rgba(214, 215, 207, 0) 100%
+    ) !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  html.home-page .main-content > .col-divider::after {
+    content: "";
+    position: absolute;
+    top: -3%;
+    bottom: -3%;
+    left: 0;
+    width: clamp(48px, 5.5vw, 88px);
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, .46) 0%,
+      rgba(255, 255, 255, .24) 28%,
+      rgba(255, 255, 255, .08) 62%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    filter: blur(15px);
+  }
 }
