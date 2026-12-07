@@ -10575,45 +10575,6 @@ html.home-page .hero-transition-legacy-tab:disabled {
 }
 
 
-/* Keep the existing photo color controls connected to the visible Transition 1 layers. */
-html.home-page .hero-transition-v2-sharp {
-  filter:
-    contrast(.97) saturate(.95) brightness(1.01)
-    brightness(var(--hero-photo-brightness, 1))
-    contrast(var(--hero-photo-contrast, 1))
-    saturate(var(--hero-photo-saturation, 1))
-    sepia(var(--hero-photo-warmth, 0))
-    blur(var(--hero-photo-blur, 0px)) !important;
-}
-html.home-page .hero-transition-v2-blur {
-  filter:
-    blur(var(--hero-transition-v2-blur, 18px))
-    brightness(1.04) saturate(.9)
-    brightness(var(--hero-photo-brightness, 1))
-    contrast(var(--hero-photo-contrast, 1))
-    saturate(var(--hero-photo-saturation, 1))
-    sepia(var(--hero-photo-warmth, 0)) !important;
-}
-html.home-page .hero-transition-v2-ambient {
-  filter:
-    blur(calc(var(--hero-transition-v2-blur, 18px) * 1.65))
-    brightness(1.05) saturate(.85)
-    brightness(var(--hero-photo-brightness, 1))
-    contrast(var(--hero-photo-contrast, 1))
-    saturate(var(--hero-photo-saturation, 1))
-    sepia(var(--hero-photo-warmth, 0)) !important;
-}
-html.home-page.hero-photo-original-colors .hero-transition-v2-sharp {
-  filter: none !important;
-}
-html.home-page.hero-photo-original-colors .hero-transition-v2-blur {
-  filter: blur(var(--hero-transition-v2-blur, 18px)) !important;
-}
-html.home-page.hero-photo-original-colors .hero-transition-v2-ambient {
-  filter: blur(calc(var(--hero-transition-v2-blur, 18px) * 1.65)) !important;
-}
-
-
 /* PHOTO MOVEMENT PANEL — three compact horizontal controls, 4 cm each. */
 .hero-background-move-panel {
   height: auto !important;
@@ -10672,12 +10633,6 @@ html.home-page .hero-background {
   transform: scale(var(--hero-bg-photo-scale, 1)) !important;
   transform-origin: 50% 50% !important;
   clip-path: inset(0) !important;
-}
-html.home-page .hero-transition-v2-sharp,
-html.home-page .hero-transition-v2-blur,
-html.home-page .hero-transition-v2-ambient {
-  transform: scale(var(--hero-bg-photo-scale, 1)) !important;
-  transform-origin: 50% 50% !important;
 }
 
 
