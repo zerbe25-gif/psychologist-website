@@ -11020,3 +11020,30 @@ html.home-page body > .site-header {
     filter: blur(22px) !important;
   }
 }
+
+
+/* HOMEPAGE — LET THE PHOTO TRANSITION EXTEND BENEATH THE HEADER.
+   The visual stage remains clipped; its parent no longer clips the upper
+   extension. The header retains its higher stacking order. */
+@media (min-width: 901px) {
+  html.home-page .hero-editorial {
+    overflow: visible !important;
+  }
+  html.home-page .hero-visual {
+    top: -12px !important;
+    bottom: 5mm !important;
+    overflow: hidden !important;
+  }
+}
+
+/* Match the header booking button to the hero consultation CTA. */
+html.home-page .site-header .appointment-button {
+  background: var(--theme-accent, #7F4628) !important;
+  color: var(--theme-accent-text, #FFFFFF) !important;
+  border: 1px solid var(--theme-accent, #7F4628) !important;
+}
+html.home-page .site-header .appointment-button:hover {
+  background: var(--theme-accent, #7F4628) !important;
+  color: var(--theme-accent-text, #FFFFFF) !important;
+  filter: brightness(.94);
+}
