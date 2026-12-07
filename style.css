@@ -10927,9 +10927,9 @@ html.home-page body > .site-header {
   html.home-page .hero-transition-atmospheric-veil {
     opacity: var(--transition-veil-strength, .94) !important;
     background: linear-gradient(90deg,
-      color-mix(in srgb, #F4F2EB 90%, var(--wall-boundary-color, #F5EFE4) 10%) 0%,
-      color-mix(in srgb, #F4F2EB 90%, var(--wall-boundary-color, #F5EFE4) 10%) var(--transition-start, 28%),
-      #F1EEE7 var(--transition-p1, 39%),
+      var(--wall-boundary-color, #F5EFE4) 0%,
+      var(--wall-boundary-color, #F5EFE4) var(--transition-start, 28%),
+      color-mix(in srgb, #F1EEE7 85%, var(--wall-boundary-color, #F5EFE4) 15%) var(--transition-p1, 39%),
       #EBE7DE var(--transition-p2, 52%),
       #E3DED4 var(--transition-p3, 64%),
       transparent var(--transition-end, 74%),
