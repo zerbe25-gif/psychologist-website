@@ -1057,7 +1057,7 @@ function setDeveloperPanel(sectionId, button) {
 (function initHeroWallAtmosphereControls() {
   const root = document.documentElement;
   const storageKey = 'psychologistWallAtmosphereV1';
-  const defaults = { paper:22, tile:180, edge:95, halo:42, air:45, shade:11, blur:56 };
+  const defaults = { paper:22, tile:180, edge:95, halo:0, air:45, shade:11, blur:56 };
   const controls = {
     paper:{input:'wall-paper',output:'wall-paper-value',unit:'%'},
     tile:{input:'wall-tile',output:'wall-tile-value',unit:'px'},
@@ -1076,6 +1076,8 @@ function setDeveloperPanel(sectionId, button) {
       });
     }
   } catch(error) {}
+  // Lamp halo is temporarily locked off; saved values cannot reactivate it.
+  state.halo = 0;
   const clamp=(n,min,max)=>Math.min(max,Math.max(min,Number(n)||0));
   function apply() {
     Object.entries(controls).forEach(([key,config])=>{
@@ -1083,8 +1085,8 @@ function setDeveloperPanel(sectionId, button) {
       const output=document.getElementById(config.output);
       const value=clamp(state[key],Number(input?.min??0),Number(input?.max??100));
       state[key]=value;
-      if(input) input.value=String(value);
-      if(output) output.textContent=value+config.unit;
+      if(input) { input.value=String(value); if(key==='halo') input.disabled=true; }
+      if(output) output.textContent=key==='halo' ? 'отключён' : value+config.unit;
     });
     root.style.setProperty('--wall-base-1','#F5F2EA');
     root.style.setProperty('--wall-base-2','#EEEAE1');
@@ -1092,8 +1094,8 @@ function setDeveloperPanel(sectionId, button) {
     root.style.setProperty('--wall-paper-opacity',(state.paper/100).toFixed(2));
     root.style.setProperty('--wall-paper-tile',state.tile+'px');
     root.style.setProperty('--wall-edge-feather',state.edge+'px');
-    root.style.setProperty('--wall-halo-opacity',(state.halo/100).toFixed(2));
-    root.style.setProperty('--wall-core-opacity',Math.min(.85,(state.halo/100)*1.25).toFixed(2));
+    root.style.setProperty('--wall-halo-opacity','0');
+    root.style.setProperty('--wall-core-opacity','0');
     root.style.setProperty('--wall-air-opacity',(state.air/100).toFixed(2));
     root.style.setProperty('--wall-shade-opacity',(state.shade/100).toFixed(2));
     root.style.setProperty('--wall-light-blur',state.blur+'px');
