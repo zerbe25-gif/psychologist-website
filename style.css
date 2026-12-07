@@ -10922,16 +10922,16 @@ html.home-page body > .site-header {
         rgba(245,239,228,0) calc(var(--wall-edge-feather,95px) * 1.2 * 1.15)) !important;
   }
 
-  /* The transition has its own constant warm-ivory palette.
-     Wall palette changes stay on the wall and do not tint the photo transition. */
+  /* Neutral ivory transition with only a narrow, low-intensity blend
+     from the wall at its starting edge; the wall palette does not tint the photo. */
   html.home-page .hero-transition-atmospheric-veil {
     opacity: var(--transition-veil-strength, .94) !important;
     background: linear-gradient(90deg,
-      #F5F1E8 0%,
-      #F5F1E8 var(--transition-start, 28%),
-      color-mix(in srgb, #F5F1E8 70%, #EDE4D6) var(--transition-p1, 39%),
-      color-mix(in srgb, #EDE4D6 72%, #E3D8C8) var(--transition-p2, 52%),
-      #E3D8C8 var(--transition-p3, 64%),
+      color-mix(in srgb, #F4F2EB 90%, var(--wall-boundary-color, #F5EFE4) 10%) 0%,
+      color-mix(in srgb, #F4F2EB 90%, var(--wall-boundary-color, #F5EFE4) 10%) var(--transition-start, 28%),
+      #F1EEE7 var(--transition-p1, 39%),
+      #EBE7DE var(--transition-p2, 52%),
+      #E3DED4 var(--transition-p3, 64%),
       transparent var(--transition-end, 74%),
       transparent 100%) !important;
   }
@@ -10954,4 +10954,13 @@ html.home-page.wall-palette-disabled body {
 }
 html.home-page.wall-palette-disabled .hero-visual {
   background: linear-gradient(102deg,#F5F2EA 0%,#EEEAE1 54%,#E6E0D5 100%) !important;
+}
+
+
+/* Narrow wall-to-ivory seam: blend only 10% of the wall's first tone,
+   then return fully to neutral ivory before the main photo transition. */
+@media (min-width: 601px) {
+  html.home-page .hero-transition-atmospheric-veil {
+    background-color: transparent !important;
+  }
 }
