@@ -1203,58 +1203,77 @@ function setDeveloperPanel(sectionId, button) {
 })();
 
 
-/* Three-layer photo-to-copy transition: sharp masked photo, optical blur and atmospheric veil. */
-(function initHeroPhotoTransition() {
+/* ПЕРЕХОД 1 — controls and curve calculation from the supplied prototype. */
+(function initStretchedTransitionV2() {
   const root = document.documentElement;
-  // Legacy transition is parked; the replacement uses its own layer and variables.
-  root.classList.add('hero-transition-legacy-disabled');
-  return;
-  const storageKey = 'psychologistHeroPhotoTransitionV1';
-  const defaults = { start: 35, end: 60, blur: 14, veil: 92, photoX: 68 };
+  const storageKey = 'psychologistStretchedTransitionV2';
+  const defaults = { start: 28, end: 74, blur: 18, veil: 94 };
   const controls = {
-    start: { input: 'hero-transition-start', output: 'hero-transition-start-value', unit: '%' },
-    end: { input: 'hero-transition-end', output: 'hero-transition-end-value', unit: '%' },
-    blur: { input: 'hero-transition-blur', output: 'hero-transition-blur-value', unit: ' px' },
-    veil: { input: 'hero-transition-veil', output: 'hero-transition-veil-value', unit: '%' },
-    photoX: { input: 'hero-transition-photo-x', output: 'hero-transition-photo-x-value', unit: '%' }
+    start: { input: 'transition-v2-start', output: 'transition-v2-start-value', unit: '%' },
+    end: { input: 'transition-v2-end', output: 'transition-v2-end-value', unit: '%' },
+    blur: { input: 'transition-v2-blur', output: 'transition-v2-blur-value', unit: 'px' },
+    veil: { input: 'transition-v2-veil', output: 'transition-v2-veil-value', unit: '%' }
   };
-  const clamp = (value, min, max) => Math.min(max, Math.max(min, Number(value) || 0));
   let state = { ...defaults };
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
     if (saved && typeof saved === 'object') state = { ...state, ...saved };
   } catch (error) {}
 
-  function apply() {
+  const clamp = (value, min, max) => Math.min(max, Math.max(min, Number(value) || 0));
+
+  function recalculateStretchedCurve() {
+    const startInput = document.getElementById(controls.start.input);
+    const endInput = document.getElementById(controls.end.input);
+    let startVal = clamp(state.start, Number(startInput?.min ?? 15), Number(startInput?.max ?? 50));
+    let endVal = clamp(state.end, Number(endInput?.min ?? 55), Number(endInput?.max ?? 90));
+
+    // Keep the prototype's minimum 16% transition width.
+    if (endVal - startVal < 16) {
+      endVal = Math.min(92, startVal + 16);
+      endVal = clamp(endVal, Number(endInput?.min ?? 55), Number(endInput?.max ?? 90));
+    }
+    state.start = startVal;
+    state.end = endVal;
+
+    const span = endVal - startVal;
+    const p1 = Number((startVal + span * 0.24).toFixed(1));
+    const p2 = Number((startVal + span * 0.52).toFixed(1));
+    const p3 = Number((startVal + span * 0.78).toFixed(1));
+    const blurPx = clamp(state.blur, 0, 36);
+    const veilPct = clamp(state.veil, 40, 100);
+    state.blur = blurPx;
+    state.veil = veilPct;
+
+    const set = (name, value) => root.style.setProperty(name, value);
+    set('--transition-start', startVal + '%');
+    set('--transition-p1', p1 + '%');
+    set('--transition-p2', p2 + '%');
+    set('--transition-p3', p3 + '%');
+    set('--transition-end', endVal + '%');
+    set('--transition-blur-radius', blurPx + 'px');
+    set('--transition-blur-opacity', '0.92');
+    set('--transition-veil-strength', (veilPct / 100).toFixed(2));
+
+    // The existing photograph occupies the right-hand part of the hero.
+    // Convert full-stage positions to coordinates within that photo area.
+    const toPhotoPercent = value => Math.max(0, Math.min(100, ((value - 45) / 55) * 100));
+    set('--transition-local-start', toPhotoPercent(startVal) + '%');
+    set('--transition-local-p1', toPhotoPercent(p1) + '%');
+    set('--transition-local-p2', toPhotoPercent(p2) + '%');
+    set('--transition-local-p3', toPhotoPercent(p3) + '%');
+    set('--transition-local-end', toPhotoPercent(endVal) + '%');
+    set('--transition-blur-local-start', toPhotoPercent(startVal - 6) + '%');
+    set('--transition-blur-local-end', toPhotoPercent(endVal + 4) + '%');
+    set('--transition-ambient-local-start', toPhotoPercent(startVal - 10) + '%');
+    set('--transition-ambient-local-p1', toPhotoPercent(startVal + 2) + '%');
+
     Object.entries(controls).forEach(([key, config]) => {
       const input = document.getElementById(config.input);
       const output = document.getElementById(config.output);
-      const min = Number(input?.min ?? 0);
-      const max = Number(input?.max ?? 100);
-      state[key] = clamp(state[key], min, max);
       if (input) input.value = String(state[key]);
       if (output) output.textContent = state[key] + config.unit;
     });
-
-    // Keep at least an 8% transition span, as in the supplied prototype.
-    if (state.end <= state.start + 8) {
-      state.end = Math.min(80, state.start + 8);
-      const endInput = document.getElementById(controls.end.input);
-      if (endInput) endInput.value = String(state.end);
-      const endOutput = document.getElementById(controls.end.output);
-      if (endOutput) endOutput.textContent = state.end + '%';
-    }
-
-    root.style.setProperty('--transition-fade-start', state.start + '%');
-    root.style.setProperty('--transition-fade-end', state.end + '%');
-    root.style.setProperty('--transition-edge-blur', state.blur + 'px');
-    root.style.setProperty('--transition-veil-strength', (state.veil / 100).toFixed(2));
-    root.style.setProperty('--transition-photo-x', state.photoX + '%');
-    // Convert screen percentages to coordinates inside the right-hand photo layer.
-    const localStart = Math.max(0, ((state.start - 45) / 55) * 40);
-    const localEnd = Math.max(8, ((state.end - 45) / 55) * 40);
-    root.style.setProperty('--transition-photo-mask-start', localStart + '%');
-    root.style.setProperty('--transition-photo-mask-end', localEnd + '%');
     try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) {}
   }
 
@@ -1263,17 +1282,16 @@ function setDeveloperPanel(sectionId, button) {
     if (!input) return;
     input.addEventListener('input', () => {
       state[key] = Number(input.value);
-      if (key === 'start' && state.end <= state.start + 8) {
-        state.end = Math.min(80, state.start + 8);
-      }
-      if (key === 'end' && state.end <= state.start + 8) {
-        state.start = Math.max(15, state.end - 8);
-      }
-      apply();
+      recalculateStretchedCurve();
     });
   });
 
-  apply();
+  document.getElementById('transition-v2-reset')?.addEventListener('click', () => {
+    state = { ...defaults };
+    recalculateStretchedCurve();
+  });
+
+  recalculateStretchedCurve();
 })();
 
 
