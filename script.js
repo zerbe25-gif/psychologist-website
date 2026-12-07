@@ -1223,9 +1223,12 @@ function setDeveloperPanel(sectionId, button) {
     state.end = endVal;
 
     const span = endVal - startVal;
-    const p1 = Number((startVal + span * 0.24).toFixed(1));
-    const p2 = Number((startVal + span * 0.52).toFixed(1));
-    const p3 = Number((startVal + span * 0.78).toFixed(1));
+    // Six gradual stages across the transition, with five evenly spaced inner points.
+    const p1 = Number((startVal + span * (1 / 6)).toFixed(1));
+    const p2 = Number((startVal + span * (2 / 6)).toFixed(1));
+    const p3 = Number((startVal + span * (3 / 6)).toFixed(1));
+    const p4 = Number((startVal + span * (4 / 6)).toFixed(1));
+    const p5 = Number((startVal + span * (5 / 6)).toFixed(1));
     const blurPx = clamp(state.blur, 0, 36);
     const veilPct = clamp(state.veil, 40, 100);
     state.blur = blurPx;
@@ -1236,6 +1239,8 @@ function setDeveloperPanel(sectionId, button) {
     set('--transition-p1', p1 + '%');
     set('--transition-p2', p2 + '%');
     set('--transition-p3', p3 + '%');
+    set('--transition-p4', p4 + '%');
+    set('--transition-p5', p5 + '%');
     set('--transition-end', endVal + '%');
     set('--transition-blur-radius', blurPx + 'px');
     set('--transition-blur-opacity', '0.92');
@@ -1248,6 +1253,8 @@ function setDeveloperPanel(sectionId, button) {
     set('--transition-local-p1', toPhotoPercent(p1) + '%');
     set('--transition-local-p2', toPhotoPercent(p2) + '%');
     set('--transition-local-p3', toPhotoPercent(p3) + '%');
+    set('--transition-local-p4', toPhotoPercent(p4) + '%');
+    set('--transition-local-p5', toPhotoPercent(p5) + '%');
     set('--transition-local-end', toPhotoPercent(endVal) + '%');
     set('--transition-blur-local-start', toPhotoPercent(startVal - 6) + '%');
     set('--transition-blur-local-end', toPhotoPercent(endVal + 4) + '%');
