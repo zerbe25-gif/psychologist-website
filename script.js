@@ -1085,7 +1085,6 @@ function setDeveloperPanel(sectionId, button) {
     root.style.setProperty('--wall-base-1','#F5F2EA');
     root.style.setProperty('--wall-base-2','#EEEAE1');
     root.style.setProperty('--wall-base-3','#E6E0D5');
-    root.classList.remove('wall-palette-disabled');
     root.style.setProperty('--wall-paper-opacity',(state.paper/100).toFixed(2));
     root.style.setProperty('--wall-paper-tile',state.tile+'px');
     root.style.setProperty('--wall-edge-feather',state.edge+'px');
