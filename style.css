@@ -10705,7 +10705,7 @@ html.home-page .hero-background {
     pointer-events: none !important;
     background: linear-gradient(90deg,
       rgba(245,239,228,var(--transition-veil-strength,.94)) 0%,
-      rgba(243,236,223,calc(var(--transition-veil-strength,.94) * .96)) var(--transition-start,28%),
+      rgba(243,236,223,calc(var(--transition-veil-strength,.94) * .96)) var(--transition-start,25%),
       rgba(240,231,215,calc(var(--transition-veil-strength,.94) * .78)) var(--transition-p1,39.0%),
       rgba(236,226,209,calc(var(--transition-veil-strength,.94) * .46)) var(--transition-p2,51.9%),
       rgba(232,221,202,calc(var(--transition-veil-strength,.94) * .16)) var(--transition-p3,63.9%),
@@ -10904,7 +10904,7 @@ html.home-page body > .site-header {
     opacity: var(--transition-veil-strength, .94) !important;
     background: linear-gradient(90deg,
       #F1F1EC 0%,
-      #F1F1EC var(--transition-start, 28%),
+      #F1F1EC var(--transition-start, 25%),
       #EBECE7 var(--transition-p1, 39%),
       #E5E7E1 var(--transition-p2, 52%),
       #DEE1DB var(--transition-p3, 64%),
