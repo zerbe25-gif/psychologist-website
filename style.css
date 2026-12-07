@@ -9193,30 +9193,6 @@ html.home-page .hero-background {
 
 
 
-/* Wall color presets — one horizontal row, styled like the supplied swatch bar. */
-.hero-wall-atmosphere-panel { overflow-x: auto !important; }
-.wall-palette {
-  display: flex !important; align-items: center !important; flex-wrap: nowrap !important;
-  gap: 7px !important; width: max-content !important; min-width: 100% !important;
-  padding: 8px 9px !important; margin: 0 0 9px !important; border-radius: 7px !important;
-  background: rgba(31,28,24,.94) !important; color: #F6F2EA !important;
-  font: 500 11px/1.2 Inter,Arial,sans-serif !important; white-space: nowrap !important;
-}
-.wall-palette-caption { margin-right: 2px !important; color: #F6F2EA !important; }
-.wall-palette-btn {
-  display: inline-flex !important; align-items: center !important; gap: 7px !important;
-  flex: 0 0 auto !important; padding: 6px 10px !important;
-  border: 1px solid rgba(255,255,255,.18) !important; border-radius: 6px !important;
-  background: rgba(255,255,255,.10) !important; color: #F6F2EA !important;
-  font: 500 10px/1.2 Inter,Arial,sans-serif !important; cursor: pointer !important;
-  transition: background .18s ease,border-color .18s ease !important;
-}
-.wall-palette-btn:hover { background: rgba(255,255,255,.2) !important; }
-.wall-palette-btn.is-active { background: rgba(255,255,255,.23) !important; border-color: rgba(255,255,255,.65) !important; }
-.wall-palette-dot {
-  width: 12px !important; height: 12px !important; flex: 0 0 12px !important;
-  border: 1px solid rgba(255,255,255,.45) !important; border-radius: 50% !important;
-}
 /* Evening wall atmosphere: the existing "Фон стены" controls drive these layers. */
 html.home-page .hero-visual {
   background: linear-gradient(102deg,var(--wall-base-1,#F5EFE4) 0%,var(--wall-base-2,#EDE3D3) 54%,var(--wall-base-3,#E4D7C2) 100%) !important;
@@ -10940,27 +10916,18 @@ html.home-page body > .site-header {
 }
 
 
-/* WALL PALETTE BOUNDARY + USER TOGGLE
-   Keep the wall colors on the room surface; the photo transition uses its
-   independent ivory veil above. The toggle affects color only, not texture/light. */
-.wall-palette-toggle { border-color: rgba(226,205,172,.55) !important; }
-.wall-palette-toggle[aria-pressed="false"] {
-  background: rgba(255,255,255,.22) !important;
-  border-color: rgba(255,255,255,.72) !important;
-  color: #FFF !important;
-}
-html.home-page.wall-palette-disabled body {
-  background: linear-gradient(102deg,#F5F2EA 0%,#EEEAE1 54%,#E6E0D5 100%) !important;
-}
-html.home-page.wall-palette-disabled .hero-visual {
-  background: linear-gradient(102deg,#F5F2EA 0%,#EEEAE1 54%,#E6E0D5 100%) !important;
-}
-
-
 /* Narrow wall-to-ivory seam: blend only 10% of the wall's first tone,
    then return fully to neutral ivory before the main photo transition. */
 @media (min-width: 601px) {
   html.home-page .hero-transition-atmospheric-veil {
     background-color: transparent !important;
   }
+}
+
+
+/* Fixed neutral wall background; selectable wall palettes have been retired. */
+:root {
+  --wall-base-1: #F5F2EA;
+  --wall-base-2: #EEEAE1;
+  --wall-base-3: #E6E0D5;
 }
