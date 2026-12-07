@@ -9097,15 +9097,15 @@ html.home-page body > .site-header .nav-button {
   font-weight: 400 !important;
 }
 
-/* More restrained 10px corners on the Cost and Contacts capsules. */
+/* Doubled corner radius on the Cost and Contacts capsules: 10px -> 20px. */
 #costModal,
 #contactsModal {
-  border-radius: 10px !important;
+  border-radius: 20px !important;
 }
 @media (max-width: 600px) {
   #costModal,
   #contactsModal {
-    border-radius: 10px !important;
+    border-radius: 20px !important;
   }
 }
 
