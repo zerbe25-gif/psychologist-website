@@ -10922,19 +10922,36 @@ html.home-page body > .site-header {
         rgba(245,239,228,0) calc(var(--wall-edge-feather,95px) * 1.2 * 1.15)) !important;
   }
 
-  /* Let the existing palette drive the cream veil as well as the wall base.
-     The V2 curve and its strength slider remain unchanged. */
+  /* The transition has its own constant warm-ivory palette.
+     Wall palette changes stay on the wall and do not tint the photo transition. */
   html.home-page .hero-transition-atmospheric-veil {
     opacity: var(--transition-veil-strength, .94) !important;
     background: linear-gradient(90deg,
-      var(--wall-base-1, #F5EFE4) 0%,
-      var(--wall-base-1, #F5EFE4) var(--transition-start, 28%),
-      color-mix(in srgb, var(--wall-base-1, #F5EFE4) 70%, var(--wall-base-2, #EDE3D3)) var(--transition-p1, 39%),
-      color-mix(in srgb, var(--wall-base-2, #EDE3D3) 72%, var(--wall-base-3, #E4D7C2)) var(--transition-p2, 52%),
-      var(--wall-base-3, #E4D7C2) var(--transition-p3, 64%),
+      #F5F1E8 0%,
+      #F5F1E8 var(--transition-start, 28%),
+      color-mix(in srgb, #F5F1E8 70%, #EDE4D6) var(--transition-p1, 39%),
+      color-mix(in srgb, #EDE4D6 72%, #E3D8C8) var(--transition-p2, 52%),
+      #E3D8C8 var(--transition-p3, 64%),
       transparent var(--transition-end, 74%),
       transparent 100%) !important;
   }
 
   html.home-page .hero-wall-texture-overlay { z-index: 10 !important; }
+}
+
+
+/* WALL PALETTE BOUNDARY + USER TOGGLE
+   Keep the wall colors on the room surface; the photo transition uses its
+   independent ivory veil above. The toggle affects color only, not texture/light. */
+.wall-palette-toggle { border-color: rgba(226,205,172,.55) !important; }
+.wall-palette-toggle[aria-pressed="false"] {
+  background: rgba(255,255,255,.22) !important;
+  border-color: rgba(255,255,255,.72) !important;
+  color: #FFF !important;
+}
+html.home-page.wall-palette-disabled body {
+  background: linear-gradient(102deg,#F5F2EA 0%,#EEEAE1 54%,#E6E0D5 100%) !important;
+}
+html.home-page.wall-palette-disabled .hero-visual {
+  background: linear-gradient(102deg,#F5F2EA 0%,#EEEAE1 54%,#E6E0D5 100%) !important;
 }
