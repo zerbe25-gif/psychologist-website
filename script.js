@@ -1006,7 +1006,11 @@ function setDeveloperPanel(sectionId, button) {
   let state = { ...defaults };
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
-    if (saved && typeof saved === 'object') state = { ...state, ...saved };
+    if (saved && typeof saved === 'object') {
+      state = { ...state, ...saved };
+      // Migrate the previous default so the revised transition applies to existing visitors.
+      if (Number(saved.start) === 28) state.start = 25;
+    }
   } catch (error) {}
   const clamp = (value, min, max) => Math.min(max, Math.max(min, Number(value) || 0));
 
@@ -1189,7 +1193,7 @@ function setDeveloperPanel(sectionId, button) {
 (function initStretchedTransitionV2() {
   const root = document.documentElement;
   const storageKey = 'psychologistStretchedTransitionV2';
-  const defaults = { start: 28, end: 74, blur: 18, veil: 94 };
+  const defaults = { start: 25, end: 74, blur: 18, veil: 94 };
   const controls = {
     start: { input: 'transition-v2-start', output: 'transition-v2-start-value', unit: '%' },
     end: { input: 'transition-v2-end', output: 'transition-v2-end-value', unit: '%' },
