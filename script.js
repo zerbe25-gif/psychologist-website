@@ -1053,7 +1053,7 @@ function setDeveloperPanel(sectionId, button) {
 (function initHeroWallAtmosphereControls() {
   const root = document.documentElement;
   const storageKey = 'psychologistWallAtmosphereV1';
-  const defaults = { paper:22, tile:180, edge:95, halo:42, air:45, shade:11, blur:56, palette:'sage', paletteEnabled:true };
+  const defaults = { paper:22, tile:180, edge:95, halo:42, air:45, shade:11, blur:56 };
   const controls = {
     paper:{input:'wall-paper',output:'wall-paper-value',unit:'%'},
     tile:{input:'wall-tile',output:'wall-tile-value',unit:'px'},
@@ -1063,19 +1063,14 @@ function setDeveloperPanel(sectionId, button) {
     shade:{input:'wall-shade',output:'wall-shade-value',unit:'%'},
     blur:{input:'wall-blur',output:'wall-blur-value',unit:'px'}
   };
-  const palettes = {
-    sage:['#F5EFE4','#EDE3D3','#E4D7C2'],
-    olive:['#F0EEE5','#E5E2D5','#D9D5C5'],
-    linen:['#F3F0E7','#EAE6D9','#DED9C9'],
-    parchment:['#F7F0E4','#EFE3D1','#E5D5BE'],
-    sand:['#F5EBDD','#EBDCC5','#DFCBAE'],
-    terracotta:['#F4E9E0','#EBD9CB','#DFC6B4'],
-    stone:['#F1EFEB','#E5E2DC','#D8D4CC']
-  };
   let state = {...defaults};
   try {
     const saved=JSON.parse(localStorage.getItem(storageKey)||'null');
-    if(saved && typeof saved==='object') state={...state,...saved};
+    if(saved && typeof saved==='object') {
+      Object.keys(defaults).forEach(key => {
+        if (Number.isFinite(Number(saved[key]))) state[key]=Number(saved[key]);
+      });
+    }
   } catch(error) {}
   const clamp=(n,min,max)=>Math.min(max,Math.max(min,Number(n)||0));
   function apply() {
@@ -1087,17 +1082,10 @@ function setDeveloperPanel(sectionId, button) {
       if(input) input.value=String(value);
       if(output) output.textContent=value+config.unit;
     });
-    const colors=palettes[state.palette]||palettes.sage;
-    state.paletteEnabled = state.paletteEnabled !== false;
-    root.classList.toggle('wall-palette-disabled', !state.paletteEnabled);
-    const paletteToggle=document.getElementById('wall-palette-toggle');
-    if(paletteToggle) {
-      paletteToggle.textContent=state.paletteEnabled ? 'Выключить цвет стены' : 'Включить цвет стены';
-      paletteToggle.setAttribute('aria-pressed',String(state.paletteEnabled));
-    }
-    root.style.setProperty('--wall-base-1',colors[0]);
-    root.style.setProperty('--wall-base-2',colors[1]);
-    root.style.setProperty('--wall-base-3',colors[2]);
+    root.style.setProperty('--wall-base-1','#F5F2EA');
+    root.style.setProperty('--wall-base-2','#EEEAE1');
+    root.style.setProperty('--wall-base-3','#E6E0D5');
+    root.classList.remove('wall-palette-disabled');
     root.style.setProperty('--wall-paper-opacity',(state.paper/100).toFixed(2));
     root.style.setProperty('--wall-paper-tile',state.tile+'px');
     root.style.setProperty('--wall-edge-feather',state.edge+'px');
@@ -1106,11 +1094,6 @@ function setDeveloperPanel(sectionId, button) {
     root.style.setProperty('--wall-air-opacity',(state.air/100).toFixed(2));
     root.style.setProperty('--wall-shade-opacity',(state.shade/100).toFixed(2));
     root.style.setProperty('--wall-light-blur',state.blur+'px');
-    document.querySelectorAll('[data-wall-palette]').forEach(button=>{
-      const active=button.dataset.wallPalette===state.palette;
-      button.classList.toggle('is-active',active);
-      button.setAttribute('aria-pressed',String(active));
-    });
     try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch(error) {}
   }
   Object.entries(controls).forEach(([key,config])=>{
@@ -1118,17 +1101,6 @@ function setDeveloperPanel(sectionId, button) {
       state[key]=Number(event.currentTarget.value);
       apply();
     });
-  });
-  document.querySelectorAll('[data-wall-palette]').forEach(button=>{
-    button.addEventListener('click',()=>{
-      if(!palettes[button.dataset.wallPalette]) return;
-      state.palette=button.dataset.wallPalette;
-      apply();
-    });
-  });
-  document.getElementById('wall-palette-toggle')?.addEventListener('click',()=>{
-    state.paletteEnabled = state.paletteEnabled === false;
-    apply();
   });
   const upload=document.getElementById('wall-texture-input');
   const status=document.getElementById('wall-texture-status');
