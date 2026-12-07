@@ -10761,3 +10761,75 @@ html.home-page .hero-background {
   html.home-page .hero-transition-ambient-layer,
   html.home-page .hero-transition-atmospheric-veil { display:none !important; }
 }
+
+
+/* CURRENT WALL TEXTURE IN BOTH ACTIVE AREAS.
+   The hero overlay sits above the active V2 atmospheric veil, but fades out
+   before the Fond-3 photo column. The old under-photo paper layer is retired
+   visually so the texture is never doubled. */
+html.home-page .hero-paper-layer {
+  background-image: none !important;
+}
+html.home-page .hero-wall-texture-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 9 !important;
+  pointer-events: none !important;
+  background-image: var(--wall-paper-texture, url("images/photos/PNG-Фон-1.png")) !important;
+  background-repeat: repeat !important;
+  background-size: var(--wall-paper-tile, 180px) var(--wall-paper-tile, 180px) !important;
+  opacity: var(--wall-paper-opacity, .22) !important;
+  mix-blend-mode: multiply !important;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 39%, rgba(0,0,0,.72) 48%, transparent 59%, transparent 100%) !important;
+  mask-image: linear-gradient(90deg, #000 0%, #000 39%, rgba(0,0,0,.72) 48%, transparent 59%, transparent 100%) !important;
+}
+
+/* Navigation uses the same live texture variable and the same paper controls.
+   The texture is a separate layer above the olive surface and below its text. */
+html.home-page .main-content .menu-section {
+  position: relative !important;
+  isolation: isolate !important;
+}
+html.home-page .main-content .menu-section > .menu-wall-texture {
+  position: absolute !important;
+  z-index: 0 !important;
+  top: -100vh !important;
+  bottom: -100vh !important;
+  left: -5.5vw !important;
+  width: clamp(280px, 22.5vw, 420px) !important;
+  pointer-events: none !important;
+  background-image: var(--wall-paper-texture, url("images/photos/PNG-Фон-1.png")) !important;
+  background-repeat: repeat !important;
+  background-size: var(--wall-paper-tile, 180px) var(--wall-paper-tile, 180px) !important;
+  opacity: var(--wall-paper-opacity, .22) !important;
+  mix-blend-mode: multiply !important;
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 68%, rgba(0,0,0,.35) 90%, transparent 100%) !important;
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 68%, rgba(0,0,0,.35) 90%, transparent 100%) !important;
+}
+html.home-page .main-content .menu-section > .menu-label,
+html.home-page .main-content .menu-section > .section-menu {
+  position: relative !important;
+  z-index: 1 !important;
+}
+@media (max-width: 900px) {
+  html.home-page .main-content .menu-section > .menu-wall-texture {
+    top: -12px !important;
+    bottom: -12px !important;
+    left: -5vw !important;
+    right: -5vw !important;
+    width: auto !important;
+    opacity: calc(var(--wall-paper-opacity, .22) * .8) !important;
+  }
+}
+
+/* The photograph may retain its 2px bleed behind the header, but it is
+   completely hidden by an opaque warm-ivory header surface. */
+html.home-page body > .site-header {
+  background:
+    radial-gradient(ellipse 48% 130% at 76% 0%, rgba(255,233,190,.34) 0%, rgba(255,233,190,0) 76%),
+    linear-gradient(180deg, #F7F4EC 0%, #F2EFE6 100%) !important;
+  background-color: #F4F1E9 !important;
+  background-clip: padding-box !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+}
