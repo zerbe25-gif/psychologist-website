@@ -1257,8 +1257,10 @@ function setDeveloperPanel(sectionId, button) {
     set('--transition-local-p5', toPhotoPercent(p5) + '%');
     set('--transition-local-end', toPhotoPercent(endVal) + '%');
     set('--transition-blur-local-start', toPhotoPercent(startVal - 6) + '%');
-    set('--transition-blur-local-end', toPhotoPercent(endVal + 4) + '%');
+    // Give both blur layers a long, gradual fade after the main transition endpoint.
+    set('--transition-blur-local-end', toPhotoPercent(endVal + 18) + '%');
     set('--transition-ambient-local-start', toPhotoPercent(startVal - 10) + '%');
+    set('--transition-ambient-local-end', toPhotoPercent(endVal + 24) + '%');
     set('--transition-ambient-local-p1', toPhotoPercent(startVal + 2) + '%');
 
     Object.entries(controls).forEach(([key, config]) => {
