@@ -10911,27 +10911,27 @@ html.home-page body > .site-header {
     mask-image: linear-gradient(90deg, #000 0%, #000 39%, rgba(0,0,0,.72) 48%, transparent 59%, transparent 100%) !important;
   }
 
-  /* Increase the original top/bottom edge feather reach by exactly 20%. */
+  /* Neutral top/bottom feather: no warm pink/peach cast in the transition edge. */
   html.home-page .hero-edge-feather-layer::before {
     background:
       linear-gradient(180deg,
-        rgba(245,239,228,.65) 0%,
-        rgba(245,239,228,0) calc(var(--wall-edge-feather,95px) * 1.2)),
+        rgba(241,241,235,.65) 0%,
+        rgba(241,241,235,0) calc(var(--wall-edge-feather,95px) * 1.2)),
       linear-gradient(0deg,
-        rgba(245,239,228,.75) 0%,
-        rgba(245,239,228,0) calc(var(--wall-edge-feather,95px) * 1.2 * 1.15)) !important;
+        rgba(241,241,235,.75) 0%,
+        rgba(241,241,235,0) calc(var(--wall-edge-feather,95px) * 1.2 * 1.15)) !important;
   }
 
-  /* Neutral ivory transition with only a narrow, low-intensity blend
-     from the wall at its starting edge; the wall palette does not tint the photo. */
+  /* The transition has its own neutral palette and is fully decoupled
+     from the selected wall palette, including its starting edge. */
   html.home-page .hero-transition-atmospheric-veil {
     opacity: var(--transition-veil-strength, .94) !important;
     background: linear-gradient(90deg,
-      var(--wall-boundary-color, #F5EFE4) 0%,
-      var(--wall-boundary-color, #F5EFE4) var(--transition-start, 28%),
-      color-mix(in srgb, #F1EEE7 85%, var(--wall-boundary-color, #F5EFE4) 15%) var(--transition-p1, 39%),
-      #EBE7DE var(--transition-p2, 52%),
-      #E3DED4 var(--transition-p3, 64%),
+      #F1F1EC 0%,
+      #F1F1EC var(--transition-start, 28%),
+      #EBECE7 var(--transition-p1, 39%),
+      #E5E7E1 var(--transition-p2, 52%),
+      #DEE1DB var(--transition-p3, 64%),
       transparent var(--transition-end, 74%),
       transparent 100%) !important;
   }
