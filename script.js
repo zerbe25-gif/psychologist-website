@@ -1053,7 +1053,7 @@ function setDeveloperPanel(sectionId, button) {
 (function initHeroWallAtmosphereControls() {
   const root = document.documentElement;
   const storageKey = 'psychologistWallAtmosphereV1';
-  const defaults = { paper:22, tile:180, edge:95, halo:42, air:45, shade:11, blur:56, palette:'sage' };
+  const defaults = { paper:22, tile:180, edge:95, halo:42, air:45, shade:11, blur:56, palette:'sage', paletteEnabled:true };
   const controls = {
     paper:{input:'wall-paper',output:'wall-paper-value',unit:'%'},
     tile:{input:'wall-tile',output:'wall-tile-value',unit:'px'},
@@ -1088,6 +1088,13 @@ function setDeveloperPanel(sectionId, button) {
       if(output) output.textContent=value+config.unit;
     });
     const colors=palettes[state.palette]||palettes.sage;
+    state.paletteEnabled = state.paletteEnabled !== false;
+    root.classList.toggle('wall-palette-disabled', !state.paletteEnabled);
+    const paletteToggle=document.getElementById('wall-palette-toggle');
+    if(paletteToggle) {
+      paletteToggle.textContent=state.paletteEnabled ? 'Выключить цвет стены' : 'Включить цвет стены';
+      paletteToggle.setAttribute('aria-pressed',String(state.paletteEnabled));
+    }
     root.style.setProperty('--wall-base-1',colors[0]);
     root.style.setProperty('--wall-base-2',colors[1]);
     root.style.setProperty('--wall-base-3',colors[2]);
@@ -1118,6 +1125,10 @@ function setDeveloperPanel(sectionId, button) {
       state.palette=button.dataset.wallPalette;
       apply();
     });
+  });
+  document.getElementById('wall-palette-toggle')?.addEventListener('click',()=>{
+    state.paletteEnabled = state.paletteEnabled === false;
+    apply();
   });
   const upload=document.getElementById('wall-texture-input');
   const status=document.getElementById('wall-texture-status');
