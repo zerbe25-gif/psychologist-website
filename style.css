@@ -11891,3 +11891,153 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:active {
   transform: none !important;
   filter: none !important;
 }
+
+
+/* HOMEPAGE NAVIGATION — SINGLE PRESET: WINE + CTA-COLOUR LINE.
+   Integrated from the supplied reference; only the navigation items are affected. */
+html.home-page {
+  --accent-primary: #672A34;
+  --accent-primary-dark: #4B1D24;
+  --accent-secondary-line: #4A555E;
+  --hover-fill: rgba(255, 250, 242, .88);
+  --accent-fill-alpha: .35;
+  --skew-angle: -16deg;
+  --ease-editorial: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* No permanent vertical guide: the reference uses an individual dot per item. */
+html.home-page .main-content .menu-section > .section-menu::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Item surface and the angled frame that unfolds on hover. */
+html.home-page .main-content .menu-section .section-menu > .menu-item,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  color: #242c30 !important;
+  text-decoration: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: color 1s var(--ease-editorial) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  transform: skewX(var(--skew-angle)) scaleX(0) !important;
+  transform-origin: left center !important;
+  transition:
+    transform 1s var(--ease-editorial),
+    background-color 1s var(--ease-editorial),
+    border-color 1s var(--ease-editorial),
+    box-shadow 1s var(--ease-editorial) !important;
+}
+
+/* Passive wine dot: 35% opacity. It expands into the wine accent strip. */
+html.home-page .main-content .menu-section .section-menu > .menu-item::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: -10px !important;
+  top: 50% !important;
+  width: 6px !important;
+  height: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background-color: var(--accent-primary) !important;
+  box-shadow: none !important;
+  opacity: var(--accent-fill-alpha) !important;
+  transform: translateY(-50%) skewX(0deg) !important;
+  transform-origin: center !important;
+  transition:
+    left .8s var(--ease-editorial),
+    top .8s var(--ease-editorial),
+    width .8s var(--ease-editorial),
+    height .8s var(--ease-editorial),
+    border-radius .8s var(--ease-editorial),
+    transform .8s var(--ease-editorial),
+    background-color .8s var(--ease-editorial),
+    opacity .8s var(--ease-editorial) !important;
+  z-index: 2 !important;
+}
+
+/* The existing menu uses word-mask wrappers rather than a single text span. */
+html.home-page .main-content .menu-section .section-menu > .menu-item > .word-mask,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 > .word-mask {
+  position: relative !important;
+  z-index: 3 !important;
+  display: inline-block !important;
+  transition: transform .8s var(--ease-editorial) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible {
+  color: #1B1816 !important;
+  font-style: normal !important;
+  transform: none !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover > .word-mask,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible > .word-mask,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover > .word-mask,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible > .word-mask {
+  transform: translateX(3px) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::after {
+  background-color: var(--hover-fill) !important;
+  border-top-color: rgba(255, 252, 246, .85) !important;
+  border-bottom-color: rgba(255, 252, 246, .85) !important;
+  border-left: 11px solid var(--accent-primary) !important;
+  border-right: 2px solid var(--accent-primary-dark) !important;
+  box-shadow: inset 12px 0 0 -10px var(--accent-secondary-line) !important;
+  transform: skewX(var(--skew-angle)) scaleX(1) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::before {
+  left: -3px !important;
+  top: 0 !important;
+  width: 11px !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  opacity: var(--accent-fill-alpha) !important;
+  transform: skewX(var(--skew-angle)) !important;
+  background-color: var(--accent-primary) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.home-page .main-content .menu-section .section-menu > .menu-item,
+  html.home-page .main-content .menu-section .section-menu > .menu-item::before,
+  html.home-page .main-content .menu-section .section-menu > .menu-item::after,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4::before,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4::after,
+  html.home-page .main-content .menu-section .section-menu > .menu-item > .word-mask,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4 > .word-mask {
+    transition-duration: .01ms !important;
+  }
+}
