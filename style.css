@@ -11238,3 +11238,102 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover {
     ) !important;
   }
 }
+
+
+/* NAVIGATION MARKERS — make the guide, active segment and dot feel like
+   one quiet animated detail; keep the idle state deliberately understated. */
+@media (min-width: 901px) {
+  html.home-page .main-content .menu-section > .section-menu::before {
+    background: rgba(101, 119, 122, .16) !important;
+    transition: background-color .48s cubic-bezier(.22,1,.36,1),
+                opacity .48s cubic-bezier(.22,1,.36,1) !important;
+    opacity: .72 !important;
+  }
+
+  html.home-page .main-content .menu-section .section-menu > .menu-item::before,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4::before {
+    width: 7px !important;
+    height: 7px !important;
+    left: 0 !important;
+    background: #718084 !important;
+    box-shadow: 0 0 0 1px rgba(233,233,222,.32) !important;
+    opacity: .2 !important;
+    transform: translateY(-50%) scale(.92) !important;
+    transition: opacity .48s cubic-bezier(.22,1,.36,1),
+                background-color .48s cubic-bezier(.22,1,.36,1),
+                box-shadow .48s cubic-bezier(.22,1,.36,1),
+                transform .48s cubic-bezier(.22,1,.36,1) !important;
+    z-index: 2 !important;
+  }
+
+  /* A short illuminated piece of the guide travels with each hovered dot. */
+  html.home-page .main-content .menu-section .section-menu > .menu-item::after,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 3px !important;
+    top: 50% !important;
+    width: 1px !important;
+    height: 30px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 2px !important;
+    background: #9B805F !important;
+    opacity: 0 !important;
+    transform: translateY(-50%) scaleY(.35) !important;
+    transform-origin: center !important;
+    box-shadow: 0 0 5px rgba(155,128,95,.12) !important;
+    transition: opacity .48s cubic-bezier(.22,1,.36,1),
+                transform .48s cubic-bezier(.22,1,.36,1),
+                background-color .48s cubic-bezier(.22,1,.36,1) !important;
+    z-index: 1 !important;
+    pointer-events: none !important;
+  }
+
+  html.home-page .main-content .menu-section .section-menu > .menu-item:hover::before,
+  html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::before,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::before,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::before {
+    opacity: .94 !important;
+    background: #8C795F !important;
+    box-shadow: 0 0 0 2px rgba(140,121,95,.13) !important;
+    transform: translateY(-50%) scale(1.16) !important;
+  }
+
+  html.home-page .main-content .menu-section .section-menu > .menu-item:hover::after,
+  html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::after,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::after,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::after {
+    opacity: .72 !important;
+    transform: translateY(-50%) scaleY(1) !important;
+  }
+
+  html.home-page .main-content .menu-section > .section-menu:has(> .menu-item:hover)::before,
+  html.home-page .main-content .menu-section > .section-menu:has(> .menu-item:focus-visible)::before,
+  html.home-page .main-content .menu-section > .section-menu:has(> .menu-item-4:hover)::before,
+  html.home-page .main-content .menu-section > .section-menu:has(> .menu-item-4:focus-visible)::before {
+    background: rgba(101, 119, 122, .28) !important;
+    opacity: 1 !important;
+  }
+
+  /* Requested blue-grey divider; retain its existing 2px width and fade. */
+  html.home-page .main-content > .col-divider {
+    background: linear-gradient(
+      180deg,
+      rgba(82, 107, 130, .48) 0%,
+      rgba(82, 107, 130, .48) 86%,
+      rgba(82, 107, 130, 0) 100%
+    ) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.home-page .main-content .menu-section > .section-menu::before,
+  html.home-page .main-content .menu-section .section-menu > .menu-item::before,
+  html.home-page .main-content .menu-section .section-menu > .menu-item::after,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4::before,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4::after {
+    transition-duration: .01ms !important;
+  }
+}
