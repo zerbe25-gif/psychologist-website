@@ -11051,8 +11051,8 @@ html.home-page body > .site-header .appointment-button:active {
 }
 
 
-/* FINAL HOMEPAGE REFINEMENT — remove the 5mm photo-stage bottom inset
-   and let the header shadow transition from neutral shade to white over the portrait. */
+/* FINAL HOMEPAGE REFINEMENT — flush photo stage and create a two-tone,
+   softly overlapping header light trail: warm grey on the left, white over the portrait. */
 @media (min-width: 901px) {
   html.home-page .hero-visual {
     bottom: 0 !important;
@@ -11063,10 +11063,32 @@ html.home-page body > .site-header .appointment-button:active {
     overflow: visible !important;
   }
 
-  html.home-page body > .site-header::after {
+  /* Separate white reflection over the photograph. */
+  html.home-page body > .site-header::before {
     content: "";
     position: absolute;
     z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: -23px;
+    height: 30px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0) 44%,
+      rgba(255, 255, 255, .10) 54%,
+      rgba(255, 255, 255, .30) 72%,
+      rgba(255, 255, 255, .24) 100%
+    );
+    filter: blur(16px);
+  }
+
+  /* Existing warm-grey shadow, gently dissolving into the white reflection. */
+  html.home-page body > .site-header::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
     left: 0;
     right: 0;
     bottom: -22px;
@@ -11076,9 +11098,10 @@ html.home-page body > .site-header .appointment-button:active {
       90deg,
       rgba(48, 52, 47, .13) 0%,
       rgba(48, 52, 47, .09) 34%,
-      rgba(115, 115, 108, .055) 49%,
-      rgba(255, 255, 255, .36) 68%,
-      rgba(255, 255, 255, .24) 100%
+      rgba(115, 115, 108, .055) 48%,
+      rgba(115, 115, 108, .018) 58%,
+      rgba(115, 115, 108, 0) 68%,
+      rgba(115, 115, 108, 0) 100%
     );
     filter: blur(12px);
   }
