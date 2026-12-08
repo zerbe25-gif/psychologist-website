@@ -11584,3 +11584,137 @@ html.home-page .hero-editorial-title {
     line-height: 1.68 !important;
   }
 }
+
+
+/* INFORMATION DRAWER — widen desktop panel, translucent white frosted header,
+   one-step typography increase, and remove section-to-section color gradients. */
+
+/* Expand the desktop drawer by 15% from its current 1127px + 15mm width.
+   Tablet and mobile widths remain viewport-based. */
+@media (min-width: 1025px) {
+  #sideDrawer {
+    width: min(100vw, 1362px) !important;
+    max-width: 1362px !important;
+  }
+}
+
+/* White translucent glass header; keep the blur active in both scroll states. */
+#sideDrawer #drawerViewport > .drawer-header,
+#sideDrawer #drawerViewport > .drawer-header.is-scrolled {
+  background: rgba(255, 255, 255, .76) !important;
+  background-color: rgba(255, 255, 255, .76) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.05) !important;
+  backdrop-filter: blur(14px) saturate(1.05) !important;
+  border-bottom: 1px solid rgba(45, 55, 72, .12) !important;
+  box-shadow: 0 4px 16px rgba(42, 48, 54, .055) !important;
+}
+
+/* Drawer navigation labels: +2px. */
+#sideDrawer #drawerViewport > .drawer-header .drawer-tabs button,
+#sideDrawer #drawerViewport > .drawer-header.is-scrolled .drawer-tabs button {
+  font-size: 14px !important;
+}
+
+/* Main editorial headings: +1px, including the former 46px maximum. */
+#sideDrawer .method-amber-heading h1,
+#sideDrawer .requests-monolith-heading h1,
+#sideDrawer .fw-main-heading h1,
+#sideDrawer .education-editorial-heading h1 {
+  font-size: clamp(37px, 4.2vw, 47px) !important;
+}
+
+/* Section and card subheadings: +1px. */
+#sideDrawer .method-amber-dimension h3,
+#sideDrawer .requests-monolith-title,
+#sideDrawer .fw-format-title,
+#sideDrawer .fw-rhythm-head-block h2,
+#sideDrawer .fw-rhythm-title,
+#sideDrawer .education-monolith-row h2 {
+  font-size: 24px !important;
+}
+#sideDrawer .method-amber-dimension h3 {
+  font-size: 22px !important;
+}
+#sideDrawer .fw-rhythm-head-block h2,
+#sideDrawer .fw-rhythm-title {
+  font-size: 19px !important;
+}
+
+/* Reading text: 18px desktop, 17px on mobile. Supporting notes and labels
+   also move up by one step without changing their typeface. */
+#sideDrawer .method-amber-intro,
+#sideDrawer .method-amber-dimension p,
+#sideDrawer .requests-monolith-content > p,
+#sideDrawer .requests-monolith-details span,
+#sideDrawer .fw-format-details,
+#sideDrawer .fw-rhythm-desc-wrap p,
+#sideDrawer .education-monolith-row p {
+  font-size: 18px !important;
+  line-height: 1.7 !important;
+}
+#sideDrawer .requests-monolith-content > p.requests-monolith-note,
+#sideDrawer .education-editorial-heading .education-editorial-note,
+#sideDrawer .fw-rhythm-head-block p {
+  font-size: 16px !important;
+}
+#sideDrawer .requests-monolith-heading p,
+#sideDrawer .requests-monolith-details strong,
+#sideDrawer .fw-price-meta,
+#sideDrawer .education-monolith-row > span {
+  font-size: 15px !important;
+}
+
+@media (max-width: 760px) {
+  #sideDrawer #drawerViewport > .drawer-header .drawer-tabs button,
+  #sideDrawer #drawerViewport > .drawer-header.is-scrolled .drawer-tabs button {
+    font-size: 14px !important;
+  }
+
+  #sideDrawer .method-amber-heading h1,
+  #sideDrawer .requests-monolith-heading h1,
+  #sideDrawer .fw-main-heading h1,
+  #sideDrawer .education-editorial-heading h1 {
+    font-size: clamp(35px, 9vw, 42px) !important;
+  }
+
+  #sideDrawer .method-amber-intro,
+  #sideDrawer .method-amber-dimension p,
+  #sideDrawer .requests-monolith-content > p,
+  #sideDrawer .requests-monolith-details span,
+  #sideDrawer .fw-format-details,
+  #sideDrawer .fw-rhythm-desc-wrap p,
+  #sideDrawer .education-monolith-row p {
+    font-size: 17px !important;
+    line-height: 1.68 !important;
+  }
+
+  #sideDrawer .requests-monolith-title,
+  #sideDrawer .fw-format-title,
+  #sideDrawer .education-monolith-row h2 {
+    font-size: 21px !important;
+  }
+}
+
+/* Remove the color blending between the four drawer pages.
+   All sections now share one neutral surface; no section gradient remains. */
+#sideDrawer #drawerViewport,
+#sideDrawer #drawerViewport > .block-section,
+#sideDrawer .viewport,
+#sideDrawer .block-section[data-drawer-panel="method"],
+#sideDrawer .block-section[data-drawer-panel="requests"],
+#sideDrawer .block-section[data-drawer-panel="format"],
+#sideDrawer .block-section[data-drawer-panel="education"] {
+  background: #FAF9F6 !important;
+  background-color: #FAF9F6 !important;
+  background-image: none !important;
+  background-repeat: no-repeat !important;
+  box-shadow: none !important;
+}
+#sideDrawer .requests-monolith,
+#sideDrawer .format-work-content,
+#sideDrawer .education-editorial-layout {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
