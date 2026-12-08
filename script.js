@@ -58,48 +58,21 @@ if (appointmentForm) {
    ПЕРЕКЛЮЧЕНИЕ СТИЛЕЙ АНИМАЦИИ МЕНЮ
    ========================================== */
 
-const animationDescriptions = {
-    1: "Градиент + Мягкое смещение вправо + Овальный маркер + Расфокусировка",
-    2: "Динамический градиент внутри букв + Лёгкий подъём надписи",
-    3: "Глубокая многослойная тень + Эффект тиснения и барельефа",
-    4: "Раскрывающаяся линия + Увеличенный трекинг шрифта"
-};
-
-function setMenuAnimation(mode) {
-    const menu = document.querySelector(".section-menu");
-    const description = document.getElementById("animation-description");
-
-    if (!menu || !description) return;
-
-    menu.classList.remove(
-        "effect-mode-1",
-        "effect-mode-2",
-        "effect-mode-3",
-        "effect-mode-4"
-    );
-
-    menu.classList.add(`effect-mode-${mode}`);
-
-    description.textContent = animationDescriptions[mode];
-
-    document.querySelectorAll(".animation-tab").forEach(button => {
-        const isActive = button.dataset.effect === String(mode);
-
-        button.classList.toggle("active", isActive);
-    });
+/* LEGACY NAVIGATION EFFECT SWITCHER — LOCKED */
+const menu = document.querySelector(".section-menu");
+if (menu) {
+  menu.classList.remove("effect-mode-1", "effect-mode-2", "effect-mode-3", "effect-mode-4");
+  menu.classList.add("nav-wine-line");
 }
-
 document.querySelectorAll(".animation-tab").forEach(button => {
-    button.addEventListener("click", () => {
-        setMenuAnimation(button.dataset.effect);
-    });
+  button.disabled = true;
+  button.setAttribute("aria-disabled", "true");
+  button.setAttribute("title", "Старая система анимации отключена");
 });
-
-/* Начальный режим */
-setMenuAnimation(1);
-
-
-
+const animationDescription = document.getElementById("animation-description");
+if (animationDescription) {
+  animationDescription.textContent = "Старая система отключена · Винный + линия кнопки";
+}
 
 // ПЕРЕКЛЮЧЕНИЕ РАЗДЕЛОВ ПАНЕЛИ РАЗРАБОТКИ
 // =======================================================
