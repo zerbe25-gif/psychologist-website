@@ -11031,3 +11031,21 @@ html.home-page .hero-lamp-warm-core {
     filter: blur(15px);
   }
 }
+
+
+/* FINAL HOMEPAGE OVERRIDE — double the divider thickness and lock
+   the header booking button to the requested blue-grey in every state. */
+@media (min-width: 901px) {
+  html.home-page .main-content > .col-divider {
+    width: 2px !important;
+  }
+}
+html.home-page body > .site-header .appointment-button,
+html.home-page body > .site-header .appointment-button:hover,
+html.home-page body > .site-header .appointment-button:focus,
+html.home-page body > .site-header .appointment-button:active {
+  color: #FFFFFF !important;
+  background: #425A70 !important;
+  border: 1px solid #425A70 !important;
+  box-shadow: 0 3px 9px rgba(48, 69, 87, .16) !important;
+}
