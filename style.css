@@ -11049,3 +11049,37 @@ html.home-page body > .site-header .appointment-button:active {
   border: 1px solid #425A70 !important;
   box-shadow: 0 3px 9px rgba(48, 69, 87, .16) !important;
 }
+
+
+/* FINAL HOMEPAGE REFINEMENT — remove the 5mm photo-stage bottom inset
+   and let the header shadow transition from neutral shade to white over the portrait. */
+@media (min-width: 901px) {
+  html.home-page .hero-visual {
+    bottom: 0 !important;
+  }
+
+  html.home-page body > .site-header {
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  html.home-page body > .site-header::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: -22px;
+    height: 28px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(48, 52, 47, .13) 0%,
+      rgba(48, 52, 47, .09) 34%,
+      rgba(115, 115, 108, .055) 49%,
+      rgba(255, 255, 255, .36) 68%,
+      rgba(255, 255, 255, .24) 100%
+    );
+    filter: blur(12px);
+  }
+}
