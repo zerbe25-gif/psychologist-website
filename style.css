@@ -11839,3 +11839,55 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     transition-duration: .01ms !important;
   }
 }
+
+
+/* HOMEPAGE NAVIGATION — REMOVE ALL ITEM ANIMATIONS AND LEFT MARKERS.
+   Keep the existing menu structure, typography, layout, and drawer triggers. */
+html.home-page .main-content .menu-section > .section-menu::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4,
+html.home-page .main-content .menu-section .section-menu > .menu-item *,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 * {
+  animation: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+  font-style: normal !important;
+  color: #4a4741 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible,
+html.home-page .main-content .menu-section .section-menu > .menu-item:active,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:active {
+  font-style: normal !important;
+  color: #4a4741 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+}
