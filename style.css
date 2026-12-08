@@ -11506,3 +11506,81 @@ html.home-page body > .site-header .nav-button:focus-visible {
 html.home-page .hero-editorial-title {
   color: #2D3748 !important;
 }
+
+
+/* INFORMATION DRAWER — make the page behind the drawer visibly soften,
+   keep its navigation header compact at every scroll position, and improve
+   long-form reading size without changing the editorial heading hierarchy. */
+
+/* The backdrop already covered the page; strengthen the blur so it reads
+   clearly on the exposed right-hand side on desktop and mobile. */
+#drawerBackdrop {
+  -webkit-backdrop-filter: blur(14px) saturate(.88) !important;
+  backdrop-filter: blur(14px) saturate(.88) !important;
+  will-change: backdrop-filter;
+}
+
+#drawerBackdrop.is-open {
+  -webkit-backdrop-filter: blur(14px) saturate(.88) !important;
+  backdrop-filter: blur(14px) saturate(.88) !important;
+  background: linear-gradient(
+    to right,
+    rgba(36, 34, 31, .40) 0%,
+    rgba(36, 34, 31, .16) 100%
+  ) !important;
+}
+
+/* Compact drawer header: no oversized 80–90px top spacer.
+   Use the same warm ivory tone in both scroll states. */
+#sideDrawer #drawerViewport > .drawer-header,
+#sideDrawer #drawerViewport > .drawer-header.is-scrolled {
+  padding: 14px 3rem 8px !important;
+  background: rgba(248, 244, 236, .94) !important;
+  background-color: rgba(248, 244, 236, .94) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+  border-bottom: 1px solid rgba(194, 139, 86, .24) !important;
+  box-shadow: 0 4px 16px rgba(42, 37, 32, .055) !important;
+}
+
+#sideDrawer #drawerViewport > .drawer-header .drawer-tabs,
+#sideDrawer #drawerViewport > .drawer-header.is-scrolled .drawer-tabs {
+  margin: 0 !important;
+  padding: 4px 0 2px !important;
+  border: 0 !important;
+}
+
+/* Reading text: 17px on desktop (was 16px), 16px on narrow screens
+   (was 15.5px). Keep Inter and the existing generous line spacing. */
+#sideDrawer .method-amber-intro,
+#sideDrawer .method-amber-dimension p,
+#sideDrawer .requests-monolith-content > p,
+#sideDrawer .requests-monolith-details span,
+#sideDrawer .fw-format-details,
+#sideDrawer .fw-rhythm-desc-wrap p,
+#sideDrawer .education-monolith-row p,
+#sideDrawer .education-editorial-heading .education-editorial-note {
+  font-family: Inter, Arial, sans-serif !important;
+  font-size: 17px !important;
+  line-height: 1.7 !important;
+}
+
+@media (max-width: 760px) {
+  #sideDrawer #drawerViewport > .drawer-header,
+  #sideDrawer #drawerViewport > .drawer-header.is-scrolled {
+    padding: 12px 1rem 7px !important;
+  }
+
+  #sideDrawer .method-amber-intro,
+  #sideDrawer .method-amber-dimension p,
+  #sideDrawer .requests-monolith-content > p,
+  #sideDrawer .requests-monolith-details span,
+  #sideDrawer .fw-format-details,
+  #sideDrawer .fw-rhythm-desc-wrap p,
+  #sideDrawer .education-monolith-row p,
+  #sideDrawer .education-editorial-heading .education-editorial-note {
+    font-size: 16px !important;
+    line-height: 1.68 !important;
+  }
+}
