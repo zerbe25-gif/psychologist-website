@@ -54,25 +54,7 @@ if (appointmentForm) {
   });
 }
 
-/* ==========================================
-   ПЕРЕКЛЮЧЕНИЕ СТИЛЕЙ АНИМАЦИИ МЕНЮ
-   ========================================== */
-
-/* LEGACY NAVIGATION EFFECT SWITCHER — LOCKED */
-const menu = document.querySelector(".section-menu");
-if (menu) {
-  menu.classList.remove("effect-mode-1", "effect-mode-2", "effect-mode-3", "effect-mode-4");
-  menu.classList.add("nav-wine-line");
-}
-document.querySelectorAll(".animation-tab").forEach(button => {
-  button.disabled = true;
-  button.setAttribute("aria-disabled", "true");
-  button.setAttribute("title", "Старая система анимации отключена");
-});
-const animationDescription = document.getElementById("animation-description");
-if (animationDescription) {
-  animationDescription.textContent = "Старая система отключена · Винный + линия кнопки";
-}
+/* Навигационные анимации отключены; обработчики информационных шторок сохранены. */
 
 // ПЕРЕКЛЮЧЕНИЕ РАЗДЕЛОВ ПАНЕЛИ РАЗРАБОТКИ
 // =======================================================
