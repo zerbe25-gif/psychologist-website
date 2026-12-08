@@ -11103,3 +11103,82 @@ html.home-page body > .site-header .appointment-button:active {
     filter: blur(17px);
   }
 }
+
+
+/* NAVIGATION TYPOGRAPHY + HOVER — preserve the existing panel surface,
+   dimensions, drawer triggers and spacing; update only type and interaction. */
+html.home-page .main-content .menu-section > .menu-label {
+  font-family: 'Lora', Georgia, serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: .04em !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  font-family: 'Lora', Georgia, serif !important;
+  font-size: 21px !important;
+  line-height: 1.32 !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: normal !important;
+  text-decoration: none !important;
+  color: #4a4741 !important;
+  background: transparent !important;
+  background-image: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+  transform: translateX(0) !important;
+  transition:
+    transform .35s cubic-bezier(.25, 1, .5, 1),
+    color .3s ease,
+    font-style .3s ease !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item::before {
+  content: "—";
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 0;
+  margin-right: 0;
+  overflow: hidden;
+  opacity: 0;
+  color: #7c776d;
+  font-family: 'Lora', Georgia, serif;
+  font-style: normal;
+  transition:
+    width .35s cubic-bezier(.25, 1, .5, 1),
+    opacity .3s ease,
+    margin-right .35s ease;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:first-child {
+  font-style: italic !important;
+  color: #2c2a26 !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:first-child::before {
+  width: 20px;
+  margin-right: 8px;
+  opacity: 1;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover {
+  font-style: italic !important;
+  color: #786b59 !important;
+  transform: translateX(6px) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.home-page .main-content .menu-section .section-menu > .menu-item,
+  html.home-page .main-content .menu-section .section-menu > .menu-item::before {
+    transition-duration: .01ms !important;
+  }
+}
