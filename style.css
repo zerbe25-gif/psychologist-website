@@ -11718,3 +11718,124 @@ html.home-page .hero-editorial-title {
   background-color: transparent !important;
   background-image: none !important;
 }
+
+
+/* HOMEPAGE NAVIGATION — WINE + BUTTON-COLOUR LINE.
+   Replaces previous dot/line/hover animation treatments. */
+html.home-page {
+  --accent-primary: #672A34;
+  --accent-primary-dark: #4B1D24;
+  --accent-secondary-line: #4A555E;
+  --hover-fill: rgba(255, 250, 242, .88);
+  --accent-fill-alpha: .35;
+  --skew-angle: -16deg;
+  --ease-editorial: cubic-bezier(.22, 1, .36, 1);
+}
+html.home-page .main-content .menu-section > .section-menu { isolation: isolate !important; }
+html.home-page .main-content .menu-section .section-menu > .menu-item,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  text-decoration: none !important;
+  transition: color 1s var(--ease-editorial) !important;
+}
+html.home-page .main-content .menu-section > .section-menu::before {
+  background: rgba(74, 85, 94, .22) !important;
+  opacity: 1 !important;
+}
+/* Passive wine dot — requested 35% density. */
+html.home-page .main-content .menu-section .section-menu > .menu-item::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 50% !important;
+  width: 6px !important;
+  height: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--accent-primary) !important;
+  box-shadow: none !important;
+  opacity: var(--accent-fill-alpha) !important;
+  transform: translateY(-50%) skewX(0deg) !important;
+  transition: left .8s var(--ease-editorial), top .8s var(--ease-editorial),
+    width .8s var(--ease-editorial), height .8s var(--ease-editorial),
+    border-radius .8s var(--ease-editorial), transform .8s var(--ease-editorial),
+    background-color .8s var(--ease-editorial), opacity .8s var(--ease-editorial) !important;
+  z-index: 2 !important;
+}
+/* Angled frame unfolds from its left edge. */
+html.home-page .main-content .menu-section .section-menu > .menu-item::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background-color: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  transform: skewX(var(--skew-angle)) scaleX(0) !important;
+  transform-origin: left center !important;
+  transition: transform 1s var(--ease-editorial), background-color 1s var(--ease-editorial),
+    border-color 1s var(--ease-editorial), box-shadow 1s var(--ease-editorial) !important;
+}
+html.home-page .main-content .menu-section .section-menu > .menu-item > span,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 > span {
+  position: relative !important;
+  z-index: 3 !important;
+  transition: transform .8s var(--ease-editorial) !important;
+}
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible {
+  color: #1B1816 !important;
+  font-style: normal !important;
+  transform: none !important;
+}
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover > span,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible > span,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover > span,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible > span {
+  transform: translateX(3px) !important;
+}
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::after {
+  background-color: var(--hover-fill) !important;
+  border-top-color: rgba(255, 252, 246, .85) !important;
+  border-bottom-color: rgba(255, 252, 246, .85) !important;
+  border-left: 11px solid var(--accent-primary) !important;
+  border-right: 2px solid var(--accent-primary-dark) !important;
+  box-shadow: inset 12px 0 0 -10px var(--accent-secondary-line) !important;
+  transform: skewX(var(--skew-angle)) scaleX(1) !important;
+}
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::before {
+  left: 7px !important;
+  top: 0 !important;
+  width: 11px !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  opacity: .92 !important;
+  transform: skewX(var(--skew-angle)) !important;
+  background-color: var(--accent-primary) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.home-page .main-content .menu-section .section-menu > .menu-item,
+  html.home-page .main-content .menu-section .section-menu > .menu-item::before,
+  html.home-page .main-content .menu-section .section-menu > .menu-item::after,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4::before,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4::after {
+    transition-duration: .01ms !important;
+  }
+}
