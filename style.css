@@ -11376,3 +11376,39 @@ html.home-page body > .site-header .appointment-button:active {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* HEADER BUTTONS — replace rectangular hover fill with a soft,
+   restrained shadow response on all three controls. */
+html.home-page body > .site-header .nav-button,
+html.home-page body > .site-header .appointment-button {
+  background-color: transparent !important;
+  box-shadow: 0 0 0 rgba(35, 48, 58, 0) !important;
+  transition:
+    transform .22s ease-in-out,
+    box-shadow .32s cubic-bezier(.22,1,.36,1),
+    color .28s ease,
+    filter .28s ease !important;
+}
+
+html.home-page body > .site-header .nav-button:hover,
+html.home-page body > .site-header .nav-button:focus-visible {
+  background: transparent !important;
+  box-shadow:
+    0 5px 13px rgba(48, 69, 87, .12),
+    0 1px 3px rgba(48, 69, 87, .08) !important;
+}
+
+html.home-page body > .site-header .appointment-button:hover,
+html.home-page body > .site-header .appointment-button:focus-visible {
+  background: #425A70 !important;
+  box-shadow:
+    0 7px 17px rgba(48, 69, 87, .24),
+    0 2px 5px rgba(48, 69, 87, .16) !important;
+  filter: brightness(1.035);
+}
+
+html.home-page body > .site-header .nav-button:active,
+html.home-page body > .site-header .appointment-button:active {
+  box-shadow: 0 2px 6px rgba(48, 69, 87, .13) !important;
+}
