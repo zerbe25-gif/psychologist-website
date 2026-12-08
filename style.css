@@ -11337,3 +11337,42 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* HEADER BUTTON HOVER — adapt the reference's restrained scale animation
+   to the existing header controls; preserve typography, colors and layout. */
+html.home-page body > .site-header .nav-button,
+html.home-page body > .site-header .appointment-button {
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform .22s ease-in-out !important;
+}
+
+html.home-page body > .site-header .nav-button:hover,
+html.home-page body > .site-header .nav-button:focus-visible,
+html.home-page body > .site-header .appointment-button:hover,
+html.home-page body > .site-header .appointment-button:focus-visible {
+  transform: scale(1.12) !important;
+  font-weight: inherit !important;
+}
+
+html.home-page body > .site-header .nav-button:active,
+html.home-page body > .site-header .appointment-button:active {
+  transform: scale(1.04) !important;
+}
+
+@media (max-width: 600px) {
+  html.home-page body > .site-header .nav-button:hover,
+  html.home-page body > .site-header .nav-button:focus-visible,
+  html.home-page body > .site-header .appointment-button:hover,
+  html.home-page body > .site-header .appointment-button:focus-visible {
+    transform: scale(1.07) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.home-page body > .site-header .nav-button,
+  html.home-page body > .site-header .appointment-button {
+    transition-duration: .01ms !important;
+  }
+}
