@@ -12041,3 +12041,34 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     transition-duration: .01ms !important;
   }
 }
+
+
+/* NAVIGATION FIX — restore label visibility after retiring the old reveal animation.
+   Keep the supplied wine frame/dot hover treatment; do not animate the text on load. */
+html.home-page .main-content .menu-section .section-menu > .menu-item .word-from-bottom,
+html.home-page .main-content .menu-section .section-menu > .menu-item .word-from-top,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 .word-from-bottom,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 .word-from-top {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: inherit !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* The word masks remain the text-motion target for the wine hover preset. */
+html.home-page .main-content .menu-section .section-menu > .menu-item > .word-mask,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 > .word-mask {
+  visibility: visible !important;
+  opacity: 1 !important;
+  transition: transform .8s var(--ease-editorial) !important;
+}
+
+/* Keep both words in «Формат работы» on one line and visible. */
+html.home-page .main-content .menu-section .section-menu > .menu-item-2 > .word-mask {
+  display: inline-block !important;
+  vertical-align: baseline !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+}
