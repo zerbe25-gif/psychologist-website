@@ -702,36 +702,52 @@ function setDeveloperPanel(sectionId, button) {
   const container = root.querySelector('#fw-formats-container');
   if (!container) return;
 
-  function render() {
-    container.innerHTML = data.map((item, index) => {
-      const open = item.expandable && openIndex === index;
-      const sign = item.expandable ? (open ? "−" : "+") : "";
-      return `
-        <article class="fw-format-entry">
-          <button type="button" data-format-index="${index}" ${item.expandable ? `aria-expanded="${open}" aria-controls="fw-format-content-${index}"` : "disabled"}
-            class="fw-format-btn ${item.expandable ? "is-expandable" : ""} ${open ? "is-open" : ""}">
-            <span class="fw-format-num">${item.num}</span>
-            <span class="fw-format-title">${item.title}</span>
-            <span class="fw-format-sign" aria-hidden="true">${sign}</span>
-          </button>
-          ${item.expandable ? `
-            <div class="fw-accordion-wrap ${open ? "is-open" : ""}" id="fw-format-content-${index}">
-              <div class="fw-accordion-clip"><div class="fw-accordion-body">
-                <p class="fw-price-meta">${item.meta}</p>
-                <p class="fw-format-details">${item.details}</p>
-              </div></div>
-            </div>` : ""}
-        </article>`;
-    }).join("");
-    container.querySelectorAll(".fw-format-btn.is-expandable").forEach(button => {
-      button.addEventListener("click", () => {
-        const actualIndex = Number(button.dataset.formatIndex);
-        openIndex = openIndex === actualIndex ? -1 : actualIndex;
-        render();
-      });
+  /* Разметка создаётся один раз. При переключении меняются только
+     классы и ARIA-состояния: DOM и фокус кнопки остаются стабильными,
+     а CSS grid-template-rows успевает проиграть плавное раскрытие. */
+  container.innerHTML = data.map((item, index) => `
+    <article class="fw-format-entry">
+      <button type="button" data-format-index="${index}" ${item.expandable ? `aria-expanded="false" aria-controls="fw-format-content-${index}"` : "disabled"}
+        class="fw-format-btn ${item.expandable ? "is-expandable" : ""}">
+        <span class="fw-format-num">${item.num}</span>
+        <span class="fw-format-title">${item.title}</span>
+        <span class="fw-format-sign" aria-hidden="true">${item.expandable ? "+" : ""}</span>
+      </button>
+      ${item.expandable ? `
+        <div class="fw-accordion-wrap" id="fw-format-content-${index}">
+          <div class="fw-accordion-clip"><div class="fw-accordion-body">
+            <p class="fw-price-meta">${item.meta}</p>
+            <p class="fw-format-details">${item.details}</p>
+          </div></div>
+        </div>` : ""}
+    </article>`
+  ).join("");
+
+  const formatButtons = Array.from(container.querySelectorAll(".fw-format-btn.is-expandable"));
+
+  function syncFormatAccordion() {
+    formatButtons.forEach(button => {
+      const actualIndex = Number(button.dataset.formatIndex);
+      const open = openIndex === actualIndex;
+      const item = data[actualIndex];
+      const wrap = container.querySelector(`#fw-format-content-${actualIndex}`);
+
+      button.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", String(open));
+      const sign = button.querySelector(".fw-format-sign");
+      if (sign) sign.textContent = open ? "−" : "+";
+      if (wrap) wrap.classList.toggle("is-open", open);
     });
   }
-  render();
+
+  formatButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const actualIndex = Number(button.dataset.formatIndex);
+      openIndex = openIndex === actualIndex ? -1 : actualIndex;
+      syncFormatAccordion();
+    });
+  });
+  syncFormatAccordion();
 
   /* Повторяемый reveal: вниз — после полного входа карточки,
      вверх — когда в область просмотра входит не менее трети карточки. */
