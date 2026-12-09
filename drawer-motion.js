@@ -92,8 +92,7 @@
 
       gsap.set(element, {
         autoAlpha: 0,
-        y: fromY,
-        clearProps: "visibility"
+        y: fromY
       });
 
       let played = false;
