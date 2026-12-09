@@ -10975,3 +10975,92 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     transition: none !important;
   }
 }
+
+
+/* DRAWER REQUESTS + EDUCATION — match the Articles page's solid paper surface. */
+#sideDrawer #drawerViewport > .block-section[data-drawer-panel="requests"],
+#sideDrawer #drawerViewport > .block-section[data-drawer-panel="education"] {
+  background: #FAF8F3 !important;
+  background-color: #FAF8F3 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+#sideDrawer .block-section[data-drawer-panel="requests"]::before,
+#sideDrawer .block-section[data-drawer-panel="education"]::before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+#sideDrawer .requests-monolith,
+#sideDrawer .education-editorial-layout {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Drawer typography — one additional pixel while preserving the hierarchy. */
+#sideDrawer .requests-monolith-kicker,
+#sideDrawer .education-editorial-heading > span {
+  font-size: 11px !important;
+}
+#sideDrawer .requests-monolith-heading h1,
+#sideDrawer .education-editorial-heading h1 {
+  font-size: clamp(38px, 4.2vw, 48px) !important;
+}
+#sideDrawer .requests-monolith-heading p {
+  font-size: 13px !important;
+}
+#sideDrawer .requests-monolith-title,
+#sideDrawer .education-monolith-row h2 {
+  font-size: 25px !important;
+}
+#sideDrawer .requests-monolith-content > p,
+#sideDrawer .requests-monolith-details span,
+#sideDrawer .education-monolith-row p {
+  font-size: 19px !important;
+}
+#sideDrawer .requests-monolith-content > p.requests-monolith-note,
+#sideDrawer .education-editorial-heading .education-editorial-note {
+  font-size: 17px !important;
+}
+#sideDrawer .requests-monolith-details strong,
+#sideDrawer .education-monolith-row > span {
+  font-size: 16px !important;
+}
+#sideDrawer .requests-monolith-number {
+  font-size: 15px !important;
+}
+#sideDrawer .requests-monolith-toggle {
+  font-size: 17px !important;
+}
+#sideDrawer .drawer-footer,
+#sideDrawer .drawer-appointment-button {
+  font-size: 13px !important;
+}
+@media (max-width: 760px) {
+  #sideDrawer .requests-monolith-heading h1,
+  #sideDrawer .education-editorial-heading h1 {
+    font-size: clamp(36px, 9vw, 43px) !important;
+  }
+  #sideDrawer .requests-monolith-title,
+  #sideDrawer .education-monolith-row h2 {
+    font-size: 22px !important;
+  }
+  #sideDrawer .requests-monolith-content > p,
+  #sideDrawer .requests-monolith-details span,
+  #sideDrawer .education-monolith-row p {
+    font-size: 18px !important;
+  }
+  #sideDrawer .requests-monolith-content > p.requests-monolith-note,
+  #sideDrawer .education-editorial-heading .education-editorial-note {
+    font-size: 17px !important;
+  }
+  #sideDrawer .requests-monolith-details strong,
+  #sideDrawer .education-monolith-row > span {
+    font-size: 16px !important;
+  }
+  #sideDrawer .drawer-footer,
+  #sideDrawer .drawer-appointment-button {
+    font-size: 12px !important;
+  }
+}
