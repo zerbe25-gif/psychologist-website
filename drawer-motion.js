@@ -76,6 +76,7 @@
     }, {
       autoAlpha: 1,
       y: 0,
+      immediateRender: false,
       duration,
       stagger,
       ease: options.ease ?? "power3.out",
@@ -102,23 +103,23 @@
         reveal(
           heading ? heading.querySelectorAll(".method-amber-kicker-row, h1") : [],
           heading,
-          { fromY: 22, duration: 1.18, stagger: 0.16, start: "top 88%" }
+          { fromY: 20, duration: 1.08, stagger: 0.18, start: "top 88%" }
         );
         const intro = methodPanel.querySelector(".method-amber-intro");
-        reveal(intro, intro, { fromY: 24, duration: 1.12, start: "top 88%" });
+        reveal(intro, intro, { fromY: 20, duration: 1.02, start: "top 87%" });
         const quote = methodPanel.querySelector(".method-amber-quote");
-        reveal(quote, quote, { fromY: 20, duration: 1.22, start: "top 88%" });
+        reveal(quote, quote, { fromY: 18, duration: 1.12, start: "top 86%" });
 
         const stage = methodPanel.querySelector(".method-dimensions-stage");
         if (stage) {
           const stageInner = stage.querySelector(".method-dimensions-stage-inner");
-          reveal(stageInner, stage, { fromY: 30, duration: 1.3, start: "top 90%" });
+          reveal(stageInner, stage, { fromY: 26, duration: 1.16, start: "top 88%" });
           const nodes = stage.querySelectorAll(".method-dimensions-node");
           reveal(nodes, stage, {
-            fromY: 22,
-            duration: 1.05,
-            stagger: 0.18,
-            start: "top 76%"
+            fromY: 18,
+            duration: 0.98,
+            stagger: 0.2,
+            start: "top 78%"
           });
 
           /* The monogram layer moves independently of the floating headings. */
@@ -146,13 +147,13 @@
         reveal(
           heading ? heading.querySelectorAll(".requests-monolith-kicker, h1, p") : [],
           heading,
-          { fromY: 24, duration: 1.1, stagger: 0.14, start: "top 88%" }
+          { fromY: 20, duration: 1.02, stagger: 0.13, start: "top 88%" }
         );
         const list = requestsPanel.querySelector(".requests-monolith-list");
         reveal(
           list ? list.querySelectorAll(".requests-monolith-item") : [],
           list,
-          { fromY: 24, duration: 1.02, stagger: 0.105, start: "top 86%" }
+          { fromY: 20, duration: 0.96, stagger: 0.095, start: "top 84%" }
         );
       }
 
@@ -161,15 +162,15 @@
       if (formatPanel) {
         const heading = formatPanel.querySelector(".fw-main-heading");
         reveal(heading, heading, {
-          fromY: 26,
-          duration: 1.18,
+          fromY: 22,
+          duration: 1.08,
           start: "top 88%"
         });
         const rhythmHeading = formatPanel.querySelector(".fw-rhythm-kicker-wrap");
         reveal(rhythmHeading, rhythmHeading, {
-          fromY: 18,
-          duration: 1.0,
-          start: "top 88%"
+          fromY: 16,
+          duration: 0.96,
+          start: "top 86%"
         });
       }
 
@@ -179,13 +180,13 @@
         reveal(
           heading ? heading.querySelectorAll("h1, .education-editorial-note") : [],
           heading,
-          { fromY: 26, duration: 1.16, stagger: 0.15, start: "top 88%" }
+          { fromY: 22, duration: 1.08, stagger: 0.17, start: "top 88%" }
         );
         const list = educationPanel.querySelector(".education-monolith-list");
         reveal(
           list ? list.querySelectorAll(".education-monolith-row") : [],
           list,
-          { fromY: 30, duration: 1.08, stagger: 0.14, start: "top 86%" }
+          { fromY: 24, duration: 1.0, stagger: 0.16, start: "top 84%" }
         );
       }
     }, drawer);
