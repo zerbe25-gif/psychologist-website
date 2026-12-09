@@ -169,7 +169,8 @@ if (appointmentForm) {
     const viewportTop=viewport.getBoundingClientRect().top;
     const targetTop=target.getBoundingClientRect().top;
     const destination=Math.max(0,viewport.scrollTop+(targetTop-viewportTop));
-    if(instant) viewport.scrollTop=destination;
+    const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(instant || reduceMotion) viewport.scrollTop=destination;
     else viewport.scrollTo({top:destination,behavior:"smooth"});
     currentBlock=targetIndex;
     updateNavUI();
@@ -234,7 +235,34 @@ if (appointmentForm) {
   closeButton.addEventListener("click",closeDrawer);
   backdrop.addEventListener("click",closeDrawer);
   document.addEventListener("keydown",event=>{
-    if(event.key==="Escape"&&drawerOpen)closeDrawer();
+    if(!drawerOpen)return;
+    if(event.key==="Escape"){
+      event.preventDefault();
+      closeDrawer();
+      return;
+    }
+    if(event.key!=="Tab")return;
+
+    const focusable=Array.from(drawer.querySelectorAll(
+      'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+    )).filter(element=>!element.hidden && element.getAttribute("aria-hidden")!=="true" && element.getClientRects().length>0);
+
+    if(!focusable.length){
+      event.preventDefault();
+      closeButton.focus();
+      return;
+    }
+
+    const first=focusable[0];
+    const last=focusable[focusable.length-1];
+    const focusIsInside=drawer.contains(document.activeElement);
+    if(event.shiftKey && (!focusIsInside || document.activeElement===first)){
+      event.preventDefault();
+      last.focus();
+    }else if(!event.shiftKey && (!focusIsInside || document.activeElement===last)){
+      event.preventDefault();
+      first.focus();
+    }
   });
 
   updateNavUI();
