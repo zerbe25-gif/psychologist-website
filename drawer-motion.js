@@ -62,19 +62,17 @@
   }
 
   const mutationObserver = new MutationObserver(records => {
-    const relevant = records.some(record => {
-      if (record.type === "childList") return true;
-      return record.type === "attributes" &&
-        (record.attributeName === "class" || record.attributeName === "hidden");
-    });
-    if (relevant) scheduleRefresh();
+    /*
+     * Watch structural changes only. The existing reading-position handler
+     * toggles section classes on every scroll frame; observing attributes
+     * here would cause expensive, unnecessary global ScrollTrigger refreshes.
+     */
+    if (records.some(record => record.type === "childList")) scheduleRefresh();
   });
 
   mutationObserver.observe(viewport, {
     subtree: true,
-    childList: true,
-    attributes: true,
-    attributeFilter: ["class", "hidden"]
+    childList: true
   });
 
   window.addEventListener("resize", scheduleRefresh, { passive: true });
