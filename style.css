@@ -11103,3 +11103,23 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     right: 45px !important;
   }
 }
+
+
+/* METHOD DIMENSIONS — double the breathing room between the three floating labels.
+   Keep the existing independent float animation and staggered timing intact. */
+#sideDrawer .method-dimensions-field {
+  gap: 56px !important;
+}
+#sideDrawer .method-dimensions-node.coord-3 {
+  margin-top: 0 !important;
+}
+@media (max-width: 919px) {
+  #sideDrawer .method-dimensions-field {
+    gap: 52px !important;
+  }
+}
+@media (max-width: 600px) {
+  #sideDrawer .method-dimensions-field {
+    gap: 44px !important;
+  }
+}
