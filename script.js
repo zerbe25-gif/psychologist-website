@@ -123,7 +123,7 @@ if (appointmentForm) {
 
       const nextRect=sections[index+1].getBoundingClientRect();
       const progress=Math.max(0,Math.min(1,(startY-nextRect.top)/span));
-      const blurAmount=1.35*progress;
+      const blurAmount=2.4*progress;
 
       if(blurAmount>.005){
         section.style.setProperty("--section-transition-blur",blurAmount.toFixed(3)+"px");
