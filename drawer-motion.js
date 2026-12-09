@@ -309,7 +309,7 @@
 
   let resizeObserver = null;
   if ("ResizeObserver" in window) {
-    resizeObserver = new ResizeObserver(scheduleRefresh);
+    resizeObserver = new ResizeObserver(handleViewportResize);
     resizeObserver.observe(viewport);
     sections.forEach(section => resizeObserver.observe(section));
   }
