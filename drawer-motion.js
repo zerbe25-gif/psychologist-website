@@ -90,10 +90,10 @@
       paused: true
     });
 
-    const revealThreshold = viewport.clientHeight * 0.45;
     const playIfFresh = () => {
       const triggerRect = trigger.getBoundingClientRect();
       const viewportRect = viewport.getBoundingClientRect();
+      const revealThreshold = viewport.clientHeight * 0.45;
       const alreadyInReadingArea =
         triggerRect.top < viewportRect.top + revealThreshold;
 
