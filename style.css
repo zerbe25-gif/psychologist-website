@@ -12164,3 +12164,106 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover,
 html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible {
   color: #1B1816 !important;
 }
+
+
+/* NAVIGATION REPAIR — direct button fill, stable layered wine accent and diagonal edge.
+   The ivory hover surface is applied to the button itself (not a pseudo-element),
+   avoiding stacking-context conflicts with the old navigation rules. */
+html.home-page .main-content .menu-section .section-menu > button.menu-item,
+html.home-page .main-content .menu-section .section-menu > a.menu-item-4 {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  transition:
+    background-color .55s cubic-bezier(.22, 1, .36, 1),
+    color .55s cubic-bezier(.22, 1, .36, 1) !important;
+}
+
+/* Real ivory surface: no pseudo-element or z-index dependency. */
+html.home-page .main-content .menu-section .section-menu > button.menu-item:hover,
+html.home-page .main-content .menu-section .section-menu > button.menu-item:focus-visible,
+html.home-page .main-content .menu-section .section-menu > a.menu-item-4:hover,
+html.home-page .main-content .menu-section .section-menu > a.menu-item-4:focus-visible {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+  color: #1B1816 !important;
+}
+
+/* Left accent: two overlapping wine tones in one layered graphic.
+   The lighter layer is shorter and vertically centered, not twice as tall. */
+html.home-page .main-content .menu-section .section-menu > button.menu-item::before,
+html.home-page .main-content .menu-section .section-menu > a.menu-item-4::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: -7px !important;
+  top: 50% !important;
+  width: 12px !important;
+  height: 0 !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background:
+    linear-gradient(#8A4650, #8A4650) 3px 50% / 9px 70% no-repeat,
+    linear-gradient(#672A34, #672A34) 0 50% / 9px 70% no-repeat !important;
+  opacity: 0 !important;
+  transform: translateY(-50%) skewX(-16deg) !important;
+  transform-origin: center !important;
+  transition:
+    height .75s cubic-bezier(.22, 1, .36, 1),
+    opacity .3s ease,
+    left .75s cubic-bezier(.22, 1, .36, 1) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > button.menu-item:hover::before,
+html.home-page .main-content .menu-section .section-menu > button.menu-item:focus-visible::before,
+html.home-page .main-content .menu-section .section-menu > a.menu-item-4:hover::before,
+html.home-page .main-content .menu-section .section-menu > a.menu-item-4:focus-visible::before {
+  left: -4px !important;
+  height: 64% !important;
+  opacity: 1 !important;
+}
+
+/* Separate right-hand diagonal stroke, independent of the white fill. */
+html.home-page .main-content .menu-section .section-menu > button.menu-item::after,
+html.home-page .main-content .menu-section .section-menu > a.menu-item-4::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  top: 8% !important;
+  right: 3px !important;
+  bottom: 8% !important;
+  left: auto !important;
+  width: 2px !important;
+  z-index: 3 !important;
+  pointer-events: none !important;
+  border: 0 !important;
+  background: #4B1D24 !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+  transform: skewX(-16deg) scaleY(.15) !important;
+  transform-origin: center !important;
+  transition:
+    opacity .35s ease,
+    transform .75s cubic-bezier(.22, 1, .36, 1) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > button.menu-item:hover::after,
+html.home-page .main-content .menu-section .section-menu > button.menu-item:focus-visible::after,
+html.home-page .main-content .menu-section .section-menu > a.menu-item-4:hover::after,
+html.home-page .main-content .menu-section .section-menu > a.menu-item-4:focus-visible::after {
+  opacity: 1 !important;
+  transform: skewX(-16deg) scaleY(1) !important;
+}
+
+/* Keep the existing label above the decorative layers. */
+html.home-page .main-content .menu-section .section-menu > button.menu-item > .word-mask,
+html.home-page .main-content .menu-section .section-menu > a.menu-item-4 > .word-mask {
+  position: relative !important;
+  z-index: 4 !important;
+}
