@@ -11,7 +11,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500&display=swap');
 
-
 :root {
  --header-color: #FBFAF7;
   --background-color: #ffffff;
@@ -166,7 +165,6 @@ body {
   padding-top: 25px;
 }
 
-
 .social-links {
   display: flex;
   gap: 17px;
@@ -230,7 +228,6 @@ body {
 
 }
 
-
 /* Общие настройки окон */
 
 .modal {
@@ -264,7 +261,6 @@ body {
 
 }
 
-
 /* Старая анимация сохраняется для окна записи */
 @keyframes modalEnter {
   from {
@@ -276,7 +272,6 @@ body {
     transform: translateY(0);
   }
 }
-
 
 .modal-close {
   position: absolute;
@@ -602,7 +597,6 @@ body {
     color: #64748B;
 }
 
-
 /* Два слова в одной строке */
 .menu-item-2 {
     white-space: nowrap;
@@ -621,11 +615,7 @@ body {
 }
 
 /* Не запускаем отдельную анимацию на всей кнопке «Формат работы» */
-.menu-item-2 {
-    opacity: 1;
-    animation: none;
-}
-
+.menu-item-2 {opacity: 1}
 
 /* Область, из которой появляется текст */
 .word-mask {
@@ -635,14 +625,12 @@ body {
     line-height: 1.15;
 }
 
-
 /* Шрифт только заголовка «СТАТЬИ» */
 .menu-item-4 {
     font-family: 'Unbounded', sans-serif;
     font-weight: 400;
 font-size: 50px;
 }
-
 
 /* ==========================================
    ПАНЕЛЬ УПРАВЛЕНИЯ АНИМАЦИЕЙ
@@ -716,12 +704,9 @@ font-size: 50px;
     }
 }
 
-
-
 /* =========================================
    СТРАНИЦА СТАТЕЙ
 ========================================= */
-
 
 body.articles-page {
     min-height: 100vh;
@@ -731,7 +716,6 @@ body.articles-page {
 
     background: var(--paper-bg-color);
 }
-
 
 .articles-page .site-header {
     position: relative;
@@ -897,7 +881,6 @@ body.articles-page {
     }
 }
 
-
 /* =========================================
    СОДЕРЖИМОЕ НОВОЙ ИНФОРМАЦИОННОЙ ШТОРКИ
 ========================================= */
@@ -931,8 +914,6 @@ body.articles-page {
     color: #fff;
     border-color: #52665D;
 }
-
-
 
    
 
@@ -983,7 +964,6 @@ body.articles-page {
         visibility 0s;
 }
 
-
 /* Сама шторка */
 
 #sideDrawer {
@@ -1024,7 +1004,6 @@ body.articles-page {
     pointer-events: auto;
 }
 
-
 /* Внутренние отступы */
 
 .drawer-inner {
@@ -1033,7 +1012,6 @@ body.articles-page {
     box-sizing: border-box;
     padding: 90px 55px 60px;
 }
-
 
 /* Кнопка закрытия */
 
@@ -1067,13 +1045,11 @@ body.articles-page {
     transform: rotate(90deg);
 }
 
-
 /* Блокировка прокрутки основной страницы */
 
 body.drawer-is-open {
     overflow: hidden;
 }
-
 
 /* Мобильная версия */
 
@@ -1102,7 +1078,6 @@ body.drawer-is-open {
     }
 }
 
-
 /* Уважение системной настройки уменьшения анимации */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1113,7 +1088,6 @@ body.drawer-is-open {
     }
 
 }
-
 
 /* =========================================
    ЦЕНТРАЛЬНОЕ ОКНО СТОИМОСТИ
@@ -1495,7 +1469,6 @@ body.drawer-is-open {
     }
 }
 
-
 /* Блок выбранного метода в записи */
 .selected-method-note {
     margin: 0 0 15px;
@@ -1520,7 +1493,6 @@ body.cost-modal-open {
 #cost-control-panel .background-control {
     margin-bottom: 0;
 }
-
 
 /* =========================================
    НАСТРОЙКИ СТОИМОСТИ — ОДНА СТРОКА
@@ -1577,7 +1549,6 @@ body.cost-modal-open {
     }
 }
 
-
 /* =========================================
    ИСПРАВЛЕНИЕ СЕТКИ НАСТРОЕК СТОИМОСТИ
 ========================================= */
@@ -1619,8 +1590,6 @@ body.cost-modal-open {
     }
 
 }
-
-
 
 /* ===== COST MODAL: исправление оформления ===== */
 
@@ -1694,7 +1663,6 @@ body.cost-modal-open {
   line-height: 1.6;
 }
 
-
 #costModal button {
   cursor: pointer;
 }
@@ -1765,7 +1733,6 @@ body.cost-modal-open {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-
 
 /* FIX: отдельное расположение окна стоимости */
 
@@ -1838,7 +1805,6 @@ body.cost-modal-open {
   }
 }
 
-
 /* Панель стоимости: пять коротких ползунков в один ряд */
 
 #cost-control-panel {
@@ -1886,7 +1852,6 @@ body.cost-modal-open {
     font-size: 9px !important;
   }
 }
-
 
 /* ===== ПАНЕЛЬ РАЗРАБОТКИ: НЕЗАВИСИМЫЙ ВЕРХНИЙ СЛОЙ ===== */
 
@@ -1951,9 +1916,6 @@ body.cost-modal-open {
   gap: 8px;
 }
 
-
-
-
 /* =========================================
    ORGANIC CAPSULE — СТОИМОСТЬ И КОНТАКТЫ
 ========================================= */
@@ -1991,8 +1953,6 @@ body.cost-modal-open {
         visibility var(--cost-close-duration) ease,
         -webkit-backdrop-filter var(--cost-card-duration) ease;
 }
-
-
 
 /* Общая форма органической капсулы */
 #costModal,
@@ -2052,7 +2012,6 @@ body.cost-modal-open {
 }
 
 /* Внутренние отступы стоимости */
-
 
 /* Внутренние отступы контактов */
 .contacts-card-content {
@@ -2140,18 +2099,6 @@ body.cost-modal-open {
     transition-delay: 0.08s;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
 /* Контакты */
 .contact-list {
     display: flex;
@@ -2235,7 +2182,6 @@ body.cost-modal-open {
 
 /* Блокировка прокрутки страницы */
 
-
 /* Адаптация для телефона */
 @media (max-width: 600px) {
     #costModal,
@@ -2262,7 +2208,6 @@ body.cost-modal-open {
         right: 17px;
     }
 }
-
 
 /* =========================================
    ORGANIC CAPSULE — ФИНАЛЬНОЕ ПЕРЕОПРЕДЕЛЕНИЕ
@@ -2412,7 +2357,6 @@ body.cost-modal-open {
     }
 }
 
-
 /* ОКНО ЗАПИСИ — ORGANIC CAPSULE */
 #appointmentModal { color:#2D3748; }
 #appointmentModal .appointment-card-content { padding:42px 48px 36px; }
@@ -2458,7 +2402,6 @@ body.cost-modal-open {
 #appointmentModal .cost-close:hover { background:rgba(0,0,0,.05) !important; transform:rotate(90deg); }
 @media(max-width:700px){#appointmentModal .cost-close{top:18px !important;right:18px !important;}}
 
-
 /* ИСПРАВЛЕНИЕ: полноценная геометрия и состояния окна записи */
 #appointmentModal {
   position: fixed !important;
@@ -2500,7 +2443,6 @@ body.cost-modal-open {
   display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;
 }
 @media(max-width:700px){#appointment-control-panel .appointment-design-controls{grid-template-columns:repeat(2,minmax(0,1fr));}}
-
 
 /* Панель разработки: раскрытые настройки поверх шапки сайта */
 #developer-panel {
@@ -2557,8 +2499,6 @@ body.cost-modal-open #developer-panel {
   z-index: 2147483001 !important;
 }
 
-
-
 /* Исправление видимости панели разработчика и настроек окна записи */
 #developer-panel {
   position: relative;
@@ -2577,7 +2517,6 @@ body.cost-modal-open #developer-panel {
   width: 100%;
   box-sizing: border-box;
 }
-
 
 /* Подтверждение успешной отправки формы */
 #appointmentModal .appointment-success[hidden] { display:none !important; }
@@ -2604,7 +2543,6 @@ body.cost-modal-open #developer-panel {
 }
 #contactsModal .contact-value[href^="tel:"]:hover { text-decoration:underline; }
 
-
 /* Окно записи: прокрутка внутри карточки, без выхода полосы за скругления */
 #appointmentModal {
   overflow: hidden !important;
@@ -2625,7 +2563,6 @@ body.cost-modal-open #developer-panel {
     padding-right: 22px;
   }
 }
-
 
 /* UX polish: scrollbar inset in Cost capsule + natural tactile scrolling */
 #costModal {
@@ -2657,8 +2594,6 @@ body.cost-modal-open #developer-panel {
   );
 }
 
-
-
 /* FINAL SCROLL POLISH — visible 20% shorter Cost scrollbar thumb */
 #costModal::-webkit-scrollbar { width: 9px; }
 #costModal::-webkit-scrollbar-track { background: transparent; }
@@ -2685,8 +2620,6 @@ body.cost-modal-open #developer-panel {
     transparent 100%
   );
 }
-
-
 
 /* FINAL FIX 2026-11-12 — actual inner viewport + clipped custom Cost scrollbar */
 #costModal {
@@ -2747,8 +2680,6 @@ body.cost-modal-open #developer-panel {
   #costModal .cost-scroll-thumb { width: 5px; }
 }
 
-
-
 /* SHARED CUSTOM SCROLLBAR — appointment uses the same behavior as Cost */
 #appointmentModal {
   overflow: hidden !important;
@@ -2797,7 +2728,6 @@ body.cost-modal-open #developer-panel {
   #appointmentModal .appointment-scroll-track .cost-scroll-thumb { width: 5px; }
   #costModal .cost-scroll-viewport > .cost-card-content { padding-top: 34.2px; }
 }
-
 
 /* HEADER REFINEMENT — компактная светлая шапка */
 .site-header {
@@ -2881,13 +2811,10 @@ body.cost-modal-open #developer-panel {
   .menu-item-4 { font-size: 18.7px !important; }
 }
 
-
-
 @media (min-width: 901px) {
   .menu-item { font-size: clamp(60.5px, 4.675vw, 74.8px) !important; }
   .menu-item-4 { font-size: 46.75px !important; }
 }
-
 
 /* Навигация разделов: ступенчатое выравнивание */
 #sideDrawer .drawer-tabs {
@@ -3006,7 +2933,6 @@ body.cost-modal-open #developer-panel {
  margin:2px 0!important;
 }
 
-
 /* ОКНО ЗАПИСИ В ПАНЕЛИ: компактная раскладка по образцу цветовых модулей */
 #developer-panel #appointment-control-panel{
  box-sizing:border-box!important;
@@ -3089,7 +3015,6 @@ body.cost-modal-open #developer-panel {
  }
 }
 
-
 /* =========================================
    БОКОВАЯ ШТОРКА 3.1 — ВЕРТИКАЛЬНЫЙ ПАРАЛЛАКС
    Анимация переходов: вниз 1.8s, вверх 1.5s
@@ -3161,7 +3086,6 @@ body.cost-modal-open #developer-panel {
   .menu-item-method{font-size:clamp(28px,8vw,42px);}
 }
 
-
 /* DESKTOP PAGE TRANSITION — curtain is present before decorative layers */
 @media (min-width: 768px) {
   .page-transition-curtain {
@@ -3184,7 +3108,6 @@ body.cost-modal-open #developer-panel {
 @media (prefers-reduced-motion: reduce) {
   .page-transition-curtain { display: none !important; }
 }
-
 
 /* FIRST VISIT — soft hybrid reveal (home page only).
    The page background and decorative layers stay visible and untouched. */
@@ -3228,7 +3151,6 @@ html.initial-load-reveal .site-header {
   }
 }
 
-
 /* =========================================
    РАЗДЕЛ «О МЕТОДЕ» — МАКЕТ И ТИПОГРАФИКА
    ========================================= */
@@ -3256,8 +3178,6 @@ html.initial-load-reveal .site-header {
   background:#DCB573;
 }
 #sideDrawer .viewport{background:#FFFFFF;}
-
-
 
 /* =========================================
    ДОПОЛНИТЕЛЬНАЯ ПРОВЕРКА ПРОКРУТКИ ШТОРКИ
@@ -3290,7 +3210,6 @@ html.initial-load-reveal .site-header {
   touch-action: pan-y;
   scrollbar-gutter: stable;
 }
-
 
 /* FINAL REFINEMENT: COMPACT METHOD HEADER SPACING */
 #sideDrawer .drawer-header{
@@ -3336,7 +3255,6 @@ html.initial-load-reveal .site-header {
   #sideDrawer .drawer-tabs{justify-content:flex-start;}
 }
 
-
 /* ШТОРКА НАЧИНАЕТСЯ СРАЗУ ПОД ПАНЕЛЬЮ УПРАВЛЕНИЯ */
 #sideDrawer {
   top: var(--developer-panel-bottom, 35px) !important;
@@ -3351,7 +3269,6 @@ html.initial-load-reveal .site-header {
   }
 }
 
-
 /* Уменьшаем нижнее пространство шапки под навигацией на 50%. */
 #sideDrawer .drawer-header {
   padding-bottom: 4px !important;
@@ -3365,7 +3282,6 @@ html.initial-load-reveal .site-header {
     padding-bottom: 5px !important;
   }
 }
-
 
 /* ТОЧНАЯ НАСТРОЙКА ШАПКИ ИНФОРМАЦИОННОЙ ШТОРКИ */
 #sideDrawer .drawer-header {
@@ -3424,7 +3340,6 @@ html.initial-load-reveal .site-header {
   }
 }
 
-
 /* УТОЧНЕНИЕ ЦВЕТА И ОТСТУПОВ ШАПКИ ШТОРКИ */
 #sideDrawer .drawer-header {
   background: #FFFFFF !important;
@@ -3434,7 +3349,6 @@ html.initial-load-reveal .site-header {
 #sideDrawer .drawer-tabs {
   justify-content: flex-start !important;
 }
-
 
 /* ФИНАЛЬНАЯ АДАПТАЦИЯ ИНФОРМАЦИОННОЙ ШТОРКИ: БЕЛАЯ ШАПКА И ПОЛНАЯ ПРОКРУТКА */
 #sideDrawer .drawer-header {
@@ -3490,7 +3404,6 @@ html.initial-load-reveal .site-header {
   }
 }
 
-
 /* ФИНАЛЬНО: вся поверхность информационной шторки белая, без прозрачного лабораторного слоя */
 #sideDrawer,
 #sideDrawer .drawer-inner,
@@ -3505,7 +3418,6 @@ html.initial-load-reveal .site-header {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-
 
 /* О МЕТОДЕ — редакционный макет по предоставленному образцу */
 
@@ -3564,7 +3476,6 @@ html.initial-load-reveal .site-header {
   #sideDrawer .drawer-tabs button:not(:first-child) { padding: 7px 8px !important; font-size: 9px !important; }
 }
 
-
 /* Точная корректировка геометрии шторки и кнопки закрытия */
 /* Шапка уже на 1 см: по 5 мм дополнительного поля с каждой стороны */
 #sideDrawer .drawer-header {
@@ -3611,7 +3522,6 @@ html.initial-load-reveal .site-header {
   }
 }
 
-
 /* Точная подстройка по последним пожеланиям */
 #sideDrawer .drawer-header {
   margin-left: calc(1.1rem + 10mm) !important;
@@ -3628,7 +3538,6 @@ html.initial-load-reveal .site-header {
     margin-right: calc(.75rem + 10mm) !important;
   }
 }
-
 
 /* Сохранены общие размеры шторки и исходный фон окна */
 #sideDrawer {
@@ -3647,7 +3556,6 @@ html.initial-load-reveal .site-header {
 @media (max-width: 760px) {
   #sideDrawer { width: 100vw !important; max-width: 100vw !important; }
 }
-
 
 /* Нижняя панель убрана: кнопка записи остаётся самостоятельной */
 #sideDrawer .drawer-footer {
@@ -3674,7 +3582,6 @@ html.initial-load-reveal .site-header {
   }
 }
 
-
 /* РАЗДЕЛ «ФОРМАТ РАБОТЫ» — редакционный макет «Хлопок» */
 #sideDrawer .block-section[data-drawer-panel="format"] {
   background-color: #FAF9F6 !important;
@@ -3687,39 +3594,10 @@ html.initial-load-reveal .site-header {
   font-family: Inter, Arial, sans-serif !important;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @media (max-width:760px) {
   #sideDrawer .block-section[data-drawer-panel="format"] { padding:1.1rem 1rem 2rem !important; }
 
-
-
-
 }
-
 
 /* РАЗДЕЛ «ОБРАЗОВАНИЕ» — «Сумеречный Графит», монолитная колонка */
 #sideDrawer .block-section[data-drawer-panel="education"] {
@@ -3832,7 +3710,6 @@ html.initial-load-reveal .site-header {
   right: 61px !important;
 }
 
-
 /* ШАПКА ИНФОРМАЦИОННОЙ ШТОРКИ — ТЕКСТ СКРЫВАЕТСЯ РОВНО ЗА ЕЁ РАМКОЙ */
 #sideDrawer .drawer-header {
   position: relative !important;
@@ -3856,7 +3733,6 @@ html.initial-load-reveal .site-header {
   background-image: none !important;
   color: #2F4A63 !important;
 }
-
 
 /* РАЗДЕЛ «О МЕТОДЕ» — палитра «Янтарь + Глубокий тил» */
 #sideDrawer .block-section[data-drawer-panel="method"] {
@@ -3973,7 +3849,6 @@ html.initial-load-reveal .site-header {
   #sideDrawer .method-amber-quote,
   #sideDrawer .method-amber-dimension { transition: none; }
 }
-
 
 /* =========================================================
    ЗАПРОСЫ — редакционная двухколоночная композиция
@@ -4099,7 +3974,6 @@ html.initial-load-reveal .site-header {
   #sideDrawer .requests-tab, #sideDrawer .requests-tab-arrow { transition:none; }
   #sideDrawer .requests-panel.is-active { animation:none; }
 }
-
 
 /* =========================================================
    ЗАПРОСЫ — монолитный список, мягкий контрастный акцент
@@ -4232,7 +4106,6 @@ html.initial-load-reveal .site-header {
   #sideDrawer .requests-monolith-content { animation:none; }
 }
 
-
 /* =========================================================
    ЗАПРОСЫ — вариант 03: мягкий контраст + тонкая типографика
    Локальные изменения только внутри панели «Запросы»
@@ -4336,12 +4209,10 @@ html.initial-load-reveal .site-header {
   }
 }
 
-
 /* В активной строке сохраняем лёгкое начертание Cormorant Garamond */
 #sideDrawer .requests-monolith-item.is-open .requests-monolith-title {
   font-weight: 500;
 }
-
 
 /* =========================================================
    ЗАПРОСЫ — вариант 03: деликатный контраст и тонкая типографика
@@ -4435,7 +4306,6 @@ html.initial-load-reveal .site-header {
   #sideDrawer .requests-monolith-content > p { font-size: 18px; }
 }
 
-
 /* =========================================================
    ЗАПРОСЫ — финальный вариант 03: деликатный контраст
    Тонкая элегантная типографика Cormorant Garamond
@@ -4480,7 +4350,6 @@ html.initial-load-reveal .site-header {
   border-left-color: #B89B6A;
 }
 
-
 #sideDrawer .requests-monolith-content > p.requests-monolith-note {
   background: rgba(184,155,106,.075);
   border-color: rgba(184,155,106,.3);
@@ -4491,10 +4360,6 @@ html.initial-load-reveal .site-header {
   font-weight: 300;
   line-height: 1.55;
 }
-
-
-
-
 
 /* =========================================================
    ФОРМАТ РАБОТЫ — перенос дизайна пользователя
@@ -4647,7 +4512,6 @@ html.initial-load-reveal .site-header {
   #sideDrawer .fw-rhythm-bottom-rule::after { transition: none; }
 }
 
-
 /* =========================================================
    ФОРМАТ РАБОТЫ — точное соответствие исходному HTML-макету
    Исключены только демо-навигация и дублирующая CTA-кнопка.
@@ -4705,7 +4569,6 @@ html.initial-load-reveal .site-header {
   #sideDrawer .fw-accordion-body { padding-left: 14px; }
 }
 
-
 /* ДОПОЛНИТЕЛЬНОЕ ПРОСТРАНСТВО ПО ЗАПРОСУ */
 #sideDrawer [data-drawer-panel="format"] .format-work-content {
   padding-bottom: 3cm;
@@ -4714,7 +4577,6 @@ html.initial-load-reveal .site-header {
 .site-header {
   margin-top: 5mm;
 }
-
 
 /* =========================================================
    РЕДАКЦИОННАЯ НАСТРОЙКА ИНФОРМАЦИОННОЙ ШТОРКИ
@@ -4868,7 +4730,6 @@ html.initial-load-reveal .site-header {
   }
 }
 
-
 /* =========================================================
    УТОЧНЕНИЕ ПОЛЕЙ И АНИМАЦИИ БЛОКА «ДЛИТЕЛЬНОСТЬ»
    По последнему HTML-прототипу пользователя
@@ -4915,7 +4776,6 @@ html.initial-load-reveal .site-header {
   animation: fwDurationLineReveal .7s cubic-bezier(.22,1,.36,1) .05s forwards !important;
 }
 
-
 /* Заголовки колонок — Inter 18 px, как в исходном прототипе */
 #sideDrawer .fw-rhythm-head-block h2,
 #sideDrawer .fw-rhythm-title {
@@ -4960,7 +4820,6 @@ html.initial-load-reveal .site-header {
     animation-delay: 0s !important;
   }
 }
-
 
 /* =========================================================
    УТОЧНЕНИЯ ШТОРКИ И ВНУТРЕННИХ ОТСТУПОВ — НОЯБРЬ 2026
@@ -5011,7 +4870,6 @@ html.initial-load-reveal .site-header {
   background: #2b666a !important;
 }
 
-
 /* =========================================================
    ФОКУС НА ИНФОРМАЦИОННОЙ ШТОРКЕ
    Внешняя страница затемняется равномерно, без размытия.
@@ -5026,7 +4884,6 @@ html.initial-load-reveal .site-header {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-
 
 /* =========================================================
    РЕДАКЦИОННАЯ СЕТКА ЧТЕНИЯ — ВСЕ ИНФОРМАЦИОННЫЕ РАЗДЕЛЫ
@@ -5284,7 +5141,6 @@ html.initial-load-reveal .site-header {
   }
 }
 
-
 /* =========================================================
    ТОЧЕЧНЫЕ УТОЧНЕНИЯ ШТОРКИ — НОЯБРЬ 2026
 ========================================================= */
@@ -5336,7 +5192,6 @@ html.initial-load-reveal .site-header {
 .drawer-appointment-button:hover::before {
   opacity: 1;
 }
-
 
 /* =========================================================
    ВАРИАНТ 1 «ЕДИНЫЙ» И СПОКОЙНАЯ АНИМАЦИЯ ЛИНИЙ
@@ -5392,7 +5247,6 @@ html.initial-load-reveal .site-header {
   }
 }
 
-
 /* =========================================================
    ДЕЛИКАТНЫЙ ЛЕВЫЙ ГРАДИЕНТ ШТОРКИ И МЯГКОЕ СВЕЧЕНИЕ CTA
 ========================================================= */
@@ -5421,9 +5275,6 @@ html.initial-load-reveal .site-header {
   inset: -5mm;
   filter: blur(5mm);
 }
-
-
-
 
 /* Причина прежнего отсутствия изменения: поздние правила задавали
    #sideDrawer .drawer-header белый фон с !important.
@@ -5460,7 +5311,6 @@ html.initial-load-reveal .site-header {
     transition-duration: .01ms !important;
   }
 }
-
 
 /* =========================================================
    ШТОРКА: ЧИСТАЯ ШАПКА, ПАЛИТРА РАЗДЕЛОВ И ПЕРЕХОДЫ A
@@ -5557,9 +5407,6 @@ html.initial-load-reveal .site-header {
   background-color: #EEF1EF !important;
 }
 
-
-
-
 /* Переключение разделов шторки — только по клику, без анимации страниц. */
 #sideDrawer .block-section,
 #sideDrawer .block-section.is-current {
@@ -5582,8 +5429,6 @@ html.initial-load-reveal .site-header {
   content: none !important;
   display: none !important;
 }
-
-
 
 #sideDrawer .viewport {
   display: block !important;
@@ -5645,7 +5490,6 @@ html.initial-load-reveal .site-header {
   background-image: none !important;
 }
 
-
 /* FIX 2026-11-23: все разделы непрерывной шторки должны оставаться видимыми.
    Переопределяем более специфичное legacy-правило :not(.is-current),
    которое иначе скрывает все разделы кроме первого. */
@@ -5664,7 +5508,6 @@ html.initial-load-reveal .site-header {
   overflow: visible !important;
 }
 
-
 /* Плавный двусторонний переход между разделами:
    размытие предыдущего раздела привязано к реальной прокрутке и
    поэтому так же плавно исчезает при движении назад. */
@@ -5679,7 +5522,6 @@ html.initial-load-reveal .site-header {
     transition: none !important;
   }
 }
-
 
 /* Анимация активного заголовка навигации: мягкий фокус без изменения геометрии шапки. */
 #sideDrawer .drawer-tabs button,
@@ -5707,7 +5549,6 @@ html.initial-load-reveal .site-header {
     will-change: auto;
   }
 }
-
 
 /* =========================================================
    ДОРАБОТКА 2026-11-23 — тёплая последовательность и мягкая анимация
@@ -5793,7 +5634,6 @@ html.initial-load-reveal .site-header {
   animation: fwDurationLineReveal 1.05s cubic-bezier(.22, 1, .36, 1) .04s both !important;
 }
 
-
 /* Линии карточек: тот же мягкий ease-out, но почти вдвое больше времени.
    Первая часть пути проходит живо, к концу движение деликатно затухает. */
 #sideDrawer .fw-rhythm-head-block::after,
@@ -5827,7 +5667,6 @@ html.initial-load-reveal .site-header {
     transition-duration: .01ms !important;
   }
 }
-
 
 /* =========================================================
    FIX 2026-11-23 — единая система переходов шапки, фонов и линии длительности
@@ -5970,8 +5809,6 @@ html.initial-load-reveal .site-header {
   100% { transform: scaleX(1); }
 }
 
-
-
 /* =========================================================
    ТОЧЕЧНАЯ КОРРЕКЦИЯ ШТОРКИ — высота шапки, интервалы и формат
 ========================================================= */
@@ -6079,9 +5916,6 @@ html.initial-load-reveal .site-header {
   transform-origin: right center !important;
   animation: none !important;
 }
-
-
-
 
 /* =========================================================
    FIX v9 — непрерывный градиент разделов и независимые циклы анимаций
@@ -6230,7 +6064,6 @@ html.initial-load-reveal .site-header {
   #sideDrawer .fw-rhythm-bottom-rule::after,
   #sideDrawer .fw-rhythm-desc-wrap::before { transition: none !important; }
 }
-
 
 /* «ТРИ ИЗМЕРЕНИЯ ЦЕЛОСТНОСТИ» — интерактивная парящая композиция.
    Сцена прозрачная: сохраняет исходный фон окна «О Методе». */
@@ -6463,7 +6296,6 @@ html.initial-load-reveal .site-header {
   #sideDrawer .method-dimensions-en { opacity: 1; transform: none; }
 }
 
-
 /* =========================================================
    2026-11-24 — мягкая цветовая непрерывность шторок
    Запросы → Формат работы → Образование
@@ -6536,7 +6368,6 @@ html.initial-load-reveal .site-header {
 #contactsModal .contact-item:hover {
   color: var(--capsule-accent,#7F4628) !important;
 }
-
 
 /* ФИНАЛЬНАЯ НАСТРОЙКА ОТКРЫТИЯ ШТОРКИ И ПРОЯВЛЕНИЯ ЗАГОЛОВКОВ */
 #sideDrawer {
@@ -6638,8 +6469,6 @@ body > .main-content {
   }
 }
 
-
-
 /* Исправление верхнего положения и компактная настольная панель фона */
 @media (min-width:901px){
  body>#developer-panel{position:sticky!important;top:0!important;align-self:stretch;z-index:2147483647!important;margin:0!important}
@@ -6648,7 +6477,6 @@ body > .main-content {
  #developer-panel .developer-panel-tab{padding:6px 10px;font-size:9px}
  #developer-panel-content{padding:5px 7px 6px!important;margin-top:4px!important;max-height:52vh!important;overflow-y:auto!important}
 }
-
 
 /* FINAL TOP ANCHOR FIX — fixed to the viewport, not the page's scroll container.
    Desktop only: the developer panel owns the top edge; the site header sits directly below it. */
@@ -6679,7 +6507,6 @@ body > .main-content {
     min-height: 0 !important;
   }
 }
-
 
 /* СОВРЕМЕННАЯ ВЕБ-ПАЛИТРА — единый интерфейс вместо системного Windows color dialog */
 .web-color-source { position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important; }
@@ -6723,7 +6550,6 @@ body > .main-content {
 @media(max-width:600px) {
   .web-color-popover { width:min(248px,calc(100vw - 32px)); }
 }
-
 
 /* WHITE EDITORIAL HERO — one desktop coordinate system.
    The whole composition starts exactly 1.5cm below the viewport top;
@@ -6813,28 +6639,23 @@ body > .main-content {
     width:100%;
   }
 
-  .main-content .menu-section .section-menu > .menu-item {
-    position:relative !important;
+  .main-content .menu-section .section-menu > .menu-item {position:relative !important;
     display:block !important;
     left:0 !important;
     right:auto !important;
     align-self:flex-start !important;
     margin:0 !important;
     padding:0 !important;
-    transform:none !important;
     text-align:left !important;
     font-size:calc(clamp(55px,4.25vw,68px) * .75 * .95) !important;
     line-height:1 !important;
-    white-space:nowrap;
-  }
+    white-space:nowrap}
 
   .main-content .menu-section .section-menu > .menu-item-4 {
     margin-top:clamp(7.5px,1.025vh,12.5px) !important;
     font-size:calc(42.5px * .75 * .95) !important;
   }
 }
-
-
 
 @media (min-width: 901px) {
   :root {
@@ -6849,7 +6670,6 @@ body > .main-content {
     max-height: 100dvh !important;
     overflow: hidden !important;
   }
-
 
   body > .site-header {
     position:fixed !important;
@@ -7076,7 +6896,6 @@ html.home-page .hero-editorial-secondary {
   background: transparent !important;
 }
 
-
 /* HOMEPAGE — SINGLE PALETTE: SAGE. */
 html.home-page {
   --theme-left:#E7E8DF; --theme-left-deep:#D7DCCF; --theme-right:#F3EAE1;
@@ -7153,20 +6972,8 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
     padding: 0 !important;
   }
 
-  html.home-page .main-content .menu-section > .section-menu::before {
-    content: "" !important;
-    position: absolute !important;
-    left: 3px !important;
-    top: 8px !important;
-    bottom: 8px !important;
-    width: 1px !important;
-    background: color-mix(in srgb, var(--theme-muted) 35%, transparent) !important;
-    pointer-events: none !important;
-  }
-
   html.home-page .main-content .menu-section .section-menu > .menu-item,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
-    position: relative !important;
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {position: relative !important;
     display: block !important;
     align-self: stretch !important;
     width: 100% !important;
@@ -7175,56 +6982,25 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
     right: auto !important;
     margin: 0 !important;
     padding: 10px 0 10px 29px !important;
-    transform: none !important;
     border: 0 !important;
     border-radius: 0 !important;
     outline-offset: 3px !important;
     background: transparent !important;
-    box-shadow: none !important;
     color: var(--theme-muted) !important;
     font-family: Arial, sans-serif !important;
     font-size: 22px !important;
     font-weight: 400 !important;
-    font-style: normal !important;
     line-height: 1.3 !important;
     letter-spacing: .7px !important;
     text-align: left !important;
     text-decoration: none !important;
     text-transform: none !important;
     white-space: nowrap !important;
-    cursor: pointer !important;
-    transition: color .22s ease !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item::before {
-    content: "" !important;
-    position: absolute !important;
-    left: 1px !important;
-    top: 50% !important;
-    width: 6px !important;
-    height: 6px !important;
-    margin: 0 !important;
-    border: 0 !important;
-    border-radius: 50% !important;
-    background: color-mix(in srgb, var(--theme-muted) 70%, var(--theme-left)) !important;
-    box-shadow: none !important;
-    opacity: 1 !important;
-    transform: translateY(-50%) !important;
-    transition: background .22s ease, transform .22s ease !important;
-  }
+    cursor: pointer !important}
 
   html.home-page .main-content .menu-section .section-menu > .menu-item:hover,
-  html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible {
-    color: var(--theme-text) !important;
-    transform: none !important;
-    filter: none !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item:hover::before,
-  html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::before {
-    background: var(--theme-accent) !important;
-    transform: translateY(-50%) scale(1.2) !important;
-  }
+  html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible {color: var(--theme-text) !important;
+    filter: none !important}
 
   html.home-page .main-content .menu-section .section-menu .word-mask {
     display: inline-block !important;
@@ -7297,20 +7073,8 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
     padding: 0 !important;
   }
 
-  html.home-page .main-content .menu-section > .section-menu::before {
-    content: "" !important;
-    position: absolute !important;
-    left: 3px !important;
-    top: 7px !important;
-    bottom: 7px !important;
-    width: 1px !important;
-    background: color-mix(in srgb, var(--theme-muted) 35%, transparent) !important;
-    pointer-events: none !important;
-  }
-
   html.home-page .main-content .menu-section .section-menu > .menu-item,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
-    position: relative !important;
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {position: relative !important;
     display: block !important;
     width: 100% !important;
     min-height: 0 !important;
@@ -7318,41 +7082,19 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
     right: auto !important;
     margin: 0 !important;
     padding: 8px 0 8px 25px !important;
-    transform: none !important;
     border: 0 !important;
     border-radius: 0 !important;
     background: transparent !important;
-    box-shadow: none !important;
     color: var(--theme-muted) !important;
     font: 400 22px/1.35 Arial, sans-serif !important;
     letter-spacing: .7px !important;
     text-align: left !important;
     text-decoration: none !important;
     text-transform: none !important;
-    white-space: nowrap !important;
-    transition: color .22s ease !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item::before {
-    content: "" !important;
-    position: absolute !important;
-    left: 1px !important;
-    top: 50% !important;
-    width: 6px !important;
-    height: 6px !important;
-    margin: 0 !important;
-    border: 0 !important;
-    border-radius: 50% !important;
-    background: color-mix(in srgb, var(--theme-muted) 70%, var(--theme-left)) !important;
-    opacity: 1 !important;
-    transform: translateY(-50%) !important;
-  }
+    white-space: nowrap !important}
 
   html.home-page .main-content .menu-section .section-menu > .menu-item:hover,
-  html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible {
-    color: var(--theme-text) !important;
-    transform: none !important;
-  }
+  html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible {color: var(--theme-text) !important}
 
   html.home-page .main-content .menu-section .section-menu .word-mask {
     display: inline-block !important;
@@ -7367,12 +7109,7 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.home-page .main-content .menu-section .section-menu > .menu-item,
-  html.home-page .main-content .menu-section .section-menu > .menu-item::before {
-    transition: none !important;
-  }
 }
-
 
 /* =========================================================
    HOMEPAGE — ПОРТРЕТ СПРАВА И ТЕКСТОВАЯ КОМПОЗИЦИЯ СЛЕВА
@@ -7546,8 +7283,6 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
   }
 }
 
-
-
 /* =========================================================
    HOMEPAGE — КОРРЕКЦИЯ ДЫМКИ ПОРТРЕТА И АКЦЕНТ НА НАВИГАЦИИ
    Градиент остаётся на фоне, портрет выводится поверх него.
@@ -7580,29 +7315,10 @@ html.home-page .main-content .menu-section > .menu-label {
   text-shadow: 0 1px 2px rgba(45,40,32,.10) !important;
 }
 
-html.home-page .main-content .menu-section > .section-menu::before {
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    color-mix(in srgb, var(--theme-accent) 52%, var(--theme-line)) 16%,
-    var(--theme-accent) 52%,
-    color-mix(in srgb, var(--theme-accent) 52%, var(--theme-line)) 84%,
-    transparent 100%
-  ) !important;
-}
-
 html.home-page .main-content .menu-section .section-menu > .menu-item,
-html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
-  color: var(--theme-text) !important;
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: var(--theme-text) !important;
   font-weight: 500 !important;
-  letter-spacing: .35px !important;
-  text-shadow: 0 1px 2px rgba(45,40,32,.10) !important;
-}
-
-html.home-page .main-content .menu-section .section-menu > .menu-item::before {
-  background: var(--theme-accent) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-left) 88%, transparent) !important;
-}
+  letter-spacing: .35px !important}
 
 /* На узких экранах сохраняем прежнее положение текстового блока,
    но применяем ту же корректную очередность слоёв. */
@@ -7612,8 +7328,6 @@ html.home-page .main-content .menu-section .section-menu > .menu-item::before {
     z-index: 1 !important;
   }
 }
-
-
 
 /* =========================================================
    HOMEPAGE — СВЕТЛЕЕ ТЁПЛЫЙ ФОН И СМЕЩЕНИЕ ТЕКСТА
@@ -7632,8 +7346,6 @@ html.home-page .hero-portrait {
   filter: none !important;
   z-index: 1 !important;
 }
-
-
 
 /* =========================================================
    HOMEPAGE — КОМПОЗИЦИЯ СДВИНУТА ВЛЕВО, СВЕТЛЕЕ ФОН И МЯГЧЕ ПОРТРЕТ
@@ -7661,11 +7373,6 @@ html.home-page .hero-portrait {
   }
 }
 
-
-
-
-
-
 /* =========================================================
    HOMEPAGE — ЛОКАЛЬНЫЙ НИЖНИЙ ПЕРЕХОД СПРАВА
    Полоса находится только в зоне фотографии и растворяется
@@ -7691,8 +7398,6 @@ html.home-page .hero-portrait {
     margin-top: 11px !important;
   }
 }
-
-
 
 /* =========================================================
    HOMEPAGE — ФОН FOND-3, ОГРАНИЧЕННАЯ ВЫСОТА И МЯГКИЙ ЛЕВЫЙ ПЕРЕХОД
@@ -7721,8 +7426,6 @@ html.home-page .hero-portrait {
   }
 
 }
-
-
 
 /* =========================================================
    HOMEPAGE — PHOTO-2, SOFT LIGHT UNDER THE ARMS, TOP BLEED
@@ -7753,10 +7456,7 @@ html.home-page .hero-portrait {
     z-index: 2 !important;
   }
 
-
-
 }
-
 
 /* =========================================================
    HERO — ФОН ЗАХОДИТ ПОД ШАПКУ, НИЖНИЙ ПРЯМОУГОЛЬНЫЙ АКЦЕНТ УДАЛЁН
@@ -7776,10 +7476,6 @@ html.home-page .hero-portrait {
     overflow: visible !important;
   }
 }
-
-
-
-
 
 /* =========================================================
    HOMEPAGE — OLIVE PALETTE DETAILS AND NAVIGATION STATES
@@ -7851,41 +7547,6 @@ html.home-page .hero-editorial-secondary:hover {
   border-color: var(--brand-accent) !important;
 }
 
-/* Навигационная линия остаётся тонкой и сдержанной.
-   Неактивные маркеры — сине-графитовые, активный — терракотовый. */
-html.home-page .main-content .menu-section > .section-menu::before {
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(47,74,99,.30) 14%,
-    rgba(47,74,99,.48) 50%,
-    rgba(47,74,99,.30) 86%,
-    transparent 100%
-  ) !important;
-}
-
-html.home-page .main-content .menu-section .section-menu > .menu-item::before {
-  width: 6px !important;
-  height: 6px !important;
-  border-radius: 50% !important;
-  background: #2F4A63 !important;
-  transform: translateY(-50%) scale(1) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--theme-left) 88%, transparent) !important;
-  transition:
-    background .22s ease,
-    transform .22s ease,
-    box-shadow .22s ease !important;
-}
-
-html.home-page .main-content .menu-section .section-menu > .menu-item:hover::before,
-html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::before {
-  background: #7F4628 !important;
-  transform: translateY(-50%) scale(1.35) !important;
-  box-shadow:
-    0 0 0 2px color-mix(in srgb, var(--theme-left) 88%, transparent),
-    0 0 7px rgba(127,70,40,.20) !important;
-}
-
 html.home-page #appointmentModal .appointment-submit {
   background: var(--appointment-button, var(--brand-accent)) !important;
   border-color: var(--brand-accent) !important;
@@ -7893,7 +7554,6 @@ html.home-page #appointmentModal .appointment-submit {
   opacity: .88 !important;
   box-shadow: inset 0 1px 5px rgba(255,255,255,.15), 0 5px 14px rgba(76,42,24,.13) !important;
 }
-
 
 /* =========================================================
    HERO — FINAL COMPOSITION PASS
@@ -7965,7 +7625,6 @@ html.home-page #appointmentModal .appointment-submit {
   }
 }
 
-
 /* =========================================================
    HERO / PALETTE / HEADER — FOLLOW-UP REFINEMENTS
 ========================================================= */
@@ -8033,7 +7692,6 @@ html.home-page body > .site-header .nav-button {
   }
 }
 
-
 /* TYPE SCALE CORRECTION — header controls smaller, main section navigation larger. */
 @media (min-width: 901px) {
   html.home-page body > .site-header .nav-button {
@@ -8052,7 +7710,6 @@ html.home-page body > .site-header .nav-button {
     font-size: 12px !important;
   }
 }
-
 
 /* =========================================================
    HERO — PORTRAIT SCALE + LOWER DIFFUSED ELLIPTICAL HALO
@@ -8076,7 +7733,6 @@ html.home-page .hero-portrait {
     transform: translateY(.6%) scale(1.05) !important;
   }
 }
-
 
 /* =========================================================
    PEARL HALO — EDITORIAL ATMOSPHERE / V3
@@ -8103,7 +7759,6 @@ html.home-page .hero-portrait {
   }
 }
 
-
 /* =========================================================
    HERO HALO — FIX LAYER OCCLUSION
    The portrait is a full rectangular photograph, not a cut-out.
@@ -8122,7 +7777,6 @@ html.home-page .hero-portrait {
   position: absolute !important;
   z-index: 3 !important;
 }
-
 
 /* =========================================================
    HERO HALO — V4 VISIBILITY / CONTRAST CORRECTION
@@ -8149,13 +7803,6 @@ html.home-page .hero-portrait {
   }
 }
 
-
-
-
-
-
-
-
 @media(min-width:901px){
   html.home-page .hero-editorial{
     position:absolute!important;
@@ -8168,9 +7815,6 @@ html.home-page .hero-portrait {
   html.home-page .hero-editorial{position:relative!important}
   html.home-page .hero-editorial-copy{position:relative!important;z-index:3!important}
 }
-
-
-
 
 html.home-page .hero-visual {
   z-index: auto !important;
@@ -8320,7 +7964,6 @@ html.home-page .hero-portrait {
   }
 }
 
-
 /* =========================================================
    HERO — FINAL CASCADE FIX
    Remove legacy left translations and all white/color filters.
@@ -8346,7 +7989,6 @@ html.home-page .hero-portrait {
     translate: 0 0 !important;
   }
 }
-
 
 /* =========================================================
    HERO — PHOTO POSITION CONTROLS + NARROWER VIEWPORT
@@ -8409,7 +8051,6 @@ html.home-page .hero-portrait {
   .hero-color-control { grid-template-columns: 86px minmax(80px, 1fr) 38px; }
   .hero-color-actions { flex-wrap: wrap; justify-content: flex-start; }
 }
-
 
 /* FIX: isolate each developer panel; hidden panels must never be revived by layout rules. */
 #developer-panel-content > [hidden],
@@ -8506,9 +8147,6 @@ html.home-page .hero-nav-divider {
   }
 }
 
-
-
-
 html.home-page .hero-visual > .hero-portrait{z-index:2!important;}
 
 /* FINAL HEADER BLEED FIX:
@@ -8519,7 +8157,6 @@ html.home-page .hero-visual > .hero-portrait{z-index:2!important;}
     overflow: visible !important;
   }
 }
-
 
 /* Dedicated one-centimetre control strip for moving only the right-side
    room/background photograph. The four directions remain on one line. */
@@ -8571,7 +8208,6 @@ html.home-page .hero-visual > .hero-portrait{z-index:2!important;}
 
 .hero-background-move-panel[hidden] { display: none !important; }
 
-
 /* FINAL SECTION NAVIGATION — Manrope Medium, subtle Sage surface.
    The article link keeps its existing animated underline and does not slide. */
 html.home-page .main-content .menu-section > .section-menu {
@@ -8581,36 +8217,18 @@ html.home-page .main-content .menu-section > .section-menu {
   background: rgba(238, 240, 232, .42) !important;
 }
 
-html.home-page .main-content .menu-section .section-menu > .menu-item {
-  font-family: 'Manrope', sans-serif !important;
+html.home-page .main-content .menu-section .section-menu > .menu-item {font-family: 'Manrope', sans-serif !important;
   font-size: 21px !important;
   font-weight: 500 !important;
-  font-style: normal !important;
   line-height: 1.35 !important;
   letter-spacing: .35px !important;
   text-transform: none !important;
-  transform-origin: left center !important;
   transition:
     color .24s ease,
-    transform .24s ease !important;
-}
-
-html.home-page .main-content .menu-section .section-menu > .menu-item:not(.menu-item-4):hover,
-html.home-page .main-content .menu-section .section-menu > .menu-item:not(.menu-item-4):focus-visible {
-  transform: translateX(3px) scale(1.025) !important;
-}
-
-html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover,
-html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible {
-  transform: scale(1.025) !important;
-}
+    transform .24s ease !important}
 
 @media (prefers-reduced-motion: reduce) {
-  html.home-page .main-content .menu-section .section-menu > .menu-item {
-    transition: none !important;
-  }
 }
-
 
 /* NEXT HOMEPAGE ALIGNMENT — title, divider and full-height navigation field. */
 @media (min-width: 901px) {
@@ -8648,7 +8266,6 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     background: transparent !important;
   }
 }
-
 
 /* NAVIGATION POLISH — larger type, soft left-side glow and blue-grey divider. */
 html.home-page .main-content .menu-section {
@@ -8713,14 +8330,9 @@ html.home-page .main-content .menu-section .section-menu > .menu-item {
   }
 }
 
-
 /* Remove only the small sage rectangle directly behind the navigation links. */
-html.home-page .main-content .menu-section > .section-menu {
-  background: transparent !important;
-  background-color: transparent !important;
-  box-shadow: none !important;
-}
-
+html.home-page .main-content .menu-section > .section-menu {background: transparent !important;
+  background-color: transparent !important}
 
 /* Remove the separate pale olive panel behind the left navigation.
    Keep the page background and all navigation typography/positioning unchanged. */
@@ -8732,10 +8344,8 @@ html.home-page .main-content .menu-section > .section-menu {
   }
 }
 
-
 /* Portrait image removed; disable any legacy portrait frame styles. */
 html.home-page .hero-portrait { display:none!important;border:0!important;outline:0!important;box-shadow:none!important; }
-
 
 html.home-page .hero-visual { position:absolute!important;isolation:isolate!important;overflow:visible!important; }
 
@@ -8745,7 +8355,6 @@ html.home-page .hero-visual { position:absolute!important;isolation:isolate!impo
     left: calc(32.5% - 3cm) !important;
   }
 }
-
 
 /* FINAL EDITORIAL REFINEMENTS — header typography, capsule geometry and hero alignment. */
 
@@ -8781,7 +8390,6 @@ html.home-page body > .site-header .nav-button {
     left: calc(32.5% - 4cm) !important;
   }
 }
-
 
 /* CLEAN PHOTO STAGE — only the source photograph remains. */
 html.home-page body { background:#fff !important; background-color:#fff !important; background-image:none !important; background-attachment:scroll !important; }
@@ -8848,8 +8456,6 @@ html.home-page .hero-background {
   accent-color: #C28B56 !important;
   cursor: pointer !important;
 }
-
-
 
 /* Evening wall atmosphere: the existing "Фон стены" controls drive these layers. */
 html.home-page .hero-visual {
@@ -8921,8 +8527,6 @@ html.home-page .hero-editorial-copy { position:relative; z-index:6 !important; }
   html.home-page .hero-edge-feather-layer::after { display:none; }
 }
 
-
-
 /* Homepage visual reset: no decorative color effects on the hero divider. */
 html.home-page .hero-nav-divider,
 html.home-page .hero-nav-divider.divider-fade,
@@ -8933,7 +8537,6 @@ html.home-page .hero-nav-divider.divider-mist {
   filter: none !important;
 }
 html.home-page .hero-nav-divider::after { display: none !important; }
-
 
 /* WALL HALO POSITION FIX — align the light field to the full hero, not the right photo stage. */
 @media (min-width: 901px) {
@@ -8946,7 +8549,6 @@ html.home-page .hero-nav-divider::after { display: none !important; }
   }
   html.home-page 
 }
-
 
 /* WALL HALO + SOFT SHADOWS — upper-left placement and 3cm shadow shift. */
 /* The lighting field spans the full hero canvas, independent of the right photo stage. */
@@ -8972,7 +8574,6 @@ html.home-page .hero-gentle-shade-left {
 html.home-page .hero-gentle-shade-bottom {
   right: calc(14% + 3cm) !important;
 }
-
 
 /* FULL-WIDTH EVENING WALL — shared page surface; photo remains above it. */
 /* One continuous cream gradient is the page surface, including header and navigation. */
@@ -9029,7 +8630,6 @@ html.home-page .main-content .menu-section {
 
 /* Keep the existing lamp and both soft-shadow coordinates unchanged. */
 
-
 /* PNG WALL TEXTURE DEFAULT + PHOTO FOREGROUND STACKING.
    The wall texture and ambient lighting stay behind the room photograph. */
 html.home-page .hero-visual { isolation:isolate !important; }
@@ -9041,7 +8641,6 @@ html.home-page .hero-paper-layer {
 }
 html.home-page .hero-edge-feather-layer { z-index:3 !important; }
 html.home-page .hero-background { z-index:5 !important; }
-
 
 /* RESTORE ORIGINAL RIGHT-HAND PHOTO POSITION.
    Keep the photo above the full-width wall and texture layers. */
@@ -9058,7 +8657,6 @@ html.home-page .hero-background { z-index:5 !important; }
     background-repeat: no-repeat !important;
   }
 }
-
 
 /* FLUID DESKTOP GEOMETRY
    Replace physical cm/mm offsets with bounded viewport-relative values.
@@ -9102,7 +8700,6 @@ html.home-page .hero-background { z-index:5 !important; }
     right: calc(14% + var(--hero-shadow-offset)) !important;
   }
 }
-
 
 /* PHOTO MOVEMENT — restore the controller after the final photo-layer overrides.
    The final background-image declaration previously reset background-position,
@@ -9259,7 +8856,6 @@ html.home-page .hero-background {
   .hero-background-move-controls { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .hero-background-move-control { grid-template-columns: auto minmax(40px, 1fr) 40px !important; }
 }
-
 
 /* =========================================================
    PHOTO → "ПСИХОЛОГИЧЕСКАЯ ПОМОЩЬ"
@@ -9467,7 +9063,6 @@ html.home-page.hero-photo-original-colors .hero-photo-soft-blur {
   filter: blur(var(--transition-edge-blur, 14px)) !important;
 }
 
-
 /* Шапка навигации внутри информационной шторки: прозрачная вверху, кремовая при прокрутке. */
 #sideDrawer .drawer-inner {
   padding-top: 0;
@@ -9523,7 +9118,6 @@ html.home-page.hero-photo-original-colors .hero-photo-soft-blur {
     padding-top: 12px;
   }
 }
-
 
 /* FIX: настоящая липкая шапка внутри прокручиваемой области шторки. */
 #sideDrawer #drawerViewport {
@@ -9595,7 +9189,6 @@ html.home-page.hero-photo-original-colors .hero-photo-soft-blur {
     padding-left: 1rem !important;
   }
 }
-
 
 /* =========================================================
    HOME — ШАПКА «СВЕТОВАЯ ДЫМКА» И НЕПРЕРЫВНЫЙ РАЗДЕЛИТЕЛЬ
@@ -9669,7 +9262,6 @@ html.home-page .main-content > .col-divider {
     display: none !important;
   }
 }
-
 
 /* =========================================================
    HOMEPAGE NAVIGATION — OLIVE LIGHT FIELD (DEMO MATCH)
@@ -9772,8 +9364,7 @@ html.home-page .main-content > .col-divider {
     text-transform: uppercase !important;
   }
 
-  html.home-page .main-content .menu-section > .section-menu {
-    display: flex !important;
+  html.home-page .main-content .menu-section > .section-menu {display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
@@ -9783,34 +9374,10 @@ html.home-page .main-content > .col-divider {
     padding: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-  }
-
-  html.home-page .main-content .menu-section > .section-menu::before {
-    content: "" !important;
-    position: absolute !important;
-    z-index: 0 !important;
-    left: 3px !important;
-    top: 15px !important;
-    bottom: 20px !important;
-    width: 1px !important;
-    height: auto !important;
-    margin: 0 !important;
-    background: linear-gradient(
-      180deg,
-      rgba(104,119,117,.52) 0%,
-      rgba(104,119,117,.35) 70%,
-      rgba(104,119,117,0) 100%
-    ) !important;
-    box-shadow: none !important;
-    filter: none !important;
-    pointer-events: none !important;
-  }
+    background: transparent !important}
 
   html.home-page .main-content .menu-section .section-menu > .menu-item,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
-    position: relative !important;
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {position: relative !important;
     z-index: 1 !important;
     display: flex !important;
     align-items: center !important;
@@ -9824,64 +9391,24 @@ html.home-page .main-content > .col-divider {
     border-radius: 0 !important;
     outline-offset: 3px !important;
     background: transparent !important;
-    box-shadow: none !important;
     color: #373831 !important;
     font-family: Arial, sans-serif !important;
     font-size: 22px !important;
     font-weight: 400 !important;
-    font-style: normal !important;
     line-height: 1.3 !important;
     letter-spacing: -.3px !important;
     text-align: left !important;
     text-decoration: none !important;
     text-transform: none !important;
     white-space: nowrap !important;
-    text-shadow: none !important;
     cursor: pointer !important;
-    transform: none !important;
     transition:
       color .32s cubic-bezier(.22,1,.36,1),
-      padding-left .32s cubic-bezier(.22,1,.36,1) !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item::before {
-    content: "" !important;
-    position: absolute !important;
-    z-index: 2 !important;
-    left: 0 !important;
-    top: 50% !important;
-    width: 7px !important;
-    height: 7px !important;
-    margin: 0 !important;
-    border: 0 !important;
-    border-radius: 50% !important;
-    background: #65777A !important;
-    box-shadow: 0 0 0 3px rgba(233,233,222,.5) !important;
-    opacity: 1 !important;
-    transform: translateY(-50%) !important;
-    transition:
-      background .32s cubic-bezier(.22,1,.36,1),
-      box-shadow .32s cubic-bezier(.22,1,.36,1) !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item:last-child::before {
-    display: none !important;
-  }
+      padding-left .32s cubic-bezier(.22,1,.36,1) !important}
 
   html.home-page .main-content .menu-section .section-menu > .menu-item:hover,
-  html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible {
-    color: #68756A !important;
-    padding-left: 35px !important;
-    transform: none !important;
-    filter: none !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item:hover::before,
-  html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::before {
-    background: #9B805F !important;
-    box-shadow: 0 0 0 4px rgba(155,128,95,.12) !important;
-    transform: translateY(-50%) !important;
-  }
+  html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible {color: #68756A !important;
+    transform: none !important}
 
   html.home-page .main-content .menu-section .section-menu .word-mask {
     display: inline-block !important;
@@ -9896,13 +9423,8 @@ html.home-page .main-content > .col-divider {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html.home-page .main-content .menu-section .section-menu > .menu-item,
-    html.home-page .main-content .menu-section .section-menu > .menu-item::before {
-      transition: none !important;
-    }
   }
 }
-
 
 /* Refine the navigation edge into three independent transition layers,
    matching the approved standalone demonstration. */
@@ -9972,7 +9494,6 @@ html.home-page .main-content > .col-divider {
   }
 }
 
-
 /* =========================================================
    HOMEPAGE — SINGLE FADING NAVIGATION DIVIDER + MATCHED CTA
    Retires the duplicate navigation-edge rule and old header CTA color.
@@ -10038,7 +9559,6 @@ html.home-page .main-content > .col-divider {
   }
 }
 
-
 /* FINAL DESKTOP ALIGNMENT — divider on the olive-to-ivory transition seam.
    Move the hero heading by the same horizontal delta, preserving its gap to the line.
    Reduce only the warm champagne glow in the header; keep the gradient geometry
@@ -10071,7 +9591,6 @@ html.home-page .main-content > .col-divider {
   }
 }
 
-
 /* Keep the complete hero copy safely to the right of the navigation divider. */
 @media (min-width: 901px) {
   html.home-page .hero-editorial-copy {
@@ -10083,7 +9602,6 @@ html.home-page .main-content > .col-divider {
     max-width: 720px !important;
   }
 }
-
 
 /* TRANSITION V1 PARKED — preserve its source, but remove every visual contribution.
    V2 has a dedicated mount point and a separate --hero-transition-v2-* namespace. */
@@ -10113,7 +9631,6 @@ html.home-page .hero-transition-legacy-tab:disabled {
 #hero-transition-panel {
   display: none !important;
 }
-
 
 /* Settings panel styled after the supplied dark lab control bar; no photo picker. */
 .hero-transition-v2-panel {
@@ -10177,7 +9694,6 @@ html.home-page .hero-transition-legacy-tab:disabled {
   .hero-transition-v2-controls { grid-template-columns: 1fr !important; }
 }
 
-
 /* PHOTO MOVEMENT PANEL — three compact horizontal controls, 4 cm each. */
 .hero-background-move-panel {
   height: auto !important;
@@ -10237,9 +9753,6 @@ html.home-page .hero-background {
   transform-origin: 50% 50% !important;
   clip-path: inset(0) !important;
 }
-
-
-
 
 /* ПЕРЕХОД 1 — faithful adaptation of the supplied four-layer stretched transition.
    All photo layers reuse the site's existing Fond-3.png; no new image assets. */
@@ -10399,7 +9912,6 @@ html.home-page .hero-background {
   html.home-page .hero-transition-atmospheric-veil { display:none !important; }
 }
 
-
 /* CURRENT WALL TEXTURE IN BOTH ACTIVE AREAS.
    The hero overlay sits above the active V2 atmospheric veil, but fades out
    before the Fond-3 photo column. The old under-photo paper layer is retired
@@ -10471,7 +9983,6 @@ html.home-page body > .site-header {
   backdrop-filter: blur(12px) !important;
 }
 
-
 /* RESTORE THE ORIGINAL WALL EDGE + LAMP HALO ABOVE THE V2 VEIL.
    Keep the original gradient/filter/position rules; only separate the lamp
    from the other ambient effects so this first pass changes just two controls. */
@@ -10494,7 +10005,6 @@ html.home-page body > .site-header {
     z-index: 10 !important;
   }
 }
-
 
 /* WALL ATMOSPHERE PASS 2
    Reuse the original lamp and shadow shapes; restore their visibility above
@@ -10547,7 +10057,6 @@ html.home-page body > .site-header {
   html.home-page .hero-wall-texture-overlay { z-index: 10 !important; }
 }
 
-
 /* Narrow wall-to-ivory seam: blend only 10% of the wall's first tone,
    then return fully to neutral ivory before the main photo transition. */
 @media (min-width: 601px) {
@@ -10556,14 +10065,12 @@ html.home-page body > .site-header {
   }
 }
 
-
 /* Fixed neutral wall background; selectable wall palettes have been retired. */
 :root {
   --wall-base-1: #F5F2EA;
   --wall-base-2: #EEEAE1;
   --wall-base-3: #E6E0D5;
 }
-
 
 /* PHOTO VISIBILITY — extend the left edge responsively.
    5.25vw corresponds to roughly 2cm on a 1440px-wide viewport and scales
@@ -10592,7 +10099,6 @@ html.home-page body > .site-header {
   }
 }
 
-
 /* NEUTRALIZE THE WARM LIGHT CAST.
    The restored lamp halo and ambient air glow were adding a broad peach/rose
    tint over the neutral wall. Keep the wall texture and soft shadow shapes. */
@@ -10613,7 +10119,6 @@ html.home-page body > .site-header {
     filter: blur(22px) !important;
   }
 }
-
 
 /* HOMEPAGE — LET THE PHOTO TRANSITION EXTEND BENEATH THE HEADER.
    The visual stage remains clipped; its parent no longer clips the upper
@@ -10641,7 +10146,6 @@ html.home-page .site-header .appointment-button:hover {
   filter: brightness(.94);
 }
 
-
 /* TEMPORARILY DISABLE THE WALL LAMP HALO EFFECT.
    Keep the settings panel and all other wall atmosphere controls intact. */
 html.home-page .hero-wall-halo-layer,
@@ -10651,7 +10155,6 @@ html.home-page .hero-lamp-warm-core {
   visibility: hidden !important;
   opacity: 0 !important;
 }
-
 
 /* NAVIGATION DIVIDER — no warm glow on the navigation side; a restrained
    neutral-white reflection falls only into the ivory content area. */
@@ -10690,7 +10193,6 @@ html.home-page .hero-lamp-warm-core {
   }
 }
 
-
 /* FINAL HOMEPAGE OVERRIDE — double the divider thickness and lock
    the header booking button to the requested blue-grey in every state. */
 @media (min-width: 901px) {
@@ -10707,7 +10209,6 @@ html.home-page body > .site-header .appointment-button:active {
   border: 1px solid #425A70 !important;
   box-shadow: 0 3px 9px rgba(48, 69, 87, .16) !important;
 }
-
 
 /* HEADER SHADOW — restrained warm-grey shade on the left,
    distinct soft white reflection over the portrait on the right. */
@@ -10762,7 +10263,6 @@ html.home-page body > .site-header .appointment-button:active {
   }
 }
 
-
 /* NAVIGATION TYPOGRAPHY + HOVER — preserve the existing panel surface,
    dimensions, drawer triggers and spacing; update only type and interaction. */
 html.home-page .main-content .menu-section > .menu-label {
@@ -10773,8 +10273,7 @@ html.home-page .main-content .menu-section > .menu-label {
 }
 
 html.home-page .main-content .menu-section .section-menu > .menu-item,
-html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
-  display: inline-flex !important;
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 {display: inline-flex !important;
   align-items: center !important;
   width: fit-content !important;
   max-width: 100% !important;
@@ -10782,107 +10281,30 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
   font-size: 21px !important;
   line-height: 1.32 !important;
   font-weight: 400 !important;
-  font-style: normal !important;
   letter-spacing: normal !important;
   text-decoration: none !important;
   color: #4a4741 !important;
   background: transparent !important;
   background-image: none !important;
   -webkit-text-fill-color: currentColor !important;
-  text-shadow: none !important;
   filter: none !important;
   opacity: 1 !important;
-  transform: translateX(0) !important;
   transition:
     transform .35s cubic-bezier(.25, 1, .5, 1),
     color .3s ease,
-    font-style .3s ease !important;
-}
+    font-style .3s ease !important}
 
-html.home-page .main-content .menu-section .section-menu > .menu-item::before {
-  content: "—";
-  display: inline-block;
-  flex: 0 0 auto;
-  width: 0;
-  margin-right: 0;
-  overflow: hidden;
-  opacity: 0;
-  color: #7c776d;
-  font-family: 'Lora', Georgia, serif;
-  font-style: normal;
-  transition:
-    width .35s cubic-bezier(.25, 1, .5, 1),
-    opacity .3s ease,
-    margin-right .35s ease;
-}
-
-html.home-page .main-content .menu-section .section-menu > .menu-item:first-child {
-  font-style: italic !important;
-  color: #2c2a26 !important;
-}
-
-html.home-page .main-content .menu-section .section-menu > .menu-item:first-child::before {
-  width: 20px;
-  margin-right: 8px;
-  opacity: 1;
-}
+html.home-page .main-content .menu-section .section-menu > .menu-item:first-child {color: #2c2a26 !important}
 
 html.home-page .main-content .menu-section .section-menu > .menu-item:hover,
-html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover {
-  font-style: italic !important;
-  color: #786b59 !important;
-  transform: translateX(6px) !important;
-}
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover {color: #786b59 !important}
 
 @media (prefers-reduced-motion: reduce) {
-  html.home-page .main-content .menu-section .section-menu > .menu-item,
-  html.home-page .main-content .menu-section .section-menu > .menu-item::before {
-    transition-duration: .01ms !important;
-  }
 }
-
 
 /* NAVIGATION DOTS — center each marker precisely on the vertical guide.
    Slightly larger markers stay quiet at rest and softly regain contrast on hover. */
 @media (min-width: 901px) {
-  html.home-page .main-content .menu-section > .section-menu::before {
-    left: 3px !important;
-    width: 1px !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item::before,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4::before {
-    content: "" !important;
-    display: block !important;
-    position: absolute !important;
-    left: -0.5px !important;
-    top: 50% !important;
-    width: 8px !important;
-    height: 8px !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    border: 0 !important;
-    border-radius: 50% !important;
-    background: #65777A !important;
-    box-shadow: 0 0 0 2px rgba(233,233,222,.38) !important;
-    opacity: .42 !important;
-    transform: translateY(-50%) scale(1) !important;
-    transition:
-      opacity .42s cubic-bezier(.22,1,.36,1),
-      background-color .42s cubic-bezier(.22,1,.36,1),
-      box-shadow .42s cubic-bezier(.22,1,.36,1),
-      transform .42s cubic-bezier(.22,1,.36,1) !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item:hover::before,
-  html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::before,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::before,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::before {
-    opacity: 1 !important;
-    background: #9B805F !important;
-    box-shadow: 0 0 0 3px rgba(155,128,95,.16), 0 0 8px rgba(101,119,122,.16) !important;
-    transform: translateY(-50%) scale(1.3) !important;
-  }
 }
 
 /* Slightly deepen the existing warm-grey divider without changing its width or fade. */
@@ -10897,83 +10319,9 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover {
   }
 }
 
-
 /* NAVIGATION MARKERS — make the guide, active segment and dot feel like
    one quiet animated detail; keep the idle state deliberately understated. */
 @media (min-width: 901px) {
-  html.home-page .main-content .menu-section > .section-menu::before {
-    background: rgba(101, 119, 122, .16) !important;
-    transition: background-color .48s cubic-bezier(.22,1,.36,1),
-                opacity .48s cubic-bezier(.22,1,.36,1) !important;
-    opacity: .72 !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item::before,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4::before {
-    width: 7px !important;
-    height: 7px !important;
-    left: 0 !important;
-    background: #718084 !important;
-    box-shadow: 0 0 0 1px rgba(233,233,222,.32) !important;
-    opacity: .2 !important;
-    transform: translateY(-50%) scale(.92) !important;
-    transition: opacity .48s cubic-bezier(.22,1,.36,1),
-                background-color .48s cubic-bezier(.22,1,.36,1),
-                box-shadow .48s cubic-bezier(.22,1,.36,1),
-                transform .48s cubic-bezier(.22,1,.36,1) !important;
-    z-index: 2 !important;
-  }
-
-  /* A short illuminated piece of the guide travels with each hovered dot. */
-  html.home-page .main-content .menu-section .section-menu > .menu-item::after,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4::after {
-    content: "" !important;
-    position: absolute !important;
-    left: 3px !important;
-    top: 50% !important;
-    width: 1px !important;
-    height: 30px !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border: 0 !important;
-    border-radius: 2px !important;
-    background: #9B805F !important;
-    opacity: 0 !important;
-    transform: translateY(-50%) scaleY(.35) !important;
-    transform-origin: center !important;
-    box-shadow: 0 0 5px rgba(155,128,95,.12) !important;
-    transition: opacity .48s cubic-bezier(.22,1,.36,1),
-                transform .48s cubic-bezier(.22,1,.36,1),
-                background-color .48s cubic-bezier(.22,1,.36,1) !important;
-    z-index: 1 !important;
-    pointer-events: none !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item:hover::before,
-  html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::before,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::before,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::before {
-    opacity: .94 !important;
-    background: #8C795F !important;
-    box-shadow: 0 0 0 2px rgba(140,121,95,.13) !important;
-    transform: translateY(-50%) scale(1.16) !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu > .menu-item:hover::after,
-  html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::after,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::after,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::after {
-    opacity: .72 !important;
-    transform: translateY(-50%) scaleY(1) !important;
-  }
-
-  html.home-page .main-content .menu-section > .section-menu:has(> .menu-item:hover)::before,
-  html.home-page .main-content .menu-section > .section-menu:has(> .menu-item:focus-visible)::before,
-  html.home-page .main-content .menu-section > .section-menu:has(> .menu-item-4:hover)::before,
-  html.home-page .main-content .menu-section > .section-menu:has(> .menu-item-4:focus-visible)::before {
-    background: rgba(101, 119, 122, .28) !important;
-    opacity: 1 !important;
-  }
 
   /* Requested blue-grey divider; retain its existing 2px width and fade. */
   html.home-page .main-content > .col-divider {
@@ -10987,15 +10335,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.home-page .main-content .menu-section > .section-menu::before,
-  html.home-page .main-content .menu-section .section-menu > .menu-item::before,
-  html.home-page .main-content .menu-section .section-menu > .menu-item::after,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4::before,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4::after {
-    transition-duration: .01ms !important;
-  }
 }
-
 
 /* HEADER BUTTON HOVER — adapt the reference's restrained scale animation
    to the existing header controls; preserve typography, colors and layout. */
@@ -11035,7 +10375,6 @@ html.home-page body > .site-header .appointment-button:active {
   }
 }
 
-
 /* HEADER BUTTONS — replace rectangular hover fill with a soft,
    restrained shadow response on all three controls. */
 html.home-page body > .site-header .nav-button,
@@ -11071,7 +10410,6 @@ html.home-page body > .site-header .appointment-button:active {
   box-shadow: 0 2px 6px rgba(48, 69, 87, .13) !important;
 }
 
-
 /* HEADER TEXT LINKS — modern understated Manrope styling.
    Keep the existing button geometry and appointment-button palette. */
 html.home-page body > .site-header .nav-button {
@@ -11101,7 +10439,6 @@ html.home-page body > .site-header .nav-button:focus-visible {
 html.home-page body > .site-header .nav-button:active {
   box-shadow: 0 1px 3px rgba(48, 69, 87, .07) !important;
 }
-
 
 /* FINAL HOMEPAGE DETAIL — synchronize the header CTA with the hero CTA,
    give the two text controls a genuinely oval hover silhouette, and refine
@@ -11164,7 +10501,6 @@ html.home-page body > .site-header .nav-button:focus-visible {
 html.home-page .hero-editorial-title {
   color: #2D3748 !important;
 }
-
 
 /* INFORMATION DRAWER — make the page behind the drawer visibly soften,
    keep its navigation header compact at every scroll position, and improve
@@ -11242,7 +10578,6 @@ html.home-page .hero-editorial-title {
     line-height: 1.68 !important;
   }
 }
-
 
 /* INFORMATION DRAWER — widen desktop panel, translucent white frosted header,
    one-step typography increase, and remove section-to-section color gradients. */
@@ -11389,42 +10724,18 @@ html.home-page .main-content .menu-section .section-menu > .menu-item:active,
 html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover,
 html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus,
 html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible,
-html.home-page .main-content .menu-section .section-menu > .menu-item-4:active {
-  animation: none !important;
-  transition: none !important;
-  transform: none !important;
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:active {transition: none !important;
   filter: none !important;
   opacity: 1 !important;
-  text-shadow: none !important;
   background: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-html.home-page .main-content .menu-section .section-menu > .menu-item::before,
-html.home-page .main-content .menu-section .section-menu > .menu-item::after,
-html.home-page .main-content .menu-section .section-menu > .menu-item-4::before,
-html.home-page .main-content .menu-section .section-menu > .menu-item-4::after,
-html.home-page .main-content .menu-section > .section-menu::before {
-  content: none !important;
-  display: none !important;
-  animation: none !important;
-  transition: none !important;
-  transform: none !important;
-}
-html.home-page .main-content .menu-section .section-menu .word-mask {
-  display: inline-block !important;
+  background-image: none !important}
+html.home-page .main-content .menu-section .section-menu .word-mask {display: inline-block !important;
   overflow: visible !important;
   visibility: visible !important;
   opacity: 1 !important;
-  transform: none !important;
-  transition: none !important;
-}
+  transition: none !important}
 html.home-page .main-content .menu-section .section-menu .word-from-bottom,
-html.home-page .main-content .menu-section .section-menu .word-from-top {
-  display: inline-block !important;
+html.home-page .main-content .menu-section .section-menu .word-from-top {display: inline-block !important;
   visibility: visible !important;
   opacity: 1 !important;
-  transform: none !important;
-  animation: none !important;
-  transition: none !important;
-}
+  animation: none !important}
