@@ -20,13 +20,20 @@
   gsap.registerPlugin(ScrollTrigger);
 
   const sections = Array.from(viewport.querySelectorAll(":scope > .block-section"));
+  const methodPanel = viewport.querySelector('[data-drawer-panel="method"]');
+  const requestsPanel = viewport.querySelector('[data-drawer-panel="requests"]');
+  const formatPanel = viewport.querySelector('[data-drawer-panel="format"]');
+  const educationPanel = viewport.querySelector('[data-drawer-panel="education"]');
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   let refreshFrame = 0;
   let destroyed = false;
+  let coreContext = null;
+  let formatContext = null;
 
   /*
-   * All ScrollTrigger instances created for the information drawer must use
-   * this scroller. No document/window scroll hijacking or scrollerProxy.
+   * All ScrollTrigger instances created for the information drawer use this
+   * scroller. No document/window scroll hijacking or scrollerProxy is used.
    */
   const config = Object.freeze({
     scroller: viewport,
@@ -49,31 +56,203 @@
     });
   }
 
-  /*
-   * The drawer contains dynamically rendered format entries and expandable
-   * content. Observe geometry changes so future scroll-linked scenes retain
-   * correct start/end positions after those elements are rendered or opened.
-   */
-  let resizeObserver = null;
-  if ("ResizeObserver" in window) {
-    resizeObserver = new ResizeObserver(scheduleRefresh);
-    resizeObserver.observe(viewport);
-    sections.forEach(section => resizeObserver.observe(section));
+  function reveal(targets, trigger, options = {}) {
+    const elements = gsap.utils.toArray(targets).filter(Boolean);
+    if (!elements.length || !trigger) return;
+
+    gsap.fromTo(elements, {
+      autoAlpha: 0,
+      y: options.fromY ?? 28
+    }, {
+      autoAlpha: 1,
+      y: 0,
+      duration: options.duration ?? 1.08,
+      stagger: options.stagger ?? 0.12,
+      ease: options.ease ?? "power3.out",
+      overwrite: "auto",
+      scrollTrigger: {
+        trigger,
+        scroller: viewport,
+        start: options.start ?? config.start,
+        toggleActions: "play none none reverse",
+        invalidateOnRefresh: true
+      }
+    });
   }
 
+  function buildCoreScenes() {
+    coreContext?.revert();
+    coreContext = null;
+    if (reducedMotionQuery.matches) return;
+
+    coreContext = gsap.context(() => {
+      /* 01 — METHOD: restrained editorial entrance and a slow depth layer. */
+      if (methodPanel) {
+        const heading = methodPanel.querySelector(".method-amber-heading");
+        reveal(
+          heading ? heading.querySelectorAll(".method-amber-kicker-row, h1") : [],
+          heading,
+          { fromY: 22, duration: 1.18, stagger: 0.16, start: "top 88%" }
+        );
+        const intro = methodPanel.querySelector(".method-amber-intro");
+        reveal(intro, intro, { fromY: 24, duration: 1.12, start: "top 88%" });
+        const quote = methodPanel.querySelector(".method-amber-quote");
+        reveal(quote, quote, { fromY: 20, duration: 1.22, start: "top 88%" });
+
+        const stage = methodPanel.querySelector(".method-dimensions-stage");
+        if (stage) {
+          const stageInner = stage.querySelector(".method-dimensions-stage-inner");
+          reveal(stageInner, stage, { fromY: 30, duration: 1.3, start: "top 90%" });
+          const nodes = stage.querySelectorAll(".method-dimensions-node");
+          reveal(nodes, stage, {
+            fromY: 22,
+            duration: 1.05,
+            stagger: 0.18,
+            start: "top 76%"
+          });
+
+          /* The monogram layer moves independently of the floating headings. */
+          const monograms = stage.querySelector(".method-dimensions-monograms");
+          if (monograms) {
+            gsap.fromTo(monograms, { y: 22 }, {
+              y: -22,
+              ease: "none",
+              scrollTrigger: {
+                trigger: stage,
+                scroller: viewport,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.8,
+                invalidateOnRefresh: true
+              }
+            });
+          }
+        }
+      }
+
+      /* 02 — REQUESTS: the list unfolds in a calm, deliberate sequence. */
+      if (requestsPanel) {
+        const heading = requestsPanel.querySelector(".requests-monolith-heading");
+        reveal(
+          heading ? heading.querySelectorAll(".requests-monolith-kicker, h1, p") : [],
+          heading,
+          { fromY: 24, duration: 1.1, stagger: 0.14, start: "top 88%" }
+        );
+        const list = requestsPanel.querySelector(".requests-monolith-list");
+        reveal(
+          list ? list.querySelectorAll(".requests-monolith-item") : [],
+          list,
+          { fromY: 24, duration: 1.02, stagger: 0.105, start: "top 86%" }
+        );
+      }
+
+      /* 04 — EDUCATION: a measured vertical sequence, row by row. */
+      if (educationPanel) {
+        const heading = educationPanel.querySelector(".education-editorial-heading");
+        reveal(
+          heading ? heading.querySelectorAll("h1, .education-editorial-note") : [],
+          heading,
+          { fromY: 26, duration: 1.16, stagger: 0.15, start: "top 88%" }
+        );
+        const list = educationPanel.querySelector(".education-monolith-list");
+        reveal(
+          list ? list.querySelectorAll(".education-monolith-row") : [],
+          list,
+          { fromY: 30, duration: 1.08, stagger: 0.14, start: "top 86%" }
+        );
+      }
+    }, drawer);
+  }
+
+  /*
+   * Format entries are rendered again when their accordion state changes.
+   * Keep their scene in a separate GSAP context so replaced nodes and their
+   * ScrollTriggers are properly reverted before the new DOM is animated.
+   */
+  function buildFormatScenes() {
+    formatContext?.revert();
+    formatContext = null;
+    if (reducedMotionQuery.matches || !formatPanel) return;
+
+    const container = formatPanel.querySelector("#fw-formats-container");
+    if (!container) return;
+
+    formatContext = gsap.context(() => {
+      const heading = formatPanel.querySelector(".fw-main-heading");
+      reveal(heading, heading, {
+        fromY: 26,
+        duration: 1.18,
+        start: "top 88%"
+      });
+
+      const entries = container.querySelectorAll(".fw-format-entry");
+      reveal(entries, container, {
+        fromY: 25,
+        duration: 1.04,
+        stagger: 0.12,
+        start: "top 86%"
+      });
+
+      const rhythmHeading = formatPanel.querySelector(".fw-rhythm-kicker-wrap");
+      reveal(rhythmHeading, rhythmHeading, {
+        fromY: 18,
+        duration: 1.0,
+        start: "top 88%"
+      });
+    }, formatPanel);
+  }
+
+  function buildScenes() {
+    buildCoreScenes();
+    buildFormatScenes();
+    scheduleRefresh();
+  }
+
+  /*
+   * The drawer's open/close class changes its geometry. Refresh after that
+   * transition; the viewport remains the only scroll source.
+   */
+  const drawerObserver = new MutationObserver(scheduleRefresh);
+  drawerObserver.observe(drawer, {
+    attributes: true,
+    attributeFilter: ["class"]
+  });
+
+  /*
+   * Watch structural changes only. The existing reading-position handler
+   * toggles section classes on every scroll frame; observing attributes here
+   * would cause expensive, unnecessary ScrollTrigger refreshes.
+   */
   const mutationObserver = new MutationObserver(records => {
-    /*
-     * Watch structural changes only. The existing reading-position handler
-     * toggles section classes on every scroll frame; observing attributes
-     * here would cause expensive, unnecessary global ScrollTrigger refreshes.
-     */
-    if (records.some(record => record.type === "childList")) scheduleRefresh();
+    let formatChanged = false;
+    let structureChanged = false;
+
+    records.forEach(record => {
+      if (record.type !== "childList") return;
+      structureChanged = true;
+      if (
+        record.target === formatPanel?.querySelector("#fw-formats-container") ||
+        formatPanel?.querySelector("#fw-formats-container")?.contains(record.target)
+      ) {
+        formatChanged = true;
+      }
+    });
+
+    if (formatChanged) buildFormatScenes();
+    if (structureChanged) scheduleRefresh();
   });
 
   mutationObserver.observe(viewport, {
     subtree: true,
     childList: true
   });
+
+  let resizeObserver = null;
+  if ("ResizeObserver" in window) {
+    resizeObserver = new ResizeObserver(scheduleRefresh);
+    resizeObserver.observe(viewport);
+    sections.forEach(section => resizeObserver.observe(section));
+  }
 
   window.addEventListener("resize", scheduleRefresh, { passive: true });
   window.addEventListener("load", scheduleRefresh, { once: true });
@@ -83,19 +262,17 @@
     document.fonts.ready.then(scheduleRefresh).catch(() => {});
   }
 
-  /*
-   * Reduced-motion users retain the complete content and native scrolling.
-   * The animation scenes are added in the next implementation stage.
-   */
   function handleMotionPreference() {
     if (reducedMotionQuery.matches) {
+      coreContext?.revert();
+      formatContext?.revert();
+      coreContext = null;
+      formatContext = null;
       ScrollTrigger.getAll().forEach(trigger => {
-        if (viewport.contains(trigger.trigger) || trigger.scroller === viewport) {
-          trigger.kill();
-        }
+        if (trigger.scroller === viewport) trigger.kill();
       });
     } else {
-      scheduleRefresh();
+      buildScenes();
     }
   }
 
@@ -109,8 +286,11 @@
     if (destroyed) return;
     destroyed = true;
     if (refreshFrame) window.cancelAnimationFrame(refreshFrame);
+    coreContext?.revert();
+    formatContext?.revert();
     resizeObserver?.disconnect();
     mutationObserver.disconnect();
+    drawerObserver.disconnect();
     window.removeEventListener("resize", scheduleRefresh);
     window.removeEventListener("load", scheduleRefresh);
     document.removeEventListener("visibilitychange", scheduleRefresh);
@@ -120,9 +300,7 @@
       reducedMotionQuery.removeListener(handleMotionPreference);
     }
     ScrollTrigger.getAll().forEach(trigger => {
-      if (viewport.contains(trigger.trigger) || trigger.scroller === viewport) {
-        trigger.kill();
-      }
+      if (trigger.scroller === viewport) trigger.kill();
     });
   }
 
@@ -134,9 +312,10 @@
     config,
     refresh,
     scheduleRefresh,
+    rebuild: buildScenes,
     destroy
   });
 
-  scheduleRefresh();
-  console.info("[DrawerMotion] Scoped scroll system ready for the information drawer.");
+  buildScenes();
+  console.info("[DrawerMotion] Editorial motion scenes initialized inside the information drawer.");
 })();
