@@ -10869,3 +10869,21 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
   padding: 0 18px 0 30px !important;
   margin: 0 !important;
 }
+
+
+/* HOMEPAGE NAVIGATION — contained width and refined hover palette. */
+html.home-page .main-content .menu-section .section-menu > .menu-item,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+  /* Leave a clear gutter before the central divider, including the skewed edge. */
+  width: calc(100% - clamp(32px, 3.2vw, 46px)) !important;
+  max-width: calc(100% - clamp(32px, 3.2vw, 46px)) !important;
+  flex-basis: 44px !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::after {
+  background-color: rgba(255, 255, 255, .94) !important;
+  border-right: 2px solid #005D66 !important;
+}
