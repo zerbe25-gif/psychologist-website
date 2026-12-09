@@ -60,14 +60,24 @@
     const elements = gsap.utils.toArray(targets).filter(Boolean);
     if (!elements.length || !trigger) return;
 
+    const compactMotion = window.matchMedia("(max-width: 760px)").matches;
+    const requestedY = options.fromY ?? 28;
+    const fromY = compactMotion ? Math.min(requestedY, 16) : requestedY;
+    const duration = compactMotion
+      ? Math.min(options.duration ?? 1.08, 0.9)
+      : (options.duration ?? 1.08);
+    const stagger = compactMotion
+      ? Math.min(options.stagger ?? 0.12, 0.085)
+      : (options.stagger ?? 0.12);
+
     gsap.fromTo(elements, {
       autoAlpha: 0,
-      y: options.fromY ?? 28
+      y: fromY
     }, {
       autoAlpha: 1,
       y: 0,
-      duration: options.duration ?? 1.08,
-      stagger: options.stagger ?? 0.12,
+      duration,
+      stagger,
       ease: options.ease ?? "power3.out",
       overwrite: "auto",
       scrollTrigger: {
@@ -146,6 +156,23 @@
         );
       }
 
+      /* 03 — FORMAT: the section title belongs to the stable scene;
+         dynamic accordion entries are managed in their own context below. */
+      if (formatPanel) {
+        const heading = formatPanel.querySelector(".fw-main-heading");
+        reveal(heading, heading, {
+          fromY: 26,
+          duration: 1.18,
+          start: "top 88%"
+        });
+        const rhythmHeading = formatPanel.querySelector(".fw-rhythm-kicker-wrap");
+        reveal(rhythmHeading, rhythmHeading, {
+          fromY: 18,
+          duration: 1.0,
+          start: "top 88%"
+        });
+      }
+
       /* 04 — EDUCATION: a measured vertical sequence, row by row. */
       if (educationPanel) {
         const heading = educationPanel.querySelector(".education-editorial-heading");
@@ -178,13 +205,6 @@
     if (!container) return;
 
     formatContext = gsap.context(() => {
-      const heading = formatPanel.querySelector(".fw-main-heading");
-      reveal(heading, heading, {
-        fromY: 26,
-        duration: 1.18,
-        start: "top 88%"
-      });
-
       const entries = container.querySelectorAll(".fw-format-entry");
       reveal(entries, container, {
         fromY: 25,
@@ -192,14 +212,7 @@
         stagger: 0.12,
         start: "top 86%"
       });
-
-      const rhythmHeading = formatPanel.querySelector(".fw-rhythm-kicker-wrap");
-      reveal(rhythmHeading, rhythmHeading, {
-        fromY: 18,
-        duration: 1.0,
-        start: "top 88%"
-      });
-    }, formatPanel);
+    }, container);
   }
 
   function buildScenes() {
