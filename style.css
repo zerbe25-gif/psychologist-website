@@ -12072,3 +12072,95 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-2 > .word-
   white-space: nowrap !important;
   overflow: visible !important;
 }
+
+
+/* NAVIGATION FIX — visible ivory fill, layered wine tabs and right diagonal edge.
+   Final override for the existing menu structure; drawer triggers remain untouched. */
+html.home-page .main-content .menu-section .section-menu > .menu-item,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 0 -3px 0 -2px !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+  background: rgba(255, 255, 255, .94) !important;
+  border: 0 !important;
+  border-right: 2px solid #4B1D24 !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+  transform: skewX(-16deg) scaleX(0) !important;
+  transform-origin: left center !important;
+  transition:
+    transform 1s cubic-bezier(.22, 1, .36, 1),
+    opacity .45s ease !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  left: -3px !important;
+  top: 25% !important;
+  width: 9px !important;
+  height: 50% !important;
+  z-index: 1 !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #8A4650 !important;
+  opacity: 0 !important;
+  transform: skewX(-16deg) !important;
+  transform-origin: center !important;
+  transition:
+    left .8s cubic-bezier(.22, 1, .36, 1),
+    opacity .45s ease,
+    transform .8s cubic-bezier(.22, 1, .36, 1) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item > .word-mask,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 > .word-mask,
+html.home-page .main-content .menu-section .section-menu > .menu-item > .word-mask > span,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 > .word-mask > span {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::after {
+  opacity: 1 !important;
+  transform: skewX(-16deg) scaleX(1) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::before {
+  left: -3px !important;
+  top: 25% !important;
+  width: 9px !important;
+  height: 50% !important;
+  opacity: .92 !important;
+  transform: skewX(-16deg) !important;
+}
+
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible {
+  color: #1B1816 !important;
+}
