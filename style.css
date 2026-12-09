@@ -11066,14 +11066,14 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
 }
 
 
-/* HARD OVERRIDE — requests and education must use the exact Articles paper color.
-   Target the actual section elements inside #drawerViewport, not the drawer shell. */
+/* HARD OVERRIDE — match the exact light turquoise surface used by article pages.
+   The article page declares #F2F7F6; keep both drawer sections solid and texture-free. */
 #sideDrawer .viewport#drawerViewport > section.block-section[data-drawer-panel="requests"],
 #sideDrawer .viewport#drawerViewport > section.block-section[data-drawer-panel="education"],
 #sideDrawer #drawerViewport section.block-section[data-drawer-panel="requests"],
 #sideDrawer #drawerViewport section.block-section[data-drawer-panel="education"] {
-  background: #FAF8F3 !important;
-  background-color: #FAF8F3 !important;
+  background: #F2F7F6 !important;
+  background-color: #F2F7F6 !important;
   background-image: none !important;
   background-repeat: no-repeat !important;
   box-shadow: none !important;
