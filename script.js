@@ -234,6 +234,38 @@ if (appointmentForm) {
   tabs.forEach((button,index)=>button.addEventListener("click",()=>goToBlock(index)));
   closeButton.addEventListener("click",closeDrawer);
   backdrop.addEventListener("click",closeDrawer);
+
+  /* Handoff from the drawer CTA to the appointment capsule.
+     Let the drawer finish its own transform/visibility transition first;
+     the capsule controller then opens the appointment dialog above the page. */
+  const drawerAppointmentButton=drawer.querySelector("[data-appointment-open]");
+  if(drawerAppointmentButton){
+    drawerAppointmentButton.addEventListener("click",event=>{
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if(!drawerOpen)return;
+
+      closeDrawer();
+
+      let handoffDone=false;
+      const finishHandoff=()=>{
+        if(handoffDone)return;
+        handoffDone=true;
+        drawer.removeEventListener("transitionend",onDrawerTransitionEnd);
+        document.dispatchEvent(new CustomEvent("drawer:open-appointment"));
+      };
+      const onDrawerTransitionEnd=event=>{
+        if(event.target===drawer && event.propertyName==="transform")finishHandoff();
+      };
+
+      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+        finishHandoff();
+      }else{
+        drawer.addEventListener("transitionend",onDrawerTransitionEnd);
+        window.setTimeout(finishHandoff,1350);
+      }
+    });
+  }
   document.addEventListener("keydown",event=>{
     if(!drawerOpen)return;
     if(event.key==="Escape"){
@@ -401,7 +433,13 @@ window.closeDeveloperPanel = function() {
     }
 
     document.querySelectorAll("[data-appointment-open]").forEach(button => {
-        if (appointmentModal) button.addEventListener("click", () => openCapsule(appointmentModal));
+        if (appointmentModal && !button.closest("#sideDrawer")) {
+            button.addEventListener("click", () => openCapsule(appointmentModal));
+        }
+    });
+
+    document.addEventListener("drawer:open-appointment", () => {
+        if (appointmentModal) openCapsule(appointmentModal);
     });
 
     document.querySelectorAll("[data-capsule-close]").forEach(button => {
