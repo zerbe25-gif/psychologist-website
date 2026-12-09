@@ -10887,3 +10887,91 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
   background-color: rgba(255, 255, 255, .94) !important;
   border-right: 2px solid #005D66 !important;
 }
+
+
+/* DRAWER HEADER TABS — subtle oval active control, no underline indicator. */
+#sideDrawer #drawerViewport > .drawer-header .drawer-tabs,
+#sideDrawer #drawerViewport > .drawer-header.is-scrolled .drawer-tabs {
+  padding-bottom: 2px !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Remove both the moving navigation line and the old per-label underline. */
+#sideDrawer #drawerViewport > .drawer-header .drawer-tabs::before,
+#sideDrawer #drawerViewport > .drawer-header .drawer-tabs::after,
+#sideDrawer #drawerViewport > .drawer-header .drawer-tabs button::after,
+#sideDrawer #drawerViewport > .drawer-header .drawer-tabs button.is-active::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+}
+
+/* Inactive labels settle slightly lower; the selected label gently rises
+   into a restrained oval, with a much smaller lift than the homepage header. */
+#sideDrawer #drawerViewport > .drawer-header .drawer-tabs button,
+#sideDrawer #drawerViewport > .drawer-header.is-scrolled .drawer-tabs button {
+  position: relative !important;
+  top: 0 !important;
+  padding: 7px 12px !important;
+  border: 1px solid transparent !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #64706B !important;
+  opacity: .68 !important;
+  filter: none !important;
+  box-shadow: 0 0 0 rgba(45, 55, 72, 0) !important;
+  transform: translate3d(0, 2px, 0) !important;
+  transition:
+    color 680ms cubic-bezier(.22, 1, .36, 1),
+    opacity 680ms cubic-bezier(.22, 1, .36, 1),
+    background-color 680ms cubic-bezier(.22, 1, .36, 1),
+    border-color 680ms cubic-bezier(.22, 1, .36, 1),
+    box-shadow 680ms cubic-bezier(.22, 1, .36, 1),
+    transform 680ms cubic-bezier(.22, 1, .36, 1) !important;
+  will-change: opacity, transform;
+}
+
+#sideDrawer #drawerViewport > .drawer-header .drawer-tabs button.is-active,
+#sideDrawer #drawerViewport > .drawer-header.is-scrolled .drawer-tabs button.is-active {
+  color: #354C49 !important;
+  background: rgba(255, 255, 255, .78) !important;
+  border-color: rgba(53, 76, 73, .13) !important;
+  opacity: 1 !important;
+  filter: none !important;
+  box-shadow:
+    0 3px 9px rgba(45, 55, 72, .075),
+    0 1px 2px rgba(45, 55, 72, .045) !important;
+  transform: translate3d(0, -1.5px, 0) !important;
+}
+
+#sideDrawer #drawerViewport > .drawer-header .drawer-tabs button:hover,
+#sideDrawer #drawerViewport > .drawer-header .drawer-tabs button:focus-visible {
+  color: #354C49 !important;
+  background: rgba(255, 255, 255, .52) !important;
+  box-shadow: 0 2px 7px rgba(45, 55, 72, .06) !important;
+  transform: translate3d(0, -1px, 0) !important;
+  outline-offset: 3px;
+}
+
+/* Close control: move 6px to the right (smaller right offset). */
+#sideDrawer #drawerClose.drawer-close {
+  right: 55px !important;
+}
+
+@media (max-width: 760px) {
+  #sideDrawer #drawerViewport > .drawer-header .drawer-tabs button,
+  #sideDrawer #drawerViewport > .drawer-header.is-scrolled .drawer-tabs button {
+    padding: 6px 9px !important;
+  }
+  #sideDrawer #drawerClose.drawer-close {
+    right: 55px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sideDrawer #drawerViewport > .drawer-header .drawer-tabs button,
+  #sideDrawer #drawerViewport > .drawer-header.is-scrolled .drawer-tabs button {
+    transition: none !important;
+  }
+}
