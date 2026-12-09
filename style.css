@@ -10851,3 +10851,21 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     transition: none !important;
   }
 }
+
+
+/* HOMEPAGE NAVIGATION — uniform wider, compact hit areas. */
+html.home-page .main-content .menu-section .section-menu > .menu-item,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  flex: 0 0 44px !important;
+  padding: 0 18px 0 30px !important;
+  margin: 0 !important;
+}
