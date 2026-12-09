@@ -11064,3 +11064,42 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     font-size: 12px !important;
   }
 }
+
+
+/* HARD OVERRIDE — requests and education must use the exact Articles paper color.
+   Target the actual section elements inside #drawerViewport, not the drawer shell. */
+#sideDrawer .viewport#drawerViewport > section.block-section[data-drawer-panel="requests"],
+#sideDrawer .viewport#drawerViewport > section.block-section[data-drawer-panel="education"],
+#sideDrawer #drawerViewport section.block-section[data-drawer-panel="requests"],
+#sideDrawer #drawerViewport section.block-section[data-drawer-panel="education"] {
+  background: #FAF8F3 !important;
+  background-color: #FAF8F3 !important;
+  background-image: none !important;
+  background-repeat: no-repeat !important;
+  box-shadow: none !important;
+}
+#sideDrawer #drawerViewport section.block-section[data-drawer-panel="requests"]::before,
+#sideDrawer #drawerViewport section.block-section[data-drawer-panel="requests"]::after,
+#sideDrawer #drawerViewport section.block-section[data-drawer-panel="education"]::before,
+#sideDrawer #drawerViewport section.block-section[data-drawer-panel="education"]::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  background-image: none !important;
+}
+#sideDrawer #drawerViewport .requests-monolith,
+#sideDrawer #drawerViewport .education-editorial-layout {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Close icon: another 10px to the right from its previous 55px offset. */
+#sideDrawer #drawerClose.drawer-close {
+  right: 45px !important;
+}
+@media (max-width: 760px) {
+  #sideDrawer #drawerClose.drawer-close {
+    right: 45px !important;
+  }
+}
