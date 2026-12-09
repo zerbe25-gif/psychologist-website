@@ -30,6 +30,13 @@
   let destroyed = false;
   let coreContext = null;
   let formatContext = null;
+  const revealedElements = new WeakSet();
+
+  function isCompactMotionViewport() {
+    return window.matchMedia("(max-width: 760px)").matches || viewport.clientHeight <= 520;
+  }
+
+  let compactMotionMode = isCompactMotionViewport();
 
   /*
    * All ScrollTrigger instances created for the information drawer use this
@@ -60,7 +67,7 @@
     const elements = gsap.utils.toArray(targets).filter(Boolean);
     if (!elements.length || !trigger) return;
 
-    const compactMotion = window.matchMedia("(max-width: 760px)").matches;
+    const compactMotion = isCompactMotionViewport();
     const requestedY = options.fromY ?? 28;
     const fromY = compactMotion ? Math.min(requestedY, 16) : requestedY;
     const duration = compactMotion
@@ -84,11 +91,16 @@
     const viewportRect = viewport.getBoundingClientRect();
 
     elements.forEach((element, index) => {
+      if (revealedElements.has(element)) return;
+
       const rect = element.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
 
       const isAlreadyVisibleOrPassed = rect.top < viewportRect.bottom - 1;
-      if (isAlreadyVisibleOrPassed) return;
+      if (isAlreadyVisibleOrPassed) {
+        revealedElements.add(element);
+        return;
+      }
 
       gsap.set(element, {
         autoAlpha: 0,
@@ -99,17 +111,23 @@
       ScrollTrigger.create({
         trigger: element,
         scroller: viewport,
-        start: options.start ?? config.start,
+        start: () => viewport.clientHeight <= 520
+          ? "top bottom-=8px"
+          : (options.start ?? config.start),
         once: true,
         invalidateOnRefresh: true,
         onEnter: () => {
-          if (played) return;
+          if (played || revealedElements.has(element)) return;
           played = true;
+          revealedElements.add(element);
+          const currentDelay = viewport.clientHeight <= 520
+            ? Math.min(index * stagger, 0.12)
+            : index * stagger;
           gsap.to(element, {
             autoAlpha: 1,
             y: 0,
             duration,
-            delay: index * stagger,
+            delay: currentDelay,
             ease: options.ease ?? "power3.out",
             overwrite: "auto",
             clearProps: "opacity,visibility,transform"
@@ -296,7 +314,17 @@
     sections.forEach(section => resizeObserver.observe(section));
   }
 
-  window.addEventListener("resize", scheduleRefresh, { passive: true });
+  function handleViewportResize() {
+    const nextMode = isCompactMotionViewport();
+    if (nextMode !== compactMotionMode) {
+      compactMotionMode = nextMode;
+      buildScenes();
+      return;
+    }
+    scheduleRefresh();
+  }
+
+  window.addEventListener("resize", handleViewportResize, { passive: true });
   window.addEventListener("load", scheduleRefresh, { once: true });
   document.addEventListener("visibilitychange", scheduleRefresh);
 
@@ -333,7 +361,7 @@
     resizeObserver?.disconnect();
     mutationObserver.disconnect();
     drawerObserver.disconnect();
-    window.removeEventListener("resize", scheduleRefresh);
+    window.removeEventListener("resize", handleViewportResize);
     window.removeEventListener("load", scheduleRefresh);
     document.removeEventListener("visibilitychange", scheduleRefresh);
     if (reducedMotionQuery.removeEventListener) {
