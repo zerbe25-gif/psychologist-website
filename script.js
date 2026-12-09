@@ -748,47 +748,53 @@ function setDeveloperPanel(sectionId, button) {
   });
   syncFormatAccordion();
 
-  /* Повторяемый reveal: вниз — после полного входа карточки,
-     вверх — когда в область просмотра входит не менее трети карточки. */
+  /* Reveal блока длительности — один раз за посещение раздела.
+     Изменение высоты аккордеона может увести карточки за край viewport,
+     но само по себе не должно сбрасывать их анимационное состояние. */
   const rhythmSection = root.querySelector('#fw-rhythm-section');
   const cards = Array.from(root.querySelectorAll('.fw-rhythm-card'));
   const viewport = root.closest('.viewport') || document.querySelector('#sideDrawer .viewport');
   if (rhythmSection && cards.length && viewport) {
     let framePending = false;
+    let formatVisitActive = false;
 
     function updateRhythmReveal() {
       framePending = false;
       const viewportRect = viewport.getBoundingClientRect();
       const viewTop = viewportRect.top;
       const viewBottom = viewportRect.bottom;
-      const viewHeight = viewport.clientHeight || viewportRect.height;
+      const formatRect = root.getBoundingClientRect();
+      const formatOutside = formatRect.bottom <= viewTop || formatRect.top >= viewBottom;
 
+      /* Сбрасываем одноразовые флаги только после полного ухода со страницы
+         «Формат работы». Повторное появление из-за аккордеона их не сбрасывает. */
+      if (formatOutside) {
+        if (formatVisitActive) {
+          formatVisitActive = false;
+          rhythmSection.classList.remove('is-visible');
+          cards.forEach(card => card.classList.remove('is-revealed'));
+        }
+        return;
+      }
+
+      formatVisitActive = true;
       const sectionRect = rhythmSection.getBoundingClientRect();
       const groupOutside = sectionRect.bottom <= viewTop || sectionRect.top >= viewBottom;
       if (groupOutside) rhythmSection.classList.remove('is-visible');
 
-      let anyCardVisible = false;
       cards.forEach(card => {
+        if (card.classList.contains('is-revealed')) return;
+
         const rect = card.getBoundingClientRect();
-        const fullyOutside = rect.bottom <= viewTop || rect.top >= viewBottom;
         const visibleHeight = Math.max(0, Math.min(rect.bottom, viewBottom) - Math.max(rect.top, viewTop));
         const visibleRatio = rect.height ? visibleHeight / rect.height : 0;
-        /* Не ждём полного размещения карточки во viewport:
-           достаточно, чтобы в него вошла треть карточки, при любом направлении прокрутки. */
-        const shouldReveal = visibleRatio >= 1 / 3;
-
-        if (fullyOutside) {
-          card.classList.remove('is-revealed');
-        } else {
-          anyCardVisible = true;
-          if (shouldReveal && !card.classList.contains('is-revealed')) {
-            card.classList.add('is-revealed');
-          }
+        /* Первое появление — когда в viewport входит не менее трети карточки. */
+        if (visibleRatio >= 1 / 3) {
+          card.classList.add('is-revealed');
         }
       });
 
-      if (!anyCardVisible) rhythmSection.classList.remove('is-visible');
-      else if (cards.some(card => card.classList.contains('is-revealed'))) {
+      if (cards.some(card => card.classList.contains('is-revealed'))) {
         rhythmSection.classList.add('is-visible');
       }
     }
