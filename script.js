@@ -778,9 +778,9 @@ function setDeveloperPanel(sectionId, button) {
       }
 
       formatVisitActive = true;
-      const sectionRect = rhythmSection.getBoundingClientRect();
-      const groupOutside = sectionRect.bottom <= viewTop || sectionRect.top >= viewBottom;
-      if (groupOutside) rhythmSection.classList.remove('is-visible');
+      /* Не снимаем is-visible при временном выходе группы за viewport:
+         изменение высоты аккордеона не является новым посещением раздела.
+         Состояние сбрасывается выше — только когда весь format root ушёл из viewport. */
 
       cards.forEach(card => {
         if (card.classList.contains('is-revealed')) return;
