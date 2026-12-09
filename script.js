@@ -188,7 +188,29 @@ if (appointmentForm) {
       drawer.setAttribute("aria-hidden","false");
       backdrop.setAttribute("aria-hidden","false");
     }
-    goToBlock(index,wasClosed);
+    if(wasClosed){
+      /*
+       * The drawer may still be completing its opening/layout pass when the
+       * homepage navigation is clicked. Defer the initial jump until the
+       * shared viewport has a measurable scroll range; otherwise the browser
+       * can clamp scrollTop to zero while the active tab already changes.
+       */
+      let layoutAttempts=0;
+      const navigateWhenReady=()=>{
+        if(!drawerOpen)return;
+        const viewportReady=viewport.clientHeight>0 &&
+          viewport.scrollHeight>viewport.clientHeight+1;
+        if(!viewportReady && layoutAttempts++<120){
+          window.requestAnimationFrame(navigateWhenReady);
+          return;
+        }
+        goToBlock(index,true);
+        scheduleReadingPosition();
+      };
+      window.requestAnimationFrame(()=>window.requestAnimationFrame(navigateWhenReady));
+    }else{
+      goToBlock(index,false);
+    }
     closeButton.focus();
   }
 
