@@ -5511,13 +5511,15 @@ html.initial-load-reveal .site-header {
 /* Плавный двусторонний переход между разделами:
    размытие предыдущего раздела привязано к реальной прокрутке и
    поэтому так же плавно исчезает при движении назад. */
-#sideDrawer .block-section.is-transition-blurring {
+#sideDrawer #drawerViewport > .block-section.is-transition-blurring {
+  /* Более специфичный селектор перекрывает legacy filter:none !important,
+     не затрагивая остальные элементы шторки и главную страницу. */
   filter: blur(var(--section-transition-blur, 0px)) !important;
-  transition: filter 90ms linear !important;
+  transition: filter 140ms cubic-bezier(.2, .7, .25, 1) !important;
   will-change: filter;
 }
 @media (prefers-reduced-motion: reduce) {
-  #sideDrawer .block-section.is-transition-blurring {
+  #sideDrawer #drawerViewport > .block-section.is-transition-blurring {
     filter: none !important;
     transition: none !important;
   }
