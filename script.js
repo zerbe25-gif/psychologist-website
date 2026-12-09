@@ -586,12 +586,58 @@ function setDeveloperPanel(sectionId, button) {
   const items = Array.from(root.querySelectorAll('.requests-monolith-item'));
   if (!items.length) return;
 
+  function setContentState(content, open) {
+    const motion = window.drawerMotion;
+    const gsap = motion && motion.gsap;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!gsap || reducedMotion) {
+      content.hidden = !open;
+      return;
+    }
+
+    gsap.killTweensOf(content);
+    if (open) {
+      content.hidden = false;
+      gsap.fromTo(content, {
+        height: 0,
+        opacity: 0,
+        y: -7,
+        overflow: 'hidden'
+      }, {
+        height: 'auto',
+        opacity: 1,
+        y: 0,
+        duration: 0.68,
+        ease: 'power3.out',
+        onComplete: () => {
+          gsap.set(content, { clearProps: 'height,opacity,transform,overflow' });
+          motion.scheduleRefresh();
+        }
+      });
+    } else {
+      gsap.to(content, {
+        height: 0,
+        opacity: 0,
+        y: -5,
+        overflow: 'hidden',
+        duration: 0.42,
+        ease: 'power2.in',
+        onComplete: () => {
+          content.hidden = true;
+          gsap.set(content, { clearProps: 'height,opacity,transform,overflow' });
+          motion.scheduleRefresh();
+        }
+      });
+    }
+  }
+
   function setOpen(item, open, moveFocus) {
     const button = item.querySelector('.requests-monolith-trigger');
     const content = item.querySelector('.requests-monolith-content');
     item.classList.toggle('is-open', open);
     button.setAttribute('aria-expanded', String(open));
-    content.hidden = !open;
+    setContentState(content, open);
     if (moveFocus) button.focus();
   }
 
