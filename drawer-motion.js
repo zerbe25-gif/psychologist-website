@@ -71,48 +71,52 @@
       : (options.stagger ?? 0.12);
 
     /*
-     * Build the entrance paused and let the trigger decide whether it is a
-     * genuine first entrance. Direct tab jumps often place headings inside
-     * the viewport already; replaying their reveal there looks like flicker.
-     * In that case the content stays in its natural, fully visible state.
+     * Critical anti-flash rule:
+     * Never create a from-state for content that is already visible. The old
+     * paused fromTo() left such nodes visible until ScrollTrigger entered,
+     * then snapped them back to opacity:0/y and played them a second time.
+     *
+     * Each not-yet-seen element is measured independently. Only elements
+     * fully below the drawer viewport are prepared in a hidden state before
+     * they can enter the screen. Visible or already-passed elements are left
+     * untouched and are never animated again.
      */
-    const entrance = gsap.fromTo(elements, {
-      autoAlpha: 0,
-      y: fromY
-    }, {
-      autoAlpha: 1,
-      y: 0,
-      immediateRender: false,
-      duration,
-      stagger,
-      ease: options.ease ?? "power3.out",
-      overwrite: "auto",
-      paused: true
-    });
+    const viewportRect = viewport.getBoundingClientRect();
 
-    const playIfFresh = () => {
-      const triggerRect = trigger.getBoundingClientRect();
-      const viewportRect = viewport.getBoundingClientRect();
-      const revealThreshold = viewport.clientHeight * 0.45;
-      const alreadyInReadingArea =
-        triggerRect.top < viewportRect.top + revealThreshold;
+    elements.forEach((element, index) => {
+      const rect = element.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
 
-      if (alreadyInReadingArea) {
-        entrance.progress(1).pause();
-        return;
-      }
+      const isAlreadyVisibleOrPassed = rect.top < viewportRect.bottom - 1;
+      if (isAlreadyVisibleOrPassed) return;
 
-      entrance.play(0);
-    };
+      gsap.set(element, {
+        autoAlpha: 0,
+        y: fromY,
+        clearProps: "visibility"
+      });
 
-    ScrollTrigger.create({
-      trigger,
-      scroller: viewport,
-      start: options.start ?? config.start,
-      once: true,
-      onEnter: playIfFresh,
-      onEnterBack: playIfFresh,
-      invalidateOnRefresh: true
+      let played = false;
+      ScrollTrigger.create({
+        trigger: element,
+        scroller: viewport,
+        start: options.start ?? config.start,
+        once: true,
+        invalidateOnRefresh: true,
+        onEnter: () => {
+          if (played) return;
+          played = true;
+          gsap.to(element, {
+            autoAlpha: 1,
+            y: 0,
+            duration,
+            delay: index * stagger,
+            ease: options.ease ?? "power3.out",
+            overwrite: "auto",
+            clearProps: "opacity,visibility,transform"
+          });
+        }
+      });
     });
   }
 
