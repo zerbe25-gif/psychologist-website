@@ -70,7 +70,13 @@
       ? Math.min(options.stagger ?? 0.12, 0.085)
       : (options.stagger ?? 0.12);
 
-    gsap.fromTo(elements, {
+    /*
+     * Build the entrance paused and let the trigger decide whether it is a
+     * genuine first entrance. Direct tab jumps often place headings inside
+     * the viewport already; replaying their reveal there looks like flicker.
+     * In that case the content stays in its natural, fully visible state.
+     */
+    const entrance = gsap.fromTo(elements, {
       autoAlpha: 0,
       y: fromY
     }, {
@@ -81,13 +87,32 @@
       stagger,
       ease: options.ease ?? "power3.out",
       overwrite: "auto",
-      scrollTrigger: {
-        trigger,
-        scroller: viewport,
-        start: options.start ?? config.start,
-        toggleActions: "play none none reverse",
-        invalidateOnRefresh: true
+      paused: true
+    });
+
+    const revealThreshold = viewport.clientHeight * 0.45;
+    const playIfFresh = () => {
+      const triggerRect = trigger.getBoundingClientRect();
+      const viewportRect = viewport.getBoundingClientRect();
+      const alreadyInReadingArea =
+        triggerRect.top < viewportRect.top + revealThreshold;
+
+      if (alreadyInReadingArea) {
+        entrance.progress(1).pause();
+        return;
       }
+
+      entrance.play(0);
+    };
+
+    ScrollTrigger.create({
+      trigger,
+      scroller: viewport,
+      start: options.start ?? config.start,
+      once: true,
+      onEnter: playIfFresh,
+      onEnterBack: playIfFresh,
+      invalidateOnRefresh: true
     });
   }
 
