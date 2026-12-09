@@ -729,7 +729,6 @@ function setDeveloperPanel(sectionId, button) {
     formatButtons.forEach(button => {
       const actualIndex = Number(button.dataset.formatIndex);
       const open = openIndex === actualIndex;
-      const item = data[actualIndex];
       const wrap = container.querySelector(`#fw-format-content-${actualIndex}`);
 
       button.classList.toggle("is-open", open);
