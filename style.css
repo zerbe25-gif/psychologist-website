@@ -10712,30 +10712,142 @@ html.home-page .hero-editorial-title {
   background-image: none !important;
 }
 
-/* HOMEPAGE NAVIGATION — static state only.
-   Legacy reveal, hover, wine-accent and button-motion effects are retired.
-   Navigation layout and the drawer trigger elements are intentionally preserved. */
+/* HOMEPAGE NAVIGATION — angled wine hover animation.
+   Scoped to the left navigation only; drawer panels and other page controls are untouched. */
 html.home-page .main-content .menu-section .section-menu > .menu-item,
-html.home-page .main-content .menu-section .section-menu > .menu-item-4,
-html.home-page .main-content .menu-section .section-menu > .menu-item:hover,
-html.home-page .main-content .menu-section .section-menu > .menu-item:focus,
-html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible,
-html.home-page .main-content .menu-section .section-menu > .menu-item:active,
-html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover,
-html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus,
-html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible,
-html.home-page .main-content .menu-section .section-menu > .menu-item-4:active {transition: none !important;
-  filter: none !important;
-  opacity: 1 !important;
-  background: transparent !important;
-  background-image: none !important}
-html.home-page .main-content .menu-section .section-menu .word-mask {display: inline-block !important;
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+  --nav-accent: #672A34;
+  --nav-accent-dark: #4B1D24;
+  --nav-line: #4A555E;
+  --nav-hover-fill: rgba(255, 250, 242, 0.88);
+  --nav-skew: -16deg;
+  --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative !important;
+  isolation: isolate;
   overflow: visible !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  transition: none !important}
-html.home-page .main-content .menu-section .section-menu .word-from-bottom,
-html.home-page .main-content .menu-section .section-menu .word-from-top {display: inline-block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  animation: none !important}
+  color: #242c30 !important;
+  background: transparent !important;
+  transition: color 1s var(--nav-ease) !important;
+}
+
+/* Inclined panel expands from the left edge. */
+html.home-page .main-content .menu-section .section-menu > .menu-item::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  transform: skewX(var(--nav-skew)) scaleX(0) !important;
+  transform-origin: left center !important;
+  box-shadow: none !important;
+  transition:
+    transform 1s var(--nav-ease),
+    background-color 1s var(--nav-ease),
+    border-color 1s var(--nav-ease),
+    box-shadow 1s var(--nav-ease) !important;
+}
+
+/* Small wine dot becomes the narrow angled accent strip. */
+html.home-page .main-content .menu-section .section-menu > .menu-item::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4::before {
+  content: "" !important;
+  position: absolute !important;
+  left: -10px !important;
+  top: 50% !important;
+  width: 6px !important;
+  height: 6px !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--nav-accent) !important;
+  opacity: .35 !important;
+  transform: translateY(-50%) !important;
+  transition:
+    left .8s var(--nav-ease),
+    top .8s var(--nav-ease),
+    width .8s var(--nav-ease),
+    height .8s var(--nav-ease),
+    border-radius .8s var(--nav-ease),
+    transform .8s var(--nav-ease),
+    background-color .8s var(--nav-ease),
+    opacity .8s var(--nav-ease) !important;
+}
+
+/* Keep the existing word masks and labels visible above the animated panel. */
+html.home-page .main-content .menu-section .section-menu > .menu-item .word-mask,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 .word-mask {
+  position: relative !important;
+  z-index: 2 !important;
+  overflow: visible !important;
+  transition: none !important;
+}
+html.home-page .main-content .menu-section .section-menu > .menu-item .word-from-bottom,
+html.home-page .main-content .menu-section .section-menu > .menu-item .word-from-top,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 .word-from-bottom,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4 .word-from-top {
+  display: inline-block !important;
+  transition: transform .8s var(--nav-ease) !important;
+}
+
+/* Pointer hover and keyboard focus use the same visual state. */
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible {
+  color: #1B1816 !important;
+  outline-offset: 4px;
+}
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover .word-from-bottom,
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover .word-from-top,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible .word-from-bottom,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible .word-from-top,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover .word-from-bottom,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible .word-from-bottom,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible .word-from-top {
+  transform: translateX(3px) !important;
+}
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::after,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::after {
+  background-color: var(--nav-hover-fill) !important;
+  border-top-color: rgba(255, 252, 246, .85) !important;
+  border-bottom-color: rgba(255, 252, 246, .85) !important;
+  border-left: 11px solid var(--nav-accent) !important;
+  border-right: 2px solid var(--nav-accent-dark) !important;
+  box-shadow: inset 12px 0 0 -10px var(--nav-line) !important;
+  transform: skewX(var(--nav-skew)) scaleX(1) !important;
+}
+html.home-page .main-content .menu-section .section-menu > .menu-item:hover::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover::before,
+html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-visible::before {
+  left: -3px !important;
+  top: 0 !important;
+  width: 11px !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  opacity: .35 !important;
+  transform: skewX(var(--nav-skew)) !important;
+  background: var(--nav-accent) !important;
+}
+
+/* Preserve the site's reduced-motion accessibility preference. */
+@media (prefers-reduced-motion: reduce) {
+  html.home-page .main-content .menu-section .section-menu > .menu-item,
+  html.home-page .main-content .menu-section .section-menu > .menu-item::before,
+  html.home-page .main-content .menu-section .section-menu > .menu-item::after,
+  html.home-page .main-content .menu-section .section-menu > .menu-item .word-from-bottom,
+  html.home-page .main-content .menu-section .section-menu > .menu-item .word-from-top,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4::before,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4::after,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4 .word-from-bottom,
+  html.home-page .main-content .menu-section .section-menu > .menu-item-4 .word-from-top {
+    transition: none !important;
+  }
+}
