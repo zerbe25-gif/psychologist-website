@@ -11445,3 +11445,31 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
   background-repeat: no-repeat !important;
   border-radius: 3px 3px 0 0;
 }
+
+
+/* FORMAT ACCORDION — paint the complete expanded panel, not only its text column.
+   White spans the full panel; the right edge softly returns to the drawer paper tone. */
+#sideDrawer #drawerViewport .fw-accordion-wrap {
+  width: 100% !important;
+  background: linear-gradient(
+    to right,
+    #FFFFFF 0%,
+    #FFFFFF 76%,
+    rgba(252, 251, 249, 0.96) 88%,
+    #FCFBF9 100%
+  ) !important;
+}
+
+#sideDrawer #drawerViewport .fw-accordion-clip {
+  width: 100% !important;
+  background: transparent !important;
+}
+
+#sideDrawer #drawerViewport .fw-accordion-wrap .fw-accordion-body {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+}
