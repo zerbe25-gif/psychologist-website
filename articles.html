@@ -23,7 +23,7 @@ permalink: /articles.html
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261117-curtain-dom1">
+    <link rel="stylesheet" href="style.css?v=20261210-articles-header-scroll">
 
     <style>
         body.articles-page {
@@ -108,7 +108,7 @@ permalink: /articles.html
             line-height:1.8;
         }
         .articles-page .articles-category-filter {
-            width:min(430px,48%);
+            width:min(516px,58%);
             flex:0 0 auto;
             padding:15px 17px 16px;
             border:1px solid rgba(52,121,126,.16);
@@ -411,17 +411,52 @@ permalink: /articles.html
             .articles-page .article-footer { padding:13px 20px 16px; }
         }
 
+
+
+        /* ARTICLES PAGE — restore natural document scrolling on desktop too.
+           The home page uses a fixed viewport stage; the article library must grow with its content. */
+        body.articles-page {
+            display:flex !important;
+            flex-direction:column !important;
+            height:auto !important;
+            min-height:100vh !important;
+            max-height:none !important;
+            overflow-x:hidden !important;
+            overflow-y:auto !important;
+        }
+        .articles-page > .site-header {
+            position:relative !important;
+            inset:auto !important;
+            top:auto !important;
+            left:auto !important;
+            right:auto !important;
+            width:100% !important;
+            height:auto !important;
+            min-height:56px !important;
+            margin:0 !important;
+            flex:0 0 auto !important;
+        }
+        .articles-page > .articles-content {
+            flex:1 0 auto;
+            width:min(1200px,100%);
+        }
+        .articles-page > .articles-footer {
+            flex:0 0 auto;
+        }
     </style>
 </head>
 
 <body class="articles-page">
     <div class="page-transition-curtain" aria-hidden="true"></div>
-    <!-- Существующая шапка сайта сохранена без изменений -->
-    <header class="header">
+    <!-- Единая шапка сайта -->
+    <header class="site-header">
         <a href="index.html" class="site-name">
             Сергей Цербе
             <span>психологическое консультирование онлайн</span>
         </a>
+        <a class="nav-button" href="index.html?open=cost">Стоимость</a>
+        <a class="nav-button" href="index.html?open=contacts">Контактные данные</a>
+        <a class="appointment-button" href="index.html?open=appointment">ЗАПИСАТЬСЯ</a>
     </header>
 
     <main class="articles-content">
