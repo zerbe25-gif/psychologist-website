@@ -41,7 +41,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=20261209-drawer-header-light-refine">
+  <link rel="stylesheet" href="style.css?v=20261210-articles-header-scroll">
 </head>
 
 <body id="top">
@@ -837,6 +837,22 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="script.js?v=20261209-drawer-motion-keyboard-v4"></script>
+  <script>
+    /* Open the matching home-page capsule when navigating from the Articles header. */
+    (() => {
+      const requested = new URLSearchParams(window.location.search).get("open");
+      const selectors = {
+        cost: "[data-cost-open]",
+        contacts: "[data-contacts-open]",
+        appointment: "[data-appointment-open]"
+      };
+      const selector = selectors[requested];
+      if (!selector) return;
+      const trigger = document.querySelector(selector);
+      if (trigger) trigger.click();
+      window.history.replaceState({}, "", window.location.pathname + window.location.hash);
+    })();
+  </script>
   <script src="drawer-motion.js?v=20261209-short-viewport-v3"></script>
 
   <script src="page-transition.js?v=20261117-curtain-dom1"></script>
