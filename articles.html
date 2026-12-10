@@ -413,6 +413,60 @@ permalink: /articles.html
 
 
 
+
+        /* HEADER BUTTONS — match the homepage hover animation exactly. */
+        .articles-page > .site-header .nav-button,
+        .articles-page > .site-header .appointment-button {
+            transform:scale(1) !important;
+            transform-origin:center center !important;
+            transition:
+                transform .22s ease-in-out,
+                box-shadow .32s cubic-bezier(.22,1,.36,1),
+                color .28s ease,
+                filter .28s ease !important;
+        }
+        .articles-page > .site-header .nav-button:hover,
+        .articles-page > .site-header .nav-button:focus-visible {
+            transform:scale(1.12) !important;
+            color:#354B60 !important;
+            background:rgba(255,255,255,.20) !important;
+            border-radius:999px !important;
+            box-shadow:
+                0 4px 11px rgba(48,69,87,.085),
+                0 1px 3px rgba(48,69,87,.045) !important;
+        }
+        .articles-page > .site-header .appointment-button:hover,
+        .articles-page > .site-header .appointment-button:focus-visible {
+            transform:scale(1.12) !important;
+            background:#526B82 !important;
+            background-color:#526B82 !important;
+            border-color:#526B82 !important;
+            color:#FFFFFF !important;
+            filter:none !important;
+            box-shadow:
+                0 7px 17px rgba(48,69,87,.20),
+                0 2px 5px rgba(48,69,87,.12) !important;
+        }
+        .articles-page > .site-header .nav-button:active,
+        .articles-page > .site-header .appointment-button:active {
+            transform:scale(1.04) !important;
+            box-shadow:0 2px 6px rgba(48,69,87,.13) !important;
+        }
+        @media (max-width:600px) {
+            .articles-page > .site-header .nav-button:hover,
+            .articles-page > .site-header .nav-button:focus-visible,
+            .articles-page > .site-header .appointment-button:hover,
+            .articles-page > .site-header .appointment-button:focus-visible {
+                transform:scale(1.07) !important;
+            }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            .articles-page > .site-header .nav-button,
+            .articles-page > .site-header .appointment-button {
+                transition-duration:.01ms !important;
+            }
+        }
+
         /* ARTICLES PAGE — restore natural document scrolling on desktop too.
            The home page uses a fixed viewport stage; the article library must grow with its content. */
         body.articles-page {
@@ -451,7 +505,7 @@ permalink: /articles.html
     <!-- Единая шапка сайта -->
     <header class="site-header">
         <a href="index.html" class="site-name">
-            Сергей Цербе
+            Цербе Сергей Психотерапевтическая помощь
             <span>психологическое консультирование онлайн</span>
         </a>
         <a class="nav-button" href="index.html?open=cost">Стоимость</a>
