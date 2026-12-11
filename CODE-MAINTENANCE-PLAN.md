@@ -513,3 +513,8 @@ Workflow run [48857266793](https://github.com/zerbe25-gif/psychologist-website/a
 Качество q94 обложек проверено сравнением исходного JPEG и WebP: SSIM 0,99950 и 0,99914; PSNR 42,21 и 42,77 dB. Lossless WebP фона совпадает с исходным RGBA попиксельно, включая alpha-канал. Более агрессивный lossy q90 фон весит 70 834 B, но для активного портретного слоя предпочтён точный lossless вариант.
 
 **Решение:** исходники и HTML/CSS не изменены. Это подтверждённые кандидаты для следующего отдельного изменения: добавить WebP-файлы, использовать picture/source с JPEG/PNG fallback, оставить eager/high priority первой карточки и lazy для остальных, затем повторить desktop Lighthouse. Не внедрять без проверки визуального поведения в реальном браузере, включая увеличение изображения в модальном окне.
+
+
+### Финальная сверка desktop-only workflow (run №10, 2026-12-11)
+
+После удаления временного image-preview шага Lighthouse workflow снова содержит только сборку и два desktop Lighthouse отчёта. Run [№10](https://github.com/zerbe25-gif/psychologist-website/actions/runs/48889277142) завершён success; в артефакте только home-desktop и articles-desktop, mobile отчётов нет. Home: Performance 86, LCP 2,5 с, CLS 0, TBT 0; Articles: Performance 86, LCP 2,6 с, CLS 0,01, TBT 0. Повторные значения показывают вариативность lab run; объединение шрифтов не дало устойчивого сдвига LCP. Static site checks run №59 — success.
