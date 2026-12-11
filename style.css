@@ -11505,7 +11505,16 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
   border-radius: 0 !important;
 }
 
-/* SHARED BRAND TITLE — уменьшена только строка с именем; подпись сохранена. */
+/* SHARED BRAND — show both lines on the homepage and reduce only the name. */
+html.home-page body > .site-header .site-name {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+html.home-page body > .site-header .site-name .site-name-title,
+html.home-page body > .site-header .site-name .site-name-subtitle {
+  display: block !important;
+}
 html.home-page body > .site-header .site-name .site-name-title {
   font-size: clamp(13px, 1.075vw, 16px) !important;
 }
