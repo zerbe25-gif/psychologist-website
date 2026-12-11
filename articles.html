@@ -763,7 +763,7 @@ permalink: /articles.html
         <div class="cost-services">
 
             <!-- ИНДИВИДУАЛЬНАЯ РАБОТА -->
-            <article class="cost-service reveal-cost">
+            <div class="cost-service reveal-cost">
                 <button type="button"
                         class="cost-service-title"
                         data-cost-method="individual">
@@ -776,10 +776,10 @@ permalink: /articles.html
                 <div class="cost-price">
                     40–50 € / 4000–5000 ₽
                 </div>
-            </article>
+            </div>
 
             <!-- РАБОТА С ПАРАМИ -->
-            <article class="cost-service reveal-cost">
+            <div class="cost-service reveal-cost">
                 <button type="button"
                         class="cost-service-title"
                         data-cost-method="couples">
@@ -792,10 +792,10 @@ permalink: /articles.html
                 <div class="cost-price">
                     60–80 € / 6000–8000 ₽
                 </div>
-            </article>
+            </div>
 
             <!-- РАБОТА С ПОДРОСТКАМИ -->
-            <article class="cost-service reveal-cost">
+            <div class="cost-service reveal-cost">
                 <button type="button"
                         class="cost-service-title"
                         data-cost-method="teenagers">
@@ -808,7 +808,7 @@ permalink: /articles.html
                 <div class="cost-price">
                     40–50 € / 4000–5000 ₽
                 </div>
-            </article>
+            </div>
 
         </div>
 
@@ -1136,7 +1136,7 @@ permalink: /articles.html
         <div id="modalScrollArea">
             <div id="modalInnerContent">
                 <div style="position:relative;overflow:hidden;background:#e5e7eb;">
-                    <img id="modalImage" alt="" />
+                    <img id="modalImage" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="" />
                     <div style="position:absolute;inset:45% 0 0;background:linear-gradient(to top,rgba(0,0,0,.28),transparent);pointer-events:none;"></div>
                 </div>
                 <div class="article-modal-copy">
@@ -1215,7 +1215,7 @@ permalink: /articles.html
             const image = card.querySelector('.card-image');
             const modalImage = document.getElementById('modalImage');
             if (image) modalImage.src = image.currentSrc || image.src;
-            else modalImage.removeAttribute('src');
+            else modalImage.src = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
             modalImage.alt = image ? image.alt : '';
             document.getElementById('modalTitle').textContent = card.querySelector('.article-heading')?.textContent.trim() || 'Статья';
             document.getElementById('modalDescription').textContent = card.querySelector('.article-description')?.textContent.trim() || '';
