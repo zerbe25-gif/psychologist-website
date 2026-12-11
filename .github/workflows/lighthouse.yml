@@ -1,0 +1,118 @@
+name: Lighthouse diagnostics (no deployment)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/lighthouse.yml"
+      - "_config.yml"
+      - "index.html"
+      - "articles.html"
+      - "_posts/**"
+      - "style.css"
+      - "*.js"
+      - "images/**"
+  pull_request:
+    paths:
+      - "_config.yml"
+      - "index.html"
+      - "articles.html"
+      - "_posts/**"
+      - "style.css"
+      - "*.js"
+      - "images/**"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    name: Build and measure both pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build Jekyll site (no deployment)
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Set up Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pinned Lighthouse CLI and static server
+        run: npm install --global lighthouse@12.8.2 http-server@14.1.1
+
+      - name: Prepare project-site URL and start local server
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ./_site-preview/psychologist-website
+          cp -a ./_site/. ./_site-preview/psychologist-website/
+          http-server ./_site-preview -p 4173 -a 127.0.0.1 -s -c-1 > /tmp/lighthouse-http-server.log 2>&1 &
+          echo $! > /tmp/lighthouse-http-server.pid
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/psychologist-website/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/psychologist-website/ > /dev/null
+          curl --fail --silent http://127.0.0.1:4173/psychologist-website/articles.html > /dev/null
+
+      - name: Run Lighthouse for both pages (mobile and desktop)
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p lighthouse-reports
+          lighthouse "http://127.0.0.1:4173/psychologist-website/" \
+            --chrome-path="$CHROME_PATH" \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --form-factor=mobile --output=html --output=json \
+            --output-path=./lighthouse-reports/home-mobile --quiet
+          lighthouse "http://127.0.0.1:4173/psychologist-website/articles.html" \
+            --chrome-path="$CHROME_PATH" \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --form-factor=mobile --output=html --output=json \
+            --output-path=./lighthouse-reports/articles-mobile --quiet
+          lighthouse "http://127.0.0.1:4173/psychologist-website/" \
+            --chrome-path="$CHROME_PATH" \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --preset=desktop --output=html --output=json \
+            --output-path=./lighthouse-reports/home-desktop --quiet
+          lighthouse "http://127.0.0.1:4173/psychologist-website/articles.html" \
+            --chrome-path="$CHROME_PATH" \
+            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+            --only-categories=performance,accessibility,best-practices,seo \
+            --preset=desktop --output=html --output=json \
+            --output-path=./lighthouse-reports/articles-desktop --quiet
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports-${{ github.run_number }}
+          path: lighthouse-reports/
+          if-no-files-found: warn
+          retention-days: 30
