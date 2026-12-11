@@ -10749,8 +10749,8 @@ html.home-page .hero-editorial-title {
    Scoped to the left navigation only; drawer panels and other page controls are untouched. */
 html.home-page .main-content .menu-section .section-menu > .menu-item,
 html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
-  --nav-accent: #672A34;
-  --nav-accent-dark: #4B1D24;
+  --nav-accent: #7A2E3A;
+  --nav-accent-dark: #7A2E3A;
   --nav-line: #4A555E;
   --nav-hover-fill: rgba(255, 250, 242, 0.88);
   --nav-skew: -16deg;
@@ -10797,7 +10797,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4::before 
   border: 0 !important;
   border-radius: 50% !important;
   background: var(--nav-accent) !important;
-  opacity: .35 !important;
+  opacity: 1 !important;
   transform: translateY(-50%) !important;
   transition:
     left .8s var(--nav-ease),
@@ -10864,7 +10864,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
   width: 11px !important;
   height: 100% !important;
   border-radius: 0 !important;
-  opacity: .35 !important;
+  opacity: 1 !important;
   transform: skewX(var(--nav-skew)) !important;
   background: var(--nav-accent) !important;
 }
