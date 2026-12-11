@@ -338,7 +338,7 @@ permalink: /articles.html
         .articles-page .article-modal-return {padding:13px 22px;border:0;border-radius:999px;background:#34797E;color:white;font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;transition:opacity .2s ease;}
         .articles-page .article-modal-return:hover {opacity:.86;}
         .articles-page .article-card {cursor:pointer;}
-        .articles-page .article-card:focus-visible {outline:2px solid #34797E;outline-offset:4px;}
+        .articles-page .article-card:focus-within {outline:2px solid #34797E;outline-offset:4px;}
         @media(max-width:767px) {
             .articles-page #articleModal {width:calc(100vw - 20px);height:calc(100dvh - 20px);top:10px;border-radius:36px;}
             .articles-page .article-modal-close {top:14px;right:14px;width:42px;height:42px;}
@@ -686,7 +686,7 @@ permalink: /articles.html
         <section class="articles-grid" aria-label="Список статей">
             {% assign sorted_posts = site.posts | sort: "date" | reverse %}
             {% for post in sorted_posts %}
-            <article class="article-card" data-article-category="{{ post.category | escape }}" id="article-{{ post.slug | slugify }}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Открыть статью: {{ post.title | escape }}">
+            <article class="article-card" data-article-category="{{ post.category | escape }}" id="article-{{ post.slug | slugify }}">
                 <div>
                     <div class="article-image-wrap">
                         {% if post.thumbnail %}
@@ -704,7 +704,7 @@ permalink: /articles.html
                 </div>
                 <div class="article-footer">
                     <span class="article-date">{{ post.display_date | default: post.date | date: "%d.%m.%Y" }}</span>
-                    <a class="article-read-link" href="#article-{{ post.slug | slugify }}" data-open-article aria-label="Читать статью: {{ post.title | escape }}">Читать статью <span aria-hidden="true">→</span></a>
+                    <a class="article-read-link" href="#article-{{ post.slug | slugify }}" data-open-article aria-haspopup="dialog" aria-label="Читать статью: {{ post.title | escape }}">Читать статью <span aria-hidden="true">→</span></a>
                 </div>
                 <template class="article-full-content">{{ post.content }}</template>
             </article>
@@ -1310,12 +1310,6 @@ permalink: /articles.html
             card.addEventListener('click',event => {
                 if (event.target.closest('a')) event.preventDefault();
                 openArticle(card);
-            });
-            card.addEventListener('keydown',event => {
-                if ((event.key === 'Enter' || event.key === ' ') && !event.target.closest('a')) {
-                    event.preventDefault();
-                    openArticle(card);
-                }
             });
         });
         backdrop.addEventListener('click',closeArticle);
