@@ -65,18 +65,49 @@ body {
 }
 
 .site-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   color: var(--text-color);
   text-decoration: none;
-  font-size: 23px;
-  line-height: 1.4;
+  line-height: 1;
   font-weight: 500;
 }
 
-.site-name span {
+.site-name-title {
   display: block;
-  font-size: 12px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(26px, 2.15vw, 32px);
+  line-height: 0.98;
+  font-weight: 500;
+  letter-spacing: 0.012em;
+}
+
+.site-name-subtitle {
+  display: block;
+  margin-top: 3px;
+  color: rgba(57, 67, 68, 0.72);
+  font-family: "Lora", Georgia, serif;
+  font-size: 10px;
+  line-height: 1.35;
   font-weight: 400;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+
+.site-name:hover {
+  text-decoration: none;
+}
+
+@media (max-width: 760px) {
+  .site-name-title {
+    font-size: clamp(23px, 4vw, 28px);
+  }
+  .site-name-subtitle {
+    font-size: 9px;
+    letter-spacing: 0.08em;
+  }
 }
 
 .header-nav {
