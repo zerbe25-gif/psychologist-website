@@ -97,6 +97,14 @@ if (appointmentForm) {
     if(currentStep)currentStep.textContent=String(currentBlock+1);
   }
 
+  function clearTransitionBlur(){
+    sections.forEach(section=>{
+      section.classList.remove("is-transition-blurring");
+      section.style.removeProperty("--section-transition-blur");
+      section.style.removeProperty("filter");
+    });
+  }
+
   function updateReadingPosition(){
     framePending=false;
     const viewportRect=viewport.getBoundingClientRect();
@@ -115,47 +123,56 @@ if (appointmentForm) {
       section.style.removeProperty("--section-entry-opacity");
       section.style.removeProperty("--section-entry-y");
 
-      if(index===sections.length-1){
-        section.classList.remove("is-transition-blurring");
-        section.style.removeProperty("--section-transition-blur");
-        section.style.removeProperty("filter");
-        return;
-      }
+      if(index===sections.length-1)return;
 
       const nextRect=sections[index+1].getBoundingClientRect();
       const progress=Math.max(0,Math.min(1,(startY-nextRect.top)/span));
 
-      /* Blur the outgoing section as soon as its own top edge crosses
-         the 25% line of the drawer viewport. Build the effect over the
-         remaining quarter of the viewport, not over the full section height:
-         this makes the onset perceptible at the requested crossing point. */
-      const outgoingRect=section.getBoundingClientRect();
-      const blurStartY=viewportRect.top+viewportHeight*.25;
-      const blurFullY=viewportRect.top;
-      const hasCrossedBlurLine=outgoingRect.top<=blurStartY;
-      const blurProgress=hasCrossedBlurLine
-        ? Math.max(0,Math.min(1,(blurStartY-outgoingRect.top)/Math.max(1,blurStartY-blurFullY)))
-        : 0;
-      const blurAmount=hasCrossedBlurLine ? .65+3.55*blurProgress : 0;
-      const reduceBlurMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if(!reduceBlurMotion && hasCrossedBlurLine && outgoingRect.bottom>viewportRect.top){
-        const blurValue=blurAmount.toFixed(3)+"px";
-        section.style.setProperty("--section-transition-blur",blurValue);
-        /* Apply the filter directly to the outgoing section so legacy
-           stylesheet resets cannot silently cancel the transition. */
-        section.style.setProperty("filter","blur("+blurValue+")","important");
-        section.classList.add("is-transition-blurring");
-      }else{
-        section.style.removeProperty("--section-transition-blur");
-        section.style.removeProperty("filter");
-        section.classList.remove("is-transition-blurring");
-      }
+      /* Blur is assigned once below, only to the outgoing panel whose
+         following panel boundary is crossing the threshold. */
 
       /* Header changes at the very beginning of the actual blur transition,
          not when a tiny strip of the next section first becomes visible. */
       if(progress>=.08)activeFromTransition=index+1;
       else if(progress>0&&activeFromTransition===null)activeFromTransition=index;
     });
+
+    /* Reset every panel first. The blur must never persist from an earlier
+       frame, from a closed drawer, or on a panel that is not leaving. */
+    sections.forEach(section=>{
+      section.classList.remove("is-transition-blurring");
+      section.style.removeProperty("--section-transition-blur");
+      section.style.removeProperty("filter");
+    });
+
+    if(drawerOpen && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      const stickyHeader=viewport.querySelector(":scope > .drawer-header");
+      const headerBottom=stickyHeader
+        ? Math.min(viewportRect.bottom,stickyHeader.getBoundingClientRect().bottom)
+        : viewportRect.top;
+      const contentHeight=Math.max(1,viewportRect.bottom-headerBottom);
+      const blurStartY=headerBottom+contentHeight*.25;
+
+      /* A section is outgoing only when the boundary to its next sibling
+         enters the band between the 25% threshold and the sticky header.
+         This excludes the currently resting section and all incoming panels. */
+      for(let index=0;index<sections.length-1;index++){
+        const boundaryY=sections[index+1].getBoundingClientRect().top;
+        if(boundaryY<=blurStartY && boundaryY>headerBottom){
+          const progress=Math.max(0,Math.min(1,
+            (blurStartY-boundaryY)/Math.max(1,blurStartY-headerBottom)
+          ));
+          const blurValue=(4.2*progress).toFixed(3)+"px";
+          if(progress>0){
+            const outgoing=sections[index];
+            outgoing.style.setProperty("--section-transition-blur",blurValue);
+            outgoing.style.setProperty("filter","blur("+blurValue+")","important");
+            outgoing.classList.add("is-transition-blurring");
+          }
+          break;
+        }
+      }
+    }
 
     let nextBlock=activeFromTransition;
     if(nextBlock===null){
@@ -236,6 +253,7 @@ if (appointmentForm) {
   function closeDrawer(){
     if(!drawerOpen)return;
     drawerOpen=false;
+    clearTransitionBlur();
     drawer.classList.remove("is-open");
     backdrop.classList.remove("is-open");
     document.body.classList.remove("drawer-is-open");
