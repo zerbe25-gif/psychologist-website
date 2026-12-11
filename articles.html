@@ -1241,13 +1241,6 @@ permalink: /articles.html
                 }
             });
         });
-        document.querySelectorAll('[data-open-article]').forEach(link => {
-            link.addEventListener('click',event => {
-                event.preventDefault();
-                const card = link.closest('.article-card');
-                if (card) openArticle(card);
-            });
-        });
         backdrop.addEventListener('click',closeArticle);
         closeButton.addEventListener('click',closeArticle);
         returnButton.addEventListener('click',closeArticle);
