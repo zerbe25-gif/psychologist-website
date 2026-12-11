@@ -7163,21 +7163,6 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
     pointer-events: none !important;
   }
 
-  html.home-page .hero-portrait {
-    position: absolute !important;
-    right: clamp(0px, 1.8vw, 32px) !important;
-    bottom: 0 !important;
-    z-index: 1 !important;
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    max-height: 100% !important;
-    margin: 0 !important;
-    object-fit: contain !important;
-    object-position: right bottom !important;
-  }
-
   html.home-page .hero-editorial-topline {
     left: 32.5% !important;
     right: 5.8% !important;
@@ -7261,21 +7246,6 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
     pointer-events: none !important;
   }
 
-  html.home-page .hero-portrait {
-    position: absolute !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    z-index: 1 !important;
-    display: block !important;
-    width: min(88%, 560px) !important;
-    height: 100% !important;
-    max-width: none !important;
-    max-height: 100% !important;
-    margin: 0 !important;
-    object-fit: contain !important;
-    object-position: right bottom !important;
-  }
-
   html.home-page .hero-editorial-topline {
     position: relative !important;
     inset: auto !important;
@@ -7328,19 +7298,6 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
   }
 }
 
-/* Мягкая коррекция портрета без агрессивного цветового фильтра. */
-html.home-page .hero-portrait {
-  filter:
-    brightness(1.025)
-    contrast(.97)
-    saturate(.89)
-    drop-shadow(0 8px 18px rgba(55,43,30,.055)) !important;
-}
-
-html.home-page .hero-portrait {
-  z-index: 1 !important;
-}
-
 /* Более выразительная, но спокойная навигация.
    Шрифт и анимационные элементы остаются прежними. */
 html.home-page .main-content .menu-section > .menu-label {
@@ -7356,10 +7313,6 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
 /* На узких экранах сохраняем прежнее положение текстового блока,
    но применяем ту же корректную очередность слоёв. */
 @media (max-width: 900px) {
-
-  html.home-page .hero-portrait {
-    z-index: 1 !important;
-  }
 }
 
 /* =========================================================
@@ -7374,12 +7327,6 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
   }
 }
 
-/* Новая фотография остаётся без фильтров и цветовых эффектов. */
-html.home-page .hero-portrait {
-  filter: none !important;
-  z-index: 1 !important;
-}
-
 /* =========================================================
    HOMEPAGE — КОМПОЗИЦИЯ СДВИНУТА ВЛЕВО, СВЕТЛЕЕ ФОН И МЯГЧЕ ПОРТРЕТ
    Фото и фоновый слой перемещаются вместе; нижний край пока
@@ -7390,19 +7337,11 @@ html.home-page .hero-portrait {
     right: -1cm !important;
     transform: translateX(-1cm) !important;
   }
-
-  html.home-page .hero-portrait {
-    right: calc(clamp(0px, 1.8vw, 32px) + 1cm) !important;
-  }
 }
 @media (max-width: 900px) {
   html.home-page .hero-visual {
     right: -1cm !important;
     transform: translateX(-1cm) !important;
-  }
-
-  html.home-page .hero-portrait {
-    right: 1cm !important;
   }
 }
 
@@ -7412,10 +7351,6 @@ html.home-page .hero-portrait {
    к левому краю, опускаясь ниже возле текстового блока.
 ========================================================= */
 @media (min-width: 901px) {
-  /* Портрет опущен на 1 см; нижний край слегка уходит за кадр. */
-  html.home-page .hero-portrait {
-    bottom: -1cm !important;
-  }
 
   /* Центральный текстовый блок поднят на 1 см. */
   html.home-page .hero-editorial-copy {
@@ -7423,9 +7358,6 @@ html.home-page .hero-portrait {
   }
 }
 @media (max-width: 900px) {
-  html.home-page .hero-portrait {
-    bottom: -1cm !important;
-  }
 
   html.home-page .hero-editorial-copy {
     margin-top: 11px !important;
@@ -7443,19 +7375,11 @@ html.home-page .hero-portrait {
     bottom: 5mm !important;
   }
 
-  html.home-page .hero-portrait {
-    z-index: 1 !important;
-  }
-
 }
 
 @media (max-width: 900px) {
   html.home-page .hero-visual {
     bottom: 5mm !important;
-  }
-
-  html.home-page .hero-portrait {
-    z-index: 1 !important;
   }
 
 }
@@ -7469,25 +7393,9 @@ html.home-page .hero-portrait {
   html.home-page .hero-visual {
     overflow: visible !important;
   }
-
-  /* Сохраняем прежнюю видимую границу портрета после снятия
-     обрезки с общего контейнера ради фонового bleed. */
-  html.home-page .hero-portrait {
-    clip-path: inset(0 0 10mm 0) !important;
-    -webkit-clip-path: inset(0 0 10mm 0) !important;
-    z-index: 2 !important;
-  }
-}
-
-html.home-page .hero-portrait {
-  z-index: 2 !important;
 }
 
 @media (max-width: 900px) {
-
-  html.home-page .hero-portrait {
-    z-index: 2 !important;
-  }
 
 }
 
@@ -7600,31 +7508,6 @@ html.home-page #appointmentModal .appointment-submit {
     transform: translateX(-2cm) !important;
     bottom: -1px !important;
   }
-
-  /* Снимаем старую жёсткую нижнюю обрезку портрета.
-     Нижняя часть теперь растворяется маской, а не обрывается. */
-  html.home-page .hero-portrait {
-    clip-path: none !important;
-    -webkit-clip-path: none !important;
-    mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 73%,
-      rgba(0,0,0,.96) 78%,
-      rgba(0,0,0,.78) 85%,
-      rgba(0,0,0,.42) 93%,
-      transparent 100%
-    ) !important;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 73%,
-      rgba(0,0,0,.96) 78%,
-      rgba(0,0,0,.78) 85%,
-      rgba(0,0,0,.42) 93%,
-      transparent 100%
-    ) !important;
-}
 }
 
 /* На мобильных сохраняем ту же логику, но не выталкиваем
@@ -7633,28 +7516,6 @@ html.home-page #appointmentModal .appointment-submit {
   html.home-page .hero-visual {
     bottom: -1px !important;
     transform: translateX(-1cm) !important;
-  }
-
-  html.home-page .hero-portrait {
-    clip-path: none !important;
-    -webkit-clip-path: none !important;
-    mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 76%,
-      rgba(0,0,0,.92) 83%,
-      rgba(0,0,0,.62) 92%,
-      transparent 100%
-    ) !important;
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      #000 0%,
-      #000 76%,
-      rgba(0,0,0,.92) 83%,
-      rgba(0,0,0,.62) 92%,
-      transparent 100%
-    ) !important;
-
   }
 }
 
@@ -7754,17 +7615,7 @@ html.home-page .hero-visual {
   overflow: visible !important;
 }
 
-html.home-page .hero-portrait {
-  z-index: 2 !important;
-  transform: translateY(1.2%) scale(1.05) !important;
-  transform-origin: right bottom !important;
-}
-
 @media (max-width: 900px) {
-
-  html.home-page .hero-portrait {
-    transform: translateY(.6%) scale(1.05) !important;
-  }
 }
 
 /* =========================================================
@@ -7780,16 +7631,7 @@ html.home-page .hero-visual {
   isolation: isolate;
 }
 
-html.home-page .hero-portrait {
-  position: absolute !important;
-  z-index: 3 !important;
-}
-
 @media (max-width: 900px) {
-
-  html.home-page .hero-portrait {
-    z-index: 3 !important;
-  }
 }
 
 /* =========================================================
@@ -7804,13 +7646,6 @@ html.home-page .hero-visual {
   overflow: visible !important;
 }
 
-/* Keep the portrait itself crisp and above the background,
-   but below the deliberately restricted lower-edge light. */
-html.home-page .hero-portrait {
-  position: absolute !important;
-  z-index: 3 !important;
-}
-
 /* =========================================================
    HERO HALO — V4 VISIBILITY / CONTRAST CORRECTION
    A distinct light layer is painted ABOVE the opaque portrait.
@@ -7823,17 +7658,7 @@ html.home-page .hero-visual {
   isolation: isolate !important;
 }
 
-/* The photograph remains sharp and below the light treatment. */
-html.home-page .hero-portrait {
-  position: absolute !important;
-  z-index: 3 !important;
-}
-
 @media (max-width: 900px) {
-
-  html.home-page .hero-portrait {
-    z-index: 3 !important;
-  }
 }
 
 @media(min-width:901px){
@@ -7855,34 +7680,17 @@ html.home-page .hero-visual {
   transform: none !important;
   overflow: visible !important;
 }
-
-html.home-page .hero-portrait {
-  z-index: 2 !important;
-}
 html.home-page .hero-editorial-copy,
 html.home-page .hero-editorial-topline {
   z-index: 3 !important;
 }
 @media (min-width: 901px) {
-  html.home-page .hero-portrait {
-    transform: translateX(-2cm) translateY(1.2%) scale(1.05) !important;
-    transform-origin: right bottom !important;
-  }
 }
 @media (max-width: 900px) {
-  html.home-page .hero-portrait {
-    transform: translateX(-1cm) translateY(.6%) scale(1.05) !important;
-    z-index: 2 !important;
-  }
   html.home-page .hero-editorial-copy,
   html.home-page .hero-editorial-topline {
     z-index: 3 !important;
   }
-}
-html.home-page .hero-portrait {
-  filter: none !important;
-  scale: var(--hero-photo-scale, 1) !important;
-  transform-origin: right bottom !important;
 }
 
 /* Divider is vertical on desktop: it fades at both ends and separates
@@ -7988,13 +7796,7 @@ html.home-page .hero-nav-divider.divider-mist {
   }
   .hero-divider-choices { grid-template-columns: 1fr; }
 }
-html.home-page .hero-portrait {
-  translate: calc(1cm + var(--hero-photo-offset-x, 0px)) var(--hero-photo-offset-y, 0px) !important;
-}
 @media (max-width: 900px) {
-  html.home-page .hero-portrait {
-    translate: calc(1cm + var(--hero-photo-offset-x, 0px)) var(--hero-photo-offset-y, 0px) !important;
-  }
 }
 
 /* =========================================================
@@ -8005,21 +7807,9 @@ html.home-page .hero-portrait {
 html.home-page .hero-visual {
   transform: none !important;
 }
-html.home-page .hero-portrait {
-  right: -1cm !important;
-  filter: none !important;
-  transform: translateY(1.2%) scale(1.05) !important;
-  translate: 0 0 !important;
-}
 @media (max-width: 900px) {
   html.home-page .hero-visual {
     transform: none !important;
-  }
-  html.home-page .hero-portrait {
-    right: -1cm !important;
-    filter: none !important;
-    transform: translateY(.6%) scale(1.05) !important;
-    translate: 0 0 !important;
   }
 }
 
@@ -8035,28 +7825,11 @@ html.home-page .hero-portrait {
     overflow: hidden !important;
   }
 }
-html.home-page .hero-portrait {
-  /* Keep the established 5% enlargement while exposing the
-     independent scale slider and the portrait-only X/Y offsets. */
-  scale: calc(var(--hero-photo-scale, 1) * 1.05) !important;
-  transform: translate(
-    var(--hero-photo-offset-x, 0px),
-    calc(1.2% + var(--hero-photo-offset-y, 0px))
-  ) !important;
-  transform-origin: right bottom !important;
-  filter: none !important;
-}
 @media (max-width: 900px) {
   html.home-page .hero-visual {
     left: 0 !important;
     right: 0 !important;
     overflow: hidden !important;
-  }
-  html.home-page .hero-portrait {
-    transform: translate(
-      var(--hero-photo-offset-x, 0px),
-      calc(.6% + var(--hero-photo-offset-y, 0px))
-    ) !important;
   }
 }
 
@@ -8179,8 +7952,6 @@ html.home-page .hero-nav-divider {
     flex: 0 0 118px !important;
   }
 }
-
-html.home-page .hero-visual > .hero-portrait{z-index:2!important;}
 
 /* FINAL HEADER BLEED FIX:
    The background is positioned 2px above the header bottom.
@@ -8376,9 +8147,6 @@ html.home-page .main-content .menu-section > .section-menu {background: transpar
     box-shadow: none !important;
   }
 }
-
-/* Portrait image removed; disable any legacy portrait frame styles. */
-html.home-page .hero-portrait { display:none!important;border:0!important;outline:0!important;box-shadow:none!important; }
 
 html.home-page .hero-visual { position:absolute!important;isolation:isolate!important;overflow:visible!important; }
 
