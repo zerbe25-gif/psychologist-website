@@ -3230,12 +3230,8 @@ html.initial-load-reveal .site-header {
 }
 
 #sideDrawer .block-section {
-  height: 100%;
-  max-height: 100%;
   min-height: 0;
   box-sizing: border-box;
-  overflow-x: hidden;
-  overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
   touch-action: pan-y;
@@ -3401,11 +3397,7 @@ html.initial-load-reveal .site-header {
   overflow: hidden !important;
 }
 #sideDrawer .block-section {
-  height: 100% !important;
-  max-height: 100% !important;
   min-height: 0 !important;
-  overflow-x: hidden !important;
-  overflow-y: auto !important;
   -webkit-overflow-scrolling: touch !important;
   overscroll-behavior-y: contain !important;
   scrollbar-gutter: stable;
