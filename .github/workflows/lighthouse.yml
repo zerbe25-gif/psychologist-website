@@ -26,7 +26,7 @@ on:
     - cron: "17 4 * * 1"
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: lighthouse-${{ github.ref }}
@@ -40,35 +40,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
-      - name: Generate and commit WebP image variants
-        shell: bash
-        run: |
-          set -euo pipefail
-          git fetch origin "${GITHUB_HEAD_REF}"
-          git checkout -B "${GITHUB_HEAD_REF}" "origin/${GITHUB_HEAD_REF}"
-          python -m pip install --disable-pip-version-check Pillow==11.3.0
-          python - <<'PY'
-          from pathlib import Path
-          from PIL import Image
-
-          variants = [
-              (Path("images/uploads/artilel-8.jpeg"), Path("images/uploads/artilel-8.webp"), {"quality": 94, "method": 6}),
-              (Path("images/uploads/artikel-3.1.jpeg"), Path("images/uploads/artikel-3.1.webp"), {"quality": 94, "method": 6}),
-              (Path("images/photos/Fond-3.png"), Path("images/photos/Fond-3.webp"), {"lossless": True, "method": 6}),
-          ]
-          for source, target, options in variants:
-              with Image.open(source) as image:
-                  image.save(target, "WEBP", **options)
-              print(f"{source} -> {target}: {source.stat().st_size} -> {target.stat().st_size} bytes")
-          PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add images/uploads/artilel-8.webp images/uploads/artikel-3.1.webp images/photos/Fond-3.webp
-          if ! git diff --cached --quiet; then
-            git commit -m "Add optimized WebP image variants"
-            git push origin "HEAD:${GITHUB_HEAD_REF}"
-          fi
 
       - name: Build Jekyll site (no deployment)
         uses: actions/jekyll-build-pages@v1
