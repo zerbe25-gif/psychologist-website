@@ -982,13 +982,47 @@ permalink: /articles.html
 
       let activeModal = null;
       let previousFocus = null;
+      const getFocusableElements = modal => Array.from(modal.querySelectorAll(
+        'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+      )).filter(element => {
+        const style = window.getComputedStyle(element);
+        return !element.hidden &&
+          element.getAttribute("aria-hidden") !== "true" &&
+          !element.closest("[hidden]") &&
+          style.visibility !== "hidden" &&
+          style.display !== "none" &&
+          element.getClientRects().length > 0;
+      });
+      const focusModal = modal => {
+        const focusable = getFocusableElements(modal);
+        if (focusable.length) focusable[0].focus({preventScroll:true});
+      };
+      const trapModalTab = (event, modal) => {
+        if (event.key !== "Tab") return;
+        const focusable = getFocusableElements(modal);
+        if (!focusable.length) {
+          event.preventDefault();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const focusIsInside = modal.contains(document.activeElement);
+        if (event.shiftKey && (!focusIsInside || document.activeElement === first)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (!focusIsInside || document.activeElement === last)) {
+          event.preventDefault();
+          first.focus();
+        }
+      };
       const openModal = modal => {
         if (!modal) return;
         if (activeModal) {
           activeModal.classList.remove("is-open");
           activeModal.setAttribute("aria-hidden", "true");
+        } else {
+          previousFocus = document.activeElement;
         }
-        previousFocus = document.activeElement;
         activeModal = modal;
         backdrop.classList.add("is-open");
         backdrop.setAttribute("aria-hidden", "false");
@@ -997,7 +1031,10 @@ permalink: /articles.html
         document.body.classList.add("cost-modal-open");
         const scroller = modal.querySelector(".cost-scroll-viewport, .appointment-card-content");
         if (scroller) scroller.scrollTop = 0;
-        requestAnimationFrame(() => scrollbarPairs.forEach(pair => refreshScrollbar(...pair)));
+        requestAnimationFrame(() => {
+          if (activeModal === modal) focusModal(modal);
+          scrollbarPairs.forEach(pair => refreshScrollbar(...pair));
+        });
         setTimeout(() => scrollbarPairs.forEach(pair => refreshScrollbar(...pair)), 180);
       };
       const closeModal = () => {
@@ -1008,7 +1045,9 @@ permalink: /articles.html
         backdrop.setAttribute("aria-hidden", "true");
         document.body.classList.remove("cost-modal-open");
         activeModal = null;
-        if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+        const focusTarget = previousFocus;
+        previousFocus = null;
+        if (focusTarget && focusTarget.isConnected && typeof focusTarget.focus === "function") focusTarget.focus();
       };
 
       document.querySelectorAll("[data-cost-open]").forEach(button => button.addEventListener("click", () => openModal(modals.cost)));
@@ -1017,7 +1056,12 @@ permalink: /articles.html
       document.querySelectorAll("[data-capsule-close], [data-cost-close]").forEach(button => button.addEventListener("click", closeModal));
       backdrop.addEventListener("click", closeModal);
       document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && activeModal) closeModal();
+        if (!activeModal) return;
+        if (event.key === "Escape") {
+          closeModal();
+          return;
+        }
+        trapModalTab(event, activeModal);
       });
 
       const formats = {
@@ -1129,6 +1173,38 @@ permalink: /articles.html
         let previousFocus = null;
         let animationTimer = null;
 
+        function getFocusableElements() {
+            return Array.from(modal.querySelectorAll(
+                'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+            )).filter(element => {
+                const style = window.getComputedStyle(element);
+                return !element.hidden &&
+                    element.getAttribute('aria-hidden') !== 'true' &&
+                    !element.closest('[hidden]') &&
+                    style.visibility !== 'hidden' &&
+                    style.display !== 'none' &&
+                    element.getClientRects().length > 0;
+            });
+        }
+        function trapModalTab(event) {
+            if (event.key !== 'Tab') return;
+            const focusable = getFocusableElements();
+            if (!focusable.length) {
+                event.preventDefault();
+                return;
+            }
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            const focusIsInside = modal.contains(document.activeElement);
+            if (event.shiftKey && (!focusIsInside || document.activeElement === first)) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && (!focusIsInside || document.activeElement === last)) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+
         function modalRect() {
             const width = Math.min(1180, window.innerWidth - (window.innerWidth <= 767 ? 20 : 32));
             const top = window.innerWidth <= 767 ? 10 : 24;
@@ -1183,6 +1259,7 @@ permalink: /articles.html
             previousOverflow = document.body.style.overflow;
             document.body.style.overflow = 'hidden';
             backdrop.classList.add('active');
+            closeButton.focus({preventScroll:true});
             void modal.offsetHeight;
             modal.style.transition = `transform ${duration}ms ${ease}, opacity ${duration}ms ease`;
             requestAnimationFrame(() => {
@@ -1248,6 +1325,10 @@ permalink: /articles.html
         document.addEventListener('keydown',event => {
             if (event.key === 'Escape' && (isOpen || isAnimating)) {
                 if (isOpen) closeArticle();
+                return;
+            }
+            if (event.key === 'Tab' && (isOpen || isAnimating) && activeCard) {
+                trapModalTab(event);
             }
         });
         window.addEventListener('resize',() => {
