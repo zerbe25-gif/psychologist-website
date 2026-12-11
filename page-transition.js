@@ -15,8 +15,10 @@
   const isArticlesPage = body.classList.contains("articles-page");
   const storageKey = "psychologistPageTransition";
   let entering = false;
+  let restoringHistory = false;
   try {
     entering = sessionStorage.getItem(storageKey) === "enter";
+    restoringHistory = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
     sessionStorage.removeItem(storageKey);
   } catch (error) {}
 
@@ -63,7 +65,7 @@
     ));
   };
 
-  if (entering) {
+  if (entering || restoringHistory) {
     curtain.style.transform = "translate3d(0,0,0)";
     root.classList.remove("page-transition-pending");
     const reveal = animateCurtain("0%", "-105%", 820);
@@ -75,6 +77,21 @@
     root.classList.remove("page-transition-pending");
     curtain.style.transform = "translate3d(0,105%,0)";
   }
+
+
+  /* BFCache restores the page exactly as it was captured. If it was captured
+     midway through an outgoing curtain, reveal it again on browser Back/Forward. */
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    root.classList.remove("page-transition-pending");
+    try { sessionStorage.removeItem(storageKey); } catch (error) {}
+    curtain.style.transform = "translate3d(0,0,0)";
+    const reveal = animateCurtain("0%", "-105%", 760);
+    animatePageDepth("in");
+    reveal.then(() => {
+      curtain.style.transform = "translate3d(0,-105%,0)";
+    });
+  });
 
   let navigating = false;
   document.addEventListener("click", async event => {
