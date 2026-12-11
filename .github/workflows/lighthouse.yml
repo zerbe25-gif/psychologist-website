@@ -131,6 +131,8 @@ jobs:
                       (source.stem + "-lossless.webp", {"lossless": True, "method": 6}),
                   ]
               original_size = source.stat().st_size
+          import shutil
+          shutil.copy2(source, output / source.name)
               rows.append(f"{source}: {original_size} bytes, {image.width}x{image.height}, mode={image.mode}")
               for filename, options in variants:
                   target = output / filename
