@@ -683,3 +683,17 @@ HTML-структура и основные JS-зависимости hero по�
 **CLS главной:** 0,090 на mobile. Lighthouse layout-shifts указывает на header.site-header и загрузку web fonts Inter/Manrope/Lora как причину. Desktop CLS в повторном прогоне 0. Не менять размеры/шрифты без отдельной проверки метрик и внешнего вида.
 
 CI и Lighthouse runs являются лабораторными проверками собранного локального сайта. Они не подтверждают визуальную проверку опубликованного сайта и не измеряют полевой INP.
+## Повторный аудит после перестановки initial-load.js (Lighthouse run №3, 2026-12-11)
+
+Проведён эксперимент: initial-load.js был временно перенесён перед GSAP/ScrollTrigger и остальными скриптами, без изменения содержимого самого скрипта, keyframes, easing или duration. Цель — проверить, сократится ли render delay H1 на главной, поскольку исходный initial-load-pending скрывает .main-content до старта reveal.
+
+Результат run [48858464458](https://github.com/zerbe25-gif/psychologist-website/actions/runs/48858464458): home mobile Performance 64, LCP 7,7 s, CLS 0,089, TBT 30 ms; H1 по-прежнему LCP, render delay около 7 213 ms. Улучшения не подтверждены. Экспериментальная перестановка отменена, index.html возвращён к исходному порядку в commit [3181285](https://github.com/zerbe25-gif/psychologist-website/commit/31812853b7b5d284ee7666c4da233e7b4fb51a6f). Не оставлять изменение порядка только на основании предположения.
+
+Повторный run также показал articles mobile Performance 68, LCP 11,7 s, CLS 0,010, TBT 0 ms. Первая обложка остаётся eager/high-priority, lazy audit проходит; load delay около 724 ms и load time 651 ms, но render delay около 9 882 ms (84%). Поэтому проблема не в обнаружении запроса, а в позднем отображении изображения/контента. На articles desktop LCP 2,6 s; home desktop 2,5 s.
+
+### Следующее техническое исследование
+
+- Изучить Lighthouse trace/filmstrip и LCP element lifecycle для карточки и H1; выяснить, когда DOM-элемент становится paintable и какие CSS/JS/animation/visibility факторы задерживают paint.
+- Проверить font swap: home mobile CLS 0,089; Lighthouse указывает header.site-header и загрузку Inter/Manrope/Lora как причину сдвига. Не удалять семейства и не менять размеры шрифта без подтверждения использования и визуальной проверки.
+- Получить несколько повторов одного профиля перед выводом о регрессии/улучшении; отдельные desktop значения run №1/2/3 заметно различаются.
+- Не удалять CSS как unused по одному Lighthouse report: динамические состояния, модалки, drawer и GSAP-сцены не покрываются первым viewport.
