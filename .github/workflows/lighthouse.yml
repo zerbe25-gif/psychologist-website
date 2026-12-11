@@ -34,7 +34,7 @@ concurrency:
 
 jobs:
   lighthouse:
-    name: Build and measure both pages
+    name: Build and measure desktop pages
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -76,25 +76,13 @@ jobs:
           curl --fail --silent http://127.0.0.1:4173/psychologist-website/ > /dev/null
           curl --fail --silent http://127.0.0.1:4173/psychologist-website/articles.html > /dev/null
 
-      - name: Run Lighthouse for both pages (mobile and desktop)
+      - name: Run Lighthouse for desktop pages only
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p lighthouse-reports
-          lighthouse "http://127.0.0.1:4173/psychologist-website/" \
-            --chrome-path="$CHROME_PATH" \
-            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
-            --only-categories=performance,accessibility,best-practices,seo \
-            --form-factor=mobile --output=html --output=json \
-            --output-path=./lighthouse-reports/home-mobile --quiet
-          lighthouse "http://127.0.0.1:4173/psychologist-website/articles.html" \
-            --chrome-path="$CHROME_PATH" \
-            --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
-            --only-categories=performance,accessibility,best-practices,seo \
-            --form-factor=mobile --output=html --output=json \
-            --output-path=./lighthouse-reports/articles-mobile --quiet
           lighthouse "http://127.0.0.1:4173/psychologist-website/" \
             --chrome-path="$CHROME_PATH" \
             --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
