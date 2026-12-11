@@ -635,3 +635,31 @@ HTML-структура и основные JS-зависимости hero по�
 - Первичный baseline ещё не получен на момент добавления workflow; никаких численных оценок или выводов об узких местах пока не делается.
 
 **Следующий шаг:** дождаться первого workflow run, скачать четыре пары HTML/JSON отчётов, записать исходные метрики и только после анализа выбрать одну минимальную оптимизацию.
+## Первый Lighthouse baseline: 2026-12-11
+
+Первый запуск нового workflow: [run №1](https://github.com/zerbe25-gif/psychologist-website/actions/runs/48857266793). Артефакт [lighthouse-reports-1](https://github.com/zerbe25-gif/psychologist-website/actions/runs/48857266793) содержит четыре HTML и четыре JSON отчёта (mobile/desktop для index.html и articles.html).
+
+| Страница | Профиль | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Главная | Mobile | 65 | 100 | 96 | 100 | 7,67 с | 0,090 | 20 мс |
+| Статьи | Mobile | 68 | 96 | 93 | 100 | 12,16 с | 0,010 | 0 мс |
+| Главная | Desktop | 86 | 100 | 96 | 100 | 2,42 с | 0,0001 | 0 мс |
+| Статьи | Desktop | 96 | 96 | 96 | 100 | 1,33 с | 0,008 | 0 мс |
+
+### Разбор LCP и ресурсов
+
+**Страница статей.** LCP-элементом в обоих профилях является первое изображение статьи artilel-8.jpeg. В текущей Liquid-разметке все обложки имеют loading=lazy. Mobile LCP 12,16 с; load delay — 8 637 ms (71%), load time — 593 ms (5%), render delay — 2 476 ms (20%). Desktop LCP 1,33 с; load delay — 860 ms (64%). Это прямое основание проверить минимальную правку: для первой карточки loading=eager и fetchpriority=high, сохранив lazy для остальных изображений.
+
+**Главная.** LCP-элемент — H1 «Психологическая помощь». Mobile LCP 7,67 с; render delay 7 212 ms (94%). CSS скрывает .main-content при html.initial-load-pending (opacity:0), а JS запускает мягкое появление через animation 980 ms; начальный скрипт подключён в самом низу HTML после остальных скриптов. Это вероятная причина большой задержки появления LCP, подтверждённая совместным чтением отчёта и кода, но её следует проверить изолированным прогоном до изменения анимации. Desktop LCP 2,42 с, render delay 2 293 ms (95%).
+
+**Изображения.** Активный RGBA-фон images/photos/Fond-3.png (1 097 867 B) имеет оценку image-delivery savings около 884 KB на desktop. Для обложек статей Lighthouse указывает, что текущие JPEG (827 685 B и 932 934 B) избыточны для фактических областей отображения; в mobile оценка экономии для первой обложки более 500 KB. WebP/AVIF и responsive variants — кандидаты для теста, не автоматическая замена. Прозрачность Fond-3.png обязательна к сохранению.
+
+### Дополнительные находки
+
+- style.css — около 376 KB; Lighthouse помечает значительную долю правил как unused в текущем initial viewport. Не удалять без динамического анализа классов и состояний.
+- Render-blocking findings включают Google Fonts, GSAP/ScrollTrigger и style.css. TBT 0–20 ms; не следует без проверки переносить или откладывать GSAP, поскольку он управляет важными анимациями.
+- В обеих страницах Lighthouse зафиксировал 404 на /favicon.ico; отдельная малорисковая проверка наличия favicon требуется.
+- Страница статей: контраст #b88f52 на #f2f7f6 = 2,73:1; #9a9d9b на #fdfefe = 2,70:1. Lighthouse accessibility score 96. На mobile также выявлен значительный текстовый объём меньше 12 px.
+- CLS: home mobile 0,090; articles mobile 0,010; desktop почти нулевой. На главной проверить источники смещения в отдельном отчёте/trace, не менять геометрию заранее.
+
+**Интерпретация:** это единичный лабораторный запуск на GitHub-hosted runner с Lighthouse 12.8.2. LCP/CLS/TBT — lab metrics; реальный INP и полевые Core Web Vitals требуют CrUX/RUM. Никаких изменений изображений или CSS по этим оценкам в baseline commit не выполнялось.
