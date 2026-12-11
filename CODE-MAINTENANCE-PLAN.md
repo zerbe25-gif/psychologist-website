@@ -465,3 +465,13 @@ Workflow run [48857266793](https://github.com/zerbe25-gif/psychologist-website/a
 **Следующая подтверждённая задача:** на главной mobile LCP остаётся 7,67 с, элементом является H1, render delay около 7,21 с (94%). Код показывает, что initial-load-pending скрывает main-content до запуска initial-load.js в самом конце документа. Исследовать возможность запуска той же самой reveal-анимации раньше, не меняя её визуальные параметры; после изменения обязательно повторить Lighthouse и попросить владельца проверить первое открытие главной в браузере.
 
 **Дополнительная метрика CLS:** home mobile 0,090; Lighthouse указывает на сдвиг шапки при загрузке нескольких web fonts (Inter/Manrope/Lora). Проверять font metric overrides/резервирование метрик отдельно, не менять шрифтовую композицию без визуального контроля.
+### Проверка гипотезы о задержке initial reveal (2026-12-11)
+
+- [x] Выполнен Lighthouse run №3 [48858464458](https://github.com/zerbe25-gif/psychologist-website/actions/runs/48858464458), все четыре отчёта созданы; artifact lighthouse-reports-3.
+- [x] Проведён ограниченный эксперимент: подключение initial-load.js перемещено перед GSAP/ScrollTrigger, чтобы запустить существующий reveal раньше. Сами параметры анимации не менялись.
+- [x] Lighthouse не показал улучшения home mobile: Performance 64, LCP 7,7 с, CLS 0,089, TBT 30 мс; LCP render delay остался около 7,21 с. Эксперимент не подтвердил гипотезу о том, что только порядок этого script tag определяет задержку.
+- [x] Экспериментальный порядок скрипта отменён; index.html возвращён к исходному порядку. Изменение не оставлено без измеримого эффекта и без браузерной проверки.
+- [x] Статья mobile: Performance 68, LCP 11,7 с, CLS 0,010, TBT 0; LCP image eager/high-priority подтверждён, но render delay около 9,88 с (84%). Desktop: главная Performance 86/LCP 2,5 с; статьи 86/LCP 2,6 с.
+- [ ] Следующее исследование — почему LCP image статьи и H1 главной имеют большой render delay при низком TBT. Проверить trace/filmstrip, CSS visibility/paint timing, font swap и compositing; не менять анимации или CSS наугад.
+- [ ] Для главной CLS 0,089 Lighthouse указывает header.site-header и загрузку Inter/Manrope/Lora. Отдельно оценить font metric overrides/резервирование метрик, сохраняя текущие шрифты и композицию.
+- [ ] Повторить минимум 2–3 прогона одного профиля после следующей правки, чтобы отделить эффект от вариации лабораторного runner.
