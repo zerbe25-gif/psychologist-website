@@ -125,17 +125,20 @@ if (appointmentForm) {
       const nextRect=sections[index+1].getBoundingClientRect();
       const progress=Math.max(0,Math.min(1,(startY-nextRect.top)/span));
 
-      /* Track the outgoing section itself, not the incoming boundary.
-         Begin only when its top edge reaches the upper quarter of the viewport;
-         continue the blur until the outgoing section has fully passed above it. */
+      /* Blur the outgoing section as soon as its own top edge crosses
+         the 25% line of the drawer viewport. Build the effect over the
+         remaining quarter of the viewport, not over the full section height:
+         this makes the onset perceptible at the requested crossing point. */
       const outgoingRect=section.getBoundingClientRect();
       const blurStartY=viewportRect.top+viewportHeight*.25;
-      const blurEndY=viewportRect.top-outgoingRect.height;
-      const blurProgress=Math.max(0,Math.min(1,(blurStartY-outgoingRect.top)/Math.max(1,blurStartY-blurEndY)));
-      const blurAmount=4.2*blurProgress;
-
+      const blurFullY=viewportRect.top;
+      const hasCrossedBlurLine=outgoingRect.top<=blurStartY;
+      const blurProgress=hasCrossedBlurLine
+        ? Math.max(0,Math.min(1,(blurStartY-outgoingRect.top)/Math.max(1,blurStartY-blurFullY)))
+        : 0;
+      const blurAmount=hasCrossedBlurLine ? .65+3.55*blurProgress : 0;
       const reduceBlurMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if(!reduceBlurMotion && blurAmount>.005){
+      if(!reduceBlurMotion && hasCrossedBlurLine && outgoingRect.bottom>viewportRect.top){
         const blurValue=blurAmount.toFixed(3)+"px";
         section.style.setProperty("--section-transition-blur",blurValue);
         /* Apply the filter directly to the outgoing section so legacy
