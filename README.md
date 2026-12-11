@@ -42,3 +42,11 @@ Workflow выполняет только проверки и **не публик
 Первый Lighthouse baseline (run №1, 11.12.2026) получен для обеих страниц в mobile и desktop. Mobile Performance: главная 65 (LCP 7,67 с), статьи 68 (LCP 12,16 с); desktop Performance: 86 и 96. Детальный разбор и оговорки зафиксированы в CODE-MAINTENANCE-PLAN.md и CODE-MAINTENANCE-CSS-AUDIT.md. Это лабораторные значения, не полевые Core Web Vitals.
 После первой правки загрузки первой обложки статей Lighthouse run №2 подтвердил, что LCP-изображение больше не lazy-loaded и получает fetchpriority=high. Общий mobile LCP пока не улучшился (12,16 с), поскольку render delay составляет около 9,50 с; это зафиксировано как следующая задача, а не как успешное ускорение. [Повторный Lighthouse run](https://github.com/zerbe25-gif/psychologist-website/actions/runs/48857896288).
 Дополнительная проверка главной: эксперимент с более ранним подключением initial-load.js не изменил mobile LCP (около 7,7 с), поэтому порядок скрипта возвращён. Для первой обложки статей eager/high-priority уже включены, но render delay остаётся основным узким местом. Подробности и повторные отчёты — в плане и отчёте аудита.
+
+## Техническое обслуживание и производительность (2026-12-11)
+
+Текущая диагностика Lighthouse выполняется только для desktop: главная страница и `articles.html`. Мобильная версия будет разрабатываться отдельно и исключена из текущего цикла оптимизации.
+
+Последний завершённый desktop baseline (run №4): главная — Performance 85 / LCP 2,42 с / CLS 0,0001; статьи — Performance 88 / LCP 2,21 с / CLS 0,016. Первая обложка статьи загружается eager/high-priority. Следующая проверка оценивает объединение пяти запросов Google Fonts на главной в один stylesheet URL (семейства и веса сохранены).
+
+Lighthouse workflow: `/.github/workflows/lighthouse.yml` — desktop-only, без публикации сайта и без блокирующих порогов.

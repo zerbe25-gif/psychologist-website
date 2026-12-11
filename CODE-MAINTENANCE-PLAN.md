@@ -475,3 +475,15 @@ Workflow run [48857266793](https://github.com/zerbe25-gif/psychologist-website/a
 - [ ] Следующее исследование — почему LCP image статьи и H1 главной имеют большой render delay при низком TBT. Проверить trace/filmstrip, CSS visibility/paint timing, font swap и compositing; не менять анимации или CSS наугад.
 - [ ] Для главной CLS 0,089 Lighthouse указывает header.site-header и загрузку Inter/Manrope/Lora. Отдельно оценить font metric overrides/резервирование метрик, сохраняя текущие шрифты и композицию.
 - [ ] Повторить минимум 2–3 прогона одного профиля после следующей правки, чтобы отделить эффект от вариации лабораторного runner.
+
+## Актуализация: приоритет desktop и текущий Lighthouse (2026-12-11)
+
+По решению владельца сайта отдельная мобильная версия будет разрабатываться самостоятельно. Текущие работы и автоматические Lighthouse-проверки ограничены desktop-профилем; мобильные результаты из исторических отчётов не использовать для выбора оптимизаций и не включать в критерии приёмки текущей версии.
+
+- [x] Lighthouse workflow переведён на desktop-only: два отчёта (главная и articles.html), без mobile-профиля; workflow остаётся диагностическим и не содержит deploy шагов или score gates.
+- [x] Завершён Lighthouse run №4 после возврата index.html к исходному порядку скриптов: home desktop Performance 85, LCP 2,42 с, CLS 0,0001, TBT 0 мс; articles desktop Performance 88, LCP 2,21 с, CLS 0,016, TBT 0 мс.
+- [x] Для первой обложки articles подтверждено eager + fetchpriority=high; discovery audit проходит. На desktop LCP статьи основная доля — render delay около 79%, поэтому повторное изменение loading не требуется.
+- [x] На главной LCP — H1, около 95% LCP приходится на render delay. Перенос initial-load.js не дал устойчивого улучшения и уже отменён.
+- [x] Объединены пять Google Fonts stylesheet ссылок главной страницы в один запрос с сохранением тех же семейств и начертаний (commit 000e165). Это низкорисковая проверка сокращения числа render-blocking запросов; эффект будет оценён следующим desktop Lighthouse run.
+
+**Дальше:** дождаться desktop-only run №6 после изменения font links; сравнить повторно Performance/LCP и число render-blocking resources. При отсутствии улучшения не накапливать speculative fixes: исследовать paint timing и блокирующий CSS/анимацию отдельно. Не менять дизайн, тайминги анимаций, CSS-контент или изображения без подтверждённого эффекта.
