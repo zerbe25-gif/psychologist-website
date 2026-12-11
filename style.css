@@ -11504,3 +11504,13 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
   background-color: transparent !important;
   border-radius: 0 !important;
 }
+
+/* SHARED BRAND TITLE — уменьшена только строка с именем; подпись сохранена. */
+html.home-page body > .site-header .site-name .site-name-title {
+  font-size: clamp(13px, 1.075vw, 16px) !important;
+}
+@media (max-width: 760px) {
+  html.home-page body > .site-header .site-name .site-name-title {
+    font-size: clamp(11.5px, 2vw, 14px) !important;
+  }
+}
