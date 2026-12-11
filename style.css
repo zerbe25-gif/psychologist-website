@@ -10307,13 +10307,6 @@ html.home-page .hero-editorial-title {
 #sideDrawer #drawerViewport > .drawer-header,
 #sideDrawer #drawerViewport > .drawer-header.is-scrolled {
   padding: 14px 3rem 8px !important;
-  background: rgba(248, 244, 236, .94) !important;
-  background-color: rgba(248, 244, 236, .94) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: blur(10px) !important;
-  backdrop-filter: blur(10px) !important;
-  border-bottom: 1px solid rgba(194, 139, 86, .24) !important;
-  box-shadow: 0 4px 16px rgba(42, 37, 32, .055) !important;
 }
 
 #sideDrawer #drawerViewport > .drawer-header .drawer-tabs,
