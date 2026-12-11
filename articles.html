@@ -690,11 +690,14 @@ permalink: /articles.html
                 <div>
                     <div class="article-image-wrap">
                         {% if post.thumbnail %}
-                            {% if forloop.first %}
-                            <img class="card-image" src="{{ post.thumbnail | escape }}" alt="{{ post.title | escape }}" loading="eager" fetchpriority="high">
-                            {% else %}
-                            <img class="card-image" src="{{ post.thumbnail | escape }}" alt="{{ post.title | escape }}" loading="lazy">
-                            {% endif %}
+                            <picture>
+                                <source srcset="{{ post.thumbnail | replace: '.jpeg', '.webp' | escape }}" type="image/webp">
+                                {% if forloop.first %}
+                                <img class="card-image" src="{{ post.thumbnail | escape }}" alt="{{ post.title | escape }}" loading="eager" fetchpriority="high">
+                                {% else %}
+                                <img class="card-image" src="{{ post.thumbnail | escape }}" alt="{{ post.title | escape }}" loading="lazy">
+                                {% endif %}
+                            </picture>
                         {% endif %}
                     </div>
                     <div class="article-copy">
