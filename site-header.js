@@ -7,9 +7,9 @@
   const template = document.createElement("template");
   template.innerHTML = `
     <header class="site-header">
-      <a href="${brandHref}" class="site-name" aria-label="Сергей Цербе — психотерапевтическая помощь">
+      <a href="${brandHref}" class="site-name" aria-label="Сергей Цербе — психотерапевтическое консультирование">
         <span class="site-name-title">Сергей Цербе</span>
-        <span class="site-name-subtitle">Психотерапевтическая помощь</span>
+        <span class="site-name-subtitle">Психотерапевтическое консультирование</span>
       </a>
       <button type="button" class="nav-button" data-cost-open>Стоимость</button>
       <button type="button" class="nav-button" data-contacts-open>Контактные данные</button>
