@@ -23,6 +23,21 @@ jobs:
           source: ./
           destination: ./_site
 
+      - name: Set up Java for Nu Html Checker
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Run Nu Html Checker baseline (diagnostic only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/validator/validator/releases/download/latest/vnu.jar" -o /tmp/vnu.jar
+          echo "92b0cb708e011d7e3267f53746291a56149b1b355d6eca209b5252fdae534191  /tmp/vnu.jar" | sha256sum --check
+          java -jar /tmp/vnu.jar --version
+          java -jar /tmp/vnu.jar --format json --stdout --skip-non-html --exit-zero-always _site
+
       - name: Check JavaScript syntax
         shell: bash
         run: |
