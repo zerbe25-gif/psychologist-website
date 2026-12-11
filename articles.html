@@ -667,7 +667,7 @@ permalink: /articles.html
                 <span class="articles-eyebrow">Библиотека материалов</span>
                 <h1 class="articles-title" id="articles-title">Статьи о ментальном здоровье</h1>
             </div>
-            <div class="articles-category-filter" aria-label="Фильтр статей по категориям">
+            <div class="articles-category-filter" role="group" aria-label="Фильтр статей по категориям">
                 <h2 class="articles-filter-title">Выбор по категориям</h2>
                 <div class="articles-filter-options" role="group" aria-label="Категории статей">
                     <button class="articles-filter-button active" type="button" data-category-filter="all" aria-pressed="true">Все статьи</button>
@@ -1136,7 +1136,7 @@ permalink: /articles.html
         <div id="modalScrollArea">
             <div id="modalInnerContent">
                 <div style="position:relative;overflow:hidden;background:#e5e7eb;">
-                    <img id="modalImage" src="" alt="" />
+                    <img id="modalImage" alt="" />
                     <div style="position:absolute;inset:45% 0 0;background:linear-gradient(to top,rgba(0,0,0,.28),transparent);pointer-events:none;"></div>
                 </div>
                 <div class="article-modal-copy">
@@ -1145,7 +1145,7 @@ permalink: /articles.html
                         <span style="color:#9A9D9B;font-size:12px;" id="modalDate"></span>
                         <span style="color:#9A9D9B;font-size:12px;" id="modalReadingTime"></span>
                     </div>
-                    <h2 id="modalTitle"></h2>
+                    <h2 id="modalTitle">Статья</h2>
                     <p id="modalDescription"></p>
                     <div id="modalBody" class="article-modal-body"></div>
                     <div class="article-modal-bottom">
@@ -1213,9 +1213,11 @@ permalink: /articles.html
         }
         function fillModal(card) {
             const image = card.querySelector('.card-image');
-            document.getElementById('modalImage').src = image ? image.currentSrc || image.src : '';
-            document.getElementById('modalImage').alt = image ? image.alt : '';
-            document.getElementById('modalTitle').textContent = card.querySelector('.article-heading')?.textContent.trim() || '';
+            const modalImage = document.getElementById('modalImage');
+            if (image) modalImage.src = image.currentSrc || image.src;
+            else modalImage.removeAttribute('src');
+            modalImage.alt = image ? image.alt : '';
+            document.getElementById('modalTitle').textContent = card.querySelector('.article-heading')?.textContent.trim() || 'Статья';
             document.getElementById('modalDescription').textContent = card.querySelector('.article-description')?.textContent.trim() || '';
             const fullContent = card.querySelector('.article-full-content');
             document.getElementById('modalBody').innerHTML = fullContent ? fullContent.innerHTML : '';
