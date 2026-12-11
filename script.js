@@ -393,15 +393,54 @@ window.closeDeveloperPanel = function() {
     let activeCapsule = null;
     let previousFocus = null;
 
+    function getFocusableElements(modal) {
+        return Array.from(modal.querySelectorAll(
+            'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+        )).filter(element => {
+            const style = window.getComputedStyle(element);
+            return !element.hidden &&
+                element.getAttribute("aria-hidden") !== "true" &&
+                !element.closest("[hidden]") &&
+                style.visibility !== "hidden" &&
+                style.display !== "none" &&
+                element.getClientRects().length > 0;
+        });
+    }
+
+    function focusModal(modal) {
+        const focusable = getFocusableElements(modal);
+        if (focusable.length) focusable[0].focus({ preventScroll: true });
+    }
+
+    function trapModalTab(event, modal) {
+        if (event.key !== "Tab") return;
+        const focusable = getFocusableElements(modal);
+        if (!focusable.length) {
+            event.preventDefault();
+            return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const focusIsInside = modal.contains(document.activeElement);
+        if (event.shiftKey && (!focusIsInside || document.activeElement === first)) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && (!focusIsInside || document.activeElement === last)) {
+            event.preventDefault();
+            first.focus();
+        }
+    }
+
     function openCapsule(modal) {
         if (!modal) return;
 
         if (activeCapsule) {
             activeCapsule.classList.remove("is-open");
             activeCapsule.setAttribute("aria-hidden", "true");
+        } else {
+            previousFocus = document.activeElement;
         }
 
-        previousFocus = document.activeElement;
         activeCapsule = modal;
 
         backdrop.classList.add("is-open");
@@ -414,6 +453,9 @@ window.closeDeveloperPanel = function() {
 
         const modalScroller = modal.querySelector(".cost-scroll-viewport, .appointment-card-content");
         if (modalScroller) modalScroller.scrollTop = 0;
+        window.requestAnimationFrame(() => {
+            if (activeCapsule === modal) focusModal(modal);
+        });
     }
 
     function closeCapsule() {
@@ -428,9 +470,10 @@ window.closeDeveloperPanel = function() {
         document.body.classList.remove("cost-modal-open");
 
         activeCapsule = null;
-
-        if (previousFocus && typeof previousFocus.focus === "function") {
-            previousFocus.focus();
+        const focusTarget = previousFocus;
+        previousFocus = null;
+        if (focusTarget && focusTarget.isConnected && typeof focusTarget.focus === "function") {
+            focusTarget.focus();
         }
     }
 
@@ -490,9 +533,12 @@ window.closeDeveloperPanel = function() {
     backdrop.addEventListener("click", closeCapsule);
 
     document.addEventListener("keydown", event => {
-        if (event.key === "Escape" && activeCapsule) {
+        if (!activeCapsule) return;
+        if (event.key === "Escape") {
             closeCapsule();
+            return;
         }
+        trapModalTab(event, activeCapsule);
     });
 
 })();
