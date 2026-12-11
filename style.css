@@ -11523,3 +11523,18 @@ html.home-page body > .site-header .site-name .site-name-title {
     font-size: clamp(11.5px, 2vw, 14px) !important;
   }
 }
+
+
+/* SHARED BRAND TYPOGRAPHY — identical on homepage and articles. */
+.site-header .site-name .site-name-title {
+  color: #2F4A63 !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+.site-header .site-name .site-name-subtitle {
+  color: rgba(103, 42, 52, 0.8) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.11em !important;
+  text-transform: uppercase !important;
+}
