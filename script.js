@@ -118,6 +118,7 @@ if (appointmentForm) {
       if(index===sections.length-1){
         section.classList.remove("is-transition-blurring");
         section.style.removeProperty("--section-transition-blur");
+        section.style.removeProperty("filter");
         return;
       }
 
@@ -132,11 +133,17 @@ if (appointmentForm) {
       const blurProgress=Math.max(0,Math.min(1,(blurStartY-outgoingRect.bottom)/Math.max(1,blurStartY-blurEndY)));
       const blurAmount=2.4*blurProgress;
 
-      if(blurAmount>.005){
-        section.style.setProperty("--section-transition-blur",blurAmount.toFixed(3)+"px");
+      const reduceBlurMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(!reduceBlurMotion && blurAmount>.005){
+        const blurValue=blurAmount.toFixed(3)+"px";
+        section.style.setProperty("--section-transition-blur",blurValue);
+        /* Apply the filter directly to the outgoing section so legacy
+           stylesheet resets cannot silently cancel the transition. */
+        section.style.setProperty("filter","blur("+blurValue+")","important");
         section.classList.add("is-transition-blurring");
       }else{
         section.style.removeProperty("--section-transition-blur");
+        section.style.removeProperty("filter");
         section.classList.remove("is-transition-blurring");
       }
 
