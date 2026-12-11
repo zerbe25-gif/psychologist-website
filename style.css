@@ -7141,8 +7141,7 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-}
+
 
 /* =========================================================
    HOMEPAGE — ПОРТРЕТ СПРАВА И ТЕКСТОВАЯ КОМПОЗИЦИЯ СЛЕВА
@@ -7312,8 +7311,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
 
 /* На узких экранах сохраняем прежнее положение текстового блока,
    но применяем ту же корректную очередность слоёв. */
-@media (max-width: 900px) {
-}
+
 
 /* =========================================================
    HOMEPAGE — СВЕТЛЕЕ ТЁПЛЫЙ ФОН И СМЕЩЕНИЕ ТЕКСТА
@@ -7395,9 +7393,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
   }
 }
 
-@media (max-width: 900px) {
 
-}
 
 /* =========================================================
    HERO — ФОН ЗАХОДИТ ПОД ШАПКУ, НИЖНИЙ ПРЯМОУГОЛЬНЫЙ АКЦЕНТ УДАЛЁН
@@ -7615,8 +7611,7 @@ html.home-page .hero-visual {
   overflow: visible !important;
 }
 
-@media (max-width: 900px) {
-}
+
 
 /* =========================================================
    PEARL HALO — EDITORIAL ATMOSPHERE / V3
@@ -7631,15 +7626,13 @@ html.home-page .hero-visual {
   isolation: isolate;
 }
 
-@media (max-width: 900px) {
-}
+
 
 /* =========================================================
-   HERO HALO — FIX LAYER OCCLUSION
-   The portrait is a full rectangular photograph, not a cut-out.
-   The atmospheric SVG therefore has to sit above the photo.
-   Its artwork is already confined to the lower edge zone; this
-   changes only paint order, not the photo/background geometry.
+   HERO HALO — BACKGROUND LAYER ORDER
+   Atmospheric light stays above the background layers.
+   Its artwork is confined to the lower edge zone; this
+   changes only paint order, not the background geometry.
 ========================================================= */
 html.home-page .hero-visual {
   isolation: isolate !important;
@@ -7648,8 +7641,8 @@ html.home-page .hero-visual {
 
 /* =========================================================
    HERO HALO — V4 VISIBILITY / CONTRAST CORRECTION
-   A distinct light layer is painted ABOVE the opaque portrait.
-   Geometry of hero-background and hero-portrait is untouched.
+   The light treatment stays above the background layers.
+   The background stage geometry remains unchanged.
 ========================================================= */
 
 /* Keep the visual stage open so the background's header bleed survives. */
@@ -7658,8 +7651,7 @@ html.home-page .hero-visual {
   isolation: isolate !important;
 }
 
-@media (max-width: 900px) {
-}
+
 
 @media(min-width:901px){
   html.home-page .hero-editorial{
@@ -7684,8 +7676,7 @@ html.home-page .hero-editorial-copy,
 html.home-page .hero-editorial-topline {
   z-index: 3 !important;
 }
-@media (min-width: 901px) {
-}
+
 @media (max-width: 900px) {
   html.home-page .hero-editorial-copy,
   html.home-page .hero-editorial-topline {
@@ -7796,8 +7787,7 @@ html.home-page .hero-nav-divider.divider-mist {
   }
   .hero-divider-choices { grid-template-columns: 1fr; }
 }
-@media (max-width: 900px) {
-}
+
 
 /* =========================================================
    HERO — FINAL CASCADE FIX
@@ -8031,8 +8021,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item {font-fami
     color .24s ease,
     transform .24s ease !important}
 
-@media (prefers-reduced-motion: reduce) {
-}
+
 
 /* NEXT HOMEPAGE ALIGNMENT — title, divider and full-height navigation field. */
 @media (min-width: 901px) {
@@ -9223,8 +9212,7 @@ html.home-page .main-content > .col-divider {
     display: inline-block !important;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-  }
+  
 }
 
 /* Refine the navigation edge into three independent transition layers,
@@ -10100,13 +10088,11 @@ html.home-page .main-content .menu-section .section-menu > .menu-item:first-chil
 html.home-page .main-content .menu-section .section-menu > .menu-item:hover,
 html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover {color: #786b59 !important}
 
-@media (prefers-reduced-motion: reduce) {
-}
+
 
 /* NAVIGATION DOTS — center each marker precisely on the vertical guide.
    Slightly larger markers stay quiet at rest and softly regain contrast on hover. */
-@media (min-width: 901px) {
-}
+
 
 /* Slightly deepen the existing warm-grey divider without changing its width or fade. */
 @media (min-width: 901px) {
@@ -10135,8 +10121,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover {c
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-}
+
 
 /* HEADER BUTTON HOVER — adapt the reference's restrained scale animation
    to the existing header controls; preserve typography, colors and layout. */
