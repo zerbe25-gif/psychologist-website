@@ -5,7 +5,6 @@ from __future__ import annotations
 import posixpath
 import re
 import sys
-from collections import defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -33,6 +32,7 @@ class SiteParser(HTMLParser):
         self.seen: set[str] = set()
         self.links: list[tuple[str, str]] = []
         self.style_blocks: list[str] = []
+        self.inline_styles: list[str] = []
         self._in_style = False
         self._style_parts: list[str] = []
 
@@ -51,7 +51,7 @@ class SiteParser(HTMLParser):
             if value:
                 self.links.append((attr, value))
         if values.get("style"):
-            self.style_blocks.append(values["style"])
+            self.inline_styles.append(values["style"])
         if tag.lower() == "style":
             self._in_style = True
             self._style_parts = []
@@ -135,13 +135,20 @@ def css_urls(tokens):
     for token in tokens:
         if token.type == "url":
             yield token.value
-        elif token.type == "function":
-            if token.lower_name == "url":
-                yield tinycss2.serialize(token.arguments).strip().strip("\"'")
-            else:
-                yield from css_urls(token.arguments)
-        elif hasattr(token, "content") and token.content:
-            yield from css_urls(token.content)
+        elif token.type == "function" and token.lower_name == "url":
+            yield tinycss2.serialize(token.arguments).strip().strip("\\\"'")
+        else:
+            nested = getattr(token, "content", None) or getattr(token, "value", None)
+            if nested and isinstance(nested, (list, tuple)):
+                yield from css_urls(nested)
+
+def check_inline_declarations(css_text: str, source_file: Path, label: str):
+    declarations = tinycss2.parse_declaration_list(css_text, skip_whitespace=True, skip_comments=True)
+    for item in declarations:
+        if item.type == "error":
+            errors.append(f"{label}: CSS parse error: {item.message} (line {item.source_line})")
+    for url in css_urls(declarations):
+        check_url(url, source_file, f"{label} inline CSS url()")
 
 if not SITE.exists():
     print(f"ERROR: generated site directory not found: {SITE}")
@@ -162,9 +169,11 @@ for path, parser in parsers.items():
     label = str(path.relative_to(SITE))
     for attr, value in parser.links:
         check_url(value, path, f"{label} [{attr}]")
+    for index, css_text in enumerate(parser.inline_styles, 1):
+        check_inline_declarations(css_text, path, f"{label} style-attribute-{index}")
     for index, css_text in enumerate(parser.style_blocks, 1):
         rules = tinycss2.parse_stylesheet(css_text, skip_whitespace=True, skip_comments=True)
-        walk_css_rules(rules, f"{label} inline-style-{index}")
+        walk_css_rules(rules, f"{label} style-block-{index}")
         for url in css_urls(rules):
             check_url(url, path, f"{label} inline CSS url()")
 
