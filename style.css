@@ -6435,7 +6435,7 @@ html.initial-load-reveal .site-header {
 /* Шапка начинается сразу под нижней границей панели управления. */
 .site-header { margin-top: 0 !important; }
 
-   Вся новая композиция намеренно ограничена настольными экранами. */
+/* Вся новая композиция намеренно ограничена настольными экранами. */
 @media (min-width:901px){
  .site-header{position:relative;z-index:4;background:rgba(246,244,238,.78)!important;backdrop-filter:blur(9px)}.main-content{position:relative;z-index:2;background:transparent!important;isolation:isolate}.main-content::before{content:none!important;display:none!important}
  .menu-label{color:#46534f!important}.menu-item{color:#243431!important}.menu-item:hover{color:#54786e!important}
@@ -8323,7 +8323,6 @@ html.home-page .hero-nav-divider::after { display: none !important; }
     right: auto !important;
     width: calc(100% + 45% + 3cm) !important;
   }
-  html.home-page 
 }
 
 /* WALL HALO + SOFT SHADOWS — upper-left placement and 3cm shadow shift. */
@@ -8336,12 +8335,9 @@ html.home-page .hero-nav-divider::after { display: none !important; }
     width: calc(100% + 45% + 3cm) !important;
     overflow: visible !important;
   }
-  html.home-page 
-  html.home-page 
 }
 /* Mobile: align the light with the upper-left edge of the visible hero area. */
 @media (max-width: 900px) {
-  html.home-page 
 }
 /* Move both soft-shadow shapes three centimetres toward the left. */
 html.home-page .hero-gentle-shade-left {
@@ -9762,13 +9758,7 @@ html.home-page body > .site-header {
    Keep the original gradient/filter/position rules; only separate the lamp
    from the other ambient effects so this first pass changes just two controls. */
 @media (min-width: 601px) {
-  html.home-page 
-
-  /* Match the former light-field canvas so the lamp keeps its exact anchor. */
-  @media (min-width: 901px) {
-    html.home-page 
-  }
-
+  /* No declarations were attached to the retired light-field override. */
   html.home-page .hero-edge-feather-layer {
     z-index: 9 !important;
     -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 39%, rgba(0,0,0,.72) 48%, transparent 59%, transparent 100%) !important;
