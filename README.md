@@ -65,3 +65,8 @@ Lighthouse workflow: `/.github/workflows/lighthouse.yml` — desktop-only, бе�
 
 
 Последняя проверка desktop-only Lighthouse (run №10): home Performance 86 / LCP 2,5 с; articles Performance 86 / LCP 2,6 с. Workflow создаёт только desktop отчёты, статический CI завершился успешно. Мобильные показатели не используются.
+
+
+### Оптимизация изображений (PR #104)
+
+Добавлены WebP-версии двух активных обложек и фонового слоя; оригинальные JPEG/PNG сохранены как fallback. Размеры файлов уменьшились примерно на 55%, 59% и 31% соответственно. Final desktop Lighthouse: главная Performance 89 / LCP 2,1 с; статьи Performance 94 / LCP 1,6 с. Мобильные проверки не запускались.
