@@ -573,6 +573,51 @@ permalink: /articles.html
             text-decoration:none !important;
         }
 
+
+        /* ARTICLE CAPSULES — keep the same clean scroll behavior as the homepage. */
+        .articles-page #costModal,
+        .articles-page #contactsModal,
+        .articles-page #appointmentModal {
+            overflow:hidden !important;
+            scrollbar-width:none !important;
+            -ms-overflow-style:none !important;
+        }
+        .articles-page #costModal::-webkit-scrollbar,
+        .articles-page #contactsModal::-webkit-scrollbar,
+        .articles-page #appointmentModal::-webkit-scrollbar,
+        .articles-page #contactsModal .contacts-card-content::-webkit-scrollbar {
+            display:none !important;
+            width:0 !important;
+        }
+        .articles-page #contactsModal .contacts-card-content {
+            overflow-y:auto !important;
+            scrollbar-width:none !important;
+            -ms-overflow-style:none !important;
+        }
+        .articles-page #costModal .cost-scroll-track,
+        .articles-page #appointmentModal .appointment-scroll-track {
+            pointer-events:auto !important;
+        }
+        .articles-page > .site-header .site-name {
+            margin-left:-10px !important;
+        }
+        .articles-page > .site-header .appointment-button,
+        .articles-page > .site-header .appointment-button:visited {
+            background:#425A70 !important;
+            background-color:#425A70 !important;
+            border:1px solid #425A70 !important;
+            color:#FFFFFF !important;
+            opacity:1 !important;
+            filter:none !important;
+        }
+        .articles-page > .site-header .appointment-button:hover,
+        .articles-page > .site-header .appointment-button:focus-visible {
+            background:#526B82 !important;
+            background-color:#526B82 !important;
+            border-color:#526B82 !important;
+            color:#FFFFFF !important;
+        }
+
     </style>
 </head>
 
@@ -873,6 +918,37 @@ permalink: /articles.html
       };
       if (!backdrop || !modals.cost || !modals.contacts || !modals.appointment) return;
 
+      // Recalculate the custom thumbs after opening and whenever their content scrolls.
+      const scrollbarPairs = [
+        ["costScrollViewport", "costScrollTrack", "costScrollThumb"],
+        ["appointmentModalScroller", "appointmentScrollTrack", "appointmentScrollThumb"]
+      ];
+      const refreshScrollbar = (scrollerId, trackId, thumbId) => {
+        const scroller = document.getElementById(scrollerId);
+        const track = document.getElementById(trackId);
+        const thumb = document.getElementById(thumbId);
+        if (!scroller || !track || !thumb) return;
+        const trackHeight = track.clientHeight;
+        const maxScroll = Math.max(0, scroller.scrollHeight - scroller.clientHeight);
+        if (maxScroll <= 1 || trackHeight <= 0) {
+          track.classList.add("is-hidden");
+          return;
+        }
+        track.classList.remove("is-hidden");
+        const thumbHeight = Math.min(trackHeight, Math.max(26, trackHeight * scroller.clientHeight / scroller.scrollHeight * .8));
+        const travel = Math.max(1, trackHeight - thumbHeight);
+        thumb.style.height = thumbHeight + "px";
+        thumb.style.transform = "translateY(" + travel * (scroller.scrollTop / maxScroll) + "px)";
+      };
+      scrollbarPairs.forEach(([scrollerId, trackId, thumbId]) => {
+        const scroller = document.getElementById(scrollerId);
+        if (scroller) {
+          scroller.addEventListener("scroll", () => refreshScrollbar(scrollerId, trackId, thumbId), {passive:true});
+          if ("ResizeObserver" in window) new ResizeObserver(() => refreshScrollbar(scrollerId, trackId, thumbId)).observe(scroller);
+        }
+      });
+      window.addEventListener("resize", () => scrollbarPairs.forEach(pair => refreshScrollbar(...pair)));
+
       let activeModal = null;
       let previousFocus = null;
       const openModal = modal => {
@@ -890,6 +966,8 @@ permalink: /articles.html
         document.body.classList.add("cost-modal-open");
         const scroller = modal.querySelector(".cost-scroll-viewport, .appointment-card-content");
         if (scroller) scroller.scrollTop = 0;
+        requestAnimationFrame(() => scrollbarPairs.forEach(pair => refreshScrollbar(...pair)));
+        setTimeout(() => scrollbarPairs.forEach(pair => refreshScrollbar(...pair)), 180);
       };
       const closeModal = () => {
         if (!activeModal) return;
