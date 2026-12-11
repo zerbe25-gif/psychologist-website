@@ -574,6 +574,36 @@ permalink: /articles.html
         }
 
 
+
+        /* APPOINTMENT SCROLL FEEL — native momentum, softer programmatic movement. */
+        .articles-page #appointmentModal .appointment-card-content {
+            scroll-behavior:smooth !important;
+            -webkit-overflow-scrolling:touch !important;
+            overscroll-behavior-y:contain !important;
+            touch-action:pan-y !important;
+            scroll-padding-block:18px !important;
+        }
+        .articles-page #appointmentModal .appointment-scroll-track {
+            touch-action:none !important;
+            user-select:none !important;
+            -webkit-user-select:none !important;
+        }
+        .articles-page #appointmentModal .appointment-scroll-track .cost-scroll-thumb {
+            transition:background-color .22s ease, box-shadow .22s ease !important;
+        }
+        .articles-page #appointmentModal .appointment-scroll-track:hover .cost-scroll-thumb {
+            background:rgba(57,71,94,.54) !important;
+            box-shadow:0 2px 7px rgba(28,38,51,.16) !important;
+        }
+        @media (prefers-reduced-motion:reduce) {
+            .articles-page #appointmentModal .appointment-card-content {
+                scroll-behavior:auto !important;
+            }
+            .articles-page #appointmentModal .appointment-scroll-track .cost-scroll-thumb {
+                transition:none !important;
+            }
+        }
+
         /* ARTICLE CAPSULES — keep the same clean scroll behavior as the homepage. */
         .articles-page #costModal,
         .articles-page #contactsModal,
