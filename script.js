@@ -162,13 +162,13 @@ if (appointmentForm) {
           const progress=Math.max(0,Math.min(1,
             (blurStartY-boundaryY)/Math.max(1,blurStartY-headerBottom)
           ));
-          const blurValue=(4.2*progress).toFixed(3)+"px";
-          if(progress>0){
-            const outgoing=sections[index];
-            outgoing.style.setProperty("--section-transition-blur",blurValue);
-            outgoing.style.setProperty("filter","blur("+blurValue+")","important");
-            outgoing.classList.add("is-transition-blurring");
-          }
+          /* Keep a subtle, visible blur from the exact 25% threshold,
+             then strengthen it smoothly as the outgoing panel approaches the header. */
+          const blurValue=(0.8+3.4*progress).toFixed(3)+"px";
+          const outgoing=sections[index];
+          outgoing.style.setProperty("--section-transition-blur",blurValue);
+          outgoing.style.setProperty("filter","blur("+blurValue+")","important");
+          outgoing.classList.add("is-transition-blurring");
           break;
         }
       }
