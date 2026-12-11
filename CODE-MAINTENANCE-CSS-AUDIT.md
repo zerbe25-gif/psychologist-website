@@ -663,3 +663,23 @@ HTML-структура и основные JS-зависимости hero по�
 - CLS: home mobile 0,090; articles mobile 0,010; desktop почти нулевой. На главной проверить источники смещения в отдельном отчёте/trace, не менять геометрию заранее.
 
 **Интерпретация:** это единичный лабораторный запуск на GitHub-hosted runner с Lighthouse 12.8.2. LCP/CLS/TBT — lab metrics; реальный INP и полевые Core Web Vitals требуют CrUX/RUM. Никаких изменений изображений или CSS по этим оценкам в baseline commit не выполнялось.
+## Точечная оптимизация LCP первой карточки и повторный Lighthouse (2026-12-11)
+
+По первому baseline первый article thumbnail artilel-8.jpeg был LCP-элементом и загружался с loading=lazy. В Liquid-цикле добавлено условие forloop.first: для первой карточки loading="eager" fetchpriority="high"; для остальных карточек loading="lazy" сохранён. Размеры контейнера, CSS, порядок карточек, alt и оригиналы изображений не изменялись.
+
+Изменение: commit [8c9c52a](https://github.com/zerbe25-gif/psychologist-website/commit/8c9c52af3b2fb68b853914e589ddbec7a402a384). Повторная загрузка articles.html из GitHub подтвердила записанный Liquid-блок. Статические проверки: [CI run №43 success](https://github.com/zerbe25-gif/psychologist-website/actions/runs/48857896324). Повторные лабораторные измерения: [Lighthouse run №2 success](https://github.com/zerbe25-gif/psychologist-website/actions/runs/48857896288).
+
+| Страница | Профиль | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Главная | Mobile | 65 | 100 | 96 | 100 | 7,67 с | 0,090 | 40 мс |
+| Статьи | Mobile | 65 | 96 | 93 | 100 | 12,16 с | 0,022 | 0 мс |
+| Главная | Desktop | 85 | 100 | 96 | 100 | 2,50 с | 0 | 0 мс |
+| Статьи | Desktop | 84 | 96 | 96 | 100 | 2,50 с | 0,016 | 0 мс |
+
+**Что изменилось в LCP статьи:** аудит lcp-lazy-loaded больше не срабатывает. Запрос первой обложки discoverable, eagerly loaded, priority hinted. На mobile Load Delay сократился с 8 637 до 971 ms, однако Render Delay вырос с 2 476 до 9 502 ms; итоговый LCP остался 12,16 s. Поэтому правка исправила неправильную стратегию загрузки, но пока не доказала сокращение общего LCP. Следующее исследование — причина позднего paint после загрузки изображения. На desktop единичный результат изменился с 1,33 до 2,50 s; разброс показывает необходимость нескольких одинаковых прогонов перед выводом.
+
+**Главная:** LCP остаётся H1 и около 7,67 s на mobile. Render delay около 7 212 ms (94%). CSS скрывает main-content при initial-load-pending; initial-load.js запускает 980ms reveal-анимацию после последовательности блокирующих скриптов внизу index.html. Это сильная гипотеза по сочетанию trace и кода. Возможное решение — переместить запуск того же reveal-скрипта выше, не менять keyframes/easing/duration; требуется повторное измерение и ручная проверка владельцем.
+
+**CLS главной:** 0,090 на mobile. Lighthouse layout-shifts указывает на header.site-header и загрузку web fonts Inter/Manrope/Lora как причину. Desktop CLS в повторном прогоне 0. Не менять размеры/шрифты без отдельной проверки метрик и внешнего вида.
+
+CI и Lighthouse runs являются лабораторными проверками собранного локального сайта. Они не подтверждают визуальную проверку опубликованного сайта и не измеряют полевой INP.
