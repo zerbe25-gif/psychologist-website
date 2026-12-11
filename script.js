@@ -123,7 +123,14 @@ if (appointmentForm) {
 
       const nextRect=sections[index+1].getBoundingClientRect();
       const progress=Math.max(0,Math.min(1,(startY-nextRect.top)/span));
-      const blurAmount=2.4*progress;
+
+      /* Start blurring only when the outgoing section has moved into
+         the upper quarter of the drawer viewport. Keep the existing
+         section-selection progress above independent from this visual cue. */
+      const blurStartY=viewportRect.top+viewportHeight*.25;
+      const blurEndY=viewportRect.top-viewportHeight*.10;
+      const blurProgress=Math.max(0,Math.min(1,(blurStartY-nextRect.top)/Math.max(1,blurStartY-blurEndY)));
+      const blurAmount=2.4*blurProgress;
 
       if(blurAmount>.005){
         section.style.setProperty("--section-transition-blur",blurAmount.toFixed(3)+"px");
