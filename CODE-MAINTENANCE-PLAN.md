@@ -487,3 +487,14 @@ Workflow run [48857266793](https://github.com/zerbe25-gif/psychologist-website/a
 - [x] Объединены пять Google Fonts stylesheet ссылок главной страницы в один запрос с сохранением тех же семейств и начертаний (commit 000e165). Это низкорисковая проверка сокращения числа render-blocking запросов; эффект будет оценён следующим desktop Lighthouse run.
 
 **Дальше:** дождаться desktop-only run №6 после изменения font links; сравнить повторно Performance/LCP и число render-blocking resources. При отсутствии улучшения не накапливать speculative fixes: исследовать paint timing и блокирующий CSS/анимацию отдельно. Не менять дизайн, тайминги анимаций, CSS-контент или изображения без подтверждённого эффекта.
+
+
+### Результат desktop Lighthouse run №6: объединение шрифтов (2026-12-11)
+
+- Run [№6](https://github.com/zerbe25-gif/psychologist-website/actions/runs/48887933716) успешно завершён; workflow создал только desktop отчёты для двух страниц.
+- Главная: Performance 86, LCP 2,42 с, CLS 0, TBT 0 мс, Speed Index 0,97 с. В run №4 было 85 / 2,42 с / 0,0001 / 0 мс / 1,09 с. LCP фактически не изменился.
+- Статьи: Performance 86, LCP 2,23 с, CLS 0,016, TBT 0 мс. Run №4: 88 / 2,21 с / 0,016 / 0 мс. Разница укладывается в вариативность lab run; изменение font links главной не должно влиять на articles.
+- На главной подтверждён один запрос fonts.googleapis.com вместо пяти; transfer size stylesheet 3 352 B против суммарных 5 601 B в run №4. Оценка savings render-blocking-resources снизилась примерно с 690 до 550 ms. Изменение оставлено как сетевое упрощение, но не заявляется как доказанное улучшение LCP.
+- Site checks run №53 — success; Lighthouse run №6 — success.
+
+**Независимая находка:** Best Practices 96 на обеих страницах из-за 404 /favicon.ico. В репозитории favicon не найден. Не добавлять произвольный значок без проверки фирменного знака/согласования. Accessibility 96 на articles связан с контрастом нескольких приглушённых текстов; это отдельная визуальная задача, не менять палитру в рамках performance этапа.
