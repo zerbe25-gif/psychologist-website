@@ -11,7 +11,8 @@ permalink: /articles.html
       try {
         if (window.matchMedia("(min-width: 768px)").matches &&
             !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-            sessionStorage.getItem("psychologistPageTransition") === "enter") {
+            (sessionStorage.getItem("psychologistPageTransition") === "enter" ||
+            performance.getEntriesByType("navigation")[0]?.type === "back_forward")) {
           document.documentElement.classList.add("page-transition-pending");
         }
       } catch (error) {}
