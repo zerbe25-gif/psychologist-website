@@ -1177,7 +1177,8 @@ permalink: /articles.html
         const progress = document.getElementById('readingProgress');
         const closeButton = document.getElementById('articleModalClose');
         const returnButton = document.getElementById('articleModalReturn');
-        const duration = 900;
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const getDuration = () => motionPreference.matches ? 0 : 900;
         const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
         let activeCard = null;
         let isOpen = false;
@@ -1252,6 +1253,7 @@ permalink: /articles.html
         }
         function openArticle(card) {
             if (isAnimating || isOpen) return;
+            const duration = getDuration();
             activeCard = card;
             previousFocus = document.activeElement;
             fillModal(card);
@@ -1292,6 +1294,7 @@ permalink: /articles.html
         }
         function closeArticle() {
             if (isAnimating || !isOpen || !activeCard) return;
+            const duration = getDuration();
             isAnimating = true;
             isOpen = false;
             modal.classList.remove('content-visible');
