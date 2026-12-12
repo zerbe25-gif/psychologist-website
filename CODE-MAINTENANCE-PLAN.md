@@ -518,3 +518,15 @@ Workflow run [48857266793](https://github.com/zerbe25-gif/psychologist-website/a
 ### Финальная сверка desktop-only workflow (run №10, 2026-12-11)
 
 После удаления временного image-preview шага Lighthouse workflow снова содержит только сборку и два desktop Lighthouse отчёта. Run [№10](https://github.com/zerbe25-gif/psychologist-website/actions/runs/48889277142) завершён success; в артефакте только home-desktop и articles-desktop, mobile отчётов нет. Home: Performance 86, LCP 2,5 с, CLS 0, TBT 0; Articles: Performance 86, LCP 2,6 с, CLS 0,01, TBT 0. Повторные значения показывают вариативность lab run; объединение шрифтов не дало устойчивого сдвига LCP. Static site checks run №59 — success.
+
+
+### Внедрение WebP-производных — desktop run №14 (2026-12-11)
+
+- В PR #104 добавлены три новых файла; исходные JPEG/PNG оставлены без изменений.
+- Обложка artilel-8.jpeg: 932 934 → 420 722 B (−54,9%). artikel-3.1.jpeg: 827 685 → 339 814 B (−58,9%). Фон Fond-3.png: 1 097 867 → 755 600 B (−31,2%), lossless RGBA.
+- Страница статей использует picture с WebP source и JPEG fallback. Для первой карточки сохранены eager/high priority, для остальных lazy. Модалка уже выбирает currentSrc, поэтому использует реально выбранный WebP без отдельного изменения логики.
+- Активный CSS фон выбирает WebP через image-set с PNG fallback во всех четырёх декларациях. Временный генератор изображений удалён из Lighthouse workflow, права CI восстановлены до contents: read.
+- Lighthouse desktop run №14: главная Performance 89, LCP 2,1 с, CLS 0, TBT 0; статьи Performance 94, LCP 1,6 с, CLS 0,016, TBT 0. Сравнение с предыдущими desktop run показывает улучшение метрик, но lab runs имеют естественную вариативность; не следует приписывать весь сдвиг только формату изображений.
+- Site checks на финальном PR commit — success; Lighthouse — success. Mobile profile не запускался.
+
+Примечание: Lighthouse по-прежнему оценивает responsive sizing для WebP обложек статей (расчётная экономия около 653 KiB). Это отдельный следующий резерв — добавить srcset/sizes и размеры производных, сохраняя исходные fallback; не включать автоматически в текущий PR.

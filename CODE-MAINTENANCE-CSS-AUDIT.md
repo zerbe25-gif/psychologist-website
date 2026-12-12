@@ -747,3 +747,20 @@ Desktop Lighthouse run №9: home Performance 86 / LCP 2,3 с / CLS 0 / TBT 0; a
 ## Сверка после очистки Lighthouse workflow (run №10)
 
 Временный image-preview шаг удалён из постоянного workflow; отчётный артефакт снова содержит только два desktop JSON/HTML файла. Run №10 success: home Performance 86 / LCP 2,5 с / CLS 0 / TBT 0; articles Performance 86 / LCP 2,6 с / CLS 0,01 / TBT 0. LCP колеблется между примерно 2,2–2,6 с в повторных запусках; нельзя приписывать эту разницу изменениям шрифтов. Мобильных профилей в workflow и артефакте нет.
+
+
+## WebP image delivery — desktop run №14
+
+В PR #104 подготовлены и подключены lossless/quality-controlled WebP производные. Оригиналы не заменялись и не удалялись.
+
+| Asset | Original | WebP | Saving |
+|---|---:|---:|---:|
+| artilel-8.jpeg | 932 934 B | 420 722 B | 54,9% |
+| artikel-3.1.jpeg | 827 685 B | 339 814 B | 58,9% |
+| Fond-3.png RGBA | 1 097 867 B | 755 600 B | 31,2% |
+
+Обложки кодированы WebP q94; фон — lossless WebP, RGBA alpha channel сохранён. HTML picture оставляет JPEG fallback, а CSS image-set — PNG fallback. Модалка получает currentSrc и поэтому открывает формат, выбранный браузером.
+
+Final Lighthouse desktop run №14: home Performance 89 / LCP 2,1 с / CLS 0 / TBT 0; articles Performance 94 / LCP 1,6 с / CLS 0,016 / TBT 0. Предыдущий run на той же ветке с WebP до cleanup workflow дал home 88 / 2,1 с и articles 91 / 1,8 с. Улучшение scores согласуется с меньшей передачей ресурсов, но результаты отдельных лабораторных прогонов не являются стабильным полевым измерением.
+
+Остаточная возможность: Lighthouse оценивает экономию ~653 KiB от responsive sizing обложек. Это не ошибка fallback и не причина откатывать WebP; следующий безопасный шаг — подготовить несколько размеров и srcset/sizes, сохраняя исходные JPEG как fallback.
