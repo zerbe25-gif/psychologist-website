@@ -50,6 +50,12 @@ class SiteParser(HTMLParser):
             value = values.get(attr)
             if value:
                 self.links.append((attr, value))
+        srcset = values.get("srcset")
+        if srcset and "data:" not in srcset:
+            for candidate in srcset.split(","):
+                parts = candidate.strip().split()
+                if parts:
+                    self.links.append(("srcset", parts[0]))
         if values.get("style"):
             self.inline_styles.append(values["style"])
         if tag.lower() == "style":
