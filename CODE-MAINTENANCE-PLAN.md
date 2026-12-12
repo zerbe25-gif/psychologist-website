@@ -537,3 +537,31 @@ Workflow run [48857266793](https://github.com/zerbe25-gif/psychologist-website/a
 - Site checks на финальном PR commit — success; Lighthouse — success. Mobile profile не запускался.
 
 Примечание: Lighthouse по-прежнему оценивает responsive sizing для WebP обложек статей (расчётная экономия около 653 KiB). Это отдельный следующий резерв — добавить srcset/sizes и размеры производных, сохраняя исходные fallback; не включать автоматически в текущий PR.
+
+### Повторная сверка JavaScript lifecycle и Lighthouse Desktop run №55 (2026-12-12)
+
+**JavaScript — статическая проверка второго прохода:**
+- [x] Повторно просмотрены `script.js`, `drawer-motion.js`, `page-transition.js`, `initial-load.js` и `site-header.js`.
+- [x] В `drawer-motion.js` подтверждён централизованный lifecycle: GSAP contexts откатываются через `revert()`, ScrollTrigger экземпляры шторки уничтожаются, ResizeObserver/MutationObserver отключаются, RAF отменяется, обработчики resize/load/visibilitychange и media-query снимаются в `destroy()`.
+- [x] MutationObserver шторки следит за структурными изменениями `childList`, а не за атрибутами/классами, которые часто меняются при прокрутке; это снижает риск лишних refresh-циклов.
+- [x] `prefers-reduced-motion` обрабатывается при запуске и при изменении настройки: сцены откатываются/останавливаются и могут быть пересобраны при возврате обычного режима.
+- [x] Переход между страницами использует обработчики уровня документа, что соответствует полной навигации сайта; Web Animations Promise обрабатывает отмену, sessionStorage защищён try/catch. Повторной регистрации при SPA-переходах не требуется, поскольку SPA-роутера нет.
+- [x] Не обнаружено setInterval или циклических таймеров. Одноразовые RAF/таймеры используются для первичного reveal и handoff между шторкой и модальным окном.
+- [ ] Неблокирующее замечание для будущей уборки: ResizeObserver в инициализаторах кастомного скроллбара и синхронизации developer panel не сохраняется в переменной для явного disconnect. Сейчас каждый инициализатор вызывается один раз на полной загрузке документа, поэтому подтверждённой утечки в текущей архитектуре нет; пересмотр нужен только при переходе к повторной инициализации/SPA.
+- [ ] Ручная проверка в браузере остаётся обязательной для последовательности «открыть/закрыть шторку → перейти к разделу → открыть запись», Escape/Tab/Shift+Tab, reduced-motion и закрытия во время анимации. Статический анализ не засчитывается как фактический интерактивный тест.
+
+**Lighthouse Desktop run №55:** [workflow](https://github.com/zerbe25-gif/psychologist-website/actions/runs/49013990254), артефакт отчётов — `lighthouse-reports-55`.
+
+| Страница | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Главная | 87 | 100 | 96 | 100 | 2,13 с | 0,0001 | 0 мс |
+| Статьи | 96 | 96 | 96 | 100 | 1,10 с | 0,016 | 0 мс |
+
+Site Checks run [№106](https://github.com/zerbe25-gif/psychologist-website/actions/runs/49013990554) завершён success: Jekyll build, Nu Html Checker diagnostic, JS syntax и HTML/CSS/local-resource/srcset checks прошли.
+
+**Подтверждённые диагностические замечания:**
+- Обе страницы запрашивают `/favicon.ico`, получая 404; это единственная ошибка консоли в обоих Lighthouse отчётах и причина Best Practices 96. Favicon остаётся дизайнерской задачей, произвольная иконка не добавляется.
+- На странице статей Lighthouse обнаруживает недостаточный контраст: `.articles-eyebrow` и `.articles-footer-mark` — #B88F52 на #F2F7F6 (2,73:1); `.article-reading-time` и `.article-date` — #9A9D9B на #FDFEFE (2,70:1); текст футера — #858B88 на #F2F7F6 (3,21:1). Цвета не менялись; решение отложено в дизайнерский подраздел после этапа 6.
+- Nu Html Checker оставляет одно предупреждение: дополнительный `h1#fw-main-title` внутри информационной шторки (index.html, около строки 514). Lighthouse heading-order при этом проходит. Перед изменением тега требуется сверить CSS-селекторы и сохранение GSAP reveal; визуальная проверка обязательна.
+
+**Ограничение:** run №55 — единичный desktop lab run на GitHub-hosted runner; значения не являются полевыми Core Web Vitals. Мобильный профиль не запускался. Никаких изменений дизайна или поведения интерфейсов по этим диагностическим данным не внесено.
