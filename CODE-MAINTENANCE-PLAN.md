@@ -591,3 +591,11 @@ Site Checks run [№106](https://github.com/zerbe25-gif/psychologist-website/act
 - Оценки экономии от text compression и unused CSS не считать основанием для правок: локальный Lighthouse server не включает production-компрессию, а CSS содержит динамические состояния, которые не видны в initial viewport.
 
 Site Checks run [№110](https://github.com/zerbe25-gif/psychologist-website/actions/runs/49015885223) завершён success после добавления проверки статических ID-ссылок: проверены 8 HTML-файлов, 2 CSS-файла и 316 статических ID; ссылки `for`, `aria-labelledby`, `aria-describedby` и `aria-errormessage` прошли проверку. Nu Html Checker по-прежнему сообщает только предупреждение о дополнительном `h1` в шторке.
+
+### Reduced-motion исправление модального окна статьи и контрольная проверка — run №61 (2026-12-12)
+
+- [x] В `articles.html` устранено несоответствие reduced-motion: CSS уже отключал переходы модального окна, но JS продолжал ждать 900 ms перед показом содержимого. Теперь длительность открытия/закрытия вычисляется по актуальному `prefers-reduced-motion`; при включённом режиме задержка и переход равны 0 ms. Обычная анимация 900 ms сохранена без изменений.
+- [x] Site Checks run [№112](https://github.com/zerbe25-gif/psychologist-website/actions/runs/49016196028) — success: Jekyll build, JS syntax, HTML/CSS/local resource checks. Проверено 8 HTML-файлов, 2 CSS-файла, 317 ID и статические ссылки label/ARIA. Осталось только диагностическое предупреждение о дополнительном `h1` в шторке.
+- [x] Lighthouse Desktop run [№61](https://github.com/zerbe25-gif/psychologist-website/actions/runs/49016196046) — success. Главная: Performance 87, Accessibility 100, Best Practices 96, SEO 100; LCP 2,12 с, CLS 0,00008, TBT 0 мс. Статьи: Performance 96, Accessibility 96, Best Practices 96, SEO 100; LCP 1,17 с, CLS 0,016, TBT 0 мс.
+- Контрастные нарушения на странице статей (7 элементов), 404 favicon и оценка responsive image savings около 45 KiB остались без изменений по причинам, указанным выше: это дизайнерское решение либо требует дополнительной проверки физических размеров/качества изображений.
+- [ ] Проверить поведение модального окна статьи в реальном браузере при включённом reduced-motion, а также обычное открытие/закрытие; CI подтверждает синтаксис и сборку, но не заменяет интерактивный тест.
