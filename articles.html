@@ -691,7 +691,13 @@ permalink: /articles.html
                     <div class="article-image-wrap">
                         {% if post.thumbnail %}
                             <picture>
+                                {% if post.thumbnail contains 'artilel-8.jpeg' %}
+                                <source type="image/webp" srcset="/psychologist-website/images/uploads/artilel-8-400.webp 400w, /psychologist-website/images/uploads/artilel-8-800.webp 800w, /psychologist-website/images/uploads/artilel-8-1400.webp 1400w" sizes="(max-width: 767px) calc(100vw - 36px), (max-width: 1247px) calc((100vw - 78px) / 2), 561px">
+                                {% elsif post.thumbnail contains 'artikel-3.1.jpeg' %}
+                                <source type="image/webp" srcset="/psychologist-website/images/uploads/artikel-3.1-400.webp 400w, /psychologist-website/images/uploads/artikel-3.1-800.webp 800w, /psychologist-website/images/uploads/artikel-3.1-1400.webp 1400w" sizes="(max-width: 767px) calc(100vw - 36px), (max-width: 1247px) calc((100vw - 78px) / 2), 561px">
+                                {% else %}
                                 <source srcset="{{ post.thumbnail | replace: '.jpeg', '.webp' | escape }}" type="image/webp">
+                                {% endif %}
                                 {% if forloop.first %}
                                 <img class="card-image" src="{{ post.thumbnail | escape }}" alt="{{ post.title | escape }}" loading="eager" fetchpriority="high">
                                 {% else %}
