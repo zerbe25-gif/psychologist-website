@@ -45,7 +45,7 @@ class SiteParser(HTMLParser):
                 errors.append(f"{self.path.relative_to(SITE)}: duplicate id={ident!r}")
             self.seen.add(ident)
             self.ids.add(ident)
-        for attr in ("for", "aria-labelledby", "aria-describedby", "aria-errormessage"):
+        for attr in ("for", "form", "list", "headers", "aria-labelledby", "aria-describedby", "aria-errormessage", "aria-controls", "aria-owns", "aria-activedescendant", "aria-details", "aria-flowto"):
             value = values.get(attr)
             if value:
                 self.idrefs.extend((attr, token) for token in value.split())
