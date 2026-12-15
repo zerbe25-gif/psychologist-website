@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build-and-check:
-    name: Build Jekyll and run static checks
+    name: Site Checks
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
