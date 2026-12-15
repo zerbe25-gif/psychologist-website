@@ -690,11 +690,20 @@ permalink: /articles.html
                 <div>
                     <div class="article-image-wrap">
                         {% if post.thumbnail %}
-                            {% if forloop.first %}
-                            <img class="card-image" src="{{ post.thumbnail | escape }}" alt="{{ post.title | escape }}" loading="eager" fetchpriority="high">
-                            {% else %}
-                            <img class="card-image" src="{{ post.thumbnail | escape }}" alt="{{ post.title | escape }}" loading="lazy">
-                            {% endif %}
+                            <picture>
+                                {% if post.thumbnail contains 'artilel-8-fallback.jpeg' %}
+                                <source type="image/webp" srcset="/psychologist-website/images/uploads/artilel-8-400.webp 400w, /psychologist-website/images/uploads/artilel-8-800.webp 800w, /psychologist-website/images/uploads/artilel-8-1400.webp 1400w" sizes="(max-width: 767px) calc(100vw - 36px), (max-width: 1199px) calc((100vw - 78px) / 2), 561px">
+                                {% elsif post.thumbnail contains 'artikel-3.1-fallback.jpeg' %}
+                                <source type="image/webp" srcset="/psychologist-website/images/uploads/artikel-3.1-400.webp 400w, /psychologist-website/images/uploads/artikel-3.1-800.webp 800w, /psychologist-website/images/uploads/artikel-3.1-1400.webp 1400w" sizes="(max-width: 767px) calc(100vw - 36px), (max-width: 1199px) calc((100vw - 78px) / 2), 561px">
+                                {% else %}
+                                <source srcset="{{ post.thumbnail | replace: '.jpeg', '.webp' | escape }}" type="image/webp">
+                                {% endif %}
+                                {% if forloop.first %}
+                                <img class="card-image" src="{{ post.thumbnail | escape }}" alt="{{ post.title | escape }}" loading="eager" fetchpriority="high">
+                                {% else %}
+                                <img class="card-image" src="{{ post.thumbnail | escape }}" alt="{{ post.title | escape }}" loading="lazy">
+                                {% endif %}
+                            </picture>
                         {% endif %}
                     </div>
                     <div class="article-copy">
@@ -1168,7 +1177,8 @@ permalink: /articles.html
         const progress = document.getElementById('readingProgress');
         const closeButton = document.getElementById('articleModalClose');
         const returnButton = document.getElementById('articleModalReturn');
-        const duration = 900;
+        const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const getDuration = () => motionPreference.matches ? 0 : 900;
         const ease = 'cubic-bezier(0.16, 1, 0.3, 1)';
         let activeCard = null;
         let isOpen = false;
@@ -1243,6 +1253,7 @@ permalink: /articles.html
         }
         function openArticle(card) {
             if (isAnimating || isOpen) return;
+            const duration = getDuration();
             activeCard = card;
             previousFocus = document.activeElement;
             fillModal(card);
@@ -1283,6 +1294,7 @@ permalink: /articles.html
         }
         function closeArticle() {
             if (isAnimating || !isOpen || !activeCard) return;
+            const duration = getDuration();
             isAnimating = true;
             isOpen = false;
             modal.classList.remove('content-visible');

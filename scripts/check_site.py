@@ -30,6 +30,7 @@ class SiteParser(HTMLParser):
         self.path = path
         self.ids: set[str] = set()
         self.seen: set[str] = set()
+        self.idrefs: list[tuple[str, str]] = []
         self.links: list[tuple[str, str]] = []
         self.style_blocks: list[str] = []
         self.inline_styles: list[str] = []
@@ -44,12 +45,22 @@ class SiteParser(HTMLParser):
                 errors.append(f"{self.path.relative_to(SITE)}: duplicate id={ident!r}")
             self.seen.add(ident)
             self.ids.add(ident)
+        for attr in ("for", "form", "list", "headers", "aria-labelledby", "aria-describedby", "aria-errormessage", "aria-controls", "aria-owns", "aria-activedescendant", "aria-details", "aria-flowto"):
+            value = values.get(attr)
+            if value:
+                self.idrefs.extend((attr, token) for token in value.split())
         if tag.lower() == "img" and "alt" not in values:
             errors.append(f"{self.path.relative_to(SITE)}: img without alt attribute")
         for attr in ("href", "src", "poster"):
             value = values.get(attr)
             if value:
                 self.links.append((attr, value))
+        srcset = values.get("srcset")
+        if srcset and "data:" not in srcset:
+            for candidate in srcset.split(","):
+                parts = candidate.strip().split()
+                if parts:
+                    self.links.append(("srcset", parts[0]))
         if values.get("style"):
             self.inline_styles.append(values["style"])
         if tag.lower() == "style":
@@ -167,6 +178,9 @@ for path in html_files:
 
 for path, parser in parsers.items():
     label = str(path.relative_to(SITE))
+    for attr, ident in parser.idrefs:
+        if ident not in parser.ids:
+            errors.append(f"{label} [{attr}]: missing referenced id={ident!r}")
     for attr, value in parser.links:
         check_url(value, path, f"{label} [{attr}]")
     for index, css_text in enumerate(parser.inline_styles, 1):
@@ -196,4 +210,4 @@ if errors:
         print(f"ERROR: {item}")
     print(f"Site checks failed with {len(errors)} issue(s).")
     sys.exit(1)
-print("Site checks passed: unique IDs, img alt attributes, local links/resources and CSS syntax.")
+print("Site checks passed: unique IDs, static label/ARIA ID references, img alt attributes, local links/resources and CSS syntax.")

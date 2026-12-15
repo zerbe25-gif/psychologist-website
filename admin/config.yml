@@ -13,7 +13,7 @@ collections:
     label_singular: "Статья"
     folder: "_posts"
     create: true
-    delete: true
+    delete: false
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     preview_path: "articles.html"
     fields:
