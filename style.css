@@ -7548,9 +7548,6 @@ html.home-page .hero-editorial-kicker {
   color: var(--brand-accent) !important;
 }
 
-html.home-page .hero-editorial-rule {
-  background: var(--brand-accent) !important;
-}
 
 /* Убираем добавленную ранее подсветку под шапкой полностью. */
 html.home-page body > .site-header {
