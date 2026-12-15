@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/lighthouse.yml"
+      - ".github/workflows/lighthouse.yml"
       - "_config.yml"
       - "index.html"
       - "articles.html"
@@ -34,7 +35,7 @@ concurrency:
 
 jobs:
   lighthouse:
-    name: Build and measure desktop pages
+    name: Lighthouse Desktop
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

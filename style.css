@@ -8176,6 +8176,7 @@ html.home-page .hero-background {
   display:block !important; pointer-events:none !important;
   background-color:transparent !important;
   background-image:url("images/photos/Fond-3.png") !important;
+    background-image:image-set(url("images/photos/Fond-3.webp") type("image/webp"), url("images/photos/Fond-3.png") type("image/png")) !important;
   background-repeat:no-repeat !important; background-size:cover !important;
   background-position:calc(50% + var(--hero-bg-photo-x, 0px)) calc(50% + var(--hero-bg-photo-y, 0px)) !important;
   background-blend-mode:normal !important; filter:none !important;
@@ -8425,6 +8426,7 @@ html.home-page .hero-background { z-index:5 !important; }
     width: auto !important;
     z-index: 5 !important;
     background-image: url("images/photos/Fond-3.png") !important;
+    background-image: image-set(url("images/photos/Fond-3.webp") type("image/webp"), url("images/photos/Fond-3.png") type("image/png")) !important;
     background-size: cover !important;
     background-repeat: no-repeat !important;
   }
@@ -8670,6 +8672,7 @@ html.home-page .hero-background {
     z-index: 6 !important;
     pointer-events: none !important;
     background-image: url("images/photos/Fond-3.png") !important;
+    background-image: image-set(url("images/photos/Fond-3.webp") type("image/webp"), url("images/photos/Fond-3.png") type("image/png")) !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
     background-position:
@@ -9556,6 +9559,7 @@ html.home-page .hero-background {
     position: absolute !important;
     pointer-events: none !important;
     background-image: url("images/photos/Fond-3.png") !important;
+    background-image: image-set(url("images/photos/Fond-3.webp") type("image/webp"), url("images/photos/Fond-3.png") type("image/png")) !important;
     background-repeat: no-repeat !important;
     background-size: cover !important;
     background-position:
