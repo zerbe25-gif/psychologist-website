@@ -6895,15 +6895,7 @@ html.home-page .main-content .menu-section .menu-item {
   color: #393632 !important;
 }
 
-html.home-page .hero-editorial-topline {
-  border-bottom-color: rgba(57,54,50,.18) !important;
-}
 
-html.home-page .hero-editorial-secondary {
-  color: #393632 !important;
-  border-color: rgba(57,54,50,.38) !important;
-  background: transparent !important;
-}
 
 /* HOMEPAGE — SINGLE PALETTE: SAGE. */
 html.home-page {
