@@ -6501,13 +6501,8 @@ body > .main-content {
   }
 
   body > .site-header {
-    position: fixed !important;
-    top: var(--developer-panel-height, 36px) !important;
-    left: 0 !important;
-    right: 0 !important;
     width: 100% !important;
     margin: 0 !important;
-    z-index: 2147483600 !important;
   }
 
   body > .main-content {
