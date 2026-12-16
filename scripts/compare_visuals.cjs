@@ -37,7 +37,7 @@ const scenarios = [
   { name: "articles-default", path: "/articles.html", action: null },
   { name: "articles-modal", path: "/articles.html", action: async page => {
     await page.locator("[data-open-article]").first().click();
-    await page.waitForFunction(() => document.querySelector("#articleModal")?.classList.contains("is-open"));
+    await page.waitForFunction(() => document.querySelector("#articleModal")?.classList.contains("content-visible"), undefined, { timeout: 5000 });
   }}
 ];
 
