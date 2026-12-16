@@ -9726,11 +9726,6 @@ html.home-page .main-content .menu-section > .menu-wall-texture {
   -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 68%, rgba(0,0,0,.35) 90%, transparent 100%) !important;
   mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 68%, rgba(0,0,0,.35) 90%, transparent 100%) !important;
 }
-html.home-page .main-content .menu-section > .menu-label,
-html.home-page .main-content .menu-section > .section-menu {
-  position: relative !important;
-  z-index: 1 !important;
-}
 @media (max-width: 900px) {
   html.home-page .main-content .menu-section > .menu-wall-texture {
     top: -12px !important;
