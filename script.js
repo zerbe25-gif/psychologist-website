@@ -1401,7 +1401,6 @@ function setDeveloperPanel(sectionId, button) {
     if (saved && typeof saved === 'object') state = { ...state, ...saved };
   } catch (error) {}
 
-  const clamp = (value, min, max) => Math.min(max, Math.max(min, Number(value) || 0));
 
   function recalculateStretchedCurve() {
     const startInput = document.getElementById(controls.start.input);
