@@ -8403,7 +8403,6 @@ html.home-page .main-content .menu-section {
 /* PNG WALL TEXTURE DEFAULT + PHOTO FOREGROUND STACKING.
    The wall texture and ambient lighting stay behind the room photograph. */
 html.home-page .hero-visual { isolation:isolate !important; }
-html.home-page .hero-evening-base { z-index:0 !important; }
 html.home-page .hero-multi-light-layer { z-index:1 !important; }
 html.home-page .hero-paper-layer {
   z-index:2 !important;
