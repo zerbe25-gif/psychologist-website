@@ -36,7 +36,7 @@ const viewports = [
 async function capture(browser, baseUrl, scenario, viewport, label) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(new URL(scenario.path, baseUrl).href, { waitUntil: "networkidle", timeout: 60000 });
+  await page.goto(new URL(scenario.path.replace(/^\\/+/, ""), baseUrl).href, { waitUntil: "networkidle", timeout: 60000 });
   await page.evaluate(async () => {
     if (document.fonts?.ready) await document.fonts.ready;
     window.scrollTo(0, 0);
