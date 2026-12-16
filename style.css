@@ -6508,7 +6508,6 @@ body > .main-content {
   body > .main-content {
     margin-top: calc(var(--developer-panel-height, 36px) + var(--site-header-height, 52px)) !important;
     height: calc(100dvh - var(--developer-panel-height, 36px) - var(--site-header-height, 52px)) !important;
-    min-height: 0 !important;
   }
 }
 
