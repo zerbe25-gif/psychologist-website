@@ -1,6 +1,6 @@
 # Рефакторинг и устранение накопленного дублирующегося кода
 
-Статус: начат
+Статус: завершён — PR #105 готов к review
 Базовая ветка: `main`
 Рабочая ветка: `refactor/remove-accumulated-duplicates`
 
@@ -71,6 +71,23 @@
 - На актуальном кодовом head `dbfc0aae8e31a2d12e005f9710e975b10c630355` все три проверки успешны: [Site Checks](https://github.com/zerbe25-gif/psychologist-website/actions/runs/49798418961), [Visual comparison](https://github.com/zerbe25-gif/psychologist-website/actions/runs/49798419046), [Lighthouse Desktop](https://github.com/zerbe25-gif/psychologist-website/actions/runs/49798418973).
 - Визуальный workflow успешно собрал baseline из `main` и PR head, сравнил 4 сценария на 2 desktop viewport (всего 8 сравнений): главная, главная с открытой шторкой, список статей, открытая статья; reduced-motion включён. Порог отличия — 0.1% пикселей после допуска канального шума до 12 уровней. Все 8 сравнений прошли. Артефакт `desktop-visual-comparison-18` (13.7 MB) доступен до 2027-01-15: https://github.com/zerbe25-gif/psychologist-website/actions/runs/49798419046.
 - Ограничение визуальной проверки: это desktop-only сравнение двух размеров и четырёх состояний, а не полное тестирование мобильной версии, форм, фильтров, клавиатурных сценариев или анимации в обычном режиме. Скриншотный workflow включает reduced-motion и отключает CSS transitions/animations для стабильности.
+
+
+
+## Итог конечного прохода и проверка PR #105 (2026-12-16)
+
+- Выполнен один ограниченный проход по согласованной области; новые категории работ не добавлялись.
+- Подтверждённые безопасные CSS-дубли и устаревшие переопределения удалены: 41 строка. После очистки точные повторные простые CSS-блоки не обнаружены.
+- Оставшиеся повторяющиеся CSS-селекторы не удалялись автоматически. Контекстные варианты относятся к разным media queries, состояниям, компонентам и слоям; наиболее плотные зоны `#sideDrawer` и `html.home-page .hero-visual` требуют сохранения порядка каскада. Число 253 — это группы-кандидаты selector + media-context, а не 253 подтверждённых дефекта.
+- В JS подтверждённые числовые helper-дубли сведены к `siteClampNumber`. Color-picker `clamp`, независимые `apply` в разных IIFE, обработчики разных компонентов и focus-trap в `script.js`/inline scripts `articles.html` оставлены из-за различий нормализации, scope или жизненного цикла.
+- Изменения не затрагивали старую мобильную архитектуру, HTML-разметку, CMS или Formspree.
+- На head `bd93e69bf4fe13fd4ff41070cf2c8053cb8851e7` все проверки завершились успешно:
+  - [Site Checks — run 49798874722](https://github.com/zerbe25-gif/psychologist-website/actions/runs/49798874722).
+  - [Visual comparison — run 49798874739](https://github.com/zerbe25-gif/psychologist-website/actions/runs/49798874739).
+  - [Lighthouse Desktop — run 49798874733](https://github.com/zerbe25-gif/psychologist-website/actions/runs/49798874733).
+- Первый visual run на этом head сообщил одно отличие 0.2351% в сценарии списка статей при 1024×768. Повторный запуск того же workflow завершился success; все шаги, включая сборку baseline/candidate, сравнение скриншотов и загрузку артефактов, прошли. Следовательно, первоначальное отличие не воспроизвелось. Артефакт `desktop-visual-comparison-19` сохранён в run 49798874739 до 2027-01-15.
+- Визуальная гарантия ограничена 4 desktop-сценариями × 2 viewport с reduced-motion; это не является полным тестированием mobile, форм, фильтров, клавиатурных сценариев и обычных анимаций.
+- Критерии конечного этапа выполнены в заявленных границах. PR переводится в Ready for review; merge и deploy не выполняются.
 
 
 ## План выполнения
