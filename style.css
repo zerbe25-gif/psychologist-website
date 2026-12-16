@@ -7629,10 +7629,6 @@ html.home-page .hero-visual {
 ========================================================= */
 
 /* Keep the visual stage open so the background's header bleed survives. */
-html.home-page .hero-visual {
-  overflow: visible !important;
-  isolation: isolate !important;
-}
 
 
 
@@ -9706,10 +9702,6 @@ html.home-page .hero-wall-texture-overlay {
 
 /* Navigation uses the same live texture variable and the same paper controls.
    The texture is a separate layer above the olive surface and below its text. */
-html.home-page .main-content .menu-section {
-  position: relative !important;
-  isolation: isolate !important;
-}
 html.home-page .main-content .menu-section > .menu-wall-texture {
   position: absolute !important;
   z-index: 0 !important;
