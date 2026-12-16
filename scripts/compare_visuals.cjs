@@ -19,7 +19,20 @@ const scenarios = [
   { name: "home-default", path: "/", action: null },
   { name: "home-drawer", path: "/", action: async page => {
     await page.locator('[data-drawer-open="method"]').click();
-    await page.waitForFunction(() => document.querySelector("#sideDrawer")?.classList.contains("is-open"));
+    try {
+      await page.waitForFunction(() => document.querySelector("#sideDrawer")?.classList.contains("is-open"), { timeout: 10000 });
+    } catch (error) {
+      const state = await page.evaluate(() => ({
+        url: location.href,
+        drawerExists: Boolean(document.querySelector("#sideDrawer")),
+        drawerClass: document.querySelector("#sideDrawer")?.className,
+        drawerAriaHidden: document.querySelector("#sideDrawer")?.getAttribute("aria-hidden"),
+        blockSections: document.querySelectorAll("#sideDrawer .block-section").length,
+        drawerButtons: document.querySelectorAll("[data-drawer-open]").length,
+        scriptUrls: [...document.scripts].map(script => script.src).filter(Boolean)
+      }));
+      throw new Error("Drawer failed to open: " + JSON.stringify({ state, browserErrors }));
+    }
   }},
   { name: "articles-default", path: "/articles.html", action: null },
   { name: "articles-modal", path: "/articles.html", action: async page => {
@@ -35,6 +48,9 @@ const viewports = [
 
 async function capture(browser, baseUrl, scenario, viewport, label) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+  const browserErrors = [];
+  page.on("pageerror", error => browserErrors.push(error.message));
+  page.on("console", message => { if (message.type() === "error") browserErrors.push(message.text()); });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(new URL(scenario.path.replace(/^\/+/, ""), baseUrl).href, { waitUntil: "networkidle", timeout: 60000 });
   await page.evaluate(async () => {
