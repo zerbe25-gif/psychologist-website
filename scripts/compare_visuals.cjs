@@ -20,7 +20,7 @@ const scenarios = [
   { name: "home-drawer", path: "/", action: async page => {
     await page.locator('[data-drawer-open="method"]').click();
     try {
-      await page.waitForFunction(() => document.querySelector("#sideDrawer")?.classList.contains("is-open"), { timeout: 10000 });
+      await page.waitForFunction(() => document.querySelector("#sideDrawer")?.classList.contains("is-open"), undefined, { timeout: 10000 });
     } catch (error) {
       const state = await page.evaluate(() => ({
         url: location.href,
