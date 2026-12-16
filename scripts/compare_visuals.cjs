@@ -1,0 +1,135 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require("playwright-core");
+const { PNG } = require("pngjs");
+
+const baselineBase = process.env.BASELINE_URL;
+const candidateBase = process.env.CANDIDATE_URL;
+const chromePath = process.env.CHROME_PATH;
+const outputDir = path.resolve("visual-comparison");
+const maxDiffRatio = 0.001;
+
+if (!baselineBase || !candidateBase || !chromePath) {
+  throw new Error("BASELINE_URL, CANDIDATE_URL and CHROME_PATH are required.");
+}
+
+fs.mkdirSync(outputDir, { recursive: true });
+
+const scenarios = [
+  { name: "home-default", path: "/", action: null },
+  { name: "home-drawer", path: "/", action: async page => {
+    await page.locator('[data-drawer-open="method"]').click();
+    await page.waitForFunction(() => document.querySelector("#sideDrawer")?.classList.contains("is-open"));
+  }},
+  { name: "articles-default", path: "/articles.html", action: null },
+  { name: "articles-modal", path: "/articles.html", action: async page => {
+    await page.locator("[data-open-article]").first().click();
+    await page.waitForFunction(() => document.querySelector("#articleModal")?.classList.contains("is-open"));
+  }}
+];
+
+const viewports = [
+  { name: "desktop-wide", width: 1440, height: 1000 },
+  { name: "desktop-compact", width: 1024, height: 768 }
+];
+
+async function capture(browser, baseUrl, scenario, viewport, label) {
+  const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(new URL(scenario.path, baseUrl).href, { waitUntil: "networkidle", timeout: 60000 });
+  await page.evaluate(async () => {
+    if (document.fonts?.ready) await document.fonts.ready;
+    window.scrollTo(0, 0);
+  });
+  await page.addStyleTag({ content: `
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+      caret-color: transparent !important;
+    }
+  ` });
+  if (scenario.action) await scenario.action(page);
+  await page.waitForTimeout(500);
+  const file = path.join(outputDir, `${scenario.name}-${viewport.name}-${label}.png`);
+  await page.screenshot({ path: file, fullPage: true, animations: "disabled" });
+  await page.close();
+  return file;
+}
+
+function compareImages(beforePath, afterPath, diffPath) {
+  const before = PNG.sync.read(fs.readFileSync(beforePath));
+  const after = PNG.sync.read(fs.readFileSync(afterPath));
+  if (before.width !== after.width || before.height !== after.height) {
+    return { ratio: 1, changed: -1, total: before.width * before.height, dimensionsMatch: false };
+  }
+  const diff = new PNG({ width: before.width, height: before.height });
+  let changed = 0;
+  for (let i = 0; i < before.data.length; i += 4) {
+    const delta = Math.max(
+      Math.abs(before.data[i] - after.data[i]),
+      Math.abs(before.data[i + 1] - after.data[i + 1]),
+      Math.abs(before.data[i + 2] - after.data[i + 2]),
+      Math.abs(before.data[i + 3] - after.data[i + 3])
+    );
+    if (delta > 12) {
+      changed++;
+      diff.data[i] = 255;
+      diff.data[i + 1] = 0;
+      diff.data[i + 2] = 0;
+      diff.data[i + 3] = 255;
+    } else {
+      diff.data[i] = after.data[i];
+      diff.data[i + 1] = after.data[i + 1];
+      diff.data[i + 2] = after.data[i + 2];
+      diff.data[i + 3] = 90;
+    }
+  }
+  fs.writeFileSync(diffPath, PNG.sync.write(diff));
+  const total = before.width * before.height;
+  return { ratio: changed / total, changed, total, dimensionsMatch: true };
+}
+
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: chromePath,
+    args: ["--no-sandbox", "--disable-dev-shm-usage"]
+  });
+  const results = [];
+  try {
+    for (const viewport of viewports) {
+      for (const scenario of scenarios) {
+        const before = await capture(browser, baselineBase, scenario, viewport, "before");
+        const after = await capture(browser, candidateBase, scenario, viewport, "after");
+        const diff = compareImages(
+          before,
+          after,
+          path.join(outputDir, `${scenario.name}-${viewport.name}-diff.png`)
+        );
+        results.push({
+          scenario: scenario.name,
+          viewport: viewport.name,
+          changedPixels: diff.changed,
+          totalPixels: diff.total,
+          diffPercent: Number((diff.ratio * 100).toFixed(4)),
+          dimensionsMatch: diff.dimensionsMatch,
+          pass: diff.dimensionsMatch && diff.ratio <= maxDiffRatio
+        });
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+
+  fs.writeFileSync(path.join(outputDir, "summary.json"), JSON.stringify({
+    maxAllowedDiffPercent: maxDiffRatio * 100,
+    results
+  }, null, 2));
+  for (const result of results) {
+    console.log(`${result.pass ? "PASS" : "FAIL"} ${result.scenario} @ ${result.viewport}: ${result.diffPercent}% pixels differ`);
+  }
+  if (results.some(result => !result.pass)) process.exitCode = 1;
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
