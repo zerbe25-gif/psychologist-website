@@ -1118,13 +1118,6 @@ body.drawer-is-open {
    ЦЕНТРАЛЬНОЕ ОКНО СТОИМОСТИ
 ========================================= */
 
-:root {
-    --cost-overlay-opacity: 0.48;
-    --cost-blur: 8px;
-    --cost-card-duration: 0.55s;
-    --cost-content-duration: 0.4s;
-    --cost-close-duration: 0.35s;
-}
 
 /* Фон */
 #costBackdrop {
