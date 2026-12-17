@@ -9295,11 +9295,6 @@ html.home-page .main-content > .col-divider {
   }
 }
 
-@media (max-width: 900px) {
-  html.home-page .main-content > .col-divider {
-    display: none !important;
-  }
-}
 
 /* FINAL DESKTOP ALIGNMENT — divider on the olive-to-ivory transition seam.
    Move the hero heading by the same horizontal delta, preserving its gap to the line.
