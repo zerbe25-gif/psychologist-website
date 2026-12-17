@@ -7344,16 +7344,6 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
 
 }
 
-/* =========================================================
-   HOMEPAGE — PHOTO-2, SOFT LIGHT UNDER THE ARMS, TOP BLEED
-   Фон заходит на 2 px за линию шапки; портрет остаётся
-   на прежнем месте и с прежней нижней обрезкой.
-========================================================= */
-@media (min-width: 901px) {
-  html.home-page .hero-visual {
-    overflow: visible !important;
-  }
-}
 
 
 
@@ -7368,10 +7358,6 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
   }
 
   html.home-page .hero-editorial {
-    overflow: visible !important;
-  }
-
-  html.home-page .hero-visual {
     overflow: visible !important;
   }
 }
@@ -7898,14 +7884,6 @@ html.home-page .hero-nav-divider {
   }
 }
 
-/* FINAL HEADER BLEED FIX:
-   The background is positioned 2px above the header bottom.
-   Allow the visual wrapper to expose that overflow instead of clipping it. */
-@media (min-width: 901px) {
-  html.home-page .hero-visual {
-    overflow: visible !important;
-  }
-}
 
 /* Dedicated one-centimetre control strip for moving only the right-side
    room/background photograph. The four directions remain on one line. */
@@ -8298,16 +8276,12 @@ html.home-page .hero-nav-divider::after { display: none !important; }
 /* WALL HALO + SOFT SHADOWS — upper-left placement and 3cm shadow shift. */
 /* The lighting field spans the full hero canvas, independent of the right photo stage. */
 @media (min-width: 901px) {
-  html.home-page .hero-visual { overflow: visible !important; }
   html.home-page .hero-multi-light-layer {
     left: calc(-1 * (45% + 3cm)) !important;
     right: auto !important;
     width: calc(100% + 45% + 3cm) !important;
     overflow: visible !important;
   }
-}
-/* Mobile: align the light with the upper-left edge of the visible hero area. */
-@media (max-width: 900px) {
 }
 /* Move both soft-shadow shapes three centimetres toward the left. */
 html.home-page .hero-gentle-shade-left {
