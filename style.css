@@ -9777,7 +9777,6 @@ html.home-page body > .site-header {
       transparent 100%) !important;
   }
 
-  html.home-page .hero-wall-texture-overlay { z-index: 10 !important; }
 }
 
 /* Narrow wall-to-ivory seam: blend only 10% of the wall's first tone,
