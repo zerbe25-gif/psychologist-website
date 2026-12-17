@@ -9127,18 +9127,6 @@ html.home-page .main-content > .col-divider {
   html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible {color: #68756A !important;
     transform: none !important}
 
-  html.home-page .main-content .menu-section .section-menu .word-mask {
-    display: inline-block !important;
-    overflow: visible !important;
-    vertical-align: baseline !important;
-    line-height: 1.3 !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu .word-from-bottom,
-  html.home-page .main-content .menu-section .section-menu .word-from-top {
-    display: inline-block !important;
-  }
-
   
 }
 
