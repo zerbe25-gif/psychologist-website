@@ -7040,7 +7040,7 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
 }
 
 @media (max-width: 900px) {
-  html.home-page body > .main-content {
+  html.home-page:where(.legacy-home-mobile) body > .main-content {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
