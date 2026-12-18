@@ -50,9 +50,14 @@
 
 ## CI и известная инфраструктурная ошибка
 
-Последний Site Checks run PR #105 (`50049407724`) успешно собрал Jekyll site, но остановился на проверке SHA-256 Nu Html Checker. Workflow скачивает `releases/download/latest/vnu.jar`, а закреплённая сумма `0082166e...dec13` относится к версии, проверенной 2026-12-12. GitHub Release latest опубликован 2026-12-17 и сообщает digest `f757e39fa53ec0c441e46cdcd10674182d22b83a4da48c93a080909bb72c646c`. JS syntax и generated HTML/CSS steps были пропущены. Это несовпадение контрольной суммы обновившегося внешнего инструмента, а не доказанная ошибка сайта.
+Проверки актуального PR #107 на head `8aaa29e`:
 
-На том же head PR #105 Visual comparison и Lighthouse завершились успешно. CI workflow checksum не менялся в рамках мобильной изоляции.
+- **Jekyll build:** успешно.
+- **Visual comparison:** успешно, run [50301053810](https://github.com/zerbe25-gif/psychologist-website/actions/runs/50301053810). Все 35 сравнений прошли: 7 сценариев × 5 viewport (1440×1000, 1024×768, 768×1024, 600×900, 390×844). Проверены главная, открытая шторка, три capsule modal, список статей и открытая статья. В 34 сравнениях разница 0%; в одном — 0,0177%, ниже стандартного порога 0,1%. Для открытой шторки оставлен отдельный порог 0,25% из-за ранее наблюдавшихся небольших различий сглаживания текста; на текущем head все сравнения шторки дали 0%.
+- **Lighthouse Desktop:** успешно, run [50301053856](https://github.com/zerbe25-gif/psychologist-website/actions/runs/50301053856).
+- **Site Checks:** Jekyll build прошёл, затем Nu Html Checker остановился на SHA-256. Workflow скачивает `releases/download/latest/vnu.jar`, но закреплённая сумма `0082166e...dec13` относится к версии, проверенной 2026-12-12. GitHub Release latest опубликован 2026-12-17 и сообщает digest `f757e39fa53ec0c441e46cdcd10674182d22b83a4da48c93a080909bb72c646c`. Поэтому JS syntax и generated HTML/CSS steps пропущены. Это несовпадение контрольной суммы внешнего инструмента, а не доказанная ошибка сайта.
+
+Visual comparison запускает два локальных preview-сервера на `127.0.0.1`; deployment не выполняется. В проверку добавлено выявление необработанных JavaScript ошибок страницы. Сам workflow Site Checks и его checksum в этом PR не менялись.
 
 ## Ограничения
 
