@@ -24,7 +24,7 @@
 | Область | Категория | Решение |
 |---|---|---|
 | Homepage hero: `.hero-editorial`, `.hero-editorial-copy`, `.hero-visual`, связанные hero layers до 900px | Legacy mobile | Отдельный scope; не переносить в будущую mobile version |
-| Homepage navigation: `.menu-section`, `.section-menu`, `.menu-item`, `.word-mask` до 900px | Legacy mobile | Отдельный scope; сохранить desktop layout |
+| Homepage container and navigation: `body > .main-content`, `.menu-section`, `.section-menu`, `.menu-item`, `.word-mask` до 900px | Legacy mobile | Отдельный scope; сохранить desktop layout |
 | `.hero-nav-divider` (desktop vertical → mobile horizontal) | Legacy mobile presentation | Отдельный scope |
 | Общая шапка `.site-header`, `.site-name`, `.nav-button`, `.appointment-button` | Shared, mobile-sensitive | Не отключать глобально: используется на двух страницах |
 | `#sideDrawer`, tabs, requests, format, education, close control | Shared component, mobile-sensitive | Сохранить DOM/JS-жизненный цикл; классифицировать responsive presentation отдельно |
@@ -37,10 +37,10 @@
 ## Первый эксперимент
 
 - В `index.html` добавлен root class `legacy-home-mobile`.
-- В `style.css` только mobile/tablet правила homepage hero/navigation получили scope через `:where(html.home-page.legacy-home-mobile)` или `html.home-page:where(.legacy-home-mobile)`.
+- В `style.css` mobile/tablet правила homepage hero, контейнера основного содержимого и навигации получили scope через `:where(html.home-page.legacy-home-mobile)` или `html.home-page:where(.legacy-home-mobile)`.
 - `:where()` добавляет условие scope с нулевой специфичностью; существующая специфичность селекторов сохраняется.
 - Общая шапка, drawer, capsule modals, method dimensions, articles page и developer panel не отключались и не менялись.
-- На будущей мобильной реализации класс `legacy-home-mobile` можно не добавлять; тогда эти legacy mobile overrides не будут применяться. Desktop правила остаются вне этого scope.
+- На будущей мобильной реализации класс `legacy-home-mobile` можно не добавлять; тогда эти legacy mobile overrides, включая старую колонную компоновку основного контейнера, не будут применяться. Desktop правила остаются вне этого scope.
 
 ## CI и известная инфраструктурная ошибка
 
