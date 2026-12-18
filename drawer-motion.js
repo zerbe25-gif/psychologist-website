@@ -35,8 +35,8 @@
   function isCompactMotionViewport() {
     const usesLegacyMobilePresentation =
       document.documentElement.classList.contains("legacy-shared-mobile");
-    return (usesLegacyMobilePresentation && window.matchMedia("(max-width: 760px)").matches) ||
-      viewport.clientHeight <= 520;
+    return usesLegacyMobilePresentation &&
+      (window.matchMedia("(max-width: 760px)").matches || viewport.clientHeight <= 520);
   }
 
   let compactMotionMode = isCompactMotionViewport();
