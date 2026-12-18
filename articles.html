@@ -1220,8 +1220,12 @@ permalink: /articles.html
         }
 
         function modalRect() {
-            const width = Math.min(1180, window.innerWidth - (window.innerWidth <= 767 ? 20 : 32));
-            const top = window.innerWidth <= 767 ? 10 : 24;
+            const usesLegacyMobileLayout =
+                document.body.classList.contains('legacy-articles-mobile') &&
+                window.innerWidth <= 767;
+            const sideInset = usesLegacyMobileLayout ? 10 : 16;
+            const top = usesLegacyMobileLayout ? 10 : 24;
+            const width = Math.min(1180, window.innerWidth - sideInset * 2);
             const height = Math.max(240, window.innerHeight - top * 2);
             return {left:(window.innerWidth-width)/2,top,width,height};
         }
