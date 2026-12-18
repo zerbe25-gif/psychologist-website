@@ -8297,7 +8297,7 @@ html.home-page .hero-editorial-copy { position:relative; z-index:6 !important; }
 .wall-texture-upload { display:inline-flex; align-items:center; padding:7px 12px; border-radius:6px; background:#C28B56; color:#1C1712; font-weight:600; cursor:pointer; }
 #wall-texture-status { color:#E7BD8E; }
 @media (max-width:900px) {
-  html.home-page:where(.legacy-home-mobile) 
+  html.home-page 
   html.home-page 
   html.home-page .hero-gentle-shade-left { width:42vw; height:36vh; }
   html.home-page:where(.legacy-home-mobile) .hero-gentle-shade-bottom { width:55vw; height:24vh; }
