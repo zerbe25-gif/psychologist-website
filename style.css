@@ -382,32 +382,32 @@ body {
 
 @media (max-width: 900px) {
 
-  .site-header {
+  :where(html.legacy-shared-mobile) .site-header {
     grid-template-columns: 1fr 1fr;
     gap: 15px;
   }
 
-  .header-nav {
+  :where(html.legacy-shared-mobile) .header-nav {
     grid-column: 1 / -1;
     grid-row: 2;
     justify-content: flex-start;
   }
 
-  .main-content {
+  :where(html.home-page.legacy-home-mobile) .main-content {
     grid-template-columns: 38% 62%;
     padding-left: 4%;
     padding-right: 4%;
   }
 
-  .menu-item-2 {
+  :where(html.home-page.legacy-home-mobile) .menu-item-2 {
     margin-left: 20px;
   }
 
-  .menu-item-3 {
+  :where(html.home-page.legacy-home-mobile) .menu-item-3 {
     margin-left: 40px;
   }
 
-  .menu-item-4 {
+  :where(html.home-page.legacy-home-mobile) .menu-item-4 {
     margin-left: 60px;
   }
 
@@ -419,40 +419,40 @@ body {
 
 @media (max-width: 600px) {
 
-  .site-header {
+  :where(html.legacy-shared-mobile) .site-header {
     min-height: auto;
     padding: 17px 5%;
     grid-template-columns: 1fr auto;
     gap: 12px;
   }
 
-  .site-name {
+  :where(html.legacy-shared-mobile) .site-name {
     font-size: 16px;
   }
 
-  .site-name span {
+  :where(html.legacy-shared-mobile) .site-name span {
     font-size: 10px;
   }
 
-  .appointment-button {
+  :where(html.legacy-shared-mobile) .appointment-button {
     font-size: 13px;
     letter-spacing: 1px;
     padding: 9px 11px;
   }
 
-  .header-nav {
+  :where(html.legacy-shared-mobile) .header-nav {
     grid-column: 1 / -1;
     grid-row: 2;
     justify-content: space-between;
     gap: 8px;
   }
 
-  .nav-button {
+  :where(html.legacy-shared-mobile) .nav-button {
     font-size: 12px;
     padding: 8px 10px;
   }
 
-  .main-content {
+  :where(html.home-page.legacy-home-mobile) .main-content {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -460,28 +460,28 @@ body {
     min-height: auto;
   }
 
-  .menu-section {
+  :where(html.home-page.legacy-home-mobile) .menu-section {
     min-height: auto;
   }
 
-  .section-menu {
+  :where(html.home-page.legacy-home-mobile) .section-menu {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 17px 10px;
     padding: 10px 0 25px;
   }
 
-  .menu-item {
+  :where(html.home-page.legacy-home-mobile) .menu-item {
     font-size: clamp(16px, 4.5vw, 20px);
     white-space: normal;
   }
 
-  .social-links {
+  :where(html.home-page.legacy-home-mobile) .social-links {
     order: 2;
     margin-top: 25px;
   }
 
-  .timer-container {
+  :where(html.home-page.legacy-home-mobile) .timer-container {
     width: 36px;
     height: 36px;
     left: 0;
@@ -489,11 +489,11 @@ body {
     transform: translate(-50%, -50%);
   }
 
-  .modal {
+  :where(html.home-page.legacy-home-mobile) .modal {
     padding: 45px 23px 30px;
   }
 
-  .modal h2 {
+  :where(html.home-page.legacy-home-mobile) .modal h2 {
     font-size: 25px;
   }
 
@@ -1079,25 +1079,25 @@ body.drawer-is-open {
 /* Мобильная версия */
 
 @media (max-width: 700px) {
-    #sideDrawer {
+    :where(html.legacy-shared-mobile) #sideDrawer {
         width: 100vw !important;
     }
 
-    .drawer-inner {
+    :where(html.legacy-shared-mobile) .drawer-inner {
         padding: 80px 25px 45px;
     }
 
-    .drawer-tabs {
+    :where(html.legacy-shared-mobile) .drawer-tabs {
         gap: 7px;
         margin-bottom: 28px;
     }
 
-    .drawer-tabs button {
+    :where(html.legacy-shared-mobile) .drawer-tabs button {
         font-size: 12px;
         padding: 8px 12px;
     }
 
-                        .drawer-close {
+                        :where(html.legacy-shared-mobile) .drawer-close {
         top: 18px;
         right: 18px;
     }
@@ -1467,29 +1467,29 @@ body.drawer-is-open {
 
 /* Мобильная версия */
 @media (max-width: 600px) {
-    #costModal {
+    :where(html.legacy-shared-mobile) #costModal {
         width: calc(100vw - 24px);
         max-height: calc(100dvh - 24px);
         border-radius: 12px;
     }
 
-    .cost-card-content {
+    :where(html.legacy-shared-mobile) .cost-card-content {
         padding: 32px 24px 25px;
     }
 
-    #costTitle {
+    :where(html.legacy-shared-mobile) #costTitle {
         font-size: 34px;
     }
 
-    .cost-service-title {
+    :where(html.legacy-shared-mobile) .cost-service-title {
         font-size: 17px;
     }
 
-    .cost-price {
+    :where(html.legacy-shared-mobile) .cost-price {
         font-size: 15px;
     }
 
-    .cost-close {
+    :where(html.legacy-shared-mobile) .cost-close {
         margin: -18px -15px 0 0;
     }
 }
@@ -2209,26 +2209,26 @@ body.cost-modal-open {
 
 /* Адаптация для телефона */
 @media (max-width: 600px) {
-    #costModal,
-    #contactsModal {
+    :where(html.legacy-shared-mobile) #costModal,
+    :where(html.legacy-shared-mobile) #contactsModal {
         width: calc(100% - 24px);
         max-height: 88vh;
         max-height: 88dvh;
         border-radius: 32px;
     }
 
-    .cost-card-content,
-    .contacts-card-content {
+    :where(html.legacy-shared-mobile) .cost-card-content,
+    :where(html.legacy-shared-mobile) .contacts-card-content {
         padding: 38px 24px 28px;
     }
 
-    #costTitle,
-    #contactsTitle {
+    :where(html.legacy-shared-mobile) #costTitle,
+    :where(html.legacy-shared-mobile) #contactsTitle {
         font-size: 36px;
     }
 
-    #costModal .cost-close,
-    #contactsModal .cost-close {
+    :where(html.legacy-shared-mobile) #costModal .cost-close,
+    :where(html.legacy-shared-mobile) #contactsModal .cost-close {
         top: 15px;
         right: 17px;
     }
@@ -2364,8 +2364,8 @@ body.cost-modal-open {
 
 /* Мобильное расположение крестика — как у шторки */
 @media (max-width: 700px) {
-    #costModal .cost-close,
-    #contactsModal .cost-close {
+    :where(html.legacy-shared-mobile) #costModal .cost-close,
+    :where(html.legacy-shared-mobile) #contactsModal .cost-close {
         top: 18px !important;
         right: 18px !important;
     }
@@ -5122,29 +5122,29 @@ html.initial-load-reveal .site-header {
 
 /* Адаптация: на узком экране сохраняем поля и читаемую длину строк. */
 @media (max-width: 760px) {
-  #sideDrawer .method-amber-content,
-  #sideDrawer .requests-monolith,
-  #sideDrawer .format-work-content {
+  :where(html.legacy-shared-mobile) #sideDrawer .method-amber-content,
+  :where(html.legacy-shared-mobile) #sideDrawer .requests-monolith,
+  :where(html.legacy-shared-mobile) #sideDrawer .format-work-content {
     max-width: 100% !important;
   }
-  #sideDrawer .method-amber-intro,
-  #sideDrawer .method-amber-dimension p,
-  #sideDrawer .requests-monolith-content > p,
-  #sideDrawer .requests-monolith-details span,
-  #sideDrawer .fw-format-details,
-  #sideDrawer .fw-rhythm-desc-wrap p,
-  #sideDrawer .education-monolith-row p {
+  :where(html.legacy-shared-mobile) #sideDrawer .method-amber-intro,
+  :where(html.legacy-shared-mobile) #sideDrawer .method-amber-dimension p,
+  :where(html.legacy-shared-mobile) #sideDrawer .requests-monolith-content > p,
+  :where(html.legacy-shared-mobile) #sideDrawer .requests-monolith-details span,
+  :where(html.legacy-shared-mobile) #sideDrawer .fw-format-details,
+  :where(html.legacy-shared-mobile) #sideDrawer .fw-rhythm-desc-wrap p,
+  :where(html.legacy-shared-mobile) #sideDrawer .education-monolith-row p {
     font-size: 15.5px !important;
     line-height: 1.65 !important;
   }
-  #sideDrawer .method-amber-quote {
+  :where(html.legacy-shared-mobile) #sideDrawer .method-amber-quote {
     max-width: 100%;
   }
-  #sideDrawer .requests-monolith-trigger {
+  :where(html.legacy-shared-mobile) #sideDrawer .requests-monolith-trigger {
     min-height: 60px;
   }
-  #sideDrawer .requests-monolith-title,
-  #sideDrawer .fw-format-title {
+  :where(html.legacy-shared-mobile) #sideDrawer .requests-monolith-title,
+  :where(html.legacy-shared-mobile) #sideDrawer .fw-format-title {
     font-size: 20px !important;
   }
   #sideDrawer .fw-rhythm-desc-wrap p {
