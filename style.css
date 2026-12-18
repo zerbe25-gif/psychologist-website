@@ -8087,10 +8087,10 @@ html.home-page .main-content .menu-section .section-menu > .menu-item {
 
 /* Keep the same color and 2 px thickness when the divider becomes horizontal. */
 @media (max-width: 900px) {
-  html.home-page .hero-nav-divider,
-  html.home-page .hero-nav-divider.divider-fade,
-  html.home-page .hero-nav-divider.divider-glow,
-  html.home-page .hero-nav-divider.divider-mist {
+  :where(html.home-page.legacy-home-mobile) .hero-nav-divider,
+  :where(html.home-page.legacy-home-mobile) .hero-nav-divider.divider-fade,
+  :where(html.home-page.legacy-home-mobile) .hero-nav-divider.divider-glow,
+  :where(html.home-page.legacy-home-mobile) .hero-nav-divider.divider-mist {
     width: calc(86% + 1cm) !important;
     height: 2px !important;
     background: linear-gradient(
@@ -8104,7 +8104,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item {
     box-shadow: none !important;
     filter: none !important;
   }
-  html.home-page .hero-nav-divider.divider-glow::after {
+  :where(html.home-page.legacy-home-mobile) .hero-nav-divider.divider-glow::after {
     display: none !important;
   }
 }
