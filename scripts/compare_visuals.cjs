@@ -17,7 +17,7 @@ fs.mkdirSync(outputDir, { recursive: true });
 
 const scenarios = [
   { name: "home-default", path: "/", action: null },
-  { name: "home-drawer", path: "/", action: async page => {
+  { name: "home-drawer", path: "/", action: async (page, browserErrors) => {
     await page.locator('[data-drawer-open="method"]').click();
     try {
       await page.waitForFunction(() => document.querySelector("#sideDrawer")?.classList.contains("is-open"), undefined, { timeout: 10000 });
@@ -64,7 +64,8 @@ const viewports = [
 async function capture(browser, baseUrl, scenario, viewport, label) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
   const browserErrors = [];
-  page.on("pageerror", error => browserErrors.push(error.message));
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
   page.on("console", message => { if (message.type() === "error") browserErrors.push(message.text()); });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(new URL(scenario.path.replace(/^\/+/, ""), baseUrl).href, { waitUntil: "networkidle", timeout: 60000 });
@@ -80,8 +81,9 @@ async function capture(browser, baseUrl, scenario, viewport, label) {
       caret-color: transparent !important;
     }
   ` });
-  if (scenario.action) await scenario.action(page);
+  if (scenario.action) await scenario.action(page, browserErrors);
   await page.waitForTimeout(500);
+  if (pageErrors.length) throw new Error(`JavaScript errors in ${scenario.name} @ ${viewport.name}: ${pageErrors.join("; ")}`);
   const file = path.join(outputDir, `${scenario.name}-${viewport.name}-${label}.png`);
   await page.screenshot({ path: file, fullPage: true, animations: "disabled" });
   await page.close();
