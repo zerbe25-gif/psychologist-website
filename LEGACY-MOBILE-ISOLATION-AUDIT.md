@@ -36,11 +36,11 @@
 
 ## Первый эксперимент
 
-- В `index.html` добавлен root class `legacy-home-mobile`.
-- В `style.css` mobile/tablet правила homepage hero, контейнера основного содержимого и навигации получили scope через `:where(html.home-page.legacy-home-mobile)` или `html.home-page:where(.legacy-home-mobile)`.
+- В `index.html` добавлены root-классы `legacy-home-mobile` и `legacy-shared-mobile`; в `articles.html` добавлен `legacy-shared-mobile`, а на `body` — `legacy-articles-mobile`.
+- В `style.css` mobile/tablet правила homepage hero, контейнера основного содержимого и навигации получили scope через `:where(html.home-page.legacy-home-mobile)` или `html.home-page:where(.legacy-home-mobile)`. Responsive rules общей шапки, drawer и capsule modals получили отдельный scope `:where(html.legacy-shared-mobile)`.
 - `:where()` добавляет условие scope с нулевой специфичностью; существующая специфичность селекторов сохраняется.
-- Общая шапка, drawer, capsule modals, method dimensions, articles page и developer panel не отключались и не менялись.
-- На будущей мобильной реализации класс `legacy-home-mobile` можно не добавлять; тогда эти legacy mobile overrides, включая старую колонную компоновку основного контейнера, не будут применяться. Desktop правила остаются вне этого scope.
+- Текущая мобильная презентация общей шапки, drawer, capsule modals и связанных компонентов теперь изолирована классом `legacy-shared-mobile`; responsive layout страницы статей — классом `legacy-articles-mobile`. Разметка и JavaScript-поведение этих компонентов не менялись. Developer panel не включён в эти scopes.
+- Для новой мобильной реализации не добавлять классы `legacy-home-mobile`, `legacy-shared-mobile` и `legacy-articles-mobile`: старые homepage layout overrides, старая responsive-презентация общей шапки/drawer/modals и старая сетка статей тогда не будут применяться. Desktop rules остаются вне этих responsive scopes. `:where()` использован, чтобы не увеличивать специфичность исходных селекторов.
 
 ## CI и известная инфраструктурная ошибка
 
