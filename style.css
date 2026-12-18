@@ -7495,7 +7495,7 @@ html.home-page #appointmentModal .appointment-submit {
 /* На мобильных сохраняем ту же логику, но не выталкиваем
    портрет за пределы узкой композиции на целый сантиметр дополнительно. */
 @media (max-width: 900px) {
-  html.home-page .hero-visual {
+  :where(html.home-page.legacy-home-mobile) .hero-visual {
     bottom: -1px !important;
     transform: translateX(-1cm) !important;
   }
@@ -7514,7 +7514,7 @@ html.home-page #appointmentModal .appointment-submit {
 
 /* На мобильном возвращаем исходное положение после прошлого сдвига. */
 @media (max-width: 900px) {
-  html.home-page .hero-visual {
+  :where(html.home-page.legacy-home-mobile) .hero-visual {
     transform: translateX(0) !important;
   }
 }
@@ -8062,10 +8062,10 @@ html.home-page .main-content .menu-section .section-menu > .menu-item {
 
 /* Desktop divider: 2 px thick, 1 cm longer, in #526B82. */
 @media (min-width: 901px) {
-  html.home-page .hero-nav-divider,
-  html.home-page .hero-nav-divider.divider-fade,
-  html.home-page .hero-nav-divider.divider-glow,
-  html.home-page .hero-nav-divider.divider-mist {
+  :where(html.home-page.legacy-home-mobile) .hero-nav-divider,
+  :where(html.home-page.legacy-home-mobile) .hero-nav-divider.divider-fade,
+  :where(html.home-page.legacy-home-mobile) .hero-nav-divider.divider-glow,
+  :where(html.home-page.legacy-home-mobile) .hero-nav-divider.divider-mist {
     width: 2px !important;
     height: calc(72% + 1cm) !important;
     background: linear-gradient(
@@ -8080,7 +8080,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item {
     filter: none !important;
     margin: 0 !important;
   }
-  html.home-page .hero-nav-divider.divider-glow::after {
+  :where(html.home-page.legacy-home-mobile) .hero-nav-divider.divider-glow::after {
     display: none !important;
   }
 }
