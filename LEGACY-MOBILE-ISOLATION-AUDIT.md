@@ -11,9 +11,9 @@
 
 ## Проверенная структура
 
-- `index.html` подключает `style.css` и `site-header.js`; корневой элемент имеет класс `home-page`.
-- `articles.html` тоже подключает эти файлы, но содержит собственные inline responsive styles для списка статей, фильтров, карточек и article modal; на `body` стоит `articles-page`.
-- `site-header.js` создаёт общую шапку для обеих страниц. Её адаптивные правила являются общими и не должны отключаться вместе с homepage legacy.
+- `index.html` подключает `style.css` и `site-header.js`; корневой элемент имеет классы `home-page`, `legacy-home-mobile` и `legacy-shared-mobile`.
+- `articles.html` тоже подключает эти файлы, но содержит собственные inline responsive styles для списка статей, фильтров, карточек и article modal; на `html` стоит `legacy-shared-mobile`, на `body` — `articles-page` и `legacy-articles-mobile`.
+- `site-header.js` создаёт общую шапку для обеих страниц. Её адаптивные правила являются общими для двух страниц; текущая legacy mobile-презентация теперь включается через `legacy-shared-mobile`.
 - `script.js` использует `matchMedia` для reduced-motion и ширину окна для размещения web color popover. Это не отдельная старая мобильная компоновка.
 - Inline JS `articles.html` рассчитывает размер и положение article modal с учётом ширины окна; сохранить его функциональность.
 - В `.github/workflows` на `main` есть Site Checks и Lighthouse; workflow публикации в этой папке не обнаружен. Настройки Pages через подключение прочитать не удалось, поэтому источник публикации не считается проверенным и не меняется.
@@ -26,11 +26,11 @@
 | Homepage hero: `.hero-editorial`, `.hero-editorial-copy`, `.hero-visual`, связанные hero layers до 900px | Legacy mobile | Отдельный scope; не переносить в будущую mobile version |
 | Homepage container and navigation: `body > .main-content`, `.menu-section`, `.section-menu`, `.menu-item`, `.word-mask` до 900px | Legacy mobile | Отдельный scope; сохранить desktop layout |
 | `.hero-nav-divider` (desktop vertical → mobile horizontal) | Legacy mobile presentation | Отдельный scope |
-| Общая шапка `.site-header`, `.site-name`, `.nav-button`, `.appointment-button` | Shared, mobile-sensitive | Не отключать глобально: используется на двух страницах |
-| `#sideDrawer`, tabs, requests, format, education, close control | Shared component, mobile-sensitive | Сохранить DOM/JS-жизненный цикл; классифицировать responsive presentation отдельно |
-| `#costModal`, `#contactsModal`, `#appointmentModal` и scroller-ы | Shared component, mobile-sensitive | Сохранить переключение окон, scroll lock, focus return и прокрутку |
-| `.method-dimensions-stage`, `.method-dimensions-field` | Shared component, mobile-sensitive | Не удалять как устаревшие только из-за mobile breakpoint |
-| `articles.html` inline media rules (767/760/600px) | Legacy mobile — articles page | Оставить отдельно от homepage scope; не менять в первом эксперименте |
+| Общая шапка `.site-header`, `.site-name`, `.nav-button`, `.appointment-button` | Shared component, legacy mobile presentation | Responsive-правила изолированы общим классом на обеих страницах; разметка и JS остаются общими |
+| `#sideDrawer`, tabs, requests, format, education, close control | Shared component, legacy mobile presentation | Responsive-правила изолированы; сохранить DOM/JS-жизненный цикл |
+| `#costModal`, `#contactsModal`, `#appointmentModal` и scroller-ы | Shared component, legacy mobile presentation | Responsive-правила изолированы; сохранить переключение окон, scroll lock, focus return и прокрутку |
+| `.method-dimensions-stage`, `.method-dimensions-field` | Shared component, legacy mobile presentation | Responsive-правила изолированы вместе со шторкой; сам компонент и JS сохранены |
+| `articles.html` inline media rules (767/760/600px) | Legacy mobile — articles page | Изолированы классом `legacy-articles-mobile`; будущая mobile page может не подключать этот слой |
 | `#developer-panel` и hero/cost/appointment controls | Developer-only | Не смешивать с пользовательской мобильной компоновкой |
 | CSS variables, base typography, shared base rules, uncertain dynamic states | Shared / uncertain | Не отключать до отдельной проверки |
 
