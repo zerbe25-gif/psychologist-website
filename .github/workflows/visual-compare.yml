@@ -1,0 +1,104 @@
+name: Visual comparison (desktop)
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/visual-compare.yml"
+      - "scripts/compare_visuals.cjs"
+      - "_config.yml"
+      - "index.html"
+      - "articles.html"
+      - "_posts/**"
+      - "style.css"
+      - "script.js"
+      - "images/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visual-compare-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    name: Desktop visual comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out PR base
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: baseline
+          persist-credentials: false
+
+      - name: Check out PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+
+      - name: Build baseline site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./baseline
+          destination: ./baseline/_site
+
+      - name: Build candidate site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./candidate
+          destination: ./candidate/_site
+
+      - name: Set up Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pinned browser and image libraries
+        run: |
+          npm install --global http-server@14.1.1 playwright-core@1.56.1 pngjs@7.0.0
+
+      - name: Start baseline and candidate preview servers
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p baseline-preview/psychologist-website candidate-preview/psychologist-website
+          cp -a baseline/_site/. baseline-preview/psychologist-website/
+          cp -a candidate/_site/. candidate-preview/psychologist-website/
+          http-server baseline-preview -p 4173 -a 127.0.0.1 -s -c-1 > /tmp/baseline-server.log 2>&1 &
+          http-server candidate-preview -p 4174 -a 127.0.0.1 -s -c-1 > /tmp/candidate-server.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/psychologist-website/ > /dev/null &&
+               curl --fail --silent http://127.0.0.1:4174/psychologist-website/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/psychologist-website/articles.html > /dev/null
+          curl --fail --silent http://127.0.0.1:4174/psychologist-website/articles.html > /dev/null
+
+      - name: Compare desktop screenshots
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+          NODE_PATH: ${{ env.NODE_PATH }}
+          BASELINE_URL: http://127.0.0.1:4173/psychologist-website/
+          CANDIDATE_URL: http://127.0.0.1:4174/psychologist-website/
+        run: |
+          export NODE_PATH="$(npm root -g)"
+          node candidate/scripts/compare_visuals.cjs
+
+      - name: Upload visual comparison images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-visual-comparison-${{ github.run_number }}
+          path: visual-comparison/
+          if-no-files-found: warn
+          retention-days: 30
