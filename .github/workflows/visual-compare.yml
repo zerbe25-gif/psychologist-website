@@ -1,4 +1,4 @@
-name: Visual comparison (desktop)
+name: Visual comparison (desktop and mobile)
 
 on:
   pull_request:
@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   compare:
-    name: Desktop visual comparison
+    name: Responsive visual comparison
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
