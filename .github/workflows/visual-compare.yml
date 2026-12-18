@@ -11,6 +11,10 @@ on:
       - "_posts/**"
       - "style.css"
       - "script.js"
+      - "drawer-motion.js"
+      - "site-header.js"
+      - "initial-load.js"
+      - "page-transition.js"
       - "images/**"
 
 permissions:
