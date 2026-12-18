@@ -1,0 +1,57 @@
+# Изоляция legacy mobile — рабочий аудит
+
+Дата: 2026-12-18  
+База: `main`  
+Рабочая ветка: `refactor/isolate-legacy-mobile-styles`  
+Связанный исходный план: [REFACTORING-DUPLICATE-CODE-PLAN.md](https://github.com/zerbe25-gif/psychologist-website/blob/refactor/remove-accumulated-duplicates/REFACTORING-DUPLICATE-CODE-PLAN.md)
+
+## Цель
+
+Подготовить явную границу между существующей мобильной компоновкой и будущей мобильной версией. Новая мобильная версия в этом этапе не создаётся. Старые правила пока сохраняются, но получают отдельный scope, чтобы будущая реализация могла их не подключать.
+
+## Проверенная структура
+
+- `index.html` подключает `style.css` и `site-header.js`; корневой элемент имеет класс `home-page`.
+- `articles.html` тоже подключает эти файлы, но содержит собственные inline responsive styles для списка статей, фильтров, карточек и article modal; на `body` стоит `articles-page`.
+- `site-header.js` создаёт общую шапку для обеих страниц. Её адаптивные правила являются общими и не должны отключаться вместе с homepage legacy.
+- `script.js` использует `matchMedia` для reduced-motion и ширину окна для размещения web color popover. Это не отдельная старая мобильная компоновка.
+- Inline JS `articles.html` рассчитывает размер и положение article modal с учётом ширины окна; сохранить его функциональность.
+- В `.github/workflows` на `main` есть Site Checks и Lighthouse; workflow публикации в этой папке не обнаружен. Настройки Pages через подключение прочитать не удалось, поэтому источник публикации не считается проверенным и не меняется.
+- Visual comparison workflow использует локальные серверы `127.0.0.1` внутри CI; он не публикует ветку. В этом PR добавлены viewport 768×1024, 600×900 и 390×844 вместе с двумя desktop viewport.
+
+## Карта областей
+
+| Область | Категория | Решение |
+|---|---|---|
+| Homepage hero: `.hero-editorial`, `.hero-editorial-copy`, `.hero-visual`, связанные hero layers до 900px | Legacy mobile | Отдельный scope; не переносить в будущую mobile version |
+| Homepage navigation: `.menu-section`, `.section-menu`, `.menu-item`, `.word-mask` до 900px | Legacy mobile | Отдельный scope; сохранить desktop layout |
+| `.hero-nav-divider` (desktop vertical → mobile horizontal) | Legacy mobile presentation | Отдельный scope |
+| Общая шапка `.site-header`, `.site-name`, `.nav-button`, `.appointment-button` | Shared, mobile-sensitive | Не отключать глобально: используется на двух страницах |
+| `#sideDrawer`, tabs, requests, format, education, close control | Shared component, mobile-sensitive | Сохранить DOM/JS-жизненный цикл; классифицировать responsive presentation отдельно |
+| `#costModal`, `#contactsModal`, `#appointmentModal` и scroller-ы | Shared component, mobile-sensitive | Сохранить переключение окон, scroll lock, focus return и прокрутку |
+| `.method-dimensions-stage`, `.method-dimensions-field` | Shared component, mobile-sensitive | Не удалять как устаревшие только из-за mobile breakpoint |
+| `articles.html` inline media rules (767/760/600px) | Legacy mobile — articles page | Оставить отдельно от homepage scope; не менять в первом эксперименте |
+| `#developer-panel` и hero/cost/appointment controls | Developer-only | Не смешивать с пользовательской мобильной компоновкой |
+| CSS variables, base typography, shared base rules, uncertain dynamic states | Shared / uncertain | Не отключать до отдельной проверки |
+
+## Первый эксперимент
+
+- В `index.html` добавлен root class `legacy-home-mobile`.
+- В `style.css` только mobile/tablet правила homepage hero/navigation получили scope через `:where(html.home-page.legacy-home-mobile)` или `html.home-page:where(.legacy-home-mobile)`.
+- `:where()` добавляет условие scope с нулевой специфичностью; существующая специфичность селекторов сохраняется.
+- Общая шапка, drawer, capsule modals, method dimensions, articles page и developer panel не отключались и не менялись.
+- На будущей мобильной реализации класс `legacy-home-mobile` можно не добавлять; тогда эти legacy mobile overrides не будут применяться. Desktop правила остаются вне этого scope.
+
+## CI и известная инфраструктурная ошибка
+
+Последний Site Checks run PR #105 (`50049407724`) успешно собрал Jekyll site, но остановился на проверке SHA-256 Nu Html Checker. Workflow скачивает `releases/download/latest/vnu.jar`, а закреплённая сумма `0082166e...dec13` относится к версии, проверенной 2026-12-12. GitHub Release latest опубликован 2026-12-17 и сообщает digest `f757e39fa53ec0c441e46cdcd10674182d22b83a4da48c93a080909bb72c646c`. JS syntax и generated HTML/CSS steps были пропущены. Это несовпадение контрольной суммы обновившегося внешнего инструмента, а не доказанная ошибка сайта.
+
+На том же head PR #105 Visual comparison и Lighthouse завершились успешно. CI workflow checksum не менялся в рамках мобильной изоляции.
+
+## Ограничения
+
+- Не менять `main`, Pages settings, публичную публикацию или PR #105.
+- Не выполнять deployment.
+- Не переписывать новую мобильную версию.
+- Не отключать целые media blocks: внутри смешаны legacy homepage, shared components и developer-only controls.
+- Не считать отсутствие визуального отличия в ограниченном наборе сценариев абсолютным доказательством безопасности.
