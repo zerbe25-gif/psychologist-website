@@ -2373,8 +2373,8 @@ body.cost-modal-open {
 
 /* Мобильная форма капсулы */
 @media (max-width: 600px) {
-    #costModal,
-    #contactsModal {
+    :where(html.legacy-shared-mobile) #costModal,
+    :where(html.legacy-shared-mobile) #contactsModal {
         width: calc(100% - 24px) !important;
         max-height: 88vh !important;
         max-height: 88dvh !important;
