@@ -33,7 +33,10 @@
   const revealedElements = new WeakSet();
 
   function isCompactMotionViewport() {
-    return window.matchMedia("(max-width: 760px)").matches || viewport.clientHeight <= 520;
+    const usesLegacyMobilePresentation =
+      document.documentElement.classList.contains("legacy-shared-mobile");
+    return (usesLegacyMobilePresentation && window.matchMedia("(max-width: 760px)").matches) ||
+      viewport.clientHeight <= 520;
   }
 
   let compactMotionMode = isCompactMotionViewport();
