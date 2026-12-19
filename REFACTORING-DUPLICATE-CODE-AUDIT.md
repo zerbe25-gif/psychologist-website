@@ -735,3 +735,28 @@ CSS/JS/HTML не изменялись. Обновлён только аудит-
 - Декларации overflow-x, overflow-y, scroll-behavior, scrollbar-width, overscroll-behavior и webkit scrollbar rules не объединялись: часть из них уточняет внутренний scroller и имеет другую специфичность/назначение.
 
 Решение: удалить одно точное повторное объявление. Это статически подтверждённая CSS-очистка, но не замена браузерной проверки прокрутки длинной формы записи, drag/resize custom scrollbar и поведения на разных viewport. Не заявлять визуальную проверку этого изменения до завершения CI.
+
+
+### Этап 15. Замена прокрутки окна стоимости на общий механизм окна записи (2026-12-19)
+
+По запросу заменена отдельная старая прокрутка #costModal на тот же внутренний контейнер и кастомную полосу, которые применяются в #appointmentModal.
+
+#### Изменения
+
+- В index.html и articles.html контейнер стоимости теперь использует класс appointment-card-content; сохранён уникальный ID costScrollViewport, чтобы не ломать существующую инициализацию и пару элементов полосы.
+- Полоса стоимости теперь использует общий класс appointment-scroll-track вместе с прежним cost-scroll-track (второй сохранён для совместимости с page-specific CSS). Сами ID track/thumb не изменены.
+- Из style.css удалены старые отдельные native WebKit scrollbar rules для #costModal, старые cost-only track/thumb стили и старые правила .cost-scroll-viewport. Вместо них добавлены общие правила внутреннего контейнера и полосы для cost и appointment.
+- Сохранены высота и ограничение внешней карточки стоимости, её содержимое, внутренние отступы/верхнее позиционирование контента, responsive размеры полосы, hidden state при отсутствии прокрутки и touch/pointer стили.
+- В script.js контроллер капсул ищет общий .appointment-card-content. Общий initCustomScrollbar продолжает инициализировать оба ID-набора, поэтому на главной странице стоимость и запись используют одинаковую логику обновления thumb, pointer drag, resize и ResizeObserver.
+- В inline CSS/JS articles.html cost scroller включён в те же правила momentum scrolling, reduced motion, hover и обновления thumb, что и appointment. Inline-контроллер продолжает использовать прежние пары ID.
+
+#### Что сознательно не менялось
+
+- Не объединялись lifecycle модальных окон, focus trap, Escape/Tab, backdrop, переход cost → appointment и выбор формата.
+- Не менялась отправка формы.
+- Не удалялись ID costScrollViewport, costScrollTrack, costScrollThumb: они остаются точками подключения для JS.
+- Старый native scrollbar скрыт на внешней карточке и заменён внутренним scroller + custom track; не оставлено второго параллельного scroll viewport для стоимости.
+
+#### Проверки и ограничения
+
+Статически проверены разметка обеих страниц, общие CSS-селекторы и точки подключения JS. Автоматические CI, desktop screenshot comparison, Lighthouse и интерактивная browser-проверка длинного содержимого, pointer drag, touch scrolling, resize и reduced-motion ещё должны быть выполнены. Не считать визуальную эквивалентность подтверждённой до этих проверок.
