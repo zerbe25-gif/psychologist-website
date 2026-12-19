@@ -253,3 +253,8 @@
 Проведена статическая сверка CSS/HTML/JS для `#costBackdrop`, `#costModal`, `#contactsModal` и `#appointmentModal`. Удалены только три ранних `z-index`-значения, перекрытые более поздним общим правилом, и повторный базовый блок `#costBackdrop`. Уникальные ограничения высоты, состояния открытия/закрытия, внутренние скроллеры и page-specific JS lifecycle сохранены. Подробная классификация — в разделе «Этап 13» `REFACTORING-DUPLICATE-CODE-AUDIT.md`.
 
 Следующий пакет: продолжить инвентаризацию поздних правил капсул после ~2550, проверить повторяющиеся scroll/overflow декларации и их реальные контейнеры, затем отдельно проверить остальные модальные/переходные слои. JS-контроллеры главной страницы и статей не объединять до отдельной проверки поведения и точек подключения. Browser-проверка модальных сценариев остаётся обязательной; статический анализ не считать визуальным подтверждением.
+
+
+### Следующий шаг после этапа 14 (2026-12-19)
+
+Продолжить read-only разбор CSS внутренней прокрутки: проверить #costModal .cost-scroll-viewport, .cost-card-content, #appointmentModal .appointment-card-content и custom scrollbar track/thumb. Для каждого повтора различать внешний modal shell и внутренний scroll viewport; учитывать !important, псевдоэлементы WebKit, pointer/touch listeners и responsive geometry. Не менять размеры/позиции полосы или scroll behavior без browser evidence. Затем перейти к оставшимся transition/photo layers и отдельному JS lifecycle audit. После изменения запустить Site Checks, desktop visual comparison и Lighthouse; модальные keyboard/focus/scroll сценарии отметить как непроверенные, пока нет безопасного preview.
