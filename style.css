@@ -2481,25 +2481,17 @@ body.cost-modal-open {
   z-index: 2;
 }
 
-/* Карточки центральных окон: отдельные слои, без автопоказа стоимости */
+/* Карточки центральных окон: ограничение высоты */
 #costModal {
   max-height: min(85vh, 850px) !important;
   max-height: min(85dvh, 850px) !important;
-  z-index: 9501 !important;
 }
-#contactsModal { z-index: 9501 !important; }
 #appointmentModal {
-  z-index: 9502 !important;
   max-height: min(88vh, 900px) !important;
   max-height: min(88dvh, 900px) !important;
 }
 
 /* FIX: модальные капсулы должны быть выше размытого backdrop и шапки */
-#costBackdrop {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 12000 !important;
-}
 #costModal,
 #contactsModal,
 #appointmentModal {
