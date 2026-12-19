@@ -7357,9 +7357,6 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
     overflow: visible !important;
   }
 
-  html.home-page .hero-editorial {
-    overflow: visible !important;
-  }
 }
 
 /* =========================================================
@@ -7545,52 +7542,6 @@ html.home-page body > .site-header .nav-button {
     font-size: 12px !important;
   }
 }
-
-/* =========================================================
-   HERO — PORTRAIT SCALE + LOWER DIFFUSED ELLIPTICAL HALO
-   Портрет увеличен на 5% и слегка опущен.
-   Ореол расположен ПОД портретом: заполняет нижнее пространство,
-   мягко касается нижней кромки фото и растворяется влево.
-========================================================= */
-html.home-page .hero-visual {
-  overflow: visible !important;
-}
-
-
-
-/* =========================================================
-   PEARL HALO — EDITORIAL ATMOSPHERE / V3
-   Мягкое перламутровое свечение и органическая синяя пыль.
-   Контейнер остаётся открытым: фоновое фото сохраняет выход
-   за линию шапки. Координаты фона и портрета не меняются.
-========================================================= */
-
-/* Ключевое восстановление: ничего не обрезает верхний bleed фона. */
-html.home-page .hero-visual {
-  overflow: visible !important;
-  isolation: isolate;
-}
-
-
-
-/* =========================================================
-   HERO HALO — BACKGROUND LAYER ORDER
-   Atmospheric light stays above the background layers.
-   Its artwork is confined to the lower edge zone; this
-   changes only paint order, not the background geometry.
-========================================================= */
-html.home-page .hero-visual {
-  isolation: isolate !important;
-  overflow: visible !important;
-}
-
-/* =========================================================
-   HERO HALO — V4 VISIBILITY / CONTRAST CORRECTION
-   The light treatment stays above the background layers.
-   The background stage geometry remains unchanged.
-========================================================= */
-
-/* Keep the visual stage open so the background's header bleed survives. */
 
 
 
