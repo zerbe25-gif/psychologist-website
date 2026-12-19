@@ -2481,25 +2481,17 @@ body.cost-modal-open {
   z-index: 2;
 }
 
-/* Карточки центральных окон: отдельные слои, без автопоказа стоимости */
+/* Карточки центральных окон: ограничение высоты */
 #costModal {
   max-height: min(85vh, 850px) !important;
   max-height: min(85dvh, 850px) !important;
-  z-index: 9501 !important;
 }
-#contactsModal { z-index: 9501 !important; }
 #appointmentModal {
-  z-index: 9502 !important;
   max-height: min(88vh, 900px) !important;
   max-height: min(88dvh, 900px) !important;
 }
 
 /* FIX: модальные капсулы должны быть выше размытого backdrop и шапки */
-#costBackdrop {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 12000 !important;
-}
 #costModal,
 #contactsModal,
 #appointmentModal {
@@ -2582,138 +2574,34 @@ body.cost-modal-open #developer-panel {
   }
 }
 
-/* UX polish: scrollbar inset in Cost capsule + natural tactile scrolling */
-#costModal {
-  scrollbar-gutter: stable;
-  overscroll-behavior-y: contain;
-  -webkit-overflow-scrolling: touch;
-}
-#costModal::-webkit-scrollbar { width: 8px; }
-#costModal::-webkit-scrollbar-track {
-  background: transparent;
-  margin-block: 10%;
-}
-#costModal::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  /* 10% transparent at each end = visually 20% shorter, while keeping native drag area */
-  background: linear-gradient(
-    to bottom,
-    transparent 0 10%,
-    rgba(57,71,94,.34) 10% 90%,
-    transparent 90% 100%
-  );
-}
-#costModal::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(
-    to bottom,
-    transparent 0 10%,
-    rgba(57,71,94,.52) 10% 90%,
-    transparent 90% 100%
-  );
-}
-
-/* FINAL SCROLL POLISH — visible 20% shorter Cost scrollbar thumb */
-#costModal::-webkit-scrollbar { width: 9px; }
-#costModal::-webkit-scrollbar-track { background: transparent; }
-#costModal::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 10%,
-    rgba(57,71,94,.38) 10%,
-    rgba(57,71,94,.38) 90%,
-    transparent 90%,
-    transparent 100%
-  );
-}
-#costModal::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 10%,
-    rgba(57,71,94,.58) 10%,
-    rgba(57,71,94,.58) 90%,
-    transparent 90%,
-    transparent 100%
-  );
-}
-
-/* FINAL FIX 2026-11-12 — actual inner viewport + clipped custom Cost scrollbar */
+/* COST + APPOINTMENT — one shared inner scroller and custom scrollbar */
 #costModal {
   height: min(85dvh, 850px) !important;
   max-height: min(85dvh, 850px) !important;
   overflow: hidden !important;
   scrollbar-width: none !important;
 }
-#costModal::-webkit-scrollbar { display: none !important; width: 0 !important; }
-#costModal .cost-scroll-viewport {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  max-height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none;
-}
-#costModal .cost-scroll-viewport::-webkit-scrollbar {
+#costModal::-webkit-scrollbar {
   display: none !important;
   width: 0 !important;
 }
-#costModal .cost-scroll-track {
-  position: absolute;
-  z-index: 20;
-  top: 72px;
-  bottom: 72px;
-  right: 13px;
-  width: 8px;
-  border-radius: 99px;
-  background: rgba(57,71,94,.07);
-  opacity: 1;
-  cursor: pointer;
-  touch-action: none;
-  transition: opacity .2s ease;
-}
-#costModal .cost-scroll-track.is-hidden { display: none; }
-#costModal .cost-scroll-thumb {
-  position: absolute;
-  top: 0;
-  left: 1px;
-  width: 6px;
-  min-height: 26px;
-  border-radius: 99px;
-  background: rgba(57,71,94,.42);
-  box-shadow: 0 1px 4px rgba(28,38,51,.12);
-  will-change: transform,height;
-  cursor: grab;
-}
-#costModal .cost-scroll-track:active .cost-scroll-thumb { cursor: grabbing; }
-#costModal .cost-card-content { padding-right: 48px; }
-
-@media (max-width: 700px) {
-  #costModal { height: min(85dvh, 850px) !important; }
-  #costModal .cost-scroll-track { right: 8px; top: 58px; bottom: 58px; width: 7px; }
-  #costModal .cost-scroll-thumb { width: 5px; }
-}
-
-/* SHARED CUSTOM SCROLLBAR — appointment uses the same behavior as Cost */
-#appointmentModal {
-  overflow: hidden !important;
-}
+#costModal .appointment-card-content,
 #appointmentModal .appointment-card-content {
+  max-height: 79dvh;
   overflow-x: hidden !important;
   overflow-y: auto !important;
   scroll-behavior: auto !important;
   scrollbar-width: none !important;
   -ms-overflow-style: none;
   overscroll-behavior: contain;
+  padding-right: 42px;
 }
+#costModal .appointment-card-content::-webkit-scrollbar,
 #appointmentModal .appointment-card-content::-webkit-scrollbar {
   display: none !important;
   width: 0 !important;
 }
+#costModal .appointment-scroll-track,
 #appointmentModal .appointment-scroll-track {
   position: absolute;
   z-index: 20;
@@ -2726,7 +2614,9 @@ body.cost-modal-open #developer-panel {
   cursor: pointer;
   touch-action: none;
 }
+#costModal .appointment-scroll-track.is-hidden,
 #appointmentModal .appointment-scroll-track.is-hidden { display: none; }
+#costModal .appointment-scroll-track .cost-scroll-thumb,
 #appointmentModal .appointment-scroll-track .cost-scroll-thumb {
   position: absolute;
   top: 0;
@@ -2739,12 +2629,29 @@ body.cost-modal-open #developer-panel {
   will-change: transform,height;
   cursor: grab;
 }
+#costModal .appointment-scroll-track:active .cost-scroll-thumb,
 #appointmentModal .appointment-scroll-track:active .cost-scroll-thumb { cursor: grabbing; }
-#costModal .cost-scroll-viewport > .cost-card-content { padding-top: 37.8px; }
+#costModal .appointment-card-content > .cost-card-content { padding-top: 37.8px; padding-right: 0; }
 @media (max-width: 700px) {
-  #appointmentModal .appointment-scroll-track { right: 8px; top: 58px; bottom: 58px; width: 7px; }
+  #costModal { height: min(85dvh, 850px) !important; }
+  #costModal .appointment-card-content,
+  #appointmentModal .appointment-card-content { padding-right: 22px; }
+}
+@media (max-width: 600px) {
+  #costModal .appointment-card-content,
+  #appointmentModal .appointment-card-content { max-height: 78dvh; }
+}
+@media (max-width: 700px) {
+  #costModal .appointment-scroll-track,
+  #appointmentModal .appointment-scroll-track {
+    right: 8px;
+    top: 58px;
+    bottom: 58px;
+    width: 7px;
+  }
+  #costModal .appointment-scroll-track .cost-scroll-thumb,
   #appointmentModal .appointment-scroll-track .cost-scroll-thumb { width: 5px; }
-  #costModal .cost-scroll-viewport > .cost-card-content { padding-top: 34.2px; }
+  #costModal .appointment-card-content > .cost-card-content { padding-top: 34.2px; padding-right: 0; }
 }
 
 /* HEADER REFINEMENT — компактная светлая шапка */
@@ -3713,12 +3620,6 @@ html.initial-load-reveal .site-header {
 }
 
 /* Эффект размытия под шапкой полностью удалён. */
-
-/* Крестик закрытия шторки — точное положение */
-#sideDrawer #drawerClose.drawer-close {
-  top: 19px !important;
-  right: 61px !important;
-}
 
 /* ШАПКА ИНФОРМАЦИОННОЙ ШТОРКИ — ТЕКСТ СКРЫВАЕТСЯ РОВНО ЗА ЕЁ РАМКОЙ */
 #sideDrawer .drawer-header {
@@ -7357,9 +7258,6 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
     overflow: visible !important;
   }
 
-  html.home-page .hero-editorial {
-    overflow: visible !important;
-  }
 }
 
 /* =========================================================
@@ -7545,52 +7443,6 @@ html.home-page body > .site-header .nav-button {
     font-size: 12px !important;
   }
 }
-
-/* =========================================================
-   HERO — PORTRAIT SCALE + LOWER DIFFUSED ELLIPTICAL HALO
-   Портрет увеличен на 5% и слегка опущен.
-   Ореол расположен ПОД портретом: заполняет нижнее пространство,
-   мягко касается нижней кромки фото и растворяется влево.
-========================================================= */
-html.home-page .hero-visual {
-  overflow: visible !important;
-}
-
-
-
-/* =========================================================
-   PEARL HALO — EDITORIAL ATMOSPHERE / V3
-   Мягкое перламутровое свечение и органическая синяя пыль.
-   Контейнер остаётся открытым: фоновое фото сохраняет выход
-   за линию шапки. Координаты фона и портрета не меняются.
-========================================================= */
-
-/* Ключевое восстановление: ничего не обрезает верхний bleed фона. */
-html.home-page .hero-visual {
-  overflow: visible !important;
-  isolation: isolate;
-}
-
-
-
-/* =========================================================
-   HERO HALO — BACKGROUND LAYER ORDER
-   Atmospheric light stays above the background layers.
-   Its artwork is confined to the lower edge zone; this
-   changes only paint order, not the background geometry.
-========================================================= */
-html.home-page .hero-visual {
-  isolation: isolate !important;
-  overflow: visible !important;
-}
-
-/* =========================================================
-   HERO HALO — V4 VISIBILITY / CONTRAST CORRECTION
-   The light treatment stays above the background layers.
-   The background stage geometry remains unchanged.
-========================================================= */
-
-/* Keep the visual stage open so the background's header bleed survives. */
 
 
 
@@ -8227,13 +8079,6 @@ html.home-page .hero-ambient-air-glow {
     radial-gradient(ellipse at 32% 62%,rgba(255,249,238,calc(var(--wall-air-opacity,.45)*.65)) 0%,rgba(245,239,228,0) 65%);
   filter:blur(calc(var(--wall-light-blur,56px)*1.15));
 }
-html.home-page 
-html.home-page 
-html.home-page .hero-gentle-shade-left {
-  position:absolute; top:12%; left:16%; width:26vw; height:52vh; border-radius:52% 48% 46% 54% / 55% 45% 55% 45%;
-  background:radial-gradient(circle,rgba(154,134,108,var(--wall-shade-opacity,.11)) 0%,rgba(154,134,108,calc(var(--wall-shade-opacity,.11)*.35)) 58%,transparent 80%);
-  filter:blur(calc(var(--wall-light-blur,56px)*1.1));
-}
 html.home-page .hero-gentle-shade-bottom {
   position:absolute; bottom:-6%; right:14%; width:38vw; height:32vh; border-radius:55% 45% 50% 50%;
   background:radial-gradient(circle,rgba(142,124,100,calc(var(--wall-shade-opacity,.11)*.85)) 0%,transparent 76%);
@@ -8244,9 +8089,6 @@ html.home-page .hero-editorial-copy { position:relative; z-index:6 !important; }
 .wall-texture-upload { display:inline-flex; align-items:center; padding:7px 12px; border-radius:6px; background:#C28B56; color:#1C1712; font-weight:600; cursor:pointer; }
 #wall-texture-status { color:#E7BD8E; }
 @media (max-width:900px) {
-  html.home-page 
-  html.home-page 
-  html.home-page .hero-gentle-shade-left { width:42vw; height:36vh; }
   html.home-page .hero-gentle-shade-bottom { width:55vw; height:24vh; }
   html.home-page .hero-edge-feather-layer::after { display:none; }
 }
@@ -8261,17 +8103,6 @@ html.home-page .hero-nav-divider.divider-mist {
   filter: none !important;
 }
 html.home-page .hero-nav-divider::after { display: none !important; }
-
-/* WALL HALO POSITION FIX — align the light field to the full hero, not the right photo stage. */
-@media (min-width: 901px) {
-  /* .hero-visual starts at 45% + 3cm; extend only the light layer back
-     across the text column so its 50% coordinate is the hero's true center. */
-  html.home-page .hero-multi-light-layer {
-    left: calc(-1 * (45% + 3cm)) !important;
-    right: auto !important;
-    width: calc(100% + 45% + 3cm) !important;
-  }
-}
 
 /* WALL HALO + SOFT SHADOWS — upper-left placement and 3cm shadow shift. */
 /* The lighting field spans the full hero canvas, independent of the right photo stage. */
@@ -9695,22 +9526,8 @@ html.home-page body > .site-header {
    Reuse the original lamp and shadow shapes; restore their visibility above
    the V2 veil without changing their geometry or the photo transition. */
 @media (min-width: 601px) {
-  /* The lamp field follows the full hero canvas, like the final original
-     multi-light layer. Do not apply the retired negative-left extension. */
-  html.home-page 
-  html.home-page 
-  html.home-page 
-
-  /* Same original two shadow shapes, now independently stacked over the veil. */
-  html.home-page .hero-wall-shadow-layer {
-    position: absolute !important;
-    inset: 0 !important;
-    z-index: 9 !important;
-    pointer-events: none !important;
-    overflow: visible !important;
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 39%, rgba(0,0,0,.72) 48%, transparent 59%, transparent 100%) !important;
-    mask-image: linear-gradient(90deg, #000 0%, #000 39%, rgba(0,0,0,.72) 48%, transparent 59%, transparent 100%) !important;
-  }
+  /* The malformed shadow-layer rule and its selector fragments were removed.
+     Valid transition and edge-feather rules remain below. */
 
   /* Neutral top/bottom feather: no warm pink/peach cast in the transition edge. */
   html.home-page .hero-edge-feather-layer::before {
@@ -9787,12 +9604,7 @@ html.home-page body > .site-header {
    The restored lamp halo and ambient air glow were adding a broad peach/rose
    tint over the neutral wall. Keep the wall texture and soft shadow shapes. */
 @media (min-width: 601px) {
-  html.home-page 
-  html.home-page .hero-ambient-air-glow {
-    background: none !important;
-    filter: none !important;
-    opacity: 0 !important;
-  }
+  /* The former ambient-glow selector was malformed and never matched. */
   html.home-page .hero-edge-feather-layer::after {
     background: linear-gradient(
       90deg,

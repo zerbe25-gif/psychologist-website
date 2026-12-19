@@ -226,3 +226,76 @@
 4. Продолжить точечные CSS-эксперименты и подтверждённую очистку; не объединять мобильную изоляцию с удалением множества дубликатов в одном изменении.
 5. Проверить desktop без регрессий и отдельно зафиксировать, что новая мобильная реализация ещё не создана и не тестировалась.
 6. Все кодовые изменения оставить в отдельной ветке/PR; main, опубликованную Pages-версию, PR #105 и настройки публикации не менять без отдельного разрешения.
+
+
+## Возобновление аудита после мобильной изоляции (2026-12-19)
+
+Изоляция и удаление прежней мобильной презентации выполняются отдельными этапами PR #107/#108 и не должны смешиваться с общим аудитом дублирующегося CSS/JavaScript. Для будущей мобильной разработки добавлена памятка: [MOBILE-VERSION-IMPLEMENTATION-GUIDE.md](https://github.com/zerbe25-gif/psychologist-website/blob/refactor/remove-legacy-mobile-presentation/MOBILE-VERSION-IMPLEMENTATION-GUIDE.md).
+
+Общий аудит возобновлён в отдельной ветке `refactor/continue-duplicate-code-audit`. В первом проходе повторно проверены word-mask, hero overflow, hero-wall-texture-overlay, col-divider и локальные JS-функции. Подтверждённо перекрытые hero-overflow блоки очищены; контекстные правила сохранены. Подробности и следующие шаги — в разделе «Этап 11» файла `REFACTORING-DUPLICATE-CODE-AUDIT.md`.
+
+### Следующие пакеты
+
+1. Полная карта повторных деклараций по `#sideDrawer` с сохранением состояний и порядка слоёв.
+2. Отдельная сверка capsule modal CSS/JS и внутренних scrollbar-ов.
+3. Продолжение hero/photo/transition cascade audit с browser-level desktop verification.
+4. Повторный JavaScript аудит по реальному поведению, scope и lifecycle.
+5. Удалять только подтверждённые повторы; остальное документировать как intentional/contextual/uncertain.
+
+Не включать старую мобильную презентацию в этот пакет; её удаление описано отдельно в PR #108. `main`, Pages и опубликованный сайт не менять. Merge/deploy — только по отдельному разрешению.
+
+
+Дополнение к следующему пакету аудита: проведена карта зависимостей `#sideDrawer`. Общие JS-функции открытия/закрытия, переключения вкладок, keyboard/focus/ARIA, переход в окно записи и ResizeObserver-позиционирование сохранены. Удалено только раннее положение кнопки закрытия `top:19px/right:61px`, полностью перекрытое поздними `top:5px/right:45px` с тем же селектором. Подробности — этап 12 аудита. Дальше требуется computed-style/browser review drawer и capsule modal, а не массовая зачистка.
+
+
+### Прогресс после этапа 12 — capsule modal (2026-12-19)
+
+Проведена статическая сверка CSS/HTML/JS для `#costBackdrop`, `#costModal`, `#contactsModal` и `#appointmentModal`. Удалены только три ранних `z-index`-значения, перекрытые более поздним общим правилом, и повторный базовый блок `#costBackdrop`. Уникальные ограничения высоты, состояния открытия/закрытия, внутренние скроллеры и page-specific JS lifecycle сохранены. Подробная классификация — в разделе «Этап 13» `REFACTORING-DUPLICATE-CODE-AUDIT.md`.
+
+Следующий пакет: продолжить инвентаризацию поздних правил капсул после ~2550, проверить повторяющиеся scroll/overflow декларации и их реальные контейнеры, затем отдельно проверить остальные модальные/переходные слои. JS-контроллеры главной страницы и статей не объединять до отдельной проверки поведения и точек подключения. Browser-проверка модальных сценариев остаётся обязательной; статический анализ не считать визуальным подтверждением.
+
+
+### Следующий шаг после этапа 14 (2026-12-19)
+
+Продолжить read-only разбор CSS внутренней прокрутки: проверить #costModal .cost-scroll-viewport, .cost-card-content, #appointmentModal .appointment-card-content и custom scrollbar track/thumb. Для каждого повтора различать внешний modal shell и внутренний scroll viewport; учитывать !important, псевдоэлементы WebKit, pointer/touch listeners и responsive geometry. Не менять размеры/позиции полосы или scroll behavior без browser evidence. Затем перейти к оставшимся transition/photo layers и отдельному JS lifecycle audit. После изменения запустить Site Checks, desktop visual comparison и Lighthouse; модальные keyboard/focus/scroll сценарии отметить как непроверенные, пока нет безопасного preview.
+
+
+### Следующий пакет после этапа 15 (2026-12-19)
+
+1. Проверить результаты Site Checks, desktop visual comparison и Lighthouse для замены cost scroller на appointment scroller; не заявлять успех до завершения run.
+2. В безопасном browser preview проверить cost и appointment на главной и articles: длинное содержимое, прокрутка колесом/touch, drag custom thumb, click по track, resize/orientation, reduced-motion, скрытие track при коротком содержимом, открытие/закрытие и переход cost → appointment.
+3. Проверить computed styles для #costModal и #appointmentModal: outer shell остаётся clipped, внутренний .appointment-card-content — единственный scroll container; не должно быть двойной прокрутки.
+4. Продолжить аудит transition/photo layers и JS lifecycle отдельно; не объединять контроллеры разных страниц без поведенческого подтверждения.
+
+
+### Следующий пакет после этапа 16
+
+1. Получить актуальные Site Checks, desktop visual comparison и Lighthouse для нового commit; если workflows не запускаются, явно оставить это непроверенным.
+2. В безопасном browser preview проверить Hero при ширинах desktop и tablet, фото-позиционирование/масштабирование, transition layers, wall texture, z-index и состояния developer controls.
+3. Отдельно проверить подозрительные цепочки повторяющихся `html.home-page` в районе Hero. Сначала подтвердить ожидаемые элементы в DOM и computed selector match; только затем исправлять и визуально сравнивать.
+4. Продолжить инвентаризацию остальных повторяющихся CSS-деклараций по селектору + свойству + media/state context; не объединять одинаковые значения из разных компонентов.
+5. Завершить JS-проверку на безопасном preview: drawer open/close, tabs, focus trap, Escape/Tab, modal switching, return focus, drawer-to-appointment handoff, developer panel, hero controls и articles-specific scripts.
+6. Зафиксировать результаты сборки, HTML/CSS, JS, Lighthouse и desktop screenshots именно для текущего head. Отдельно перечислить непокрытые автоматикой сценарии.
+
+Прокрутку cost/appointment в этом пакете не пересматривать по просьбе пользователя: считать её текущую работу принятой на данный момент, но не заявлять о независимом browser/CI подтверждении нового изменения.
+
+
+### Этап 17 — следующий пакет проверки пунктов 2–4
+
+1. Browser preview: на обеих страницах проверить переключение cost → contacts → appointment, затем закрытие каждым способом; отдельно убедиться, что исходный focus target восстанавливается после переключения и закрытия.
+2. Проверить keyboard flow (Tab/Shift+Tab/Escape), открытие модалки из drawer, переход из стоимости в запись с правильным форматом, отправку/ошибку формы и отсутствие фонового scroll.
+3. На articles проверить отдельный article modal: открытие из карточки, close button/backdrop/return button/Escape, focus restoration, длинный текст, scroll progress, resize и prefers-reduced-motion.
+4. Hero: на desktop/tablet проверить selector match и computed styles для трёх подозрительных повторных `html.home-page` префиксов до их исправления; сделать screenshot baseline и after только после понимания ожидаемого слоя.
+5. CSS: продолжить классификацию инвентаря 433 точных повторяющихся групп. Удалять только декларации, для которых доказан тот же cascade winner и отсутствие изменения состояний/breakpoints.
+6. Не трогать новую cost/appointment прокрутку в рамках этой проверки по просьбе пользователя.
+7. Не заявлять об успешном browser/CI тесте, пока нет реального запуска и результатов для актуального commit.
+
+
+### Этап 18 — следующий пакет
+
+1. Повторно просмотреть Hero-слои на предмет других неработающих селекторов и неиспользуемых деклараций; удалять только правила, доказанно не совпадающие с DOM и не влияющие на текущий каскад.
+2. Сверить CSS-инвентарь повторов по точному селектору, свойству, значению и media/state context; отдельно проверить общие компоненты developer panel и drawer.
+3. Проверить JS lifecycle по связям между функциями и DOM-событиями; не объединять контроллеры разных страниц и независимые экземпляры компонентов.
+4. Получить актуальные Site Checks, desktop visual comparison и Lighthouse для текущего head. Если запусков нет, оставить это явно непроверенным.
+5. Browser preview для Hero, модальных окон и клавиатурного поведения остаётся отдельной задачей: доступного browser automation в текущем рабочем окружении нет.
+6. Не пересматривать cost/appointment scrolling, пока пользователь отдельно не попросит вернуться к этой проверке.

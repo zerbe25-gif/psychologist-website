@@ -454,7 +454,7 @@ window.closeDeveloperPanel = function() {
 
         document.body.classList.add("cost-modal-open");
 
-        const modalScroller = modal.querySelector(".cost-scroll-viewport, .appointment-card-content");
+        const modalScroller = modal.querySelector(".appointment-card-content");
         if (modalScroller) modalScroller.scrollTop = 0;
         window.requestAnimationFrame(() => {
             if (activeCapsule === modal) focusModal(modal);
