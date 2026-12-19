@@ -258,3 +258,11 @@
 ### Следующий шаг после этапа 14 (2026-12-19)
 
 Продолжить read-only разбор CSS внутренней прокрутки: проверить #costModal .cost-scroll-viewport, .cost-card-content, #appointmentModal .appointment-card-content и custom scrollbar track/thumb. Для каждого повтора различать внешний modal shell и внутренний scroll viewport; учитывать !important, псевдоэлементы WebKit, pointer/touch listeners и responsive geometry. Не менять размеры/позиции полосы или scroll behavior без browser evidence. Затем перейти к оставшимся transition/photo layers и отдельному JS lifecycle audit. После изменения запустить Site Checks, desktop visual comparison и Lighthouse; модальные keyboard/focus/scroll сценарии отметить как непроверенные, пока нет безопасного preview.
+
+
+### Следующий пакет после этапа 15 (2026-12-19)
+
+1. Проверить результаты Site Checks, desktop visual comparison и Lighthouse для замены cost scroller на appointment scroller; не заявлять успех до завершения run.
+2. В безопасном browser preview проверить cost и appointment на главной и articles: длинное содержимое, прокрутка колесом/touch, drag custom thumb, click по track, resize/orientation, reduced-motion, скрытие track при коротком содержимом, открытие/закрытие и переход cost → appointment.
+3. Проверить computed styles для #costModal и #appointmentModal: outer shell остаётся clipped, внутренний .appointment-card-content — единственный scroll container; не должно быть двойной прокрутки.
+4. Продолжить аудит transition/photo layers и JS lifecycle отдельно; не объединять контроллеры разных страниц без поведенческого подтверждения.
