@@ -2691,9 +2691,6 @@ body.cost-modal-open #developer-panel {
 }
 
 /* SHARED CUSTOM SCROLLBAR — appointment uses the same behavior as Cost */
-#appointmentModal {
-  overflow: hidden !important;
-}
 #appointmentModal .appointment-card-content {
   overflow-x: hidden !important;
   overflow-y: auto !important;
