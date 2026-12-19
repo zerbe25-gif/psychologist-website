@@ -266,3 +266,15 @@
 2. В безопасном browser preview проверить cost и appointment на главной и articles: длинное содержимое, прокрутка колесом/touch, drag custom thumb, click по track, resize/orientation, reduced-motion, скрытие track при коротком содержимом, открытие/закрытие и переход cost → appointment.
 3. Проверить computed styles для #costModal и #appointmentModal: outer shell остаётся clipped, внутренний .appointment-card-content — единственный scroll container; не должно быть двойной прокрутки.
 4. Продолжить аудит transition/photo layers и JS lifecycle отдельно; не объединять контроллеры разных страниц без поведенческого подтверждения.
+
+
+### Следующий пакет после этапа 16
+
+1. Получить актуальные Site Checks, desktop visual comparison и Lighthouse для нового commit; если workflows не запускаются, явно оставить это непроверенным.
+2. В безопасном browser preview проверить Hero при ширинах desktop и tablet, фото-позиционирование/масштабирование, transition layers, wall texture, z-index и состояния developer controls.
+3. Отдельно проверить подозрительные цепочки повторяющихся `html.home-page` в районе Hero. Сначала подтвердить ожидаемые элементы в DOM и computed selector match; только затем исправлять и визуально сравнивать.
+4. Продолжить инвентаризацию остальных повторяющихся CSS-деклараций по селектору + свойству + media/state context; не объединять одинаковые значения из разных компонентов.
+5. Завершить JS-проверку на безопасном preview: drawer open/close, tabs, focus trap, Escape/Tab, modal switching, return focus, drawer-to-appointment handoff, developer panel, hero controls и articles-specific scripts.
+6. Зафиксировать результаты сборки, HTML/CSS, JS, Lighthouse и desktop screenshots именно для текущего head. Отдельно перечислить непокрытые автоматикой сценарии.
+
+Прокрутку cost/appointment в этом пакете не пересматривать по просьбе пользователя: считать её текущую работу принятой на данный момент, но не заявлять о независимом browser/CI подтверждении нового изменения.
