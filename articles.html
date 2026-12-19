@@ -3,7 +3,7 @@ layout: null
 permalink: /articles.html
 ---
 <!DOCTYPE html>
-<html lang="ru" class="legacy-shared-mobile">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -340,10 +340,6 @@ permalink: /articles.html
         .articles-page .article-card {cursor:pointer;}
         .articles-page .article-card:focus-within {outline:2px solid #34797E;outline-offset:4px;}
         @media(max-width:767px) {
-            .articles-page:where(.legacy-articles-mobile) #articleModal {width:calc(100vw - 20px);height:calc(100dvh - 20px);top:10px;border-radius:36px;}
-            .articles-page:where(.legacy-articles-mobile) .article-modal-close {top:14px;right:14px;width:42px;height:42px;}
-            .articles-page:where(.legacy-articles-mobile) .article-modal-copy {padding:26px 22px 34px;}
-            .articles-page:where(.legacy-articles-mobile) .article-modal-bottom {align-items:flex-start;flex-direction:column;}
         }
         @media(prefers-reduced-motion:reduce) {
             .articles-page #articleBackdrop,.articles-page #modalInnerContent,.articles-page #articleModal {transition:none!important;}
@@ -357,17 +353,6 @@ permalink: /articles.html
             }
         }
         @media (max-width:767px) {
-            .articles-page:where(.legacy-articles-mobile) .articles-content {padding:0 18px 34px;}
-            .articles-page:where(.legacy-articles-mobile) .articles-home-row {margin:16px 0 34px;}
-            .articles-page:where(.legacy-articles-mobile) .articles-intro {align-items:stretch;}
-            .articles-page:where(.legacy-articles-mobile) .articles-category-filter {width:100%;box-sizing:border-box;}
-            .articles-page:where(.legacy-articles-mobile) .articles-filter-options {gap:6px;}
-            .articles-page:where(.legacy-articles-mobile) .articles-filter-button {font-size:10px;padding:8px 10px;}
-            .articles-page:where(.legacy-articles-mobile) .articles-grid {grid-template-columns:1fr;gap:22px;}
-            .articles-page:where(.legacy-articles-mobile) .article-image-wrap {height:220px;}
-            .articles-page:where(.legacy-articles-mobile) .article-copy {padding:23px 22px 25px;}
-            .articles-page:where(.legacy-articles-mobile) .article-footer {padding:16px 22px 19px;}
-            .articles-page:where(.legacy-articles-mobile) .articles-footer {width:calc(100% - 36px);}
         }
         @media (prefers-reduced-motion:reduce) {
             .articles-page .article-card,
@@ -403,13 +388,6 @@ permalink: /articles.html
         .articles-page .article-footer { gap:9px; padding:14px 25px 18px; }
         .articles-page .article-read-link { gap:6px; font-size:9px; }
         @media(max-width:767px) {
-            .articles-page:where(.legacy-articles-mobile) .articles-grid { gap:20px; }
-            .articles-page:where(.legacy-articles-mobile) .article-image-wrap { height:198px; }
-            .articles-page:where(.legacy-articles-mobile) .article-copy { padding:20px 20px 22px; }
-            .articles-page:where(.legacy-articles-mobile) .article-meta { gap:7px; margin-bottom:10px; }
-            .articles-page:where(.legacy-articles-mobile) .article-heading { margin-bottom:9px; }
-            .articles-page:where(.legacy-articles-mobile) .article-description { line-height:1.68; }
-            .articles-page:where(.legacy-articles-mobile) .article-footer { padding:13px 20px 16px; }
         }
 
 
@@ -451,8 +429,6 @@ permalink: /articles.html
             white-space:normal !important;
         }
         @media(max-width:760px) {
-            .articles-page:where(.legacy-articles-mobile) > .site-header .site-name .site-name-title {font-size:clamp(11.5px,2vw,14px) !important;}
-            .articles-page:where(.legacy-articles-mobile) > .site-header .site-name .site-name-subtitle {font-size:9px !important;letter-spacing:.08em !important;}
         }
 
         /* HEADER BUTTONS — match the homepage hover animation exactly. */
@@ -494,12 +470,6 @@ permalink: /articles.html
             box-shadow:0 2px 6px rgba(48,69,87,.13) !important;
         }
         @media (max-width:600px) {
-            .articles-page:where(.legacy-articles-mobile) > .site-header .nav-button:hover,
-            .articles-page:where(.legacy-articles-mobile) > .site-header .nav-button:focus-visible,
-            .articles-page:where(.legacy-articles-mobile) > .site-header .appointment-button:hover,
-            .articles-page:where(.legacy-articles-mobile) > .site-header .appointment-button:focus-visible {
-                transform:scale(1.07) !important;
-            }
         }
         @media (prefers-reduced-motion:reduce) {
             .articles-page > .site-header .nav-button,
@@ -652,7 +622,7 @@ permalink: /articles.html
     </style>
 </head>
 
-<body class="articles-page legacy-articles-mobile">
+<body class="articles-page">
     <div class="page-transition-curtain" aria-hidden="true"></div>
     <!-- Единая шапка сайта -->
     <script src="site-header.js?v=20261211-shared"></script>
@@ -1220,11 +1190,8 @@ permalink: /articles.html
         }
 
         function modalRect() {
-            const usesLegacyMobileLayout =
-                document.body.classList.contains('legacy-articles-mobile') &&
-                window.innerWidth <= 767;
-            const sideInset = usesLegacyMobileLayout ? 10 : 16;
-            const top = usesLegacyMobileLayout ? 10 : 24;
+            const sideInset = 16;
+            const top = 24;
             const width = Math.min(1180, window.innerWidth - sideInset * 2);
             const height = Math.max(240, window.innerHeight - top * 2);
             return {left:(window.innerWidth-width)/2,top,width,height};
