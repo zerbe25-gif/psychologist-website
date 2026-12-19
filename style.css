@@ -2636,6 +2636,12 @@ body.cost-modal-open #developer-panel {
   #costModal { height: min(85dvh, 850px) !important; }
   #costModal .appointment-card-content,
   #appointmentModal .appointment-card-content { padding-right: 22px; }
+}
+@media (max-width: 600px) {
+  #costModal .appointment-card-content,
+  #appointmentModal .appointment-card-content { max-height: 78dvh; }
+}
+@media (max-width: 700px) {
   #costModal .appointment-scroll-track,
   #appointmentModal .appointment-scroll-track {
     right: 8px;
