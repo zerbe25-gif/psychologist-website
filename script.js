@@ -4,6 +4,9 @@
    ФОРМА ЗАПИСИ
 ========================================= */
 
+/* Shared numeric clamp for the homepage visual controls. */
+const siteClampNumber = (value, min, max) => Math.min(max, Math.max(min, Number(value) || 0));
+
 const appointmentForm = document.getElementById("appointment-form");
 if (appointmentForm) {
   const appointmentSubmit = appointmentForm.querySelector('button[type="submit"]');
@@ -1204,7 +1207,6 @@ function setDeveloperPanel(sectionId, button) {
       if (Number(saved.start) === 28) state.start = 25;
     }
   } catch (error) {}
-  const clamp = (value, min, max) => Math.min(max, Math.max(min, Number(value) || 0));
 
   function apply() {
     Object.entries(controls).forEach(([key, ids]) => {
@@ -1212,7 +1214,7 @@ function setDeveloperPanel(sectionId, button) {
       const output = document.getElementById(ids[1]);
       const min = Number(input?.min ?? 0);
       const max = Number(input?.max ?? 100);
-      state[key] = clamp(state[key], min, max);
+      state[key] = siteClampNumber(state[key], min, max);
       if (input) input.value = String(state[key]);
       if (output) output.textContent = state[key] + ids[2];
     });
@@ -1270,12 +1272,11 @@ function setDeveloperPanel(sectionId, button) {
   } catch(error) {}
   // Lamp halo is temporarily locked off; saved values cannot reactivate it.
   state.halo = 0;
-  const clamp=(n,min,max)=>Math.min(max,Math.max(min,Number(n)||0));
   function apply() {
     Object.entries(controls).forEach(([key,config])=>{
       const input=document.getElementById(config.input);
       const output=document.getElementById(config.output);
-      const value=clamp(state[key],Number(input?.min??0),Number(input?.max??100));
+      const value=siteClampNumber(state[key],Number(input?.min??0),Number(input?.max??100));
       state[key]=value;
       if(input) { input.value=String(value); if(key==='halo') input.disabled=true; }
       if(output) output.textContent=key==='halo' ? 'отключён' : value+config.unit;
@@ -1400,18 +1401,17 @@ function setDeveloperPanel(sectionId, button) {
     if (saved && typeof saved === 'object') state = { ...state, ...saved };
   } catch (error) {}
 
-  const clamp = (value, min, max) => Math.min(max, Math.max(min, Number(value) || 0));
 
   function recalculateStretchedCurve() {
     const startInput = document.getElementById(controls.start.input);
     const endInput = document.getElementById(controls.end.input);
-    let startVal = clamp(state.start, Number(startInput?.min ?? 15), Number(startInput?.max ?? 50));
-    let endVal = clamp(state.end, Number(endInput?.min ?? 55), Number(endInput?.max ?? 90));
+    let startVal = siteClampNumber(state.start, Number(startInput?.min ?? 15), Number(startInput?.max ?? 50));
+    let endVal = siteClampNumber(state.end, Number(endInput?.min ?? 55), Number(endInput?.max ?? 90));
 
     // Keep the prototype's minimum 16% transition width.
     if (endVal - startVal < 16) {
       endVal = Math.min(92, startVal + 16);
-      endVal = clamp(endVal, Number(endInput?.min ?? 55), Number(endInput?.max ?? 90));
+      endVal = siteClampNumber(endVal, Number(endInput?.min ?? 55), Number(endInput?.max ?? 90));
     }
     state.start = startVal;
     state.end = endVal;
@@ -1423,8 +1423,8 @@ function setDeveloperPanel(sectionId, button) {
     const p3 = Number((startVal + span * (3 / 6)).toFixed(1));
     const p4 = Number((startVal + span * (4 / 6)).toFixed(1));
     const p5 = Number((startVal + span * (5 / 6)).toFixed(1));
-    const blurPx = clamp(state.blur, 0, 36);
-    const veilPct = clamp(state.veil, 40, 100);
+    const blurPx = siteClampNumber(state.blur, 0, 36);
+    const veilPct = siteClampNumber(state.veil, 40, 100);
     state.blur = blurPx;
     state.veil = veilPct;
 
