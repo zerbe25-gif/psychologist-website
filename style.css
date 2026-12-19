@@ -3400,15 +3400,15 @@ html.initial-load-reveal .site-header {
 
 /* Планшеты: используем всю ширину экрана и увеличиваем полезную площадь контента */
 @media (min-width: 601px) and (max-width: 1024px) {
-  #sideDrawer {
+  :where(html.legacy-shared-mobile) #sideDrawer {
     width: 100vw !important;
     max-width: 100vw !important;
   }
-  #sideDrawer .drawer-header {
+  :where(html.legacy-shared-mobile) #sideDrawer .drawer-header {
     margin: .9rem 1.1rem 1.3rem !important;
     padding: .65rem 1.1rem !important;
   }
-  #sideDrawer .block-section {
+  :where(html.legacy-shared-mobile) #sideDrawer .block-section {
     padding: 1.8rem 1.55rem 2.5rem !important;
   }
 }
@@ -8510,7 +8510,7 @@ html.home-page .hero-background {
    Landscape tablets and portrait tablets keep readable copy and a right-side photo.
    The <=600px mobile rules remain unchanged. */
 @media (min-width: 601px) and (max-width: 900px) {
-  html.home-page .hero-editorial {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial {
     position: relative !important;
     inset: auto !important;
     display: block !important;
@@ -8524,7 +8524,7 @@ html.home-page .hero-background {
     background: transparent !important;
   }
 
-  html.home-page .hero-editorial-topline {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-topline {
     position: relative !important;
     inset: auto !important;
     width: 100% !important;
@@ -8532,7 +8532,7 @@ html.home-page .hero-background {
     z-index: 4 !important;
   }
 
-  html.home-page .hero-editorial-copy {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-copy {
     position: relative !important;
     inset: auto !important;
     width: min(76%, 620px) !important;
@@ -8543,31 +8543,31 @@ html.home-page .hero-background {
     z-index: 4 !important;
   }
 
-  html.home-page .hero-editorial-kicker {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-kicker {
     font-size: clamp(9px, 1.15vw, 12px) !important;
     margin-bottom: clamp(12px, 2vh, 18px) !important;
   }
 
-  html.home-page .hero-editorial-title {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-title {
     font-size: clamp(48px, 7.2vw, 68px) !important;
     line-height: .98 !important;
   }
 
-  html.home-page .hero-editorial-lead {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-lead {
     margin-top: clamp(14px, 2.2vh, 22px) !important;
     font-size: clamp(17px, 2.1vw, 21px) !important;
     line-height: 1.4 !important;
   }
 
-  html.home-page .hero-editorial-description {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-description {
     max-width: min(58vw, 480px) !important;
     font-size: clamp(13px, 1.55vw, 16px) !important;
     line-height: 1.5 !important;
   }
 
-  html.home-page .hero-editorial-actions { margin-top: clamp(18px, 3vh, 28px) !important; }
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-actions { margin-top: clamp(18px, 3vh, 28px) !important; }
 
-  html.home-page .hero-visual {
+  html.home-page:where(.legacy-home-mobile) .hero-visual {
     position: absolute !important;
     inset: auto 0 0 0 !important;
     width: 100% !important;
@@ -8577,7 +8577,7 @@ html.home-page .hero-background {
     transform: none !important;
   }
 
-  html.home-page .hero-background {
+  html.home-page:where(.legacy-home-mobile) .hero-background {
     left: clamp(30%, 37vw, 42%) !important;
     right: 0 !important;
     top: 0 !important;
@@ -8590,7 +8590,7 @@ html.home-page .hero-background {
     z-index: 5 !important;
   }
 
-  html.home-page .hero-nav-divider {
+  html.home-page:where(.legacy-home-mobile) .hero-nav-divider {
     position: relative !important;
     left: auto !important;
     top: auto !important;
@@ -8599,27 +8599,27 @@ html.home-page .hero-background {
     margin: 8px auto 28px !important;
   }
 
-  html.home-page .main-content .menu-section {
+  html.home-page:where(.legacy-home-mobile) .main-content .menu-section {
     width: 88% !important;
     margin: 0 auto !important;
   }
 
-  html.home-page .main-content .menu-section .section-menu > .menu-item {
+  html.home-page:where(.legacy-home-mobile) .main-content .menu-section .section-menu > .menu-item {
     font-size: clamp(34px, 5vw, 48px) !important;
   }
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+  html.home-page:where(.legacy-home-mobile) .main-content .menu-section .section-menu > .menu-item-4 {
     font-size: clamp(28px, 3.8vw, 36px) !important;
   }
 
-  html.home-page body > .site-header {
+  html.home-page:where(.legacy-home-mobile) body > .site-header {
     min-height: clamp(58px, 7vh, 72px) !important;
     height: auto !important;
     padding-inline: clamp(18px, 4vw, 42px) !important;
     gap: clamp(8px, 1.4vw, 16px) !important;
   }
-  html.home-page body > .site-header .site-name { font-size: clamp(12px, 1.45vw, 16px) !important; }
-  html.home-page body > .site-header .nav-button,
-  html.home-page body > .site-header .appointment-button {
+  html.home-page:where(.legacy-home-mobile) body > .site-header .site-name { font-size: clamp(12px, 1.45vw, 16px) !important; }
+  html.home-page:where(.legacy-home-mobile) body > .site-header .nav-button,
+  html.home-page:where(.legacy-home-mobile) body > .site-header .appointment-button {
     font-size: clamp(10px, 1.25vw, 13px) !important;
     padding-inline: clamp(7px, 1.1vw, 13px) !important;
   }
@@ -10948,8 +10948,8 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
 /* Narrow desktop window: keep the hero readable and let the page
    scroll naturally instead of forcing the tall tablet composition. */
 @media (min-width: 601px) and (max-width: 900px) and (max-height: 620px) {
-  html.home-page,
-  html.home-page body {
+  html.home-page:where(.legacy-home-mobile),
+  html.home-page:where(.legacy-home-mobile) body {
     min-height: 100% !important;
     height: auto !important;
     max-height: none !important;
@@ -10957,12 +10957,12 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     overflow-y: auto !important;
   }
 
-  html.home-page body {
+  html.home-page:where(.legacy-home-mobile) body {
     display: flex !important;
     flex-direction: column !important;
   }
 
-  html.home-page body > .site-header {
+  html.home-page:where(.legacy-home-mobile) body > .site-header {
     position: relative !important;
     top: auto !important;
     left: auto !important;
@@ -10972,21 +10972,21 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     gap: 6px 10px !important;
   }
 
-  html.home-page body > .site-header .site-name {
+  html.home-page:where(.legacy-home-mobile) body > .site-header .site-name {
     flex: 1 1 100% !important;
     font-size: 15px !important;
     line-height: 1.25 !important;
   }
 
-  html.home-page body > .site-header .nav-button,
-  html.home-page body > .site-header .appointment-button {
+  html.home-page:where(.legacy-home-mobile) body > .site-header .nav-button,
+  html.home-page:where(.legacy-home-mobile) body > .site-header .appointment-button {
     top: auto !important;
     padding: 7px 10px !important;
     font-size: 10px !important;
     letter-spacing: .01em !important;
   }
 
-  html.home-page body > .main-content {
+  html.home-page:where(.legacy-home-mobile) body > .main-content {
     position: relative !important;
     inset: auto !important;
     display: flex !important;
@@ -11003,7 +11003,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     overflow: visible !important;
   }
 
-  html.home-page .main-content > .hero-editorial {
+  html.home-page:where(.legacy-home-mobile) .main-content > .hero-editorial {
     position: relative !important;
     inset: auto !important;
     display: block !important;
@@ -11016,7 +11016,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     overflow: hidden !important;
   }
 
-  html.home-page .hero-visual {
+  html.home-page:where(.legacy-home-mobile) .hero-visual {
     position: absolute !important;
     inset: auto 0 0 0 !important;
     width: 100% !important;
@@ -11028,7 +11028,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     overflow: hidden !important;
   }
 
-  html.home-page .hero-editorial-copy {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-copy {
     position: relative !important;
     inset: auto !important;
     width: min(100%, 560px) !important;
@@ -11038,47 +11038,47 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     transform: none !important;
   }
 
-  html.home-page .hero-editorial-kicker {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-kicker {
     margin: 0 0 8px !important;
     font-size: 8px !important;
     letter-spacing: .13em !important;
   }
 
-  html.home-page .hero-editorial-title {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-title {
     margin: 0 !important;
     font-size: clamp(40px, 6.2vw, 52px) !important;
     line-height: .98 !important;
   }
 
-  html.home-page .hero-editorial-lead {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-lead {
     margin: 10px 0 0 !important;
     font-size: clamp(15px, 2.4vw, 18px) !important;
     line-height: 1.35 !important;
   }
 
-  html.home-page .hero-editorial-rule {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-rule {
     width: 64px !important;
     margin: 12px 0 10px !important;
   }
 
-  html.home-page .hero-editorial-description {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-description {
     max-width: 440px !important;
     font-size: 12px !important;
     line-height: 1.5 !important;
   }
 
-  html.home-page .hero-editorial-actions {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-actions {
     margin-top: 14px !important;
     gap: 8px !important;
   }
 
-  html.home-page .hero-editorial-actions button {
+  html.home-page:where(.legacy-home-mobile) .hero-editorial-actions button {
     min-height: 40px !important;
     padding: 0 16px !important;
     font-size: 11px !important;
   }
 
-  html.home-page .main-content .menu-section {
+  html.home-page:where(.legacy-home-mobile) .main-content .menu-section {
     position: relative !important;
     inset: auto !important;
     width: 100% !important;
@@ -11090,7 +11090,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     overflow: visible !important;
   }
 
-  html.home-page .main-content .menu-section > .menu-label {
+  html.home-page:where(.legacy-home-mobile) .main-content .menu-section > .menu-label {
     position: static !important;
     display: block !important;
     margin: 0 0 8px 25px !important;
@@ -11101,7 +11101,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     letter-spacing: .14em !important;
   }
 
-  html.home-page .main-content .menu-section > .section-menu {
+  html.home-page:where(.legacy-home-mobile) .main-content .menu-section > .section-menu {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
@@ -11112,8 +11112,8 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     padding: 0 !important;
   }
 
-  html.home-page .main-content .menu-section .section-menu > .menu-item,
-  html.home-page .main-content .menu-section .section-menu > .menu-item-4 {
+  html.home-page:where(.legacy-home-mobile) .main-content .menu-section .section-menu > .menu-item,
+  html.home-page:where(.legacy-home-mobile) .main-content .menu-section .section-menu > .menu-item-4 {
     width: 100% !important;
     max-width: 100% !important;
     min-height: 0 !important;
@@ -11126,7 +11126,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     white-space: normal !important;
   }
 
-  html.home-page .main-content .menu-section .menu-wall-texture {
+  html.home-page:where(.legacy-home-mobile) .main-content .menu-section .menu-wall-texture {
     top: -12px !important;
     bottom: -12px !important;
     left: -5vw !important;
