@@ -8114,17 +8114,6 @@ html.home-page .hero-nav-divider.divider-mist {
 }
 html.home-page .hero-nav-divider::after { display: none !important; }
 
-/* WALL HALO POSITION FIX — align the light field to the full hero, not the right photo stage. */
-@media (min-width: 901px) {
-  /* .hero-visual starts at 45% + 3cm; extend only the light layer back
-     across the text column so its 50% coordinate is the hero's true center. */
-  html.home-page .hero-multi-light-layer {
-    left: calc(-1 * (45% + 3cm)) !important;
-    right: auto !important;
-    width: calc(100% + 45% + 3cm) !important;
-  }
-}
-
 /* WALL HALO + SOFT SHADOWS — upper-left placement and 3cm shadow shift. */
 /* The lighting field spans the full hero canvas, independent of the right photo stage. */
 @media (min-width: 901px) {
