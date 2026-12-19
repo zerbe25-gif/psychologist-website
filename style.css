@@ -5150,7 +5150,7 @@ html.initial-load-reveal .site-header {
   :where(html.legacy-shared-mobile) #sideDrawer .fw-rhythm-desc-wrap p {
     max-width: 58ch;
   }
-  #sideDrawer .education-monolith-row {
+  :where(html.legacy-shared-mobile) #sideDrawer .education-monolith-row {
     padding: 18px 6px !important;
   }
   :where(html.legacy-shared-mobile) #sideDrawer .education-monolith-row h2 {
