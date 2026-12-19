@@ -9526,14 +9526,8 @@ html.home-page body > .site-header {
    Reuse the original lamp and shadow shapes; restore their visibility above
    the V2 veil without changing their geometry or the photo transition. */
 @media (min-width: 601px) {
-  /* The lamp field follows the full hero canvas, like the final original
-     multi-light layer. Do not apply the retired negative-left extension. */
-  html.home-page 
-  html.home-page 
-  html.home-page 
-
-  /* The shadow-layer selector in the previous draft was malformed and never matched.
-     Keep the independent, valid shadow and photo-layer rules below unchanged. */
+  /* The malformed shadow-layer rule and its selector fragments were removed.
+     Valid transition and edge-feather rules remain below. */
 
   /* Neutral top/bottom feather: no warm pink/peach cast in the transition edge. */
   html.home-page .hero-edge-feather-layer::before {
