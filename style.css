@@ -3714,7 +3714,7 @@ html.initial-load-reveal .site-header {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #sideDrawer .education-monolith-row {
+  :where(html.legacy-shared-mobile) #sideDrawer .education-monolith-row {
     transition: none;
   }
 }
@@ -5147,13 +5147,13 @@ html.initial-load-reveal .site-header {
   :where(html.legacy-shared-mobile) #sideDrawer .fw-format-title {
     font-size: 20px !important;
   }
-  #sideDrawer .fw-rhythm-desc-wrap p {
+  :where(html.legacy-shared-mobile) #sideDrawer .fw-rhythm-desc-wrap p {
     max-width: 58ch;
   }
   #sideDrawer .education-monolith-row {
     padding: 18px 6px !important;
   }
-  #sideDrawer .education-monolith-row h2 {
+  :where(html.legacy-shared-mobile) #sideDrawer .education-monolith-row h2 {
     font-size: 21px !important;
   }
 }
