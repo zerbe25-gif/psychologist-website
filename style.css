@@ -3714,12 +3714,6 @@ html.initial-load-reveal .site-header {
 
 /* Эффект размытия под шапкой полностью удалён. */
 
-/* Крестик закрытия шторки — точное положение */
-#sideDrawer #drawerClose.drawer-close {
-  top: 19px !important;
-  right: 61px !important;
-}
-
 /* ШАПКА ИНФОРМАЦИОННОЙ ШТОРКИ — ТЕКСТ СКРЫВАЕТСЯ РОВНО ЗА ЕЁ РАМКОЙ */
 #sideDrawer .drawer-header {
   position: relative !important;
