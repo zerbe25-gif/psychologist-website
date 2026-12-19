@@ -28,4 +28,15 @@ The former mobile/tablet layout is no longer provided. Narrow viewports use the 
 
 ## Validation
 
-Validation results will be added after checks complete against the final commit.
+## Validation results
+
+Checked on the pull-request head:
+
+- **Jekyll build:** passed.
+- **Nu Html Checker:** ran successfully after verifying the downloaded JAR against the official GitHub release digest. It reported the same single existing heading advisory in `index.html` at line 514 (`h1` used as a nested heading); no HTML errors were reported.
+- **JavaScript syntax:** all tracked JavaScript files passed `node --check`.
+- **CSS and site integrity:** passed. The project checker processed 11 generated HTML files and 2 CSS files, found 391 static HTML IDs, and passed unique-ID, ARIA/label, image-alt, local-resource/link, and CSS syntax checks.
+- **Lighthouse Desktop:** passed.
+- **Responsive visual comparison:** started for desktop, tablet, and mobile viewports. Tablet/mobile pixel differences are expected because this change intentionally removes their previous layouts; the visual run was still in progress when this audit was updated.
+
+CI runs: [Site Checks](https://github.com/zerbe25-gif/psychologist-website/actions/runs/50483984256), [Lighthouse](https://github.com/zerbe25-gif/psychologist-website/actions/runs/50483984261), [Responsive visual comparison](https://github.com/zerbe25-gif/psychologist-website/actions/runs/50483984288).
