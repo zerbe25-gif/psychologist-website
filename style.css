@@ -1118,13 +1118,6 @@ body.drawer-is-open {
    ЦЕНТРАЛЬНОЕ ОКНО СТОИМОСТИ
 ========================================= */
 
-:root {
-    --cost-overlay-opacity: 0.48;
-    --cost-blur: 8px;
-    --cost-card-duration: 0.55s;
-    --cost-content-duration: 0.4s;
-    --cost-close-duration: 0.35s;
-}
 
 /* Фон */
 #costBackdrop {
@@ -4591,9 +4584,6 @@ html.initial-load-reveal .site-header {
   padding-bottom: 3cm;
 }
 
-.site-header {
-  margin-top: 5mm;
-}
 
 /* =========================================================
    РЕДАКЦИОННАЯ НАСТРОЙКА ИНФОРМАЦИОННОЙ ШТОРКИ
@@ -6511,19 +6501,13 @@ body > .main-content {
   }
 
   body > .site-header {
-    position: fixed !important;
-    top: var(--developer-panel-height, 36px) !important;
-    left: 0 !important;
-    right: 0 !important;
     width: 100% !important;
     margin: 0 !important;
-    z-index: 2147483600 !important;
   }
 
   body > .main-content {
     margin-top: calc(var(--developer-panel-height, 36px) + var(--site-header-height, 52px)) !important;
     height: calc(100dvh - var(--developer-panel-height, 36px) - var(--site-header-height, 52px)) !important;
-    min-height: 0 !important;
   }
 }
 
@@ -6905,15 +6889,7 @@ html.home-page .main-content .menu-section .menu-item {
   color: #393632 !important;
 }
 
-html.home-page .hero-editorial-topline {
-  border-bottom-color: rgba(57,54,50,.18) !important;
-}
 
-html.home-page .hero-editorial-secondary {
-  color: #393632 !important;
-  border-color: rgba(57,54,50,.38) !important;
-  background: transparent !important;
-}
 
 /* HOMEPAGE — SINGLE PALETTE: SAGE. */
 html.home-page {
@@ -7368,16 +7344,6 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
 
 }
 
-/* =========================================================
-   HOMEPAGE — PHOTO-2, SOFT LIGHT UNDER THE ARMS, TOP BLEED
-   Фон заходит на 2 px за линию шапки; портрет остаётся
-   на прежнем месте и с прежней нижней обрезкой.
-========================================================= */
-@media (min-width: 901px) {
-  html.home-page .hero-visual {
-    overflow: visible !important;
-  }
-}
 
 
 
@@ -7392,10 +7358,6 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
   }
 
   html.home-page .hero-editorial {
-    overflow: visible !important;
-  }
-
-  html.home-page .hero-visual {
     overflow: visible !important;
   }
 }
@@ -7548,9 +7510,6 @@ html.home-page .hero-editorial-kicker {
   color: var(--brand-accent) !important;
 }
 
-html.home-page .hero-editorial-rule {
-  background: var(--brand-accent) !important;
-}
 
 /* Убираем добавленную ранее подсветку под шапкой полностью. */
 html.home-page body > .site-header {
@@ -7632,10 +7591,6 @@ html.home-page .hero-visual {
 ========================================================= */
 
 /* Keep the visual stage open so the background's header bleed survives. */
-html.home-page .hero-visual {
-  overflow: visible !important;
-  isolation: isolate !important;
-}
 
 
 
@@ -7929,14 +7884,6 @@ html.home-page .hero-nav-divider {
   }
 }
 
-/* FINAL HEADER BLEED FIX:
-   The background is positioned 2px above the header bottom.
-   Allow the visual wrapper to expose that overflow instead of clipping it. */
-@media (min-width: 901px) {
-  html.home-page .hero-visual {
-    overflow: visible !important;
-  }
-}
 
 /* Dedicated one-centimetre control strip for moving only the right-side
    room/background photograph. The four directions remain on one line. */
@@ -8329,16 +8276,12 @@ html.home-page .hero-nav-divider::after { display: none !important; }
 /* WALL HALO + SOFT SHADOWS — upper-left placement and 3cm shadow shift. */
 /* The lighting field spans the full hero canvas, independent of the right photo stage. */
 @media (min-width: 901px) {
-  html.home-page .hero-visual { overflow: visible !important; }
   html.home-page .hero-multi-light-layer {
     left: calc(-1 * (45% + 3cm)) !important;
     right: auto !important;
     width: calc(100% + 45% + 3cm) !important;
     overflow: visible !important;
   }
-}
-/* Mobile: align the light with the upper-left edge of the visible hero area. */
-@media (max-width: 900px) {
 }
 /* Move both soft-shadow shapes three centimetres toward the left. */
 html.home-page .hero-gentle-shade-left {
@@ -8406,7 +8349,6 @@ html.home-page .main-content .menu-section {
 /* PNG WALL TEXTURE DEFAULT + PHOTO FOREGROUND STACKING.
    The wall texture and ambient lighting stay behind the room photograph. */
 html.home-page .hero-visual { isolation:isolate !important; }
-html.home-page .hero-evening-base { z-index:0 !important; }
 html.home-page .hero-multi-light-layer { z-index:1 !important; }
 html.home-page .hero-paper-layer {
   z-index:2 !important;
@@ -9185,18 +9127,6 @@ html.home-page .main-content > .col-divider {
   html.home-page .main-content .menu-section .section-menu > .menu-item:focus-visible {color: #68756A !important;
     transform: none !important}
 
-  html.home-page .main-content .menu-section .section-menu .word-mask {
-    display: inline-block !important;
-    overflow: visible !important;
-    vertical-align: baseline !important;
-    line-height: 1.3 !important;
-  }
-
-  html.home-page .main-content .menu-section .section-menu .word-from-bottom,
-  html.home-page .main-content .menu-section .section-menu .word-from-top {
-    display: inline-block !important;
-  }
-
   
 }
 
@@ -9327,11 +9257,6 @@ html.home-page .main-content > .col-divider {
   }
 }
 
-@media (max-width: 900px) {
-  html.home-page .main-content > .col-divider {
-    display: none !important;
-  }
-}
 
 /* FINAL DESKTOP ALIGNMENT — divider on the olive-to-ivory transition seam.
    Move the hero heading by the same horizontal delta, preserving its gap to the line.
@@ -9710,10 +9635,6 @@ html.home-page .hero-wall-texture-overlay {
 
 /* Navigation uses the same live texture variable and the same paper controls.
    The texture is a separate layer above the olive surface and below its text. */
-html.home-page .main-content .menu-section {
-  position: relative !important;
-  isolation: isolate !important;
-}
 html.home-page .main-content .menu-section > .menu-wall-texture {
   position: absolute !important;
   z-index: 0 !important;
@@ -9729,11 +9650,6 @@ html.home-page .main-content .menu-section > .menu-wall-texture {
   mix-blend-mode: multiply !important;
   -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 68%, rgba(0,0,0,.35) 90%, transparent 100%) !important;
   mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, #000 68%, rgba(0,0,0,.35) 90%, transparent 100%) !important;
-}
-html.home-page .main-content .menu-section > .menu-label,
-html.home-page .main-content .menu-section > .section-menu {
-  position: relative !important;
-  z-index: 1 !important;
 }
 @media (max-width: 900px) {
   html.home-page .main-content .menu-section > .menu-wall-texture {
@@ -9823,7 +9739,6 @@ html.home-page body > .site-header {
       transparent 100%) !important;
   }
 
-  html.home-page .hero-wall-texture-overlay { z-index: 10 !important; }
 }
 
 /* Narrow wall-to-ivory seam: blend only 10% of the wall's first tone,
@@ -10713,18 +10628,11 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
   outline-offset: 3px;
 }
 
-/* Close control: move 6px to the right (smaller right offset). */
-#sideDrawer #drawerClose.drawer-close {
-  right: 55px !important;
-}
 
 @media (max-width: 760px) {
   #sideDrawer #drawerViewport > .drawer-header .drawer-tabs button,
   #sideDrawer #drawerViewport > .drawer-header.is-scrolled .drawer-tabs button {
     padding: 6px 9px !important;
-  }
-  #sideDrawer #drawerClose.drawer-close {
-    right: 55px !important;
   }
 }
 
