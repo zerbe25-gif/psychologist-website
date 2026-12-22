@@ -656,7 +656,7 @@ permalink: /articles.html
         <section class="articles-grid" aria-label="Список статей">
             {% assign sorted_posts = site.posts | sort: "date" | reverse %}
             {% for post in sorted_posts %}
-            <article class="article-card" data-article-category="{{ post.category | escape }}" id="article-{{ post.slug | slugify }}">
+            <article class="article-card" data-article-category="{{ post.category | escape }}" data-modal-image="{{ post.thumbnail | replace: '-fallback.jpeg', '.webp' | replace: '.jpeg', '.webp' | escape }}" id="article-{{ post.slug | slugify }}">
                 <div>
                     <div class="article-image-wrap">
                         {% if post.thumbnail %}
@@ -1199,7 +1199,9 @@ permalink: /articles.html
         function fillModal(card) {
             const image = card.querySelector('.card-image');
             const modalImage = document.getElementById('modalImage');
-            if (image) modalImage.src = image.currentSrc || image.src;
+            const modalImageSource = card.dataset.modalImage;
+            if (modalImageSource) modalImage.src = modalImageSource;
+            else if (image) modalImage.src = image.currentSrc || image.src;
             else modalImage.src = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
             modalImage.alt = image ? image.alt : '';
             document.getElementById('modalTitle').textContent = card.querySelector('.article-heading')?.textContent.trim() || 'Статья';
