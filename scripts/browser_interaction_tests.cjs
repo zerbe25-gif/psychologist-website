@@ -1,0 +1,262 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require("playwright-core");
+const baseURL = process.env.SITE_URL;
+const chromePath = process.env.CHROME_PATH;
+const outputDir = path.resolve("browser-interaction-results");
+if (!baseURL || !chromePath) throw new Error("SITE_URL and CHROME_PATH are required.");
+fs.mkdirSync(outputDir, { recursive: true });
+const results = [];
+const failures = [];
+let browser;
+
+async function test(name, fn) {
+  const started = Date.now();
+  try { await fn(); results.push({ name, status: "passed", durationMs: Date.now() - started }); console.log("PASS " + name); }
+  catch (error) { failures.push({ name, message: error.message, stack: error.stack }); results.push({ name, status: "failed", message: error.message }); console.error("FAIL " + name + ": " + error.message); }
+}
+async function pageFor(reducedMotion = "no-preference") {
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion });
+  const page = await context.newPage();
+  page.setDefaultTimeout(10000);
+  page.on("pageerror", error => failures.push({ name: "uncaught page error", message: error.message }));
+  await page.goto(baseURL, { waitUntil: "domcontentloaded" });
+  await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+  return { context, page };
+}
+async function opened(page, selector) {
+  await page.waitForFunction(sel => document.querySelector(sel)?.getAttribute("aria-hidden") === "false", selector);
+}
+async function closed(page, selector) {
+  await page.waitForFunction(sel => document.querySelector(sel)?.getAttribute("aria-hidden") === "true", selector);
+}
+async function focused(locator) { return locator.evaluate(el => el === document.activeElement); }
+async function focusables(page, selector) {
+  return page.locator(selector).evaluate(root => Array.from(root.querySelectorAll(
+    'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
+  )).filter(el => !el.hidden && el.getAttribute("aria-hidden") !== "true" && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden").length);
+}
+async function waitVisible(page, selector) {
+  await page.waitForFunction(sel => {
+    const el = document.querySelector(sel);
+    return el && getComputedStyle(el).visibility === "visible" && el.getBoundingClientRect().width > 0;
+  }, selector);
+}
+async function clickBackdropOutside(page, backdropSelector, modalSelector) {
+  const point = await page.locator(modalSelector).evaluate(modal => {
+    const rect = modal.getBoundingClientRect();
+    const x = rect.right + 12 < window.innerWidth ? Math.ceil(rect.right + 12) : 8;
+    const y = Math.max(8, Math.min(window.innerHeight - 8, Math.round(window.innerHeight / 2)));
+    return { x, y };
+  });
+  const target = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id || null, point);
+  assert.equal(target, backdropSelector.replace("#", ""), "chosen click point should hit the backdrop, not the dialog");
+  await page.mouse.click(point.x, point.y);
+}
+
+(async () => {
+  browser = await chromium.launch({ headless: true, executablePath: chromePath, args: ["--no-sandbox"] });
+
+  await test("Drawer keyboard trap, Escape and focus restoration", async () => {
+    const { context, page } = await pageFor();
+    const opener = page.locator('[data-drawer-open="method"]').first();
+    await opener.click(); await opened(page, "#sideDrawer");
+    const close = page.locator("#drawerClose");
+    assert.equal(await focused(close), true, "drawer should focus close button");
+    const items = await focusables(page, "#sideDrawer");
+    assert.ok(items >= 3, "drawer should have keyboard controls");
+    await page.locator("#sideDrawer").evaluate(root => {
+      const nodes = Array.from(root.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'))
+        .filter(el => !el.hidden && el.getAttribute("aria-hidden") !== "true" && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
+      nodes[nodes.length - 1].focus();
+    });
+    await page.keyboard.press("Tab");
+    assert.equal(await focused(close), true, "Tab should wrap to first drawer control");
+    await page.keyboard.press("Shift+Tab");
+    const wrappedBack = await page.locator("#sideDrawer").evaluate(root => {
+      const nodes = Array.from(root.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'))
+        .filter(el => !el.hidden && el.getAttribute("aria-hidden") !== "true" && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
+      return nodes[nodes.length - 1] === document.activeElement;
+    });
+    assert.equal(wrappedBack, true, "Shift+Tab should wrap to last drawer control");
+    await page.keyboard.press("Escape"); await closed(page, "#sideDrawer");
+    assert.equal(await focused(opener), true, "Escape should return focus to drawer opener");
+    await context.close();
+  });
+
+  await test("Drawer backdrop close restores focus", async () => {
+    const { context, page } = await pageFor();
+    const opener = page.locator('[data-drawer-open="requests"]').first();
+    await opener.click(); await opened(page, "#sideDrawer");
+    const point = await page.locator("#sideDrawer").evaluate(drawer => ({ x: Math.min(window.innerWidth - 5, Math.ceil(drawer.getBoundingClientRect().right + 8)), y: Math.round(window.innerHeight / 2) }));
+    const target = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id || null, point);
+    assert.equal(target, "drawerBackdrop", "chosen point should be outside the drawer on its backdrop");
+    await page.mouse.click(point.x, point.y);
+    await closed(page, "#sideDrawer");
+    assert.equal(await focused(opener), true, "backdrop close should return focus");
+    await context.close();
+  });
+
+  await test("Drawer survives viewport and orientation changes", async () => {
+    const { context, page } = await pageFor();
+    await page.locator('[data-drawer-open="format"]').first().click(); await opened(page, "#sideDrawer");
+    for (const size of [{ width: 390, height: 844 }, { width: 844, height: 390 }, { width: 768, height: 1024 }, { width: 1280, height: 720 }]) {
+      await page.setViewportSize(size);
+      await page.evaluate(() => window.dispatchEvent(new Event("orientationchange")));
+      await page.waitForTimeout(120);
+      assert.equal(await page.locator("#sideDrawer").getAttribute("aria-hidden"), "false", "drawer should stay open after viewport change");
+      const box = await page.locator("#drawerViewport").boundingBox();
+      assert.ok(box && box.width > 0 && box.height > 0, "drawer viewport should remain measurable");
+      assert.equal(await page.locator("#sideDrawer [data-drawer-tab]").count(), 4, "all drawer tabs should remain present");
+    }
+    await page.keyboard.press("Escape"); await context.close();
+  });
+
+  await test("Each homepage capsule traps keyboard focus and restores it on Escape", async () => {
+    const { context, page } = await pageFor();
+    const cases = [
+      { id: "#costModal", opener: "[data-cost-open]" },
+      { id: "#contactsModal", opener: "[data-contacts-open]" },
+      { id: "#appointmentModal", opener: "[data-appointment-open]" }
+    ];
+    for (const item of cases) {
+      const opener = page.locator(item.opener).first();
+      await opener.click({ force: true }); await opened(page, item.id); await waitVisible(page, item.id);
+      const nodes = await focusables(page, item.id);
+      assert.ok(nodes >= 2, item.id + " should expose keyboard controls");
+      await page.locator(item.id).evaluate(root => {
+        const nodes = Array.from(root.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'))
+          .filter(el => !el.hidden && el.getAttribute("aria-hidden") !== "true" && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
+        nodes[nodes.length - 1].focus();
+      });
+      await page.keyboard.press("Tab");
+      const wrapped = await page.locator(item.id).evaluate(root => {
+        const nodes = Array.from(root.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'))
+          .filter(el => !el.hidden && el.getAttribute("aria-hidden") !== "true" && el.getClientRects().length && getComputedStyle(el).visibility !== "hidden");
+        return nodes[0] === document.activeElement;
+      });
+      assert.equal(wrapped, true, item.id + " should wrap Tab from last to first");
+      await page.keyboard.press("Escape"); await closed(page, item.id);
+      assert.equal(await focused(opener), true, item.id + " should restore focus to opener");
+    }
+    await context.close();
+  });
+
+  await test("Each homepage capsule closes by backdrop and restores focus", async () => {
+    const { context, page } = await pageFor();
+    for (const item of [
+      { id: "#costModal", opener: "[data-cost-open]" },
+      { id: "#contactsModal", opener: "[data-contacts-open]" },
+      { id: "#appointmentModal", opener: "[data-appointment-open]" }
+    ]) {
+      const opener = page.locator(item.opener).first();
+      await opener.click({ force: true }); await opened(page, item.id); await waitVisible(page, item.id);
+      await clickBackdropOutside(page, "#costBackdrop", item.id);
+      await closed(page, item.id);
+      assert.equal(await focused(opener), true, item.id + " backdrop close should restore focus");
+    }
+    await context.close();
+  });
+
+  await test("Rapid cost-to-appointment dialog handoff preserves original focus target", async () => {
+    const { context, page } = await pageFor();
+    const opener = page.locator("[data-cost-open]").first();
+    await opener.click({ force: true }); await opened(page, "#costModal"); await waitVisible(page, "#costModal");
+    const handoff = page.locator("#costModal [data-cost-method]").first();
+    assert.ok(await handoff.count(), "cost modal should contain appointment handoff");
+    await handoff.scrollIntoViewIfNeeded();
+    await handoff.click();
+    await opened(page, "#appointmentModal"); await waitVisible(page, "#appointmentModal"); await closed(page, "#costModal");
+    await page.keyboard.press("Escape"); await closed(page, "#appointmentModal");
+    assert.equal(await focused(opener), true, "closing after handoff should restore original opener focus");
+    await context.close();
+  });
+
+  await test("Articles modal Escape close restores focus", async () => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    page.on("pageerror", error => failures.push({ name: "articles page error", message: error.message }));
+    await page.goto(new URL("articles.html", baseURL).toString(), { waitUntil: "domcontentloaded" });
+    const opener = page.locator("[data-open-article]").first();
+    assert.ok(await opener.count(), "article opener should exist");
+    await opener.click();
+    await page.waitForFunction(() => document.querySelector("#articleModal")?.getAttribute("aria-hidden") === "false");
+    await page.waitForFunction(() => document.querySelector("#articleModal")?.classList.contains("content-visible"));
+    assert.equal(await focused(page.locator("#articleModalClose")), true, "article modal should focus close control");
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => document.querySelector("#articleModal")?.getAttribute("aria-hidden") === "true");
+    assert.equal(await focused(opener), true, "Escape should restore article-card focus");
+    await context.close();
+  });
+
+  await test("Articles modal backdrop close restores focus", async () => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    page.on("pageerror", error => failures.push({ name: "articles backdrop page error", message: error.message }));
+    await page.goto(new URL("articles.html", baseURL).toString(), { waitUntil: "domcontentloaded" });
+    const opener = page.locator("[data-open-article]").first();
+    await opener.click();
+    await page.waitForFunction(() => document.querySelector("#articleModal")?.classList.contains("content-visible"));
+    await page.evaluate(() => {
+      window.__articleBackdropClicks = 0;
+      document.querySelector("#articleBackdrop").addEventListener("click", () => { window.__articleBackdropClicks += 1; });
+    });
+    await clickBackdropOutside(page, "#articleBackdrop", "#articleModal");
+    await page.waitForFunction(() => window.__articleBackdropClicks === 1);
+    await page.waitForFunction(() => document.querySelector("#articleModal")?.getAttribute("aria-hidden") === "true");
+    assert.equal(await focused(opener), true, "backdrop close should restore article-card focus");
+    await context.close();
+  });
+
+  await test("Reduced motion disables drawer ScrollTriggers and GSAP motion", async () => {
+    const { context, page } = await pageFor("reduce");
+    assert.equal(await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), true);
+    await page.waitForFunction(() => Boolean(window.ScrollTrigger));
+    const count = await page.evaluate(() => {
+      const viewport = document.querySelector("#drawerViewport");
+      return window.ScrollTrigger.getAll().filter(trigger => trigger.scroller === viewport).length;
+    });
+    assert.equal(count, 0, "reduced motion should prevent drawer ScrollTriggers");
+    const transitionDurations = await page.evaluate(() => {
+      const seconds = value => Math.max(...value.split(",").map(part => part.trim().endsWith("ms") ? parseFloat(part) / 1000 : parseFloat(part)));
+      return {
+        drawer: seconds(getComputedStyle(document.querySelector("#sideDrawer")).transitionDuration),
+        backdrop: seconds(getComputedStyle(document.querySelector("#drawerBackdrop")).transitionDuration)
+      };
+    });
+    assert.ok(transitionDurations.drawer <= 0.0001, "drawer CSS transitions should be effectively disabled under reduced motion: " + JSON.stringify(transitionDurations));
+    assert.ok(transitionDurations.backdrop <= 0.0001, "backdrop CSS transitions should be effectively disabled under reduced motion: " + JSON.stringify(transitionDurations));
+    await page.locator('[data-drawer-open="method"]').first().click(); await opened(page, "#sideDrawer");
+    await page.waitForTimeout(150);
+    const animations = await page.evaluate(() => {
+      const drawer = document.querySelector("#sideDrawer");
+      return window.gsap.globalTimeline.getChildren(true, true, true).filter(animation =>
+        animation.targets && animation.targets().some(target => target instanceof Element && (target === drawer || drawer.contains(target)))).length;
+    });
+    assert.equal(animations, 0, "drawer should not run GSAP animations under reduced motion");
+    await context.close();
+  });
+
+  await test("Articles modal remains keyboard-operable under reduced motion", async () => {
+    const { context, page } = await pageFor("reduce");
+    await page.goto(new URL("articles.html", baseURL).toString(), { waitUntil: "domcontentloaded" });
+    const opener = page.locator("[data-open-article]").first();
+    await opener.click();
+    await page.waitForFunction(() => document.querySelector("#articleModal")?.classList.contains("content-visible"));
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => document.querySelector("#articleModal")?.getAttribute("aria-hidden") === "true");
+    assert.equal(await focused(opener), true, "reduced-motion close should restore focus");
+    await context.close();
+  });
+
+  const report = { generatedAt: new Date().toISOString(), total: results.length,
+    passed: results.filter(item => item.status === "passed").length,
+    failed: results.filter(item => item.status === "failed").length, results, failures };
+  fs.writeFileSync(path.join(outputDir, "report.json"), JSON.stringify(report, null, 2));
+  console.log(JSON.stringify(report, null, 2));
+  if (failures.length) process.exitCode = 1;
+})().catch(error => { console.error(error); process.exitCode = 1; })
+  .finally(async () => { if (browser) await browser.close(); });

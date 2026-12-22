@@ -10022,3 +10022,28 @@ html.home-page body > .site-header .site-name .site-name-title {
   letter-spacing: 0.11em !important;
   text-transform: uppercase !important;
 }
+
+
+/* Final reduced-motion override: later drawer refinements must not restore long transitions. */
+@media (prefers-reduced-motion: reduce) {
+  #sideDrawer,
+  #sideDrawer.is-open,
+  #drawerBackdrop,
+  #drawerBackdrop.is-open {
+    transition-duration: 0.01ms !important;
+  }
+
+  #sideDrawer *,
+  #sideDrawer *::before,
+  #sideDrawer *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  #sideDrawer .drawer-tabs::before,
+  #sideDrawer #drawerViewport > .drawer-header {
+    transition-duration: 0.01ms !important;
+  }
+}
