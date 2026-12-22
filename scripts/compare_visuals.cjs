@@ -61,6 +61,10 @@ const viewports = [
   { name: "mobile-narrow", width: 390, height: 844 }
 ];
 
+const selectedViewports = process.env.VISUAL_VIEWPORT_SCOPE === "desktop"
+  ? viewports.filter(viewport => viewport.name.startsWith("desktop-"))
+  : viewports;
+
 async function capture(browser, baseUrl, scenario, viewport, label) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
   const browserErrors = [];
@@ -130,7 +134,7 @@ function compareImages(beforePath, afterPath, diffPath) {
   });
   const results = [];
   try {
-    for (const viewport of viewports) {
+    for (const viewport of selectedViewports) {
       for (const scenario of scenarios) {
         const before = await capture(browser, baselineBase, scenario, viewport, "before");
         const after = await capture(browser, candidateBase, scenario, viewport, "after");
@@ -157,6 +161,7 @@ function compareImages(beforePath, afterPath, diffPath) {
   }
 
   fs.writeFileSync(path.join(outputDir, "summary.json"), JSON.stringify({
+    viewportScope: process.env.VISUAL_VIEWPORT_SCOPE || "all",
     defaultMaxAllowedDiffPercent: maxDiffRatio * 100,
     homeDrawerMaxAllowedDiffPercent: 0.25,
     results

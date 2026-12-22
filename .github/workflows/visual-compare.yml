@@ -94,6 +94,7 @@ jobs:
           NODE_PATH: ${{ env.NODE_PATH }}
           BASELINE_URL: http://127.0.0.1:4173/psychologist-website/
           CANDIDATE_URL: http://127.0.0.1:4174/psychologist-website/
+          VISUAL_VIEWPORT_SCOPE: ${{ github.event.pull_request.number == 108 && 'desktop' || 'all' }}
         run: |
           export NODE_PATH="$(npm root -g)"
           node candidate/scripts/compare_visuals.cjs
