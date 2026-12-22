@@ -32,14 +32,7 @@
   let formatContext = null;
   const revealedElements = new WeakSet();
 
-  function isCompactMotionViewport() {
-    const usesLegacyMobilePresentation =
-      document.documentElement.classList.contains("legacy-shared-mobile");
-    return usesLegacyMobilePresentation &&
-      (window.matchMedia("(max-width: 760px)").matches || viewport.clientHeight <= 520);
-  }
 
-  let compactMotionMode = isCompactMotionViewport();
 
   /*
    * All ScrollTrigger instances created for the information drawer use this
@@ -70,15 +63,9 @@
     const elements = gsap.utils.toArray(targets).filter(Boolean);
     if (!elements.length || !trigger) return;
 
-    const compactMotion = isCompactMotionViewport();
-    const requestedY = options.fromY ?? 28;
-    const fromY = compactMotion ? Math.min(requestedY, 16) : requestedY;
-    const duration = compactMotion
-      ? Math.min(options.duration ?? 1.08, 0.9)
-      : (options.duration ?? 1.08);
-    const stagger = compactMotion
-      ? Math.min(options.stagger ?? 0.12, 0.085)
-      : (options.stagger ?? 0.12);
+    const fromY = options.fromY ?? 28;
+    const duration = options.duration ?? 1.08;
+    const stagger = options.stagger ?? 0.12;
 
     /*
      * Critical anti-flash rule:
@@ -318,12 +305,6 @@
   }
 
   function handleViewportResize() {
-    const nextMode = isCompactMotionViewport();
-    if (nextMode !== compactMotionMode) {
-      compactMotionMode = nextMode;
-      buildScenes();
-      return;
-    }
     scheduleRefresh();
   }
 
