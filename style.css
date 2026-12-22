@@ -3679,7 +3679,11 @@ html.initial-load-reveal .site-header {
   border-bottom:1px solid var(--rq-line);
   transition:border-color .25s ease,background-color .25s ease;
 }
+/* BEGIN TEMPORARY CSS ISOLATION BATCH 01 / RQ-01 — original rule retained */
+@media not all {
 #sideDrawer .requests-monolith-item:hover { border-bottom-color:rgba(184,155,106,.75); }
+}
+/* END TEMPORARY CSS ISOLATION BATCH 01 / RQ-01 */
 #sideDrawer .requests-monolith-row { margin:0; font:inherit; }
 #sideDrawer .requests-monolith-trigger {
   position:relative; display:grid; grid-template-columns:42px minmax(0,1fr) 24px;
@@ -3688,9 +3692,13 @@ html.initial-load-reveal .site-header {
   background:transparent; color:var(--rq-graphite); text-align:left; cursor:pointer;
   transition:background-color .28s ease,border-color .28s ease,padding .28s ease;
 }
+/* BEGIN TEMPORARY CSS ISOLATION BATCH 01 / RQ-02 — original rule retained */
+@media not all {
 #sideDrawer .requests-monolith-trigger:hover {
   background:rgba(47,74,99,.035);
 }
+}
+/* END TEMPORARY CSS ISOLATION BATCH 01 / RQ-02 */
 #sideDrawer .requests-monolith-trigger:focus-visible {
   outline:2px solid var(--rq-navy); outline-offset:3px;
 }
@@ -3743,7 +3751,11 @@ html.initial-load-reveal .site-header {
   border-left:3px solid var(--rq-gold); background:rgba(184,155,106,.09);
   color:#59636B; font-size:12px; line-height:1.7;
 }
+/* BEGIN TEMPORARY CSS ISOLATION BATCH 01 / RQ-04 — original rule retained */
+@media not all {
 #sideDrawer .requests-monolith-note strong { color:var(--rq-graphite); font-weight:700; }
+}
+/* END TEMPORARY CSS ISOLATION BATCH 01 / RQ-04 */
 @keyframes requestsMonolithReveal {
   from { opacity:0; transform:translateY(-5px); }
   to { opacity:1; transform:translateY(0); }
@@ -3765,15 +3777,23 @@ html.initial-load-reveal .site-header {
 #sideDrawer .block-section[data-drawer-panel="requests"] {
   --rq-line: rgba(45,55,72,.22);
 }
+/* BEGIN TEMPORARY CSS ISOLATION BATCH 01 / RQ-01 — original rule retained */
+@media not all {
 #sideDrawer .requests-monolith-item:hover {
   border-bottom-color: rgba(184,155,106,.9);
 }
+}
+/* END TEMPORARY CSS ISOLATION BATCH 01 / RQ-01 */
 #sideDrawer .requests-monolith-trigger {
   border-radius: 0 6px 6px 0;
 }
+/* BEGIN TEMPORARY CSS ISOLATION BATCH 01 / RQ-02 — original rule retained */
+@media not all {
 #sideDrawer .requests-monolith-trigger:hover {
   background: rgba(47,74,99,.065);
 }
+}
+/* END TEMPORARY CSS ISOLATION BATCH 01 / RQ-02 */
 #sideDrawer .requests-monolith-number {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 16px;
@@ -3806,10 +3826,14 @@ html.initial-load-reveal .site-header {
   line-height: 1.58;
   letter-spacing: .005em;
 }
+/* BEGIN TEMPORARY CSS ISOLATION BATCH 01 / RQ-03 — original rule retained */
+@media not all {
 #sideDrawer .requests-monolith-details {
   background: rgba(47,74,99,.065);
   border-left-color: #B89B6A;
 }
+}
+/* END TEMPORARY CSS ISOLATION BATCH 01 / RQ-03 */
 #sideDrawer .requests-monolith-details strong {
   color: #2D3748;
   font-family: "Cormorant Garamond", Georgia, serif;
@@ -3834,10 +3858,14 @@ html.initial-load-reveal .site-header {
   font-weight: 400;
   line-height: 1.55;
 }
+/* BEGIN TEMPORARY CSS ISOLATION BATCH 01 / RQ-04 — original rule retained */
+@media not all {
 #sideDrawer .requests-monolith-note strong {
   color: #2D3748;
   font-weight: 600;
 }
+}
+/* END TEMPORARY CSS ISOLATION BATCH 01 / RQ-04 */
 @media (max-width:760px) {
 }
 @media (max-width:420px) {
@@ -3862,9 +3890,13 @@ html.initial-load-reveal .site-header {
 #sideDrawer .requests-monolith-trigger {
   background: transparent;
 }
+/* BEGIN TEMPORARY CSS ISOLATION BATCH 01 / RQ-02 — original rule retained */
+@media not all {
 #sideDrawer .requests-monolith-trigger:hover {
   background: rgba(47,74,99,.035);
 }
+}
+/* END TEMPORARY CSS ISOLATION BATCH 01 / RQ-02 */
 #sideDrawer .requests-monolith-number {
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 16px;
@@ -3897,10 +3929,14 @@ html.initial-load-reveal .site-header {
   line-height: 1.58;
   letter-spacing: .005em;
 }
+/* BEGIN TEMPORARY CSS ISOLATION BATCH 01 / RQ-03 — original rule retained */
+@media not all {
 #sideDrawer .requests-monolith-details {
   background: rgba(47,74,99,.045);
   border-left-color: #B89B6A;
 }
+}
+/* END TEMPORARY CSS ISOLATION BATCH 01 / RQ-03 */
 #sideDrawer .requests-monolith-details strong {
   color: #2D3748;
   font-family: "Cormorant Garamond", Georgia, serif;
