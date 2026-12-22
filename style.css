@@ -796,6 +796,8 @@ body.articles-page {
    СОДЕРЖИМОЕ НОВОЙ ИНФОРМАЦИОННОЙ ШТОРКИ
 ========================================= */
 
+/* CSS audit isolation — audit #9; original rule retained. */
+@media not all {
 .drawer-tabs {
     display: flex;
     flex-direction: row;
@@ -806,7 +808,11 @@ body.articles-page {
     padding-bottom: 18px;
     border-bottom: 1px solid rgba(82, 102, 93, 0.2);
 }
+}
+/* END CSS audit isolation — audit #9 */
 
+/* CSS audit isolation — audit #8; original rule retained. */
+@media not all {
 .drawer-tabs button {
     border: 1px solid rgba(82, 102, 93, 0.2);
     border-radius: 30px;
@@ -818,6 +824,8 @@ body.articles-page {
     cursor: pointer;
     transition: 0.25s ease;
 }
+}
+/* END CSS audit isolation — audit #8 */
 
 .drawer-tabs button:hover,
 .drawer-tabs button.active {
@@ -1286,6 +1294,8 @@ body.drawer-is-open {
     text-align: center;
 }
 
+/* CSS audit isolation — candidate #34; original rule retained. */
+@media not all {
 /* Последовательное появление элементов */
 .reveal-cost {
     opacity: 0;
@@ -1295,6 +1305,8 @@ body.drawer-is-open {
         opacity var(--cost-content-duration) ease,
         transform var(--cost-content-duration) cubic-bezier(.2,.7,.2,1);
 }
+}
+/* END CSS audit isolation — candidate #34 */
 
 #costModal.is-open .reveal-cost {
     opacity: 1;
@@ -2590,21 +2602,33 @@ body.cost-modal-open #developer-panel {
   .menu-item-4 { font-size: 46.75px !important; }
 }
 
+/* CSS audit isolation — BATCH 03 drawer navigation; original rule retained. */
+@media not all {
 /* Навигация разделов: ступенчатое выравнивание */
 #sideDrawer .drawer-tabs {
     flex-direction: column;
     align-items: flex-start;
     gap: 9px;
 }
+}
+/* END CSS audit isolation — BATCH 03 drawer navigation */
 
+/* CSS audit isolation — BATCH 03 drawer navigation; original rule retained. */
+@media not all {
 #sideDrawer .drawer-tabs button {
     width: fit-content;
     max-width: 100%;
 }
+}
+/* END CSS audit isolation — BATCH 03 drawer navigation */
 
+/* CSS audit isolation — BATCH 03 drawer navigation; original rule retained. */
+@media not all {
 #sideDrawer .drawer-tabs button:not(:first-child) {
     margin-left: 1.2em;
 }
+}
+/* END CSS audit isolation — BATCH 03 drawer navigation */
 
 /* Удалены устаревшие desktop staircase offsets: меню выравнивается единым правилом ниже. */
 
@@ -2932,6 +2956,8 @@ html.initial-load-reveal .site-header {
   padding:.45rem .9rem;
   position:relative;
 }
+/* CSS audit isolation — candidate #84; original rule retained. */
+@media not all {
 #sideDrawer .drawer-tabs button.is-active::after{
   content:"";
   position:absolute;
@@ -2941,6 +2967,8 @@ html.initial-load-reveal .site-header {
   height:1px;
   background:#DCB573;
 }
+}
+/* END CSS audit isolation — candidate #84 */
 #sideDrawer .viewport{background:#FFFFFF;}
 
 /* =========================================
@@ -3134,6 +3162,8 @@ html.initial-load-reveal .site-header {
   }
 }
 
+/* CSS audit isolation — candidate #185; original rule retained. */
+@media not all {
 /* ФИНАЛЬНО: вся поверхность информационной шторки белая, без прозрачного лабораторного слоя */
 #sideDrawer,
 #sideDrawer .drawer-inner,
@@ -3144,6 +3174,8 @@ html.initial-load-reveal .site-header {
   background-color: #FFFFFF !important;
   background-image: none !important;
 }
+}
+/* END CSS audit isolation — candidate #185 */
 #sideDrawer {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
@@ -4066,7 +4098,11 @@ html.initial-load-reveal .site-header {
   border-bottom: 1px solid rgba(45,55,72,.14);
   transition: background-color .28s cubic-bezier(.22,1,.36,1);
 }
+/* CSS audit isolation — candidate #102; original rule retained. */
+@media not all {
 #sideDrawer .fw-format-entry:hover { background: rgba(45,55,72,.03); }
+}
+/* END CSS audit isolation — candidate #102 */
 #sideDrawer .fw-format-btn {
   width: 100%;
   display: grid;
@@ -4114,7 +4150,11 @@ html.initial-load-reveal .site-header {
   font: 500 12px 'Inter',sans-serif;
   letter-spacing: .22em;
 }
+/* CSS audit isolation — audit #125a; original rule retained. */
+@media not all {
 #sideDrawer .fw-rhythm-kicker span { margin: 0 6px; color: #5A6775; }
+}
+/* END CSS audit isolation — audit #125a */
 #sideDrawer .fw-rhythm-underline {
   height: 1px; width: 50%; margin-left: auto; background: #7A2E3A;
   transform: scaleX(0); transform-origin: right center;
@@ -4155,7 +4195,11 @@ html.initial-load-reveal .site-header {
   transform: scaleX(0); transform-origin: left center; transition: transform .5s cubic-bezier(.22,1,.36,1);
 }
 #sideDrawer .fw-rhythm-card:hover .fw-rhythm-bottom-rule::after { transform: scaleX(1); }
+/* CSS audit isolation — candidate #113; original rule retained. */
+@media not all {
 #sideDrawer .fw-rhythm-card[data-col="0"] .fw-rhythm-bottom-rule { margin-top: calc(32px + 5mm); }
+}
+/* END CSS audit isolation — candidate #113 */
 #sideDrawer .fw-rhythm-card[data-col="2"] .fw-rhythm-head-block::after,
 #sideDrawer .fw-rhythm-card[data-col="2"] .fw-rhythm-bottom-rule::after { background: #B89B6A; transition-duration: .55s; }
 #sideDrawer .fw-rhythm-card[data-col="2"]:hover .fw-rhythm-head-block p { color: #B89B6A; }
@@ -4325,9 +4369,13 @@ html.initial-load-reveal .site-header {
   font: 500 13px/1.3 Inter, sans-serif !important;
   letter-spacing: .18em;
 }
+/* CSS audit isolation — audit #125b; original rule retained. */
+@media not all {
 #sideDrawer .fw-rhythm-kicker span {
   display: none !important;
 }
+}
+/* END CSS audit isolation — audit #125b */
 #sideDrawer .fw-rhythm-underline {
   position: absolute;
   left: -50%;
@@ -5009,11 +5057,15 @@ html.initial-load-reveal .site-header {
   transform: none !important;
   filter: none !important;
 }
+/* CSS audit isolation — candidate #65; original rule retained. */
+@media not all {
 #sideDrawer .block-section:not(.is-current) {
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
+}
+/* END CSS audit isolation — candidate #65 */
 #sideDrawer .block-section.is-current {
   opacity: 1 !important;
   visibility: visible !important;
@@ -5230,12 +5282,16 @@ html.initial-load-reveal .site-header {
   animation: fwDurationLineReveal 1.05s cubic-bezier(.22, 1, .36, 1) .04s both !important;
 }
 
+/* CSS audit isolation — candidate #123; original rule retained. */
+@media not all {
 /* Линии карточек: тот же мягкий ease-out, но почти вдвое больше времени.
    Первая часть пути проходит живо, к концу движение деликатно затухает. */
 #sideDrawer .fw-rhythm-head-block::after,
 #sideDrawer .fw-rhythm-bottom-rule::after {
   transition: transform 880ms cubic-bezier(.22, 1, .36, 1) !important;
 }
+}
+/* END CSS audit isolation — candidate #123 */
 #sideDrawer .fw-rhythm-card[data-col="2"] .fw-rhythm-head-block::after,
 #sideDrawer .fw-rhythm-card[data-col="2"] .fw-rhythm-bottom-rule::after {
   transition-duration: 920ms !important;
@@ -6563,10 +6619,14 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
    Навигация, data-drawer-open и логика карточек не меняются.
 ========================================================= */
 @media (min-width: 901px) {
-  html.home-page .hero-editorial {
+  /* CSS audit isolation — candidate #204; original rule retained. */
+@media not all {
+html.home-page .hero-editorial {
     overflow: hidden !important;
     isolation: isolate !important;
   }
+}
+/* END CSS audit isolation — candidate #204 */
 
   html.home-page .hero-visual {
     position: absolute !important;
@@ -7122,10 +7182,18 @@ html.home-page .hero-visual {
 @media (max-width: 900px) {
 }
 
+/* CSS audit isolation — candidate #23; original rule retained. */
+@media not all {
 /* Compact horizontal color-correction controls. */
 .hero-color-control-panel { padding-top: 5px !important; padding-bottom: 5px !important; }
+}
+/* END CSS audit isolation — candidate #23 */
 .hero-color-control-panel .hero-control-panel-title { margin-bottom: 5px !important; font-size: 8px !important; }
+/* CSS audit isolation — candidate #26; original rule retained. */
+@media not all {
 .hero-color-controls { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; align-items: center; }
+}
+/* END CSS audit isolation — candidate #26 */
 .hero-color-control {
   display: grid; grid-template-columns: 58px minmax(48px, 1fr) 34px;
   gap: 5px; align-items: center; min-width: 0; white-space: nowrap;
@@ -7294,9 +7362,17 @@ html.home-page .hero-nav-divider {
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 700px) {
-  .hero-background-move-controls { gap: 5px; }
+  /* CSS audit isolation — candidate #16; original rule retained. */
+@media not all {
+.hero-background-move-controls { gap: 5px; }
+}
+/* END CSS audit isolation — candidate #16 */
   .hero-background-move-control { grid-template-columns: 1fr; gap: 0; font-size: 8px; }
-  .hero-background-move-control output { display: none; }
+  /* CSS audit isolation — candidate #12; original rule retained. */
+@media not all {
+.hero-background-move-control output { display: none; }
+}
+/* END CSS audit isolation — candidate #12 */
 }
 
 .hero-background-move-panel[hidden] { display: none !important; }
@@ -7435,8 +7511,12 @@ html.home-page body > .site-header .nav-button {
   }
 }
 
+/* CSS audit isolation — candidate #242; original rule retained. */
+@media not all {
 /* CLEAN PHOTO STAGE — only the source photograph remains. */
 html.home-page body { background:#fff !important; background-color:#fff !important; background-image:none !important; background-attachment:scroll !important; }
+}
+/* END CSS audit isolation — candidate #242 */
 html.home-page body > .site-header { background:#fff !important; background-color:#fff !important; background-image:none !important; }
 html.home-page .hero-visual { background:transparent !important; background-image:none !important; isolation:isolate !important; }
 html.home-page .hero-background {
@@ -7531,7 +7611,11 @@ html.home-page .hero-paper-layer {
   -webkit-mask-image:radial-gradient(ellipse 92% 88% at 50% 50%,#000 68%,rgba(0,0,0,.35) 90%,transparent 100%) !important;
   mask-image:radial-gradient(ellipse 92% 88% at 50% 50%,#000 68%,rgba(0,0,0,.35) 90%,transparent 100%) !important;
 }
+/* CSS audit isolation — candidate #197; original rule retained. */
+@media not all {
 html.home-page .hero-edge-feather-layer { z-index:4 !important; }
+}
+/* END CSS audit isolation — candidate #197 */
 html.home-page .hero-edge-feather-layer::before {
   content:""; position:absolute; inset:0;
   background:linear-gradient(180deg,rgba(245,239,228,.65) 0%,rgba(245,239,228,0) var(--wall-edge-feather,95px)),
@@ -7674,10 +7758,14 @@ html.home-page .main-content .menu-section {
 html.home-page .hero-visual { isolation:isolate !important; }
 html.home-page .hero-evening-base { z-index:0 !important; }
 html.home-page .hero-multi-light-layer { z-index:1 !important; }
+/* CSS audit isolation — candidate #210; original rule retained. */
+@media not all {
 html.home-page .hero-paper-layer {
   z-index:2 !important;
   background-image:var(--wall-paper-texture, url("images/photos/PNG-Фон-1.png")) !important;
 }
+}
+/* END CSS audit isolation — candidate #210 */
 html.home-page .hero-edge-feather-layer { z-index:3 !important; }
 html.home-page .hero-background { z-index:5 !important; }
 
@@ -8205,7 +8293,9 @@ html.home-page .main-content > .col-divider {
     box-shadow: inset -1px 0 rgba(255,255,255,.22);
   }
 
-  /* Wide glow + soft mist + quiet edge: the olive-to-ivory transition. */
+  /* CSS audit isolation — candidate #228; original rule retained. */
+@media not all {
+/* Wide glow + soft mist + quiet edge: the olive-to-ivory transition. */
   html.home-page .main-content .menu-section::after {
     content: "" !important;
     position: absolute !important;
@@ -8228,6 +8318,8 @@ html.home-page .main-content > .col-divider {
     opacity: 1 !important;
     box-shadow: none !important;
   }
+}
+/* END CSS audit isolation — candidate #228 */
 
   html.home-page .main-content .menu-section > .menu-label,
   html.home-page .main-content .menu-section > .section-menu {
@@ -8426,13 +8518,17 @@ html.home-page .main-content > .col-divider {
       box-shadow .32s cubic-bezier(.22, 1, .36, 1) !important;
   }
 
-  html.home-page body > .site-header .appointment-button:hover,
+  /* CSS audit isolation — candidate #231; original rule retained. */
+@media not all {
+html.home-page body > .site-header .appointment-button:hover,
   html.home-page body > .site-header .appointment-button:focus-visible {
     color: #FFFFFF !important;
     background: var(--brand-accent-hover, #69391F) !important;
     border-color: var(--brand-accent-hover, #69391F) !important;
     box-shadow: 0 4px 12px rgba(76, 42, 24, .17) !important;
   }
+}
+/* END CSS audit isolation — candidate #231 */
 }
 
 @media (max-width: 900px) {
@@ -9994,6 +10090,8 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
   border-radius: 3px;
 }
 
+/* CSS audit isolation — candidate #180; original rule retained. */
+@media not all {
 #sideDrawer #drawerViewport .fw-accordion-wrap .fw-accordion-body {
   background: linear-gradient(
     180deg,
@@ -10005,6 +10103,8 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
   background-repeat: no-repeat !important;
   border-radius: 3px 3px 0 0;
 }
+}
+/* END CSS audit isolation — candidate #180 */
 
 
 /* FORMAT ACCORDION — paint the complete expanded panel, not only its text column.
