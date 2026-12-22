@@ -16,6 +16,7 @@ on:
     paths:
       - ".github/workflows/lighthouse.yml"
       - "PRE-MERGE-CSS-JS-AUDIT.md"
+      - ".github/project-notes/**"
       - "_config.yml"
       - "index.html"
       - "articles.html"
