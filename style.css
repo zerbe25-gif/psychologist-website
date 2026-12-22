@@ -3418,12 +3418,18 @@ html.initial-load-reveal .site-header {
 }
 
 /* ОКНО «О МЕТОДЕ» — молочный нейтральный фон и палитра «Янтарь + глубокий тил» */
+/* CSS OVERRIDE ISOLATION — BATCH 02: preserved but inactive rule.
+   The immediately following rule repeats all four declarations for the same selector.
+   Restore by removing this @media not all wrapper and its markers. */
+@media not all {
 #sideDrawer .block-section[data-drawer-panel="method"] {
   background: #FAF9F6 !important;
   background-color: #FAF9F6 !important;
   background-image: none !important;
   color: #2F4A63 !important;
 }
+}
+/* END CSS OVERRIDE ISOLATION — BATCH 02 */
 
 /* РАЗДЕЛ «О МЕТОДЕ» — палитра «Янтарь + Глубокий тил» */
 #sideDrawer .block-section[data-drawer-panel="method"] {

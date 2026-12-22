@@ -34,6 +34,12 @@ const scenarios = [
       throw new Error("Drawer failed to open: " + JSON.stringify({ state, browserErrors }));
     }
   }},
+  { name: "home-method", path: "/", action: async page => {
+    await page.locator('[data-drawer-open="method"]').click();
+    await page.waitForFunction(() => document.querySelector("#sideDrawer")?.classList.contains("is-open"), undefined, { timeout: 10000 });
+    await page.locator('#sideDrawer [data-drawer-tab="method"]').click();
+    await page.waitForFunction(() => document.querySelector('#sideDrawer [data-drawer-tab="method"]')?.getAttribute("aria-current") === "location", undefined, { timeout: 10000 });
+  }},
   { name: "articles-default", path: "/articles.html", action: null },
   { name: "articles-modal", path: "/articles.html", action: async page => {
     await page.locator("[data-open-article]").first().click();
