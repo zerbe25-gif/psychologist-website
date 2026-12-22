@@ -15,6 +15,7 @@ on:
   pull_request:
     paths:
       - ".github/workflows/lighthouse.yml"
+      - "PRE-MERGE-CSS-JS-AUDIT.md"
       - "_config.yml"
       - "index.html"
       - "articles.html"
