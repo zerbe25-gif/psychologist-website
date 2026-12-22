@@ -6,22 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script>
       try {
-        if (window.matchMedia("(min-width: 768px)").matches &&
-            !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-            (sessionStorage.getItem("psychologistPageTransition") === "enter" ||
-            performance.getEntriesByType("navigation")[0]?.type === "back_forward")) {
-          document.documentElement.classList.add("page-transition-pending");
-        }
-      } catch (error) {}
-    </script>
-    <script>
-      try {
         const path = window.location.pathname;
         const isHomePage = path === "/" || path.endsWith("/") || path.endsWith("/index.html");
-        const isPageTransition = sessionStorage.getItem("psychologistPageTransition") === "enter";
         const alreadyShown = sessionStorage.getItem("psychologistInitialRevealSeen") === "1";
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (isHomePage && !isPageTransition && !alreadyShown && !reducedMotion) {
+        if (isHomePage && !alreadyShown && !reducedMotion) {
           document.documentElement.classList.add("initial-load-pending");
           sessionStorage.setItem("psychologistInitialRevealSeen", "1");
         }
@@ -42,7 +31,6 @@
 </head>
 
 <body id="top">
-  <div class="page-transition-curtain" aria-hidden="true"></div>
 
   <!-- ЕДИНАЯ ПАНЕЛЬ РАЗРАБОТКИ -->
 <div id="developer-panel">
@@ -832,7 +820,6 @@
   </script>
   <script src="drawer-motion.js?v=20261209-short-viewport-v3"></script>
 
-  <script src="page-transition.js?v=20261117-curtain-dom1"></script>
   <script src="initial-load.js?v=20261128-olive-background-v1"></script>
 </body>
 </html>
