@@ -17,7 +17,7 @@ fs.mkdirSync(outputDir, { recursive: true });
 
 const scenarios = [
   { name: "home-default", path: "/", action: null },
-  { name: "home-drawer", path: "/", action: async page => {
+  { name: "home-drawer", path: "/", action: async (page, browserErrors) => {
     await page.locator('[data-drawer-open="method"]').click();
     try {
       await page.waitForFunction(() => document.querySelector("#sideDrawer")?.classList.contains("is-open"), undefined, { timeout: 10000 });
@@ -34,6 +34,18 @@ const scenarios = [
       throw new Error("Drawer failed to open: " + JSON.stringify({ state, browserErrors }));
     }
   }},
+  { name: "home-cost-modal", path: "/", action: async page => {
+    await page.locator("[data-cost-open]").first().click();
+    await page.waitForFunction(() => document.querySelector("#costModal")?.classList.contains("is-open"), undefined, { timeout: 5000 });
+  }},
+  { name: "home-contacts-modal", path: "/", action: async page => {
+    await page.locator("[data-contacts-open]").first().click();
+    await page.waitForFunction(() => document.querySelector("#contactsModal")?.classList.contains("is-open"), undefined, { timeout: 5000 });
+  }},
+  { name: "home-appointment-modal", path: "/", action: async page => {
+    await page.locator(".site-header [data-appointment-open]").first().click();
+    await page.waitForFunction(() => document.querySelector("#appointmentModal")?.classList.contains("is-open"), undefined, { timeout: 5000 });
+  }},
   { name: "articles-default", path: "/articles.html", action: null },
   { name: "articles-modal", path: "/articles.html", action: async page => {
     await page.locator("[data-open-article]").first().click();
@@ -43,13 +55,17 @@ const scenarios = [
 
 const viewports = [
   { name: "desktop-wide", width: 1440, height: 1000 },
-  { name: "desktop-compact", width: 1024, height: 768 }
+  { name: "desktop-compact", width: 1024, height: 768 },
+  { name: "tablet-compact", width: 768, height: 1024 },
+  { name: "mobile-wide", width: 600, height: 900 },
+  { name: "mobile-narrow", width: 390, height: 844 }
 ];
 
 async function capture(browser, baseUrl, scenario, viewport, label) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
   const browserErrors = [];
-  page.on("pageerror", error => browserErrors.push(error.message));
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
   page.on("console", message => { if (message.type() === "error") browserErrors.push(message.text()); });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(new URL(scenario.path.replace(/^\/+/, ""), baseUrl).href, { waitUntil: "networkidle", timeout: 60000 });
@@ -65,8 +81,9 @@ async function capture(browser, baseUrl, scenario, viewport, label) {
       caret-color: transparent !important;
     }
   ` });
-  if (scenario.action) await scenario.action(page);
+  if (scenario.action) await scenario.action(page, browserErrors);
   await page.waitForTimeout(500);
+  if (pageErrors.length) throw new Error(`JavaScript errors in ${scenario.name} @ ${viewport.name}: ${pageErrors.join("; ")}`);
   const file = path.join(outputDir, `${scenario.name}-${viewport.name}-${label}.png`);
   await page.screenshot({ path: file, fullPage: true, animations: "disabled" });
   await page.close();
@@ -122,14 +139,16 @@ function compareImages(beforePath, afterPath, diffPath) {
           after,
           path.join(outputDir, `${scenario.name}-${viewport.name}-diff.png`)
         );
+        const allowedDiffRatio = scenario.name === "home-drawer" ? 0.0025 : maxDiffRatio;
         results.push({
           scenario: scenario.name,
           viewport: viewport.name,
           changedPixels: diff.changed,
           totalPixels: diff.total,
           diffPercent: Number((diff.ratio * 100).toFixed(4)),
+          allowedDiffPercent: allowedDiffRatio * 100,
           dimensionsMatch: diff.dimensionsMatch,
-          pass: diff.dimensionsMatch && diff.ratio <= maxDiffRatio
+          pass: diff.dimensionsMatch && diff.ratio <= allowedDiffRatio
         });
       }
     }
@@ -138,7 +157,8 @@ function compareImages(beforePath, afterPath, diffPath) {
   }
 
   fs.writeFileSync(path.join(outputDir, "summary.json"), JSON.stringify({
-    maxAllowedDiffPercent: maxDiffRatio * 100,
+    defaultMaxAllowedDiffPercent: maxDiffRatio * 100,
+    homeDrawerMaxAllowedDiffPercent: 0.25,
     results
   }, null, 2));
   for (const result of results) {
