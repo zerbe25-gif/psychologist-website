@@ -634,7 +634,18 @@ permalink: /articles.html
         }
 
     </style>
-</head>
+<style>
+      /* Short cross-document fade between the homepage and articles. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>
+  </head>
 
 <body class="articles-page">
     <!-- Единая шапка сайта -->
