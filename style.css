@@ -381,15 +381,13 @@ body {
    АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
 ========================================= */
 
-@media (max-width: 600px) {
 
-}
 
 /* =========================================
 ЕДИНАЯ DESKTOP-АДАПТАЦИЯ
 ========================================= */
 
-@media (min-width: 901px) {
+
 
   body {
     height: 100vh;
@@ -470,7 +468,7 @@ body {
     height: clamp(58px, 4vw, 86px);
   }
 
-}
+
 
 /* =========================================
    УМЕНЬШЕНИЕ АНИМАЦИЙ ПО ЗАПРОСУ
@@ -603,17 +601,7 @@ font-size: 50px;
 }
 
 /* Панель на телефонах */
-@media (max-width: 600px) {
-    .animation-panel-buttons {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
 
-    .animation-tab {
-        padding: 9px 5px;
-        font-size: 10px;
-    }
-}
 
 /* =========================================
    СТРАНИЦА СТАТЕЙ
@@ -765,32 +753,7 @@ body.articles-page {
 }
 
 /* Мобильное отображение */
-@media (max-width: 600px) {
-    #developer-panel {
-        padding: 8px 10px;
-    }
 
-    .developer-panel-bar {
-        justify-content: flex-start;
-        gap: 5px;
-    }
-
-    .developer-panel-caption {
-        width: 100%;
-        margin-bottom: 3px;
-    }
-
-    .developer-panel-tab {
-        flex: 1;
-        padding: 8px 5px;
-        font-size: 9px;
-    }
-
-    #animation-control-panel .animation-panel-buttons {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-}
 
 /* =========================================
    СОДЕРЖИМОЕ НОВОЙ ИНФОРМАЦИОННОЙ ШТОРКИ
@@ -1342,8 +1305,7 @@ body.drawer-is-open {
 }
 
 /* Мобильная версия */
-@media (max-width: 600px) {
-}
+
 
 /* Блок выбранного метода в записи */
 .selected-method-note {
@@ -1415,15 +1377,7 @@ body.cost-modal-open {
 }
 
 /* На очень узких — одна колонка */
-@media (max-width: 480px) {
-    #cost-control-panel {
-        grid-template-columns: 1fr;
-    }
 
-    #cost-control-panel .background-control label {
-        min-height: auto;
-    }
-}
 
 /* =========================================
    ИСПРАВЛЕНИЕ СЕТКИ НАСТРОЕК СТОИМОСТИ
@@ -1587,12 +1541,7 @@ body.cost-modal-open {
   margin: 0;
 }
 
-@media (max-width: 600px) {
 
-  #cost-control-panel {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 
 /* FIX: отдельное расположение окна стоимости */
 
@@ -1655,8 +1604,7 @@ body.cost-modal-open {
   grid-column: 1 / -1;
 }
 
-@media (max-width: 480px) {
-}
+
 
 /* Панель стоимости: пять коротких ползунков в один ряд */
 
@@ -1695,16 +1643,7 @@ body.cost-modal-open {
 }
 
 /* На узких экранах сохраняем один ряд */
-@media (max-width: 600px) {
-  #cost-control-panel {
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-    gap: 5px !important;
-  }
 
-  #cost-control-panel .background-control label {
-    font-size: 9px !important;
-  }
-}
 
 /* ===== ПАНЕЛЬ РАЗРАБОТКИ: НЕЗАВИСИМЫЙ ВЕРХНИЙ СЛОЙ ===== */
 
@@ -2036,8 +1975,7 @@ body.cost-modal-open {
 /* Блокировка прокрутки страницы */
 
 /* Адаптация для телефона */
-@media (max-width: 600px) {
-}
+
 
 /* =========================================
    ORGANIC CAPSULE — ФИНАЛЬНОЕ ПЕРЕОПРЕДЕЛЕНИЕ
@@ -2172,8 +2110,7 @@ body.cost-modal-open {
 }
 
 /* Мобильная форма капсулы */
-@media (max-width: 600px) {
-}
+
 
 /* ОКНО ЗАПИСИ — ORGANIC CAPSULE */
 #appointmentModal { color:#2D3748; }
@@ -2199,7 +2136,7 @@ body.cost-modal-open {
 .appointment-setting output { display:block;font-weight:600; }
 .appointment-setting input[type="range"] { width:100%;min-width:0; }
 .appointment-setting input[type="color"] { width:42px;height:26px;padding:1px; }
-@media(max-width:600px){.appointment-design-controls{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
 
 /* Настраиваемые параметры капсулы записи и крестик в стиле окон сайта */
 #appointmentModal {
@@ -2252,8 +2189,7 @@ body.cost-modal-open {
               visibility var(--cost-card-duration,.55s) ease;
 }
 #appointmentModal .appointment-card-content { position:relative; }
-@media(max-width:600px) {
-}
+
 
 #appointment-control-panel { padding: 12px 0; }
 #appointment-control-panel .appointment-design-controls {
@@ -2374,8 +2310,7 @@ body.cost-modal-open #developer-panel {
   scrollbar-color: rgba(57,71,94,.35) transparent;
   padding-right: 42px;
 }
-@media(max-width:600px) {
-}
+
 
 /* UX polish: scrollbar inset in Cost capsule + natural tactile scrolling */
 #costModal {
@@ -2594,13 +2529,12 @@ body.cost-modal-open #developer-panel {
 
 @media (min-width: 601px) and (max-width: 900px) {
 }
-@media (max-width: 600px) {
-}
 
-@media (min-width: 901px) {
+
+
   .menu-item { font-size: clamp(60.5px, 4.675vw, 74.8px) !important; }
   .menu-item-4 { font-size: 46.75px !important; }
-}
+
 
 /* CSS audit isolation — BATCH 03 drawer navigation; original rule retained. */
 @media not all {
@@ -2677,8 +2611,7 @@ body.cost-modal-open #developer-panel {
 #sideDrawer a {
   color: #687B91 !important;
 }
-@media (max-width: 600px) {
-}
+
 
 /* Убираем декоративное световое пятно из верхнего левого угла шторки */
 #sideDrawer::before {
@@ -2852,7 +2785,7 @@ body.cost-modal-open #developer-panel {
 .drawer-close:hover{background:rgba(52,121,126,.08);transform:rotate(90deg);}
 
 @media(max-width:1024px){}
-@media(max-width:600px){}
+
 @media(prefers-reduced-motion:reduce){#sideDrawer,#drawerBackdrop{transition-duration:.01ms!important}}
 
 /* FIX: не переносить короткое «О» отдельно в заголовке «О МЕТОДЕ» */
@@ -2871,8 +2804,7 @@ body.cost-modal-open #developer-panel {
   width:max-content;
   max-width:100%;
 }
-@media(max-width:520px){
-}
+
 
 /* =========================================
    РАЗДЕЛ «О МЕТОДЕ» — МАКЕТ И ТИПОГРАФИКА
@@ -3259,8 +3191,7 @@ body.cost-modal-open #developer-panel {
   z-index: 45 !important;
   box-shadow: 0 8px 24px rgba(45, 55, 72, .2) !important;
 }
-@media (max-width: 600px) {
-}
+
 
 /* РАЗДЕЛ «ФОРМАТ РАБОТЫ» — редакционный макет «Хлопок» */
 #sideDrawer .block-section[data-drawer-panel="format"] {
@@ -3493,8 +3424,7 @@ body.cost-modal-open #developer-panel {
 }
 @media (max-width: 780px) {
 }
-@media (max-width: 480px) {
-}
+
 @media (prefers-reduced-motion: reduce) {
   #sideDrawer .method-amber-content { animation: none; }
   #sideDrawer .method-amber-quote,
@@ -3604,8 +3534,7 @@ body.cost-modal-open #developer-panel {
 #sideDrawer .requests-panel-number { color:var(--requests-teal); font:300 58px/.85 "Cormorant Garamond",Georgia,serif; }
 @media (max-width:760px) {
 }
-@media (max-width:420px) {
-}
+
 @media (prefers-reduced-motion:reduce) {
   #sideDrawer .requests-tab, #sideDrawer .requests-tab-arrow { transition:none; }
   #sideDrawer .requests-panel.is-active { animation:none; }
@@ -3735,8 +3664,7 @@ body.cost-modal-open #developer-panel {
 }
 @media (max-width:760px) {
 }
-@media (max-width:420px) {
-}
+
 @media (prefers-reduced-motion:reduce) {
   #sideDrawer .requests-monolith-item, #sideDrawer .requests-monolith-trigger,
   #sideDrawer .requests-monolith-toggle::before, #sideDrawer .requests-monolith-toggle::after { transition:none; }
@@ -3841,8 +3769,7 @@ body.cost-modal-open #developer-panel {
 /* END TEMPORARY CSS ISOLATION BATCH 01 / RQ-04 */
 @media (max-width:760px) {
 }
-@media (max-width:420px) {
-}
+
 
 /* В активной строке сохраняем лёгкое начертание Cormorant Garamond */
 #sideDrawer .requests-monolith-item.is-open .requests-monolith-title {
@@ -3940,8 +3867,7 @@ body.cost-modal-open #developer-panel {
 }
 @media (max-width:760px) {
 }
-@media (max-width:420px) {
-}
+
 
 /* =========================================================
    ЗАПРОСЫ — финальный вариант 03: деликатный контраст
@@ -4142,8 +4068,7 @@ body.cost-modal-open #developer-panel {
 }
 @media(max-width:768px) {
 }
-@media(max-width:480px) {
-}
+
 @media(prefers-reduced-motion:reduce) {
   #sideDrawer .fw-rhythm-underline,
   #sideDrawer .fw-rhythm-body-reveal { animation: none; opacity: 1; transform: none; }
@@ -4192,8 +4117,7 @@ body.cost-modal-open #developer-panel {
 }
 @media (max-width:768px) {
 }
-@media (max-width:480px) {
-}
+
 
 /* ДОПОЛНИТЕЛЬНОЕ ПРОСТРАНСТВО ПО ЗАПРОСУ */
 #sideDrawer [data-drawer-panel="format"] .format-work-content {
@@ -5830,8 +5754,7 @@ body.cost-modal-open #developer-panel {
 
 @media (max-width: 919px) {
 }
-@media (max-width: 600px) {
-}
+
 @media (prefers-reduced-motion: reduce) {
   #sideDrawer .method-dimensions-stage *,
   #sideDrawer .method-dimensions-stage *::before,
@@ -5970,10 +5893,10 @@ body.cost-modal-open #developer-panel {
 .site-header { margin-top: 0 !important; }
 
 /* Вся новая композиция намеренно ограничена настольными экранами. */
-@media (min-width:901px){
+
  .site-header{position:relative;z-index:4;background:rgba(246,244,238,.78)!important;backdrop-filter:blur(9px)}.main-content{position:relative;z-index:2;background:transparent!important;isolation:isolate}.main-content::before{content:none!important;display:none!important}
  .menu-label{color:#46534f!important}.menu-item{color:#243431!important}.menu-item:hover{color:#54786e!important}
-}
+
 /* =========================================================
    АДАПТИВНАЯ ВЫСОТА ГЛАВНОЙ СТРАНИЦЫ И ПАНЕЛИ НАСТРОЕК
    Не привязываем высоту к конкретному монитору:
@@ -6008,7 +5931,7 @@ body > .main-content {
 
 /* На настольных экранах композиция занимает остаток высоты,
    а на невысоких окнах страница прокручивается вместо обрезания. */
-@media (min-width: 901px) {
+
   body {
     min-height: 100vh;
     min-height: 100dvh;
@@ -6020,20 +5943,20 @@ body > .main-content {
     height: auto !important;
     min-height: 0;
   }
-}
+
 
 /* Исправление верхнего положения и компактная настольная панель фона */
-@media (min-width:901px){
+
  body>#developer-panel{position:sticky!important;top:0!important;align-self:stretch;z-index:2147483647!important;margin:0!important}
  body>.site-header{position:sticky!important;top:var(--developer-panel-height,36px)!important;z-index:2147483600!important}
  #developer-panel .developer-panel-bar{min-height:32px;gap:6px}
  #developer-panel .developer-panel-tab{padding:6px 10px;font-size:9px}
  #developer-panel-content{padding:5px 7px 6px!important;margin-top:4px!important;max-height:52vh!important;overflow-y:auto!important}
-}
+
 
 /* FINAL TOP ANCHOR FIX — fixed to the viewport, not the page's scroll container.
    Desktop only: the developer panel owns the top edge; the site header sits directly below it. */
-@media (min-width: 901px) {
+
   body > #developer-panel {
     position: fixed !important;
     top: 0 !important;
@@ -6059,7 +5982,7 @@ body > .main-content {
     height: calc(100dvh - var(--developer-panel-height, 36px) - var(--site-header-height, 52px)) !important;
     min-height: 0 !important;
   }
-}
+
 
 /* СОВРЕМЕННАЯ ВЕБ-ПАЛИТРА — единый интерфейс вместо системного Windows color dialog */
 .web-color-source { position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important; }
@@ -6100,14 +6023,12 @@ body > .main-content {
 .web-color-chip { width:25px;height:25px;border:1px solid rgba(35,45,55,.15);border-radius:7px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease; }
 .web-color-chip:hover { transform:scale(1.1);box-shadow:0 0 0 2px rgba(57,122,120,.2); }
 .appointment-setting .web-color-picker { align-self:flex-start; }
-@media(max-width:600px) {
-  .web-color-popover { width:min(248px,calc(100vw - 32px)); }
-}
+
 
 /* WHITE EDITORIAL HERO — one desktop coordinate system.
    The whole composition starts exactly 1.5cm below the viewport top;
    every hero element is centered inside that same remaining stage. */
-@media (min-width:901px) {
+
   :root {
     --hero-stage-top: 1.5cm;
     --hero-stage-height: calc(100dvh - var(--hero-stage-top));
@@ -6208,9 +6129,9 @@ body > .main-content {
     margin-top:clamp(7.5px,1.025vh,12.5px) !important;
     font-size:calc(42.5px * .75 * .95) !important;
   }
-}
 
-@media (min-width: 901px) {
+
+
   :root {
     --hero-stage-top: 98px;
     --hero-stage-height: calc(100dvh - var(--hero-stage-top));
@@ -6385,7 +6306,7 @@ body > .main-content {
 
   /* Keep the established left navigation exactly as authored. */
   .main-content .menu-section { z-index:4 !important; }
-}
+
 
 @media (max-width: 900px) {
   
@@ -6451,7 +6372,7 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
    Меняется только внешний вид пунктов главного меню.
    data-drawer-open, ссылки и анимационные элементы сохранены.
 ========================================================= */
-@media (min-width: 901px) {
+
   html.home-page .main-content .menu-section {
     position: absolute !important;
     z-index: 4 !important;
@@ -6541,7 +6462,7 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
   html.home-page .main-content .menu-section .section-menu .word-from-top {
     display: inline-block !important;
   }
-}
+
 
 @media (max-width: 900px) {
 }
@@ -6553,7 +6474,7 @@ html.home-page .menu-item:hover { color:var(--theme-accent)!important; }
    Использует уже загруженные Photo-1.png и Fond-1.jpeg.
    Навигация, data-drawer-open и логика карточек не меняются.
 ========================================================= */
-@media (min-width: 901px) {
+
   /* CSS audit isolation — candidate #204; original rule retained. */
 @media not all {
 html.home-page .hero-editorial {
@@ -6629,7 +6550,7 @@ html.home-page .hero-editorial {
     gap: 12px !important;
     margin-top: 28px !important;
   }
-}
+
 
 @media (max-width: 900px) {
 }
@@ -6639,12 +6560,12 @@ html.home-page .hero-editorial {
    Градиент остаётся на фоне, портрет выводится поверх него.
    Геометрия и обработчики интерактивного меню не меняются.
 ========================================================= */
-@media (min-width: 901px) {
+
   /* Текстовый блок смещён ровно на 1,5 см влево. */
   html.home-page .hero-editorial-copy {
     left: calc(32.5% - 1.5cm) !important;
   }
-}
+
 
 /* Более выразительная, но спокойная навигация.
    Шрифт и анимационные элементы остаются прежними. */
@@ -6666,25 +6587,25 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
    HOMEPAGE — СВЕТЛЕЕ ТЁПЛЫЙ ФОН И СМЕЩЕНИЕ ТЕКСТА
    Photo-2 показывается без дополнительной CSS-цветокоррекции.
 ========================================================= */
-@media (min-width: 901px) {
+
   /* Ещё 1 см влево относительно предыдущей позиции.
      Итого 2,5 см от первоначального положения. */
   html.home-page .hero-editorial-copy {
     left: calc(32.5% - 2.5cm) !important;
   }
-}
+
 
 /* =========================================================
    HOMEPAGE — КОМПОЗИЦИЯ СДВИНУТА ВЛЕВО, СВЕТЛЕЕ ФОН И МЯГЧЕ ПОРТРЕТ
    Фото и фоновый слой перемещаются вместе; нижний край пока
    не перекрываем — варианты мягкого перехода согласуем отдельно.
 ========================================================= */
-@media (min-width: 901px) {
+
   html.home-page .hero-visual {
     right: -1cm !important;
     transform: translateX(-1cm) !important;
   }
-}
+
 @media (max-width: 900px) {
 }
 
@@ -6693,13 +6614,13 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
    Полоса находится только в зоне фотографии и растворяется
    к левому краю, опускаясь ниже возле текстового блока.
 ========================================================= */
-@media (min-width: 901px) {
+
 
   /* Центральный текстовый блок поднят на 1 см. */
   html.home-page .hero-editorial-copy {
     top: calc(50% - 1cm) !important;
   }
-}
+
 @media (max-width: 900px) {
 }
 
@@ -6708,13 +6629,13 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
    Фоновая фотография вынесена в самостоятельный слой:
    маска и рассеивание обрабатывают только фон, не портрет.
 ========================================================= */
-@media (min-width: 901px) {
+
   html.home-page .hero-visual {
     top: 2mm !important;
     bottom: 5mm !important;
   }
 
-}
+
 
 @media (max-width: 900px) {
 
@@ -6725,11 +6646,11 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
    Фон заходит на 2 px за линию шапки; портрет остаётся
    на прежнем месте и с прежней нижней обрезкой.
 ========================================================= */
-@media (min-width: 901px) {
+
   html.home-page .hero-visual {
     overflow: visible !important;
   }
-}
+
 
 
 
@@ -6738,7 +6659,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
    У родительских контейнеров снято обрезание только на desktop:
    остальная композиция остаётся на прежних координатах.
 ========================================================= */
-@media (min-width: 901px) {
+
   html.home-page body > .main-content {
     overflow: visible !important;
   }
@@ -6750,7 +6671,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4 {color: 
   html.home-page .hero-visual {
     overflow: visible !important;
   }
-}
+
 
 /* =========================================================
    HOMEPAGE — OLIVE PALETTE DETAILS AND NAVIGATION STATES
@@ -6836,13 +6757,13 @@ html.home-page #appointmentModal .appointment-submit {
    и непрерывное растворение портрета к нижнему краю.
 ========================================================= */
 
-@media (min-width: 901px) {
+
   /* Перемещаем вместе и интерьер, и портрет ещё на 1 см влево. */
   html.home-page .hero-visual {
     transform: translateX(-2cm) !important;
     bottom: -1px !important;
   }
-}
+
 
 /* На мобильных сохраняем ту же логику, но не выталкиваем
    портрет за пределы узкой композиции на целый сантиметр дополнительно. */
@@ -6854,11 +6775,11 @@ html.home-page #appointmentModal .appointment-submit {
 ========================================================= */
 
 /* Возвращаем композицию на 1 см вправо относительно предыдущей правки. */
-@media (min-width: 901px) {
+
   html.home-page .hero-visual {
     transform: translateX(-1cm) !important;
   }
-}
+
 
 /* На мобильном возвращаем исходное положение после прошлого сдвига. */
 @media (max-width: 900px) {
@@ -6907,21 +6828,19 @@ html.home-page body > .site-header .nav-button {
   font-size: 17px !important;
 }
 
-@media (max-width: 600px) {
-}
+
 
 /* TYPE SCALE CORRECTION — header controls smaller, main section navigation larger. */
-@media (min-width: 901px) {
+
   html.home-page body > .site-header .nav-button {
     font-size: 15px !important;
   }
-}
+
 
 @media (min-width: 601px) and (max-width: 900px) {
 }
 
-@media (max-width: 600px) {
-}
+
 
 /* =========================================================
    HERO — PORTRAIT SCALE + LOWER DIFFUSED ELLIPTICAL HALO
@@ -6975,14 +6894,14 @@ html.home-page .hero-visual {
 
 
 
-@media(min-width:901px){
+
   html.home-page .hero-editorial{
     position:absolute!important;
     inset:0!important;
     isolation:isolate!important;
   }
   html.home-page .hero-editorial-copy{position:absolute!important;z-index:3!important}
-}
+
 @media(max-width:900px){
 }
 
@@ -7107,13 +7026,13 @@ html.home-page .hero-visual {
    The horizontal/vertical sliders affect only the portrait.
    The room background stays in its own fixed position.
 ========================================================= */
-@media (min-width: 901px) {
+
   html.home-page .hero-visual {
     left: calc(45% + 5cm) !important;
     right: 0 !important;
     overflow: hidden !important;
   }
-}
+
 @media (max-width: 900px) {
 }
 
@@ -7144,11 +7063,7 @@ html.home-page .hero-visual {
   .hero-color-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-color-control { grid-template-columns: 64px minmax(55px, 1fr) 34px; }
 }
-@media (max-width: 560px) {
-  .hero-color-controls { grid-template-columns: 1fr; gap: 5px; }
-  .hero-color-control { grid-template-columns: 86px minmax(80px, 1fr) 38px; }
-  .hero-color-actions { flex-wrap: wrap; justify-content: flex-start; }
-}
+
 
 /* FIX: isolate each developer panel; hidden panels must never be revived by layout rules. */
 #developer-panel-content > [hidden],
@@ -7248,11 +7163,11 @@ html.home-page .hero-nav-divider {
 /* FINAL HEADER BLEED FIX:
    The background is positioned 2px above the header bottom.
    Allow the visual wrapper to expose that overflow instead of clipping it. */
-@media (min-width: 901px) {
+
   html.home-page .hero-visual {
     overflow: visible !important;
   }
-}
+
 
 /* Dedicated one-centimetre control strip for moving only the right-side
    room/background photograph. The four directions remain on one line. */
@@ -7334,7 +7249,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item {font-fami
 
 
 /* NEXT HOMEPAGE ALIGNMENT — title, divider and full-height navigation field. */
-@media (min-width: 901px) {
+
   /* Move the hero heading 1 cm up and 0.5 cm right from its current position. */
   html.home-page .hero-editorial-copy {
     left: calc(32.5% - 2cm) !important;
@@ -7368,7 +7283,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item {font-fami
   html.home-page .main-content .menu-section > .section-menu {
     background: transparent !important;
   }
-}
+
 
 /* NAVIGATION POLISH — larger type, soft left-side glow and blue-grey divider. */
 html.home-page .main-content .menu-section {
@@ -7385,8 +7300,8 @@ html.home-page .main-content .menu-section .section-menu > .menu-item {
 }
 
 /* Desktop divider: 2 px thick, 1 cm longer, in #526B82. */
-@media (min-width: 901px) {
-}
+
+
 
 /* Keep the same color and 2 px thickness when the divider becomes horizontal. */
 @media (max-width: 900px) {
@@ -7398,22 +7313,22 @@ html.home-page .main-content .menu-section > .section-menu {background: transpar
 
 /* Remove the separate pale olive panel behind the left navigation.
    Keep the page background and all navigation typography/positioning unchanged. */
-@media (min-width: 901px) {
+
   html.home-page .main-content .menu-section {
     background: transparent !important;
     background-color: transparent !important;
     box-shadow: none !important;
   }
-}
+
 
 html.home-page .hero-visual { position:absolute!important;isolation:isolate!important;overflow:visible!important; }
 
 /* Place the vertical divider 1 cm before the "Психологическая помощь" heading. */
-@media (min-width: 901px) {
+
   html.home-page .hero-nav-divider {
     left: calc(32.5% - 3cm) !important;
   }
-}
+
 
 /* FINAL EDITORIAL REFINEMENTS — header typography, capsule geometry and hero alignment. */
 
@@ -7428,8 +7343,7 @@ html.home-page body > .site-header .nav-button {
 #contactsModal {
   border-radius: 20px !important;
 }
-@media (max-width: 600px) {
-}
+
 
 /* Remove the duplicate lower rule immediately above the signature. */
 #contactsModal .contacts-footer {
@@ -7437,14 +7351,14 @@ html.home-page body > .site-header .nav-button {
 }
 
 /* Shift the heading and its adjacent divider left together, preserving their gap. */
-@media (min-width: 901px) {
+
   html.home-page .hero-editorial-copy {
     left: calc(32.5% - 3cm) !important;
   }
   html.home-page .hero-nav-divider {
     left: calc(32.5% - 4cm) !important;
   }
-}
+
 
 /* CSS audit isolation — candidate #242; original rule retained. */
 @media not all {
@@ -7467,12 +7381,12 @@ html.home-page .hero-background {
 }
 
 /* Extend the left-side photo visibility by exactly 2 cm on desktop. */
-@media (min-width: 901px) {
+
   html.home-page .hero-visual {
     left: calc(45% + 3cm) !important;
     right: 0 !important;
   }
-}
+
 
 .hero-wall-atmosphere-panel {
   background: rgba(33,29,25,.95) !important;
@@ -7601,7 +7515,7 @@ html.home-page .hero-nav-divider.divider-mist {
 html.home-page .hero-nav-divider::after { display: none !important; }
 
 /* WALL HALO POSITION FIX — align the light field to the full hero, not the right photo stage. */
-@media (min-width: 901px) {
+
   /* .hero-visual starts at 45% + 3cm; extend only the light layer back
      across the text column so its 50% coordinate is the hero's true center. */
   html.home-page .hero-multi-light-layer {
@@ -7609,11 +7523,11 @@ html.home-page .hero-nav-divider::after { display: none !important; }
     right: auto !important;
     width: calc(100% + 45% + 3cm) !important;
   }
-}
+
 
 /* WALL HALO + SOFT SHADOWS — upper-left placement and 3cm shadow shift. */
 /* The lighting field spans the full hero canvas, independent of the right photo stage. */
-@media (min-width: 901px) {
+
   html.home-page .hero-visual { overflow: visible !important; }
   html.home-page .hero-multi-light-layer {
     left: calc(-1 * (45% + 3cm)) !important;
@@ -7621,7 +7535,7 @@ html.home-page .hero-nav-divider::after { display: none !important; }
     width: calc(100% + 45% + 3cm) !important;
     overflow: visible !important;
   }
-}
+
 /* Mobile: align the light with the upper-left edge of the visible hero area. */
 @media (max-width: 900px) {
 }
@@ -7656,7 +7570,7 @@ html.home-page .main-content .menu-section {
 }
 
 /* The wall layers now span the complete hero canvas, not just the photo column. */
-@media (min-width: 901px) {
+
   html.home-page .hero-visual {
     left: 0 !important;
     right: 0 !important;
@@ -7684,7 +7598,7 @@ html.home-page .main-content .menu-section {
     width: auto !important;
     z-index: 5 !important;
   }
-}
+
 
 /* Keep the existing lamp and both soft-shadow coordinates unchanged. */
 
@@ -7706,7 +7620,7 @@ html.home-page .hero-background { z-index:5 !important; }
 
 /* RESTORE ORIGINAL RIGHT-HAND PHOTO POSITION.
    Keep the photo above the full-width wall and texture layers. */
-@media (min-width: 901px) {
+
   html.home-page .hero-background {
     left: calc(45% + 3cm) !important;
     right: 0 !important;
@@ -7719,13 +7633,13 @@ html.home-page .hero-background { z-index:5 !important; }
     background-size: cover !important;
     background-repeat: no-repeat !important;
   }
-}
+
 
 /* FLUID DESKTOP GEOMETRY
    Replace physical cm/mm offsets with bounded viewport-relative values.
    The composition keeps the same proportions across desktop monitor sizes.
    Mobile styles below 900px are intentionally untouched. */
-@media (min-width: 901px) {
+
   :root {
     --hero-stage-top: clamp(92px, 7.5vh, 112px);
     --hero-stage-height: calc(100dvh - var(--hero-stage-top));
@@ -7762,7 +7676,7 @@ html.home-page .hero-background { z-index:5 !important; }
   html.home-page .hero-gentle-shade-bottom {
     right: calc(14% + var(--hero-shadow-offset)) !important;
   }
-}
+
 
 /* PHOTO MOVEMENT — restore the controller after the final photo-layer overrides.
    The final background-image declaration previously reset background-position,
@@ -7908,8 +7822,7 @@ html.home-page .hero-background {
 @media (min-width: 601px) and (max-width: 900px) {
 }
 
-@media (max-width: 600px) {
-}
+
 
 /* Transition settings window — compact control groups inspired by the supplied layout,
    using the existing site's interface styling rather than the prototype's palette. */
@@ -8105,8 +8018,7 @@ html.home-page.hero-photo-original-colors .hero-photo-soft-blur {
 }
 @media (max-width: 1024px) {
 }
-@media (max-width: 600px) {
-}
+
 
 /* =========================================================
    HOME — ШАПКА «СВЕТОВАЯ ДЫМКА» И НЕПРЕРЫВНЫЙ РАЗДЕЛИТЕЛЬ
@@ -8175,7 +8087,7 @@ html.home-page .main-content > .col-divider {
    Existing menu markup, data attributes, links and JS remain intact.
    Drawer, hero copy, photo, header and mobile layout are untouched.
 ========================================================= */
-@media (min-width: 901px) {
+
   html.home-page .main-content .menu-section {
     position: absolute !important;
     isolation: isolate !important;
@@ -8333,11 +8245,11 @@ html.home-page .main-content > .col-divider {
   }
 
   
-}
+
 
 /* Refine the navigation edge into three independent transition layers,
    matching the approved standalone demonstration. */
-@media (min-width: 901px) {
+
   html.home-page .main-content .menu-section::after {
     content: none !important;
     display: none !important;
@@ -8401,13 +8313,13 @@ html.home-page .main-content > .col-divider {
     filter: none !important;
     opacity: 1 !important;
   }
-}
+
 
 /* =========================================================
    HOMEPAGE — SINGLE FADING NAVIGATION DIVIDER + MATCHED CTA
    Retires the duplicate navigation-edge rule and old header CTA color.
 ========================================================= */
-@media (min-width: 901px) {
+
   /* The single retained separator uses the same warm fade as the former divider. */
   html.home-page .main-content > .col-divider {
     display: block !important;
@@ -8464,7 +8376,7 @@ html.home-page body > .site-header .appointment-button:hover,
   }
 }
 /* END CSS audit isolation — candidate #231 */
-}
+
 
 @media (max-width: 900px) {
 }
@@ -8473,7 +8385,7 @@ html.home-page body > .site-header .appointment-button:hover,
    Move the hero heading by the same horizontal delta, preserving its gap to the line.
    Reduce only the warm champagne glow in the header; keep the gradient geometry
    and the olive navigation palette unchanged. */
-@media (min-width: 901px) {
+
   html.home-page .main-content > .col-divider {
     left: calc(5.5% + clamp(280px, 22.5vw, 420px) - 5.5vw) !important;
   }
@@ -8499,10 +8411,10 @@ html.home-page body > .site-header .appointment-button:hover,
         rgba(248, 244, 236, 0) 100%
       ) !important;
   }
-}
+
 
 /* Keep the complete hero copy safely to the right of the navigation divider. */
-@media (min-width: 901px) {
+
   html.home-page .hero-editorial-copy {
     left: calc(
       5.5% + clamp(280px, 22.5vw, 420px) - 5.5vw
@@ -8511,7 +8423,7 @@ html.home-page body > .site-header .appointment-button:hover,
     width: min(48%, 720px) !important;
     max-width: 720px !important;
   }
-}
+
 
 /* TRANSITION V1 PARKED — preserve its source, but remove every visual contribution.
    V2 has a dedicated mount point and a separate --hero-transition-v2-* namespace. */
@@ -8600,9 +8512,7 @@ html.home-page .hero-transition-legacy-tab:disabled {
 @media (max-width: 900px) {
   .hero-transition-v2-controls { grid-template-columns: repeat(2,minmax(120px,1fr)) !important; }
 }
-@media (max-width: 560px) {
-  .hero-transition-v2-controls { grid-template-columns: 1fr !important; }
-}
+
 
 /* PHOTO MOVEMENT PANEL — three compact horizontal controls, 4 cm each. */
 .hero-background-move-panel {
@@ -8798,7 +8708,7 @@ html.home-page .hero-background {
       rgba(226,213,192,0) 100%) !important;
   }
 
-  @media (min-width: 901px) {
+  
     html.home-page .hero-transition-blur-layer,
     html.home-page .hero-transition-ambient-layer {
       left: calc(45% + 3cm - var(--transition-blur-radius,18px) * 1.2) !important;
@@ -8806,10 +8716,9 @@ html.home-page .hero-background {
     html.home-page .hero-transition-ambient-layer {
       left: calc(45% + 3cm - var(--transition-blur-radius,18px) * 1.8) !important;
     }
-  }
+  
 }
-@media (max-width: 600px) {
-}
+
 
 /* CURRENT WALL TEXTURE IN BOTH ACTIVE AREAS.
    The hero overlay sits above the active V2 atmospheric veil, but fades out
@@ -8964,7 +8873,7 @@ html.home-page body > .site-header {
 :root {
   --hero-photo-left-extension: 5.25vw;
 }
-@media (min-width: 901px) {
+
   html.home-page .hero-background {
     left: calc(45% + var(--hero-photo-gutter, clamp(48px, 6vw, 112px)) - var(--hero-photo-left-extension)) !important;
   }
@@ -8974,7 +8883,7 @@ html.home-page body > .site-header {
   html.home-page .hero-transition-ambient-layer {
     left: calc(45% + var(--hero-photo-gutter, clamp(48px, 6vw, 112px)) - var(--hero-photo-left-extension) - var(--transition-blur-radius,18px) * 1.8) !important;
   }
-}
+
 @media (min-width: 601px) and (max-width: 900px) {
 }
 
@@ -9002,7 +8911,7 @@ html.home-page body > .site-header {
 /* HOMEPAGE — LET THE PHOTO TRANSITION EXTEND BENEATH THE HEADER.
    The visual stage remains clipped; its parent no longer clips the upper
    extension. The header retains its higher stacking order. */
-@media (min-width: 901px) {
+
   html.home-page .hero-editorial {
     overflow: visible !important;
   }
@@ -9011,7 +8920,7 @@ html.home-page body > .site-header {
     bottom: 5mm !important;
     overflow: hidden !important;
   }
-}
+
 
 /* Match the header booking button to the hero consultation CTA. */
 html.home-page .site-header .appointment-button {
@@ -9037,7 +8946,7 @@ html.home-page .hero-lamp-warm-core {
 
 /* NAVIGATION DIVIDER — no warm glow on the navigation side; a restrained
    neutral-white reflection falls only into the ivory content area. */
-@media (min-width: 901px) {
+
   html.home-page .main-content .menu-section > .nav-transition-wide,
   html.home-page .main-content .menu-section > .nav-transition-mist {
     display: none !important;
@@ -9070,15 +8979,15 @@ html.home-page .hero-lamp-warm-core {
     );
     filter: blur(15px);
   }
-}
+
 
 /* FINAL HOMEPAGE OVERRIDE — double the divider thickness and lock
    the header booking button to the requested blue-grey in every state. */
-@media (min-width: 901px) {
+
   html.home-page .main-content > .col-divider {
     width: 2px !important;
   }
-}
+
 html.home-page body > .site-header .appointment-button,
 html.home-page body > .site-header .appointment-button:hover,
 html.home-page body > .site-header .appointment-button:focus,
@@ -9091,7 +9000,7 @@ html.home-page body > .site-header .appointment-button:active {
 
 /* HEADER SHADOW — restrained warm-grey shade on the left,
    distinct soft white reflection over the portrait on the right. */
-@media (min-width: 901px) {
+
   html.home-page .hero-visual {
     bottom: 0 !important;
   }
@@ -9140,7 +9049,7 @@ html.home-page body > .site-header .appointment-button:active {
     );
     filter: blur(17px);
   }
-}
+
 
 /* NAVIGATION TYPOGRAPHY + HOVER — preserve the existing panel surface,
    dimensions, drawer triggers and spacing; update only type and interaction. */
@@ -9185,7 +9094,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover {c
 
 
 /* Slightly deepen the existing warm-grey divider without changing its width or fade. */
-@media (min-width: 901px) {
+
   html.home-page .main-content > .col-divider {
     background: linear-gradient(
       180deg,
@@ -9194,11 +9103,11 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover {c
       rgba(157, 121, 82, 0) 100%
     ) !important;
   }
-}
+
 
 /* NAVIGATION MARKERS — make the guide, active segment and dot feel like
    one quiet animated detail; keep the idle state deliberately understated. */
-@media (min-width: 901px) {
+
 
   /* Requested blue-grey divider; retain its existing 2px width and fade. */
   html.home-page .main-content > .col-divider {
@@ -9209,7 +9118,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:hover {c
       rgba(82, 107, 130, 0) 100%
     ) !important;
   }
-}
+
 
 
 
@@ -9235,8 +9144,7 @@ html.home-page body > .site-header .appointment-button:active {
   transform: scale(1.04) !important;
 }
 
-@media (max-width: 600px) {
-}
+
 
 @media (prefers-reduced-motion: reduce) {
   html.home-page body > .site-header .nav-button,
@@ -9355,7 +9263,7 @@ html.home-page body > .site-header .nav-button:focus-visible {
 
 /* Divider: one third thinner than the previous 2px treatment,
    in the requested #2D3748 blue-charcoal. */
-@media (min-width: 901px) {
+
   html.home-page .main-content > .col-divider {
     width: 1.33px !important;
     background: linear-gradient(
@@ -9365,7 +9273,7 @@ html.home-page body > .site-header .nav-button:focus-visible {
       rgba(45, 55, 72, 0) 100%
     ) !important;
   }
-}
+
 
 /* Hero title “Психологическая помощь”. */
 html.home-page .hero-editorial-title {
@@ -9899,8 +9807,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
 }
 @media (max-width: 919px) {
 }
-@media (max-width: 600px) {
-}
+
 
 
 /* FINAL TONE + POSITION REFINEMENT — method/format panels and drawer close. */
@@ -9925,7 +9832,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
 }
 
 /* HOMEPAGE HEADER EDGE — narrower, lighter shadow with a clearer seam. */
-@media (min-width: 901px) {
+
   html.home-page body > .site-header {
     border-bottom: 1px solid rgba(255, 255, 255, .88) !important;
   }
@@ -9955,7 +9862,7 @@ html.home-page .main-content .menu-section .section-menu > .menu-item-4:focus-vi
     ) !important;
     filter: blur(9px) !important;
   }
-}
+
 
 
 /* =========================================================
@@ -10146,4 +10053,57 @@ html.home-page body > .site-header .site-name .site-name-title {
 }
 ::view-transition-new(root) {
   animation: page-navigation-fade-in 180ms ease-in-out both;
+}
+
+
+/* FIXED DESKTOP CANVAS — narrow browser windows use native page scrolling.
+   Keep the established desktop composition; do not reflow it into a phone layout. */
+html {
+  min-width: 0;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+}
+html.home-page {
+  min-width: 901px !important;
+}
+html.home-page body {
+  width: 901px !important;
+  min-width: 901px !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 100dvh !important;
+  overflow: visible !important;
+}
+html.home-page body > .site-header,
+html.home-page body > .main-content {
+  width: 901px !important;
+  min-width: 901px !important;
+  max-width: none !important;
+}
+body.articles-page {
+  width: 901px !important;
+  min-width: 901px !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+
+/* Information drawer: its inner desktop canvas can be scrolled in both axes
+   when the browser viewport is narrower than the established layout. */
+#sideDrawer {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+#sideDrawer .drawer-inner {
+  width: max(901px, 100%) !important;
+  min-width: 901px !important;
+  overflow: visible !important;
+}
+#sideDrawer #drawerViewport {
+  width: 100% !important;
+  min-width: 901px !important;
+  max-width: none !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
 }
