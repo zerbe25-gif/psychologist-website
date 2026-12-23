@@ -10090,8 +10090,6 @@ body.articles-page {
 /* Information drawer: its inner desktop canvas can be scrolled in both axes
    when the browser viewport is narrower than the established layout. */
 #sideDrawer {
-  width: 100vw !important;
-  max-width: 100vw !important;
   overflow-x: auto !important;
   overflow-y: hidden !important;
 }
