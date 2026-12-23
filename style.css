@@ -2874,29 +2874,6 @@ body.cost-modal-open #developer-panel {
 @media(max-width:520px){
 }
 
-/* DESKTOP PAGE TRANSITION — curtain is present before decorative layers */
-@media (min-width: 768px) {
-  .page-transition-curtain {
-    position: fixed;
-    inset: 0;
-    z-index: 2147483000;
-    pointer-events: none;
-    background: #F3F6F3;
-    box-shadow: 0 18px 55px rgba(35,48,54,.10);
-    transform: translate3d(0,105%,0);
-    will-change: transform;
-    backface-visibility: hidden;
-  }
-
-  html.page-transition-pending .page-transition-curtain {
-    transform: translate3d(0,0,0);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .page-transition-curtain { display: none !important; }
-}
-
 /* FIRST VISIT — soft hybrid reveal (home page only).
    The page background and decorative layers stay visible and untouched. */
 html.initial-load-pending .site-header,
@@ -10188,4 +10165,22 @@ html.home-page body > .site-header .site-name .site-name-title {
   #sideDrawer #drawerViewport > .drawer-header {
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* HOME <-> ARTICLES — subtle cross-document fade (180ms, no movement).
+   The pages opt in individually through their head styles. */
+@keyframes page-navigation-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes page-navigation-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+::view-transition-old(root) {
+  animation: page-navigation-fade-out 180ms ease-out both;
+}
+::view-transition-new(root) {
+  animation: page-navigation-fade-in 180ms ease-in both;
 }

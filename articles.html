@@ -7,16 +7,6 @@ permalink: /articles.html
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>
-      try {
-        if (window.matchMedia("(min-width: 768px)").matches &&
-            !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-            (sessionStorage.getItem("psychologistPageTransition") === "enter" ||
-            performance.getEntriesByType("navigation")[0]?.type === "back_forward")) {
-          document.documentElement.classList.add("page-transition-pending");
-        }
-      } catch (error) {}
-    </script>
     <meta name="theme-color" content="#F2F7F6">
     <title>Статьи — Сергей Цербе</title>
     <meta name="description" content="Авторские статьи о ментальном здоровье, отношениях и психологической самоподдержке.">
@@ -644,10 +634,20 @@ permalink: /articles.html
         }
 
     </style>
-</head>
+<style>
+      /* Short cross-document fade between the homepage and articles. */
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>
+  </head>
 
 <body class="articles-page">
-    <div class="page-transition-curtain" aria-hidden="true"></div>
     <!-- Единая шапка сайта -->
     <script src="site-header.js?v=20261211-shared"></script>
 
@@ -1379,7 +1379,6 @@ permalink: /articles.html
     })();
     </script>
 
-    <script src="page-transition.js?v=20261117-curtain-dom1"></script>
 </body>
 </html>
 <!-- rebuild: latest posts -->
