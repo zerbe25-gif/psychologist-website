@@ -10098,7 +10098,7 @@ body.articles-page {
 #sideDrawer .drawer-inner {
   width: max(901px, 100%) !important;
   min-width: 901px !important;
-  overflow: visible !important;
+  overflow: hidden !important;
 }
 #sideDrawer #drawerViewport {
   width: 100% !important;
