@@ -10126,8 +10126,10 @@ html.home-page body > .site-header .site-name .site-name-title {
 }
 
 
-/* HOME <-> ARTICLES — subtle cross-document fade (180ms, no movement).
-   The pages opt in individually through their head styles. */
+/* HOME <-> ARTICLES — matching cross-document fade, without geometry movement.
+   Disable the browser's default root-group interpolation: pages have different
+   dimensions, and that interpolation can make one navigation direction feel
+   subtly different. Only the old/new snapshots fade. */
 @keyframes page-navigation-fade-out {
   from { opacity: 1; }
   to { opacity: 0; }
@@ -10136,9 +10138,12 @@ html.home-page body > .site-header .site-name .site-name-title {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+::view-transition-group(root) {
+  animation: none;
+}
 ::view-transition-old(root) {
-  animation: page-navigation-fade-out 180ms ease-out both;
+  animation: page-navigation-fade-out 180ms ease-in-out both;
 }
 ::view-transition-new(root) {
-  animation: page-navigation-fade-in 180ms ease-in both;
+  animation: page-navigation-fade-in 180ms ease-in-out both;
 }
