@@ -4,18 +4,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script>
-      try {
-        const path = window.location.pathname;
-        const isHomePage = path === "/" || path.endsWith("/") || path.endsWith("/index.html");
-        const alreadyShown = sessionStorage.getItem("psychologistInitialRevealSeen") === "1";
-        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (isHomePage && !alreadyShown && !reducedMotion) {
-          document.documentElement.classList.add("initial-load-pending");
-          sessionStorage.setItem("psychologistInitialRevealSeen", "1");
-        }
-      } catch (error) {}
-    </script>
   <meta name="theme-color" content="#E7E8DF">
 
   <title>Сергей Цербе — психологическое консультирование</title>
@@ -831,6 +819,5 @@
   </script>
   <script src="drawer-motion.js?v=20261209-short-viewport-v3"></script>
 
-  <script src="initial-load.js?v=20261128-olive-background-v1"></script>
 </body>
 </html>
