@@ -10067,7 +10067,7 @@ html.home-page {
   min-width: 901px !important;
 }
 html.home-page body {
-  width: 901px !important;
+  width: 100% !important;
   min-width: 901px !important;
   max-width: none !important;
   height: auto !important;
@@ -10076,12 +10076,12 @@ html.home-page body {
 }
 html.home-page body > .site-header,
 html.home-page body > .main-content {
-  width: 901px !important;
+  width: 100% !important;
   min-width: 901px !important;
   max-width: none !important;
 }
 body.articles-page {
-  width: 901px !important;
+  width: 100% !important;
   min-width: 901px !important;
   max-width: none !important;
   overflow: visible !important;
