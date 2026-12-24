@@ -10105,3 +10105,17 @@ body.articles-page {
   overflow-x: auto !important;
   overflow-y: auto !important;
 }
+
+/* INITIAL PAGE REVEAL — desktop and tablet only.
+   This is separate from the existing 180ms View Transition between pages. */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  html.home-page body,
+  body.articles-page {
+    animation: initial-page-reveal 420ms ease-out both;
+  }
+
+  @keyframes initial-page-reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
