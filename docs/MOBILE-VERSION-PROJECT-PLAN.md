@@ -226,9 +226,13 @@ Do not invent, generate, or select replacement photographs. When implementation 
 
 ## 8.4 Phase 1 content-parity status
 
-**User decisions now recorded:** browser site is the source of truth; free diagnostic meeting is included on mobile as a 30-minute free introductory meeting; cost is a modal opened from the last menu item after Articles; booking modal should match the browser flow; two image slots are reserved for later user uploads.
+**User decisions now recorded:** browser site is the source of truth; free diagnostic meeting is included on mobile as a 30-minute free introductory meeting; cost is a modal opened from the last menu item after Articles; booking modal should match the browser flow; two image slots are reserved for later user uploads. Five technical checks (nested scrolling, horizontal swipe, dynamic viewport height, keyboard behavior, safe-area insets) are separately tracked within Phase 1.
 
-**Still to complete in Phase 1:** verify exact method and all seven practice-topic copy blocks; verify the article source collection, image references, and category taxonomy; confirm the current live/browser contact and booking behavior against the repository; inventory the two image slots and their source assets. Then produce the final parity checklist before implementation.
+**Repository cross-check note:** the current `main/index.html` source does not contain a dedicated “Бесплатная диагностическая сессия” entry or the phrase “диагностическая встреча”. The user's instruction is recorded as authoritative for the mobile version (30 minutes, free, getting acquainted). Before final content sign-off, reconcile this difference with the live browser page; do not change the browser version.
+
+**Image source note:** the current desktop hero background references `images/photos/Fond-3.webp` with `images/photos/Fond-3.png` fallback. Treat this as a candidate reference for “Фото №1 — главное фото”, not as the final mobile image. The user plans to upload a revised image. “Фото №2 — изображение раздела «О методе»” remains a separate upload slot; the prototype currently temporarily reuses image 1.
+
+**Still to complete in Phase 1:** verify exact method and all seven practice-topic copy blocks; verify the article source collection, image references, and category taxonomy; confirm the current live/browser contact and booking behavior against the repository; confirm whether the desktop hero asset above is the intended source for Фото №1; inventory the two image slots. Then produce the final parity checklist before implementation.
 
 
 ## 9. Session handoff checklist
