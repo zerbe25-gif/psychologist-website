@@ -27,7 +27,7 @@ This is a long-running project. At the beginning of each new work session, read 
 
 | Phase | Work | Status |
 |---|---|---|
-| 1 | Inspect the supplied mobile HTML prototype: structure, content, CSS, JavaScript, assets, interactions, and limitations. Compare its content with the live site's source of truth. | **In progress** |
+| 1 | Inspect the supplied mobile HTML prototype: structure, content, CSS, JavaScript, assets, interactions, and limitations. Compare its content with the live site's source of truth. | **In progress — five technical sub-tasks and content parity requirements recorded below** |
 | 2 | Define the mobile information architecture and content parity checklist. Identify any missing, duplicated, placeholder, or demo-only content and agree how it should behave. | Not started |
 | 3 | Explore and approve the visual direction: palette, typography, spacing, cards, buttons, imagery, and component language. | Palette direction selected; detailed design pending |
 | 4 | Plan responsive behavior for different phone widths, heights, pixel densities, orientations, browser chrome, and safe areas. | Not started |
@@ -165,6 +165,71 @@ The prototype has been compared with the current `main` versions of `index.html`
 ## 11. Updated next step
 
 Complete Phase 1 by reconciling all remaining content and assets: exact section copy, education details, practice formats, cost information, contact links, booking submission behavior, article collection/categories/URLs, and image assets. Record which content is to be duplicated, which elements are mobile-specific presentation, and which details require the user's decision. Do not start implementation until this inventory is agreed.
+
+
+## 8.2 Phase 1 — required technical sub-tasks
+
+Track these as five separate sub-tasks within Phase 1 (prototype study). They are not separate project phases:
+
+1. **Nested scrolling:** test the prototype's independently scrolling content/article containers and document-level `overflow: hidden` on iOS Safari and Android browsers. Check vertical momentum, scroll boundaries, background scroll locking, and modal/drawer scrolling.
+2. **Horizontal swipe behavior:** test the shell-wide swipe handler that opens/closes the article view. Ensure it does not hijack vertical scrolling, interfere with controls, or conflict with browser edge/back gestures. Keep or redesign the gesture only after testing.
+3. **Dynamic viewport height:** test the current `100vh` / `100dvh` sizing as browser toolbars appear/disappear and when orientation changes. Avoid clipped content and unstable fixed panels.
+4. **On-screen keyboard:** test the booking modal and all inputs with the iOS/Android keyboard open. Ensure focused fields, submit controls, modal scrolling, and close controls remain reachable.
+5. **Safe-area insets:** verify top and bottom padding around the notch/Dynamic Island, status area, rounded corners, and home-indicator area for fixed headers, menu, drawers, and modals.
+
+## 8.3 Content authority and parity — user decision
+
+**The current browser/desktop website is the sole source of truth for mobile content.** Mobile may change layout, interaction, and presentation, but the substance and current factual details must match the browser version. Add missing material from the browser version and remove outdated, placeholder, invented, or extra prototype content. Do not edit the browser version as part of this mobile work.
+
+The user has clarified that the free diagnostic meeting is an intended mobile feature, despite it not appearing as a dedicated item in the current repository's browser-page source. For the mobile version, include it as a selectable item in “Форматы совместной работы” that opens a compact information modal with:
+- Title: “Бесплатная диагностическая сессия”.
+- Duration: 30 minutes.
+- Price: free; no payment required.
+- Purpose: getting acquainted.
+This is a mobile-specific presentation of the user's confirmed requirement. Do not add or change this item on the browser site.
+
+### Content to bring into mobile from the browser site
+
+- **Method:** use the browser site's current description of the integrative psychodynamic approach and biopsychosocial model, including the relation between inner psychological processes, social/cultural context, and biological factors. Preserve the accompanying therapeutic-alliance quote and its attribution.
+- **Three dimensions:** preserve all three current topics and explanations: psychological level, social context, and biological resource.
+- **Practice requests:** preserve all seven current topics and their complete descriptions: relationships; communication with children; sexual identity; trauma and loss; emotional experiences; emigration; clinical conditions. Remove any shortened or altered prototype wording that changes the meaning.
+- **Work rhythm:** preserve the current short-term therapy and long-term therapy descriptions and the “Ознакомительный формат” (5–10 meetings) description.
+- **Education:** use all six current browser-site entries and their exact current descriptions: psychotherapist; psychiatrist; higher medical education (Samara State Medical University); St Petersburg School of Psychoanalysis; advanced training “Теория психоанализа” (including the current browser wording and named instructor); group psychotherapy training. The prototype's generic substitute wording for psychoanalytic theory must be replaced with the browser wording.
+- **Contacts:** use the browser site's current email `SergeiT2026@gmail.com`, phone `+49 177 3469616`, and current Facebook profile. Use the existing WhatsApp link where the browser booking flow offers it. Remove the prototype's incorrect/placeholder email, truncated phone, and disabled Facebook link.
+- **Prices:** reproduce the current browser site's values exactly in the mobile cost modal:
+  - Individual work — 50 minutes — 40–50 € / 4000–5000 ₽.
+  - Work with couples — 60–90 minutes — 60–80 € / 6000–8000 ₽.
+  - Work with teenagers — 50 minutes — 40–50 € / 4000–5000 ₽.
+  - Note: “Стоимость обсуждается индивидуально на первой встрече.”
+- **Articles:** for now, preserve the current browser site's article titles, images, categories, and actual destinations rather than relying on prototype demo cards or alert-only links. The detailed articles-page design and behavior are a separately planned work item; do not expand that work during the current content pass unless needed to establish parity.
+- **Booking:** reproduce the browser site's real booking modal content and submission behavior in a mobile-sized modal, not a demo alert. Current browser form fields are name, email, requested format, and optional request/message; the current site submits to its configured Formspree endpoint and shows success/error feedback. Preserve the WhatsApp contact route. Adapt sizing, scrolling, keyboard handling, and safe areas for phones without changing the meaning or removing fields.
+
+### Mobile menu and cost modal requirement
+
+Add a **“Стоимость”** item to the mobile menu directly **below “Статьи”**, as the last menu item. Selecting it must open a compact modal/popup over the current mobile view; it must not navigate to a separate page. The modal must reproduce the exact price list and note above, with a close control and phone-friendly scrolling if needed.
+
+### Image placeholders and future image task
+
+Keep two clearly named image slots in the mobile content inventory:
+- **Фото №1 — главное фото:** use as a temporary slot for the main/hero image; the user plans to provide a revised version of the image currently used on the browser site's home page.
+- **Фото №2 — изображение раздела «О методе»:** currently shown in the prototype as a temporary repeat of Фото №1; the user will provide a separate final image or confirm reuse later.
+
+Do not invent, generate, or select replacement photographs. When implementation reaches the image task, ask the user to upload the files and then provide the exact repository filenames, recommended dimensions/aspect ratios, and optimization requirements. The user intends to supply both images separately. The detailed articles imagery task remains separate.
+
+### Booking and menu requirements — acceptance checks
+
+- The booking button opens a modal, not a new page.
+- The mobile modal contains the same information and fields as the browser booking modal and uses the same real submission route and success/error behavior.
+- The “Стоимость” menu item appears immediately after “Статьи” and opens a modal, not a page.
+- The free diagnostic item opens its own compact information modal and clearly states 30 minutes, free/no payment, and getting acquainted.
+- All overlays remain usable with phone scrolling, safe-area insets, and the on-screen keyboard.
+
+## 8.4 Phase 1 content-parity status
+
+**User decisions now recorded:** browser site is the source of truth; free diagnostic meeting is included on mobile as a 30-minute free introductory meeting; cost is a modal opened from the last menu item after Articles; booking modal should match the browser flow; two image slots are reserved for later user uploads.
+
+**Still to complete in Phase 1:** verify exact method and all seven practice-topic copy blocks; verify the article source collection, image references, and category taxonomy; confirm the current live/browser contact and booking behavior against the repository; inventory the two image slots and their source assets. Then produce the final parity checklist before implementation.
+
 
 ## 9. Session handoff checklist
 
