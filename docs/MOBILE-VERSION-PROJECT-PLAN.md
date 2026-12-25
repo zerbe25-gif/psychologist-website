@@ -124,6 +124,48 @@ The uploaded file is a self-contained HTML prototype with inline CSS and JavaScr
 
 These are inspection findings and questions, not a final implementation specification. Verify them against the repository and live site before coding.
 
+
+
+## 8.1 Phase 1 — comparison with the current website (25 December 2026)
+
+The prototype has been compared with the current `main` versions of `index.html`, `articles.html`, and `style.css`.
+
+### Content already represented in the prototype
+- Main introduction and the “О Методе” section.
+- The three dimensions: psychological, social, and biological.
+- All seven practice-topic headings and their explanatory text.
+- The short-term, long-term, and introductory therapy-duration descriptions.
+- Five education entries (the core medical and psychoanalytic credentials).
+- A small static articles preview and a separate articles listing view.
+
+### Confirmed content gaps or mismatches
+1. **Education:** the current website includes an additional entry, “Групповая психотерапия” (advanced training; project leader Robi Friedman, Israel), which is absent from the prototype.
+2. **Education wording:** the current website's “Повышение квалификации «Теория психоанализа»” description is “Изучение трудов З. Фрейда. Ведущий: Александр Непомнящий (Франция).” The prototype uses a different, more general description. The source-of-truth wording must be reconciled before implementation.
+3. **Practice formats:** the prototype lists four formats (free diagnostic session, individual therapy, work with teenagers, work with couples). The main page does not present this same list as a section; the actual current price modal contains individual work, couples, and teenagers, with durations and prices. Do not assume the prototype's “free diagnostic session” is an existing paid-site offer without user confirmation.
+4. **Pricing:** the current site has a separate cost modal with service types, session durations, price ranges, and a note that cost is discussed individually at the first meeting. The prototype has no pricing content or route to it.
+5. **Contacts:** prototype contact details are incomplete/placeholders and do not match the live site. The current website lists `SergeiT2026@gmail.com`, phone `+49 177 3469616`, a Facebook profile, and WhatsApp. The prototype uses a different email, a shortened phone number, and a Facebook link that is disabled by JavaScript.
+6. **Booking:** the prototype has a visual booking modal but no HTML form. Its submit button only shows a demo alert. The current site has a real booking/request flow and WhatsApp contact route. The final mobile version must use a real, agreed submission path rather than the demo alert.
+7. **Articles:** the current articles page is generated from the site's Jekyll article content; the prototype hard-codes a small subset (two full-list cards and three preview items). Its article links display demo alerts instead of opening article content. The mobile version must reflect the current article collection and real article destinations.
+8. **Article categories:** prototype filter labels and category values need to be compared with the actual categories/tags used by the Jekyll article collection before reproducing filters.
+9. **Images:** the prototype includes one embedded image; other preview thumbnails are placeholders. Real image selection and reuse must be checked against the assets already used by the current website.
+
+### Technical observations to carry forward
+- The prototype is a single HTML document with inline CSS and one inline JavaScript block. Its main content scrolls inside `.main-flow`; the articles view is a separate overlay panel.
+- The document and shell use hidden overflow, while the content and article panel scroll independently. This is a key iOS Safari/Android browser test item, not an implementation decision.
+- The prototype uses `100vh` and `100dvh`, a 430px maximum shell width, and only one `max-width: 520px` media query.
+- A shell-wide horizontal touch-swipe handler opens/closes the article panel. It must be evaluated for conflicts with normal vertical scrolling, browser edge gestures, and controls.
+- Header state depends on `IntersectionObserver` and a threshold of 0.52. This behavior should be checked on short screens and sections whose height exceeds the viewport.
+- Menu and booking layers are positioned inside the phone shell. Safe-area insets and keyboard resizing have not yet been comprehensively handled.
+- The current website uses shared files such as `style.css`, `script.js`, `site-header.js`, and `drawer-motion.js`, as well as existing modal/contact/booking behavior. The mobile implementation architecture must be selected only after tracing these dependencies and deciding how content and actions can be reused safely.
+
+### Phase 1 status
+**Prototype structure and initial content comparison: reviewed.**  
+**Phase 1 remains in progress:** a full content/assets audit and a final list of content decisions still need to be completed before implementation architecture is chosen.
+
+## 11. Updated next step
+
+Complete Phase 1 by reconciling all remaining content and assets: exact section copy, education details, practice formats, cost information, contact links, booking submission behavior, article collection/categories/URLs, and image assets. Record which content is to be duplicated, which elements are mobile-specific presentation, and which details require the user's decision. Do not start implementation until this inventory is agreed.
+
 ## 9. Session handoff checklist
 
 At the start of each new chat/session:
