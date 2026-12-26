@@ -268,6 +268,94 @@ async function clickBackdropOutside(page, backdropSelector, modalSelector) {
     await context.close();
   });
 
+  await test("Phone-only routing keeps desktop and tablets on the browser site", async () => {
+    const phoneContext = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+    });
+    const phonePage = await phoneContext.newPage();
+    await phonePage.goto(baseURL, { waitUntil: "domcontentloaded" });
+    await phonePage.waitForURL(/\\/mobile\\/$/);
+    assert.ok(phonePage.url().endsWith("/mobile/"), "iPhone should be routed to the isolated mobile page");
+    await phoneContext.close();
+
+    const desktopContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const desktopPage = await desktopContext.newPage();
+    await desktopPage.goto(baseURL, { waitUntil: "domcontentloaded" });
+    assert.ok(!desktopPage.url().endsWith("/mobile/"), "non-phone browser should not be routed based only on viewport width");
+    await desktopContext.close();
+
+    const tabletContext = await browser.newContext({
+      viewport: { width: 820, height: 1180 },
+      userAgent: "Mozilla/5.0 (iPad; CPU OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+    });
+    const tabletPage = await tabletContext.newPage();
+    await tabletPage.goto(baseURL, { waitUntil: "domcontentloaded" });
+    assert.ok(!tabletPage.url().endsWith("/mobile/"), "iPad should remain on the browser/tablet site");
+    await tabletContext.close();
+  });
+
+  await test("Mobile vertical scrolling works without shell-wide horizontal swipe navigation", async () => {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    await page.goto(new URL("mobile/", baseURL).toString(), { waitUntil: "domcontentloaded" });
+    const flow = page.locator("#mainFlow");
+    const dimensions = await flow.evaluate(el => ({ scrollHeight: el.scrollHeight, clientHeight: el.clientHeight }));
+    assert.ok(dimensions.scrollHeight > dimensions.clientHeight, "main content should have its own vertical scroll range");
+    await flow.evaluate(el => { el.scrollTop = 320; });
+    await page.waitForTimeout(100);
+    assert.ok(await flow.evaluate(el => el.scrollTop > 0), "main content should scroll vertically");
+    await page.evaluate(() => {
+      const flow = document.querySelector("#mainFlow");
+      const start = new Touch({ identifier: 1, target: flow, clientX: 330, clientY: 260 });
+      const end = new Touch({ identifier: 1, target: flow, clientX: 90, clientY: 258 });
+      flow.dispatchEvent(new TouchEvent("touchstart", { bubbles: true, touches: [start], targetTouches: [start], changedTouches: [start] }));
+      flow.dispatchEvent(new TouchEvent("touchend", { bubbles: true, touches: [], targetTouches: [], changedTouches: [end] }));
+    });
+    assert.ok(page.url().endsWith("/mobile/"), "horizontal swipes must not trigger hidden page navigation");
+    assert.equal(await page.locator("#articlesView").count(), 0, "the old shell-wide swipe article overlay should not exist");
+    await context.close();
+  });
+
+  await test("Mobile overlays lock background scrolling and expose the cost modal", async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.goto(new URL("mobile/", baseURL).toString(), { waitUntil: "domcontentloaded" });
+    const flow = page.locator("#mainFlow");
+    await flow.evaluate(el => { el.scrollTop = 250; });
+    const before = await flow.evaluate(el => el.scrollTop);
+    await page.locator(".menu-toggle").click();
+    await page.waitForFunction(() => document.querySelector("#drawerMenu").classList.contains("is-open"));
+    assert.equal(await flow.evaluate(el => getComputedStyle(el).overflowY), "hidden", "background flow should be locked while the menu is open");
+    await page.locator("#drawerMenu .menu-links li:last-child button").click();
+    await page.waitForFunction(() => document.querySelector("#costModal").classList.contains("is-open"));
+    assert.ok(await page.locator("#costModal").innerText().then(text => text.includes("40–50 € / 4000–5000 ₽")), "cost modal should show current individual price");
+    assert.ok(await page.locator("#costModal").innerText().then(text => text.includes("60–80 € / 6000–8000 ₽")), "cost modal should show current couples price");
+    assert.ok(before >= 0, "background scroll position should be readable while overlays are used");
+    await page.locator("#costModal .close-button").click();
+    await context.close();
+  });
+
+  await test("Mobile viewport sizing follows browser viewport resize", async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.goto(new URL("mobile/", baseURL).toString(), { waitUntil: "domcontentloaded" });
+    const initial = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--app-height")));
+    await page.setViewportSize({ width: 390, height: 700 });
+    await page.waitForFunction(previous => {
+      const current = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--app-height"));
+      return Number.isFinite(current) && current < previous - 50;
+    }, initial);
+    const resized = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--app-height")));
+    assert.ok(resized <= 705 && resized >= 695, "app height should follow the resized visual viewport: " + resized);
+    await context.close();
+  });
+
   const report = { generatedAt: new Date().toISOString(), total: results.length,
     passed: results.filter(item => item.status === "passed").length,
     failed: results.filter(item => item.status === "failed").length, results, failures };
