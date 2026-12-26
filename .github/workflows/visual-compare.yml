@@ -8,6 +8,7 @@ on:
       - "_config.yml"
       - "index.html"
       - "articles.html"
+      - "mobile/**"
       - "_posts/**"
       - "style.css"
       - "script.js"
