@@ -17,6 +17,7 @@ on:
       - ".github/workflows/lighthouse.yml"
       - "PRE-MERGE-CSS-JS-AUDIT.md"
       - ".github/project-notes/**"
+      - "docs/MOBILE-VERSION-PROJECT-PLAN.md"
       - "_config.yml"
       - "index.html"
       - "articles.html"
