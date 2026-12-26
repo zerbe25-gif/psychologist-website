@@ -356,6 +356,83 @@ async function clickBackdropOutside(page, backdropSelector, modalSelector) {
     await context.close();
   });
 
+  await test("Mobile booking modal remains usable when the on-screen keyboard reduces the viewport", async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    await page.goto(new URL("mobile/", baseURL).toString(), { waitUntil: "domcontentloaded" });
+    const opener = page.locator("#screen-1 .primary-cta");
+    await opener.click();
+    await page.waitForFunction(() => document.querySelector("#bookingModal").classList.contains("is-open"));
+    const sheet = page.locator("#bookingModal .booking-sheet");
+    await page.setViewportSize({ width: 390, height: 420 });
+    await page.waitForFunction(() => {
+      const height = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--app-height"));
+      return Number.isFinite(height) && height <= 425;
+    });
+    const message = page.locator("#bookingModal textarea");
+    await message.focus();
+    await page.waitForFunction(() => {
+      const field = document.querySelector("#bookingModal textarea");
+      const viewportBottom = window.visualViewport?.height || window.innerHeight;
+      return field.getBoundingClientRect().bottom <= viewportBottom - 8;
+    });
+    const dimensions = await sheet.evaluate(el => ({ clientHeight: el.clientHeight, scrollHeight: el.scrollHeight, scrollTop: el.scrollTop }));
+    assert.ok(dimensions.scrollHeight > dimensions.clientHeight, "booking sheet should become internally scrollable when the keyboard reduces available height");
+    assert.ok(dimensions.scrollTop > 0, "focused message field should be scrolled into the visible area");
+    const submit = page.locator("#bookingModal button[type=submit]");
+    await submit.scrollIntoViewIfNeeded();
+    assert.ok(await submit.isVisible(), "submit control should remain reachable in the resized booking sheet");
+    await context.close();
+  });
+
+  await test("Mobile safe-area spacing and modal focus handling are present", async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.goto(new URL("mobile/", baseURL).toString(), { waitUntil: "domcontentloaded" });
+    const checks = await page.evaluate(() => {
+      const css = document.querySelector("style").textContent;
+      const meta = document.querySelector('meta[name="viewport"]')?.content || "";
+      const drawer = document.querySelector("#drawerMenu .drawer");
+      const sheet = document.querySelector("#bookingModal .booking-sheet");
+      return {
+        viewportFit: meta.includes("viewport-fit=cover"),
+        topInset: css.includes("env(safe-area-inset-top)"),
+        bottomInset: css.includes("env(safe-area-inset-bottom)"),
+        leftInset: css.includes("env(safe-area-inset-left)"),
+        rightInset: css.includes("env(safe-area-inset-right)"),
+        drawerTopPadding: parseFloat(getComputedStyle(drawer).paddingTop),
+        sheetBottomPadding: parseFloat(getComputedStyle(sheet).paddingBottom)
+      };
+    });
+    assert.equal(checks.viewportFit, true, "viewport should extend into device safe areas");
+    assert.equal(checks.topInset && checks.bottomInset && checks.leftInset && checks.rightInset, true, "mobile shell, drawer and sheets should account for all safe-area edges");
+    assert.ok(checks.drawerTopPadding >= 24, "drawer content should be offset below the status/notch area");
+    assert.ok(checks.sheetBottomPadding >= 22, "booking controls should clear the home-indicator area");
+    const opener = page.locator("#screen-1 .primary-cta");
+    await opener.click();
+    await page.waitForFunction(() => document.querySelector("#bookingModal").classList.contains("is-open"));
+    assert.equal(await page.evaluate(() => document.activeElement?.classList.contains("close-button")), true, "opening a modal should move focus to its close control");
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => !document.querySelector("#bookingModal").classList.contains("is-open"));
+    assert.equal(await opener.evaluate(el => el === document.activeElement), true, "closing the modal should restore focus to the opener");
+    await context.close();
+  });
+
+  await test("Mobile viewport metrics update after orientation changes", async () => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    const page = await context.newPage();
+    await page.goto(new URL("mobile/", baseURL).toString(), { waitUntil: "domcontentloaded" });
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.waitForFunction(() => {
+      const height = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--app-height"));
+      return Number.isFinite(height) && height <= 395;
+    });
+    const height = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--app-height")));
+    assert.ok(height >= 385 && height <= 395, "mobile app height should track landscape viewport dimensions: " + height);
+    await context.close();
+  });
+
   const report = { generatedAt: new Date().toISOString(), total: results.length,
     passed: results.filter(item => item.status === "passed").length,
     failed: results.filter(item => item.status === "failed").length, results, failures };
