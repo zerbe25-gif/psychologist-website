@@ -22,8 +22,8 @@ button,input,select,textarea{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
 button{color:inherit}
 .phone-shell{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;background:var(--canvas);display:flex;flex-direction:column;overflow:hidden}
-.site-header{position:relative;z-index:5;flex:0 0 var(--header-tall);height:var(--header-tall);padding:env(safe-area-inset-top) calc(20px + env(safe-area-inset-right)) 0 calc(20px + env(safe-area-inset-left));background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;transition:flex-basis .35s var(--ease),height .35s var(--ease),background .25s}
-.site-header.is-compact{flex-basis:var(--header-compact);height:var(--header-compact);background:var(--canvas)}
+.site-header{position:relative;z-index:5;flex:0 0 calc(var(--header-tall) + env(safe-area-inset-top));height:calc(var(--header-tall) + env(safe-area-inset-top));padding:env(safe-area-inset-top) calc(20px + env(safe-area-inset-right)) 0 calc(20px + env(safe-area-inset-left));background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;transition:flex-basis .35s var(--ease),height .35s var(--ease),background .25s}
+.site-header.is-compact{flex-basis:calc(var(--header-compact) + env(safe-area-inset-top));height:calc(var(--header-compact) + env(safe-area-inset-top));background:var(--canvas)}
 .brand{display:flex;flex-direction:column;gap:2px;cursor:pointer}
 .brand-name{font:500 22px/1.05 "Cormorant Garamond",serif}
 .brand-sub{font-size:9px;letter-spacing:.08em;color:var(--muted)}
@@ -86,7 +86,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .education p{margin:0;color:var(--body);font-size:12px;line-height:1.65}
 .education span{display:block;margin-top:5px;color:var(--gold);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
 .articles-link{display:block;margin-top:20px;padding:18px;background:var(--paper);border:1px solid var(--line);color:var(--teal);text-decoration:none;font-size:12px;font-weight:600}
-.overlay{position:fixed;inset:0 auto auto 0;width:100%;height:var(--app-height,100vh);top:var(--visual-viewport-offset-top,0px);z-index:20;display:none;background:rgba(24,32,38,.42);padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left);box-sizing:border-box}
+.overlay{position:fixed;inset:0 auto auto 0;width:100%;height:var(--app-height,100vh);top:var(--visual-viewport-offset-top,0px);z-index:20;display:none;background:rgba(24,32,38,.42);padding:0;box-sizing:border-box}
 .overlay.is-open{display:flex}
 .drawer{width:100%;max-width:430px;height:100%;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));background:var(--canvas);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .overlay-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:15px;border-bottom:1px solid var(--line)}
