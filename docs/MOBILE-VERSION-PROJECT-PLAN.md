@@ -31,9 +31,9 @@ This is a long-running project. At the beginning of each new work session, read 
 | 2 | Define the mobile information architecture and content parity checklist. Identify any missing, duplicated, placeholder, or demo-only content and agree how it should behave. | Not started |
 | 3 | Explore and approve the visual direction: palette, typography, spacing, cards, buttons, imagery, and component language. | Palette direction selected; detailed design pending |
 | 4 | Plan responsive behavior for different phone widths, heights, pixel densities, orientations, browser chrome, and safe areas. | Not started |
-| 5 | Implement the phone-only layout and interactions in an isolated way, without affecting desktop/tablet. | **Initial isolated implementation in PR #124; not yet released** |
+| 5 | Implement the phone-only layout and interactions in an isolated way, without affecting desktop/tablet. | **Initial isolated implementation released through PR #124; Pages deployment succeeded** |
 | 6 | Add restrained motion and visual details, with reduced-motion support and no unnecessary effects. | Not started |
-| 7 | Test content, navigation, touch interactions, forms, scrolling, and layout across representative iPhone/iOS Safari and Android/Chrome devices and viewport sizes. | **CI browser scenarios added; physical-device checks remain** |
+| 7 | Test content, navigation, touch interactions, forms, scrolling, and layout across representative iPhone/iOS Safari and Android/Chrome devices and viewport sizes. | **Site checks, browser-interaction scenarios, and Lighthouse passed; physical-device checks remain** |
 | 8 | Review the finished mobile experience with the user, make agreed corrections, and prepare a separately approved release. | Not started |
 
 ## 4. Design direction and palette decision
@@ -238,7 +238,7 @@ Do not invent, generate, or select replacement photographs. When implementation 
 
 ## 8.5 Initial mobile implementation — PR #124 (26 December 2026)
 
-The first isolated mobile implementation is being prepared in **PR #124**. It is not part of `main` and is not live until the pull request is merged and GitHub Pages finishes deployment.
+The first isolated mobile implementation was merged through **PR #124** and deployed successfully by GitHub Pages (deployment run **51965005490**). The merge commit is `77011aa638f585d08813243cc3e6db3771a270e0`. The built Pages artifact contains `mobile/index.html`; the public entry point is [https://zerbe25-gif.github.io/psychologist-website/mobile/](https://zerbe25-gif.github.io/psychologist-website/mobile/).
 
 ### Entry point and isolation
 - Dedicated page: `mobile/index.html`, published by Jekyll at `/mobile/`.
@@ -272,7 +272,7 @@ The first isolated mobile implementation is being prepared in **PR #124**. It is
 - Complete safe-area and orientation checks on physical devices.
 - Confirm the two final photo files with the user and optimize them.
 - Review the article listing on a phone and confirm article images, categories, and actual reading destinations.
-- Run all CI checks for PR #124 and review the built mobile page before merge.
+- The initial CI checks and Pages deployment for PR #124 are complete; continue with physical-device verification.
 - Keep desktop/tablet layout and existing desktop price/booking modal scroll behavior unchanged.
 
 ## 9. Session handoff checklist
@@ -288,4 +288,4 @@ At the start of each new chat/session:
 
 ## 10. Current next step
 
-Complete the CI and code review for PR #124. If checks pass, review the built mobile page and merge only within the explicitly approved mobile-only scope. After deployment, test on real iPhone/iOS Safari and Android/Chrome devices, then continue with the remaining keyboard, safe-area, articles, and image tasks.
+Test the released mobile page on real iPhone/iOS Safari and Android/Chrome devices. Then complete the remaining keyboard and safe-area tasks, verify the articles experience, and replace the provisional photo references when the user supplies the two final images.
