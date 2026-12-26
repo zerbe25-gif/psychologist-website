@@ -22,8 +22,8 @@ button,input,select,textarea{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
 button{color:inherit}
 .phone-shell{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;background:var(--canvas);display:flex;flex-direction:column;overflow:hidden}
-.site-header{position:relative;z-index:5;flex:0 0 var(--header-tall);height:var(--header-tall);padding:env(safe-area-inset-top) 20px 0;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;transition:flex-basis .35s var(--ease),height .35s var(--ease),background .25s}
-.site-header.is-compact{flex-basis:var(--header-compact);height:var(--header-compact);background:var(--canvas)}
+.site-header{position:relative;z-index:5;flex:0 0 calc(var(--header-tall) + env(safe-area-inset-top));height:calc(var(--header-tall) + env(safe-area-inset-top));padding:env(safe-area-inset-top) calc(20px + env(safe-area-inset-right)) 0 calc(20px + env(safe-area-inset-left));background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;transition:flex-basis .35s var(--ease),height .35s var(--ease),background .25s}
+.site-header.is-compact{flex-basis:calc(var(--header-compact) + env(safe-area-inset-top));height:calc(var(--header-compact) + env(safe-area-inset-top));background:var(--canvas)}
 .brand{display:flex;flex-direction:column;gap:2px;cursor:pointer}
 .brand-name{font:500 22px/1.05 "Cormorant Garamond",serif}
 .brand-sub{font-size:9px;letter-spacing:.08em;color:var(--muted)}
@@ -36,7 +36,7 @@ button{color:inherit}
 .site-header.is-compact .header-book{display:block}
 body.has-overlay .main-flow{overflow:hidden;touch-action:none}
 .main-flow{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-snap-type:y proximity;scroll-behavior:smooth}
-.screen-section{min-height:100%;padding:25px 20px calc(34px + env(safe-area-inset-bottom));border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:32px;scroll-snap-align:start}
+.screen-section{min-height:100%;padding:25px calc(20px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:32px;scroll-snap-align:start}
 .kicker,.kicker-gold{font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px}
 .kicker{color:var(--graphite)}.kicker-gold{color:var(--gold)}
 h1,h2,h3,p{margin-top:0}
@@ -86,16 +86,16 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .education p{margin:0;color:var(--body);font-size:12px;line-height:1.65}
 .education span{display:block;margin-top:5px;color:var(--gold);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
 .articles-link{display:block;margin-top:20px;padding:18px;background:var(--paper);border:1px solid var(--line);color:var(--teal);text-decoration:none;font-size:12px;font-weight:600}
-.overlay{position:fixed;inset:0;z-index:20;display:none;background:rgba(24,32,38,.42);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.overlay{position:fixed;inset:0 auto auto 0;width:100%;height:var(--app-height,100vh);top:var(--visual-viewport-offset-top,0px);z-index:20;display:none;background:rgba(24,32,38,.42);padding:0;box-sizing:border-box}
 .overlay.is-open{display:flex}
-.drawer{width:100%;max-width:430px;height:100%;margin:0 auto;padding:24px 20px calc(22px + env(safe-area-inset-bottom));background:var(--canvas);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.drawer{width:100%;max-width:430px;height:100%;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));background:var(--canvas);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .overlay-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:15px;border-bottom:1px solid var(--line)}
 .close-button{border:0;background:transparent;color:var(--teal);font-size:12px;padding:10px;cursor:pointer}
 .menu-links{list-style:none;padding:0;margin:14px 0 auto}
 .menu-links button{width:100%;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;font:24px "Cormorant Garamond",serif;cursor:pointer}
 .menu-links button span{display:inline-block;width:28px;color:var(--gold);font:10px Inter,sans-serif}
 .menu-footer{padding-top:18px}
-.sheet-wrap{width:100%;max-width:430px;margin:auto auto 0;max-height:calc(100% - 12px);padding:18px 20px calc(24px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sheet-wrap{width:100%;max-width:430px;margin:auto auto 0;max-height:calc(100% - 12px);padding:18px calc(20px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));border-radius:14px 14px 0 0;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .sheet-title-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sheet-wrap h2{font-size:31px;margin:8px 0 14px}
 .price-row{padding:14px 0;border-bottom:1px solid var(--line)}
@@ -103,7 +103,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .price-row span{display:block;margin-top:4px;color:var(--muted);font-size:12px}
 .price-note{margin:15px 0 0;color:var(--muted);font-size:11px;line-height:1.6}
 .diagnostic-copy{font-size:13px;line-height:1.7;color:var(--body)}
-.booking-sheet{width:100%;max-width:430px;margin:auto auto 0;max-height:calc(100% - 12px);padding:18px 20px calc(22px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.booking-sheet{width:100%;max-width:430px;margin:auto auto 0;max-height:calc(100% - 12px);padding:calc(18px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));border-radius:14px 14px 0 0;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .booking-sheet p{font-size:12px;line-height:1.6;color:var(--body)}
 .field{display:block;width:100%;margin:12px 0 0}
 .field span{display:block;margin-bottom:6px;font-size:10px;color:var(--muted)}
@@ -184,8 +184,29 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 (() => {
  const header=document.getElementById('siteHeader'),flow=document.getElementById('mainFlow'),badge=document.getElementById('romanBadge'),sections=[...document.querySelectorAll('.screen-section')];
  const visualViewport=window.visualViewport;
- const syncViewportHeight=()=>{const h=visualViewport?.height||window.innerHeight;document.documentElement.style.setProperty('--app-height',Math.round(h)+'px');};
- syncViewportHeight();window.addEventListener('resize',syncViewportHeight,{passive:true});visualViewport?.addEventListener('resize',syncViewportHeight,{passive:true});
+ let lastFocusedElement=null;
+ const rootStyle=document.documentElement.style;
+ const ensureFocusedFieldVisible=()=>{
+  const modal=document.getElementById('bookingModal');
+  if(!modal.classList.contains('is-open'))return;
+  const sheet=modal.querySelector('.booking-sheet'),field=document.activeElement;
+  if(!sheet||!field||!sheet.contains(field)||!field.matches('input,select,textarea,button'))return;
+  const rect=field.getBoundingClientRect(),top=visualViewport?.offsetTop||0,bottom=top+(visualViewport?.height||window.innerHeight);
+  if(rect.bottom>bottom-18)sheet.scrollBy({top:rect.bottom-bottom+24,behavior:'auto'});
+  else if(rect.top<top+12)sheet.scrollBy({top:rect.top-top-16,behavior:'auto'});
+ };
+ const syncViewportMetrics=()=>{
+  const h=visualViewport?.height||window.innerHeight,top=visualViewport?.offsetTop||0;
+  rootStyle.setProperty('--app-height',Math.max(1,Math.round(h))+'px');
+  rootStyle.setProperty('--visual-viewport-offset-top',Math.max(0,Math.round(top))+'px');
+  ensureFocusedFieldVisible();
+ };
+ syncViewportMetrics();
+ window.addEventListener('resize',syncViewportMetrics,{passive:true});
+ window.addEventListener('orientationchange',syncViewportMetrics,{passive:true});
+ visualViewport?.addEventListener('resize',syncViewportMetrics,{passive:true});
+ visualViewport?.addEventListener('scroll',syncViewportMetrics,{passive:true});
+ document.addEventListener('focusin',()=>requestAnimationFrame(ensureFocusedFieldVisible));
  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const scrollBehavior=reduceMotion?'auto':'smooth';
  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){const roman=entry.target.dataset.roman;if(roman){badge.textContent=roman;header.classList.toggle('is-compact',!['I','VII'].includes(roman));}}}},{root:flow,threshold:.2});
@@ -196,11 +217,32 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
  window.openDiagnostic=()=>openOverlay('diagnosticModal');
  window.openBooking=(format='')=>{const select=document.getElementById('bookingFormat');if(format)select.value=format;openOverlay('bookingModal');};
  window.closeBooking=()=>closeOverlay('bookingModal');
- window.openOverlay=id=>{document.getElementById(id).classList.add('is-open');document.body.classList.add('has-overlay');};
- window.closeOverlay=id=>{document.getElementById(id).classList.remove('is-open');if(!document.querySelector('.overlay.is-open'))document.body.classList.remove('has-overlay');};
+ window.openOverlay=id=>{
+  const overlay=document.getElementById(id);
+  lastFocusedElement=document.activeElement;
+  overlay.classList.add('is-open');document.body.classList.add('has-overlay');syncViewportMetrics();
+  requestAnimationFrame(()=>overlay.querySelector('.close-button')?.focus({preventScroll:true}));
+ };
+ window.closeOverlay=id=>{
+  document.getElementById(id).classList.remove('is-open');
+  if(!document.querySelector('.overlay.is-open')){
+   document.body.classList.remove('has-overlay');
+   if(lastFocusedElement?.isConnected)lastFocusedElement.focus({preventScroll:true});
+  }
+ };
  window.toggleAcc=button=>{const item=button.closest('.acc-item'),wasOpen=item.classList.contains('is-open');document.querySelectorAll('#accordionList .acc-item').forEach(el=>{el.classList.remove('is-open');el.querySelector('.acc-trigger').setAttribute('aria-expanded','false');el.querySelector('.acc-sign').textContent='+';});if(!wasOpen){item.classList.add('is-open');button.setAttribute('aria-expanded','true');item.querySelector('.acc-sign').textContent='−';}};
  document.getElementById('mobile-appointment-form').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget,button=form.querySelector('[type=submit]'),error=document.getElementById('bookingError');error.hidden=true;if(!form.reportValidity())return;button.disabled=true;button.textContent='Отправка…';try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Request failed');form.hidden=true;document.getElementById('bookingSuccess').hidden=false;}catch(e){error.textContent='Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.';error.hidden=false;button.disabled=false;button.textContent='Отправить заявку →';}});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'){document.querySelectorAll('.overlay.is-open').forEach(el=>el.classList.remove('is-open'));document.body.classList.remove('has-overlay');}});
+ document.addEventListener('keydown',event=>{
+  const overlay=document.querySelector('.overlay.is-open');if(!overlay)return;
+  if(event.key==='Escape'){event.preventDefault();window.closeOverlay(overlay.id);return;}
+  if(event.key==='Tab'){
+   const focusable=[...overlay.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(el=>el.getClientRects().length);
+   if(!focusable.length)return;
+   const first=focusable[0],last=focusable[focusable.length-1];
+   if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+   else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
+ });
 })();
 </script>
 </body>
