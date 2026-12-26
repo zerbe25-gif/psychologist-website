@@ -27,13 +27,13 @@ This is a long-running project. At the beginning of each new work session, read 
 
 | Phase | Work | Status |
 |---|---|---|
-| 1 | Inspect the supplied mobile HTML prototype: structure, content, CSS, JavaScript, assets, interactions, and limitations. Compare its content with the live site's source of truth. | **In progress — five technical sub-tasks and content parity requirements recorded below** |
+| 1 | Inspect the supplied mobile HTML prototype: structure, content, CSS, JavaScript, assets, interactions, and limitations. Compare its content with the live site's source of truth. | **In progress — initial implementation covers three technical sub-tasks; keyboard, safe-area, articles, and image verification remain** |
 | 2 | Define the mobile information architecture and content parity checklist. Identify any missing, duplicated, placeholder, or demo-only content and agree how it should behave. | Not started |
 | 3 | Explore and approve the visual direction: palette, typography, spacing, cards, buttons, imagery, and component language. | Palette direction selected; detailed design pending |
 | 4 | Plan responsive behavior for different phone widths, heights, pixel densities, orientations, browser chrome, and safe areas. | Not started |
-| 5 | Implement the phone-only layout and interactions in an isolated way, without affecting desktop/tablet. | Not started |
+| 5 | Implement the phone-only layout and interactions in an isolated way, without affecting desktop/tablet. | **Initial isolated implementation in PR #124; not yet released** |
 | 6 | Add restrained motion and visual details, with reduced-motion support and no unnecessary effects. | Not started |
-| 7 | Test content, navigation, touch interactions, forms, scrolling, and layout across representative iPhone/iOS Safari and Android/Chrome devices and viewport sizes. | Not started |
+| 7 | Test content, navigation, touch interactions, forms, scrolling, and layout across representative iPhone/iOS Safari and Android/Chrome devices and viewport sizes. | **CI browser scenarios added; physical-device checks remain** |
 | 8 | Review the finished mobile experience with the user, make agreed corrections, and prepare a separately approved release. | Not started |
 
 ## 4. Design direction and palette decision
@@ -235,6 +235,46 @@ Do not invent, generate, or select replacement photographs. When implementation 
 **Still to complete in Phase 1:** verify exact method and all seven practice-topic copy blocks; verify the article source collection, image references, and category taxonomy; confirm the current live/browser contact and booking behavior against the repository; confirm whether the desktop hero asset above is the intended source for Фото №1; inventory the two image slots. Then produce the final parity checklist before implementation.
 
 
+
+## 8.5 Initial mobile implementation — PR #124 (26 December 2026)
+
+The first isolated mobile implementation is being prepared in **PR #124**. It is not part of `main` and is not live until the pull request is merged and GitHub Pages finishes deployment.
+
+### Entry point and isolation
+- Dedicated page: `mobile/index.html`, published by Jekyll at `/mobile/`.
+- The mobile page owns its markup, CSS, and JavaScript. It does not import or alter the desktop `style.css` or `script.js`.
+- Small phone-user-agent redirects are added to the existing home and articles entry documents. They recognize iPhone/iPod, Android phones, and Windows Phone. iPad/tablet and ordinary desktop user agents remain on the existing browser site; viewport width alone does not trigger a redirect.
+- The mobile page links to the existing articles collection with a query flag that prevents the articles page from redirecting back to the mobile entry point.
+
+### Content included in the first implementation
+- Method description and therapeutic-alliance quote, using the current browser-page wording.
+- Three dimensions, all seven practice topics, therapy rhythm, and all six current education entries.
+- Current contact details and links.
+- A “Стоимость” menu item directly after “Статьи”, opening a modal with the current three price entries and note.
+- A separate “Бесплатная диагностическая сессия” modal stating 30 minutes, free/no payment, and getting acquainted.
+- Booking fields matching the browser flow (name, email, requested format, optional message), using the configured Formspree endpoint, success/error feedback, and WhatsApp route.
+- The two photo elements temporarily reference the existing `images/photos/Fond-3.webp` asset. This is only a provisional placeholder based on the known desktop asset; it is not the final image approval. Replace these references when the user supplies the two intended mobile images.
+
+### Three technical sub-tasks implemented in the first pass
+1. **Nested scrolling:** one main vertical content scroller; overlay panels scroll independently; the background content scroller is locked while menu/modals are open; momentum scrolling and overscroll containment are enabled.
+2. **Horizontal swipe behavior:** the prototype's shell-wide touch-swipe listener has been removed. Articles are opened through explicit navigation controls. Horizontal gestures are therefore left to the browser and cannot trigger accidental page changes.
+3. **Dynamic viewport height:** the mobile shell uses a viewport-height fallback and updates its height from `VisualViewport`/window resize events, covering browser-toolbar changes and orientation resizing.
+
+### Automated checks added
+- Phone user-agent routing versus desktop and iPad/tablet behavior.
+- Vertical scroll range and explicit absence of shell-wide swipe navigation.
+- Overlay/background scroll locking and current cost modal content.
+- App-height update after viewport resize.
+- Mobile files are included in browser-interaction and Lighthouse workflow path filters.
+
+### Still open
+- Test keyboard behavior in the booking modal on iOS Safari and Android Chrome.
+- Complete safe-area and orientation checks on physical devices.
+- Confirm the two final photo files with the user and optimize them.
+- Review the article listing on a phone and confirm article images, categories, and actual reading destinations.
+- Run all CI checks for PR #124 and review the built mobile page before merge.
+- Keep desktop/tablet layout and existing desktop price/booking modal scroll behavior unchanged.
+
 ## 9. Session handoff checklist
 
 At the start of each new chat/session:
@@ -248,4 +288,4 @@ At the start of each new chat/session:
 
 ## 10. Current next step
 
-Continue Phase 1: inspect the supplied prototype in detail and compare its section content, contact information, article list, imagery, navigation, and booking behavior against the current website repository. Produce a concise gap/issue list before selecting the implementation architecture. No mobile implementation or publication is authorized by this planning document alone.
+Complete the CI and code review for PR #124. If checks pass, review the built mobile page and merge only within the explicitly approved mobile-only scope. After deployment, test on real iPhone/iOS Safari and Android/Chrome devices, then continue with the remaining keyboard, safe-area, articles, and image tasks.
