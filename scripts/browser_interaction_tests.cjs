@@ -275,7 +275,7 @@ async function clickBackdropOutside(page, backdropSelector, modalSelector) {
     });
     const phonePage = await phoneContext.newPage();
     await phonePage.goto(baseURL, { waitUntil: "domcontentloaded" });
-    await phonePage.waitForURL(/\\/mobile\\/$/);
+    await phonePage.waitForURL(url => url.pathname.endsWith('/mobile/'));
     assert.ok(phonePage.url().endsWith("/mobile/"), "iPhone should be routed to the isolated mobile page");
     await phoneContext.close();
 
