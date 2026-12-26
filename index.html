@@ -4,6 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+(() => {
+  const userAgent = navigator.userAgent || "";
+  const isPhone = /iPhone|iPod|Android.*Mobile|Windows Phone/i.test(userAgent);
+  const isMobileArticleView = new URLSearchParams(location.search).has("mobile-article");
+  if (isPhone && !isMobileArticleView) location.replace(new URL("mobile/", location.href).href);
+})();
+</script>
   <meta name="theme-color" content="#E7E8DF">
 
   <title>Сергей Цербе — психологическое консультирование</title>
