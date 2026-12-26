@@ -289,3 +289,27 @@ At the start of each new chat/session:
 ## 10. Current next step
 
 Complete the CI and code review for PR #124. If checks pass, review the built mobile page and merge only within the explicitly approved mobile-only scope. After deployment, test on real iPhone/iOS Safari and Android/Chrome devices, then continue with the remaining keyboard, safe-area, articles, and image tasks.
+
+
+## 8.6 Phase 1 — booking keyboard and safe-area implementation (26 December 2026)
+
+The fourth and fifth technical sub-tasks are being handled together in **PR #126** because keyboard appearance changes the usable visual viewport while safe-area padding determines where the booking controls and overlay edges can safely sit.
+
+### Implementation in the isolated mobile page
+- The booking overlay tracks VisualViewport height and vertical offset as the on-screen keyboard opens, closes, or changes the visible area.
+- The booking sheet remains internally scrollable within the available viewport; the focused input/textarea is scrolled into view when focus or viewport dimensions change.
+- The mobile header, content sections, navigation drawer, cost/diagnostic sheets, and booking sheet account for top, bottom, left, and right safe-area-inset values.
+- Opening a dialog moves keyboard focus to its close control; closing restores focus to the opener. Tab navigation is kept within the active dialog.
+- The work is restricted to mobile/index.html plus automated interaction tests. Desktop/tablet styles and existing desktop booking/cost modal behavior are not changed.
+
+### Automated acceptance checks added
+- Simulate the visual viewport shrinking to represent the on-screen keyboard and verify the booking field and submit control remain reachable.
+- Verify safe-area declarations on all four edges and viewport-fit=cover.
+- Verify dialog focus placement, Escape closing, and focus restoration.
+- Verify viewport height updates after landscape orientation changes.
+
+### Status and remaining verification
+- PR #126: https://github.com/zerbe25-gif/psychologist-website/pull/126
+- Automated CI checks must pass before merge and publication.
+- Browser emulation cannot fully reproduce native iOS/Android keyboards or physical device safe areas. After publication, confirm on a real iPhone with Safari and an Android phone with Chrome.
+- Final photo assets and the dedicated mobile article-reading experience remain separate outstanding tasks.
