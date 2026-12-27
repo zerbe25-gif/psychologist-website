@@ -83,6 +83,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .method-card .quote{margin-top:24px}
 #screen-3,#screen-4,#screen-5,#screen-6{background:#fff}
 #screen-3{position:relative;z-index:1;background:#fff;margin-top:-38svh;padding-top:38svh}
+#screen-3 .screen-three-content{opacity:var(--screen-three-opacity,0);transform:translate3d(0,var(--screen-three-shift,24px),0);will-change:opacity,transform}
 .photo-card img{width:100%;height:100%;display:block;object-fit:cover}
 .quote{margin:22px 0 0;padding:16px 0 0 15px;border-left:2px solid var(--gold);font:italic 20px/1.35 "Cormorant Garamond",serif;color:var(--teal)}
 .quote cite{display:block;margin-top:9px;font:10px Inter,sans-serif;font-style:normal;color:var(--muted)}
@@ -169,7 +170,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   <div class="method-card"><p class="body-copy">В своей практике я использую интегративный психодинамический подход, опираясь на биопсихосоциальную модель. Психодинамический подход дает возможность рассматривать человека целостно, уделяя внимание взаимосвязи внутренних психических механизмов с внешними (социальными, культурными) факторами, а также биологическим контекстом (роль соматических болезней, истощения организма и т.д.).</p><blockquote class="quote">«Не готовые ответы, а совместное исследование того, что происходит именно с Вами»<cite>— Принцип терапевтического альянса</cite></blockquote></div>
 </section>
 <section class="screen-section" id="screen-3" data-roman="III">
-  <div><div class="kicker-gold">01 — 03 · Три измерения целостности</div><h2>Три измерения<br>целостности</h2><div class="dimensions">
+  <div class="screen-three-content"><div class="kicker-gold">01 — 03 · Три измерения целостности</div><h2>Три измерения<br>целостности</h2><div class="dimensions">
   <article class="dim-card"><div class="dim-head"><span class="dim-num">01</span><span class="dim-title">Психический уровень</span><span class="dim-sub">Psychology</span></div><p>Внутренние конфликты, бессознательные сценарии, защитные механизмы и история привязанности.</p></article>
   <article class="dim-card"><div class="dim-head"><span class="dim-num">02</span><span class="dim-title">Социальный контекст</span><span class="dim-sub">Social Context</span></div><p>Семейные и партнёрские отношения, культурная среда, эмиграция и актуальные внешние опоры.</p></article>
   <article class="dim-card"><div class="dim-head"><span class="dim-num">03</span><span class="dim-title">Биологический ресурс</span><span class="dim-sub">Biological Resource</span></div><p>Телесное состояние, уровень истощения, сон, хронический стресс и влияние соматических факторов.</p></article></div></div>
@@ -257,14 +258,23 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   methodPhoto.style.setProperty('--photo-blur',(1.1*progress).toFixed(2)+'px');
   methodPhoto.style.setProperty('--photo-shift',(-8*progress).toFixed(1)+'px');
  };
+ const screenThree=document.getElementById('screen-3'),screenThreeContent=screenThree?.querySelector('.screen-three-content');
+ const syncScreenThreeReveal=()=>{
+  if(!screenThree||!screenThreeContent)return;
+  const sectionTop=screenThree.getBoundingClientRect().top-flow.getBoundingClientRect().top;
+  const revealDistance=Math.max(1,flow.clientHeight*.48);
+  const progress=reduceMotion?1:Math.min(1,Math.max(0,(flow.clientHeight-sectionTop)/revealDistance));
+  screenThreeContent.style.setProperty('--screen-three-opacity',progress.toFixed(3));
+  screenThreeContent.style.setProperty('--screen-three-shift',((1-progress)*24).toFixed(1)+'px');
+ };
  const scheduleMethodPhotoSync=()=>{
   if(photoFramePending)return;
   photoFramePending=true;
-  requestAnimationFrame(()=>{photoFramePending=false;syncMethodPhoto();});
+  requestAnimationFrame(()=>{photoFramePending=false;syncMethodPhoto();syncScreenThreeReveal();});
  };
  flow.addEventListener('scroll',scheduleMethodPhotoSync,{passive:true});
  window.addEventListener('resize',scheduleMethodPhotoSync,{passive:true});
- syncMethodPhoto();
+ syncMethodPhoto();syncScreenThreeReveal();
  const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){const roman=entry.target.dataset.roman;if(roman){badge.textContent=roman;header.classList.toggle('is-compact',!['I','VII'].includes(roman));header.classList.toggle('is-light',roman!=='I');}}}},{root:flow,threshold:.2});
  sections.forEach(section=>observer.observe(section));
  window.goToScreen=id=>{toggleMenu(false);const target=document.getElementById(id);if(target){const top=target.getBoundingClientRect().top-flow.getBoundingClientRect().top+flow.scrollTop;flow.scrollTo({top,behavior:scrollBehavior});}};
