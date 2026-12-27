@@ -7,36 +7,55 @@ permalink: /mobile/
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#F2F4F5">
+<meta name="theme-color" content="#253441">
 <title>Сергей Цербе — Психотерапевтическое консультирование</title>
 <meta name="description" content="Психотерапевтическое консультирование онлайн. Сергей Цербе.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#fff;--canvas:#F2F4F5;--graphite:#253441;--body:#34414D;--muted:#6C767F;--teal:#275E63;--teal-dark:#1E4A4E;--gold:#B68F52;--line:rgba(37,52,65,.14);--header-tall:78px;--header-compact:48px;--ease:cubic-bezier(.22,1,.36,1)}
+:root{color-scheme:light;--paper:#fff;--canvas:#F7F5F0;--graphite:#253441;--body:#34414D;--muted:#6C767F;--teal:#005D66;--teal-dark:#004B52;--gold:#B68F52;--line:rgba(37,52,65,.14);--header-tall:78px;--header-compact:48px;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
-html{height:100%;background:var(--canvas);overscroll-behavior:none}
-body{position:fixed;inset:0;width:100%;height:100vh;height:var(--app-height,100vh);margin:0;overflow:hidden;background:var(--canvas);color:var(--graphite);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+html{height:100%;background:#fff;overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%;height:100vh;height:var(--app-height,100vh);margin:0;overflow:hidden;background:#fff;color:var(--graphite);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
 button{color:inherit}
 .phone-shell{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;background:var(--canvas);display:flex;flex-direction:column;overflow:hidden}
-.site-header{position:relative;z-index:5;flex:0 0 calc(var(--header-tall) + env(safe-area-inset-top));height:calc(var(--header-tall) + env(safe-area-inset-top));padding:env(safe-area-inset-top) calc(20px + env(safe-area-inset-right)) 0 calc(20px + env(safe-area-inset-left));background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;transition:flex-basis .35s var(--ease),height .35s var(--ease),background .25s}
-.site-header.is-compact{flex-basis:calc(var(--header-compact) + env(safe-area-inset-top));height:calc(var(--header-compact) + env(safe-area-inset-top));background:var(--canvas)}
+.site-header{position:relative;z-index:5;flex:0 0 calc(var(--header-tall) + env(safe-area-inset-top));height:calc(var(--header-tall) + env(safe-area-inset-top));padding:env(safe-area-inset-top) calc(20px + env(safe-area-inset-right)) 0 calc(20px + env(safe-area-inset-left));background:#253441;color:#F7F5F0;border-bottom:1px solid rgba(182,143,82,.6);display:flex;align-items:center;justify-content:space-between;transition:flex-basis .35s var(--ease),height .35s var(--ease),background .25s}
+.site-header.is-compact{flex-basis:calc(var(--header-compact) + env(safe-area-inset-top));height:calc(var(--header-compact) + env(safe-area-inset-top));background:#253441}
+.site-header.is-light,.site-header.is-light.is-compact{background:#fff;color:var(--graphite);border-bottom-color:var(--line)}
+.site-header.is-light .brand-name,.site-header.is-light .brand-sub{color:var(--graphite)}
+.site-header.is-light .menu-toggle span{background:var(--graphite)}
+.site-header.is-light .roman{color:var(--gold)}
+.site-header.is-light .header-book{color:var(--teal)}
 .brand{display:flex;flex-direction:column;gap:2px;cursor:pointer}
-.brand-name{font:500 22px/1.05 "Cormorant Garamond",serif}
-.brand-sub{font-size:9px;letter-spacing:.08em;color:var(--muted)}
+.brand-name{font:500 22px/1.05 "Cormorant Garamond",serif;color:#F7F5F0}
+.brand-sub{font-size:9px;letter-spacing:.08em;color:rgba(247,245,240,.78)}
 .site-header.is-compact .brand{display:none}
 .header-actions{display:flex;align-items:center;gap:12px}
 .roman{font-size:10px;color:var(--gold);letter-spacing:.12em}
 .menu-toggle{width:42px;height:42px;border:0;background:transparent;display:grid;align-content:center;justify-items:center;gap:5px;cursor:pointer}
-.menu-toggle span{width:21px;height:1px;background:var(--graphite)}
+.menu-toggle span{width:21px;height:1px;background:#F7F5F0}
 .header-book{display:none;border:0;background:transparent;color:var(--teal);font-size:11px;font-weight:600;cursor:pointer}
 .site-header.is-compact .header-book{display:block}
 body.has-overlay .main-flow{overflow:hidden;touch-action:none}
 .main-flow{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-snap-type:y proximity;scroll-behavior:smooth}
-.screen-section{min-height:100%;padding:25px calc(20px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:32px;scroll-snap-align:start}
+.screen-section{min-height:100%;padding:25px calc(20px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));border-bottom:1px solid var(--line);background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:32px;scroll-snap-align:start}
+#screen-1{background:#F7F5F0;border-bottom-color:rgba(182,143,82,.28)}
+#screen-1 .kicker-gold{color:#9A7A45}
+#screen-1 .hero-sub{color:#786B75}
+#screen-1 .contacts{padding:18px 17px;margin:22px 0 16px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);border-radius:14px;box-shadow:0 5px 20px rgba(37,52,65,.06);gap:13px}
+#screen-1 .contacts li{position:relative;padding-left:28px}
+#screen-1 .contacts li:before{position:absolute;left:0;top:17px;color:#786B75;font-size:17px;line-height:1}
+#screen-1 .contacts li:nth-child(1):before{content:"✉"}
+#screen-1 .contacts li:nth-child(2):before{content:"☎"}
+#screen-1 .contacts li:nth-child(3):before{content:"↗"}
+#screen-1 .contacts li+li{padding-top:10px;border-top:1px solid rgba(37,52,65,.10)}
+#screen-1 .contacts a{font-size:12px}
+#screen-1 .contact-label{font-size:9px;color:#786B75}
+#screen-1 .primary-cta{background:#88727F;color:#fff;border-radius:8px;min-height:54px}
+#screen-1 .primary-cta:active{background:#735E6A}
 .kicker,.kicker-gold{font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px}
 .kicker{color:var(--graphite)}.kicker-gold{color:var(--gold)}
 h1,h2,h3,p{margin-top:0}
@@ -54,6 +73,15 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .method-tag{color:var(--gold);font-size:10px;letter-spacing:.08em}
 .method-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .photo-card{width:100%;height:210px;margin:17px 0 20px;overflow:hidden;background:#e4e8e8}
+#screen-2.method-section{display:block;min-height:calc(100svh + 430px);padding:0;background:#fff;overflow:visible}
+.method-intro{padding:25px 20px 12px}
+.method-photo-sticky{position:sticky;top:0;z-index:1;height:56svh;min-height:320px;max-height:520px;overflow:hidden;background:#e4e8e8}
+.method-photo-sticky img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%}
+.method-card{position:relative;z-index:2;margin:-64px 0 0;padding:34px 24px calc(42px + env(safe-area-inset-bottom));min-height:58svh;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -8px 28px rgba(37,52,65,.06)}
+.method-card:before{content:"";display:block;width:44px;height:4px;margin:-20px auto 28px;border-radius:4px;background:rgba(37,52,65,.13)}
+.method-card .body-copy{font-size:13px;line-height:1.75}
+.method-card .quote{margin-top:24px}
+#screen-3,#screen-4,#screen-5,#screen-6{background:#fff}
 .photo-card img{width:100%;height:100%;display:block;object-fit:cover}
 .quote{margin:22px 0 0;padding:16px 0 0 15px;border-left:2px solid var(--gold);font:italic 20px/1.35 "Cormorant Garamond",serif;color:var(--teal)}
 .quote cite{display:block;margin-top:9px;font:10px Inter,sans-serif;font-style:normal;color:var(--muted)}
@@ -64,14 +92,20 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .dim-title{font:500 22px "Cormorant Garamond",serif}
 .dim-sub{margin-left:auto;color:var(--muted);font-size:9px}
 .dim-card p{margin:0;font-size:12px;line-height:1.65;color:var(--body)}
-.accordion{display:grid;gap:0;margin-top:18px;border-top:1px solid var(--line)}
-.acc-item{border-bottom:1px solid var(--line)}
-.acc-trigger{width:100%;display:flex;align-items:center;gap:12px;padding:16px 0;border:0;background:transparent;text-align:left;cursor:pointer}
-.acc-num{color:var(--gold);font-size:10px}
-.acc-title{font:500 22px "Cormorant Garamond",serif;flex:1}
-.acc-sign{color:var(--teal);font-size:18px}
-.acc-content{display:none;padding:0 20px 16px 25px;color:var(--body);font-size:12px;line-height:1.7}
-.acc-item.is-open .acc-content{display:block}
+.accordion{display:grid;gap:0;margin-top:24px;border-top:1px solid rgba(37,52,65,.2)}
+.acc-item{border-bottom:1px solid rgba(37,52,65,.2);transition:border-color .25s ease}
+.acc-item.is-open{border-top:2px solid #005D66;border-bottom:2px solid #005D66}
+.acc-trigger{width:100%;display:flex;align-items:center;gap:12px;padding:18px 0;border:0;background:transparent;text-align:left;cursor:pointer}
+.acc-num{color:var(--graphite);font-size:10px;min-width:24px}
+.acc-title{font:400 25px/1.12 "Cormorant Garamond",serif;flex:1}
+.acc-sign{color:var(--graphite);font-size:21px}
+.acc-item.is-open .acc-sign{color:#005D66}
+.acc-content{display:none;padding:2px 0 22px 30px;color:var(--body);font-size:12px;line-height:1.7;grid-template-columns:minmax(0,.72fr) minmax(0,1.3fr);column-gap:12px;row-gap:14px}
+.acc-item.is-open .acc-content{display:grid}
+.acc-content:before{content:"— Бережная поддержка";font:italic 14px/1.5 "Cormorant Garamond",serif;color:#005D66;padding:2px 0 0}
+.acc-copy{font-size:12px;line-height:1.7;color:var(--body)}
+.acc-book{grid-column:2;border:0;border-bottom:1px solid #005D66;padding:0 0 5px;background:transparent;color:var(--graphite);font-size:12px;text-align:left;justify-self:start;cursor:pointer}
+@media(max-width:360px){.acc-content{grid-template-columns:1fr;gap:5px}.acc-book{grid-column:1}}
 .format-list{display:grid;gap:10px;margin-top:18px}
 .format-card{padding:16px;border:1px solid var(--line);background:var(--paper);text-align:left;cursor:pointer}
 .format-card strong{display:block;font:500 22px "Cormorant Garamond",serif}
@@ -128,8 +162,10 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   <div><div class="kicker-gold">Индивидуальная практика</div><h1>Психологическая<br>помощь</h1><div class="hero-sub">Онлайн по всему миру</div><p class="hero-lead">Бережная психотерапевтическая работа в интегративном психодинамическом подходе — пространство для спокойного исследования внутренних конфликтов, отношений и жизненных перемен.</p></div>
   <div><ul class="contacts"><li><span class="contact-label">E-Mail</span><a href="mailto:SergeiT2026@gmail.com">SergeiT2026@gmail.com</a></li><li><span class="contact-label">Телефон</span><a href="tel:+491773469616">+49 177 3469616</a></li><li><span class="contact-label">Facebook</span><a href="https://www.facebook.com/profile.php?id=100001823448814&amp;locale=ru_RU" target="_blank" rel="noopener noreferrer">Открыть страницу Facebook ↗</a></li></ul><button class="primary-cta" type="button" onclick="openBooking()">Записаться на консультацию →</button></div>
 </section>
-<section class="screen-section" id="screen-2" data-roman="II">
-  <div><div class="method-top"><div class="kicker">01 · Философия практики</div><span class="method-tag">Интегративный подход</span></div><h2>О Методе</h2><div class="photo-card"><img src="../images/photos/Fond-3.webp" alt="Фотография для раздела о методе" loading="lazy"></div><p class="body-copy">В своей практике я использую интегративный психодинамический подход, опираясь на биопсихосоциальную модель. Психодинамический подход дает возможность рассматривать человека целостно, уделяя внимание взаимосвязи внутренних психических механизмов с внешними (социальными, культурными) факторами, а также биологическим контекстом (роль соматических болезней, истощения организма и т.д.).</p><blockquote class="quote">«Не готовые ответы, а совместное исследование того, что происходит именно с Вами»<cite>— Принцип терапевтического альянса</cite></blockquote></div>
+<section class="screen-section method-section" id="screen-2" data-roman="II">
+  <div class="method-intro"><div class="method-top"><div class="kicker">01 · Философия практики</div><span class="method-tag">Интегративный подход</span></div><h2>О Методе</h2></div>
+  <div class="method-photo-sticky"><img src="../images/photos/Fond-3.webp" alt="Фотография для раздела о методе" loading="lazy"></div>
+  <div class="method-card"><p class="body-copy">В своей практике я использую интегративный психодинамический подход, опираясь на биопсихосоциальную модель. Психодинамический подход дает возможность рассматривать человека целостно, уделяя внимание взаимосвязи внутренних психических механизмов с внешними (социальными, культурными) факторами, а также биологическим контекстом (роль соматических болезней, истощения организма и т.д.).</p><blockquote class="quote">«Не готовые ответы, а совместное исследование того, что происходит именно с Вами»<cite>— Принцип терапевтического альянса</cite></blockquote></div>
 </section>
 <section class="screen-section" id="screen-3" data-roman="III">
   <div><div class="kicker-gold">01 — 03 · Три измерения целостности</div><h2>Три измерения<br>целостности</h2><div class="dimensions">
@@ -140,13 +176,13 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 </section>
 <section class="screen-section" id="screen-4" data-roman="IV">
   <div><div class="kicker">02 · Направления практики</div><h2>С какими запросами я работаю</h2><p class="body-copy">Темы для совместной работы</p><div class="accordion" id="accordionList">
-  <article class="acc-item is-open"><button class="acc-trigger" type="button" aria-expanded="true" onclick="toggleAcc(this)"><span class="acc-num">01</span><span class="acc-title">Отношения</span><span class="acc-sign">−</span></button><div class="acc-content">Созависимость, семейные конфликты, конфликты поколений, развод, измены.</div></article>
-  <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">02</span><span class="acc-title">Общение с детьми</span><span class="acc-sign">+</span></button><div class="acc-content">Трудности контакта с ребёнком или подростком, возрастные кризисы, родительская тревога и выгорание.</div></article>
-  <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">03</span><span class="acc-title">Сексуальная идентичность</span><span class="acc-sign">+</span></button><div class="acc-content">Принятие себя, вопросы близости, телесности, границ и самоопределения в безопасном пространстве.</div></article>
-  <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">04</span><span class="acc-title">Травма и утраты</span><span class="acc-sign">+</span></button><div class="acc-content">Проживание горя, расставаний, болезненного прошлого опыта и восстановление чувства внутренней опоры.</div></article>
-  <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">05</span><span class="acc-title">Эмоциональные переживания</span><span class="acc-sign">+</span></button><div class="acc-content">Тревога, чувство вины и стыда, подавленность, потеря интереса и повторяющиеся внутренние сценарии.</div></article>
-  <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">06</span><span class="acc-title">Эмиграция</span><span class="acc-sign">+</span></button><div class="acc-content">Адаптация в новой стране, кризис идентичности, ностальгия и потеря привычных социальных связей.</div></article>
-  <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">07</span><span class="acc-title">Клинические состояния</span><span class="acc-sign">+</span></button><div class="acc-content">Психотерапевтическое сопровождение при депрессивных, тревожных и психосоматических состояниях (при необходимости — в связке с врачом).</div></article>
+  <article class="acc-item is-open"><button class="acc-trigger" type="button" aria-expanded="true" onclick="toggleAcc(this)"><span class="acc-num">01</span><span class="acc-title">Отношения</span><span class="acc-sign">−</span></button><div class="acc-content"><div class="acc-copy">Созависимость, семейные конфликты, конфликты поколений, развод, измены. Пространство для спокойного исследования и изменений.</div><button class="acc-book" type="button" onclick="openBooking('Индивидуальная работа')">Записаться на консультацию →</button></div></article>
+  <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">02</span><span class="acc-title">Общение с детьми</span><span class="acc-sign">+</span></button><div class="acc-content"><div class="acc-copy">Трудности контакта с ребёнком или подростком, возрастные кризисы, родительская тревога и выгорание. Работа с родительскими переживаниями, поиском контакта и взаимопонимания.</div><button class="acc-book" type="button" onclick="openBooking()">Записаться на консультацию →</button></div></article>
+  <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">03</span><span class="acc-title">Сексуальная идентичность</span><span class="acc-sign">+</span></button><div class="acc-content"><div class="acc-copy">Принятие себя, вопросы близости, телесности, границ и самоопределения в безопасном пространстве. Бережное исследование вопросов идентичности, близости и личных границ.</div><button class="acc-book" type="button" onclick="openBooking()">Записаться на консультацию →</button></div></article>
+  <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">04</span><span class="acc-title">Травма и утраты</span><span class="acc-sign">+</span></button><div class="acc-content"><div class="acc-copy">Проживание горя, расставаний, болезненного прошлого опыта и восстановление чувства внутренней опоры. Поддержка в проживании сложного опыта и возвращении внутренней устойчивости.</div><button class="acc-book" type="button" onclick="openBooking()">Записаться на консультацию →</button></div></article>
+  <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">05</span><span class="acc-title">Эмоциональные переживания</span><span class="acc-sign">+</span></button><div class="acc-content"><div class="acc-copy">Тревога, чувство вины и стыда, подавленность, потеря интереса и повторяющиеся внутренние сценарии. Возможность лучше понять свои чувства и повторяющиеся эмоциональные реакции.</div><button class="acc-book" type="button" onclick="openBooking()">Записаться на консультацию →</button></div></article>
+  <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">06</span><span class="acc-title">Эмиграция</span><span class="acc-sign">+</span></button><div class="acc-content"><div class="acc-copy">Адаптация в новой стране, кризис идентичности, ностальгия и потеря привычных социальных связей. Поддержка в период перемен, адаптации и поиска новых опор.</div><button class="acc-book" type="button" onclick="openBooking()">Записаться на консультацию →</button></div></article>
+  <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">07</span><span class="acc-title">Клинические состояния</span><span class="acc-sign">+</span></button><div class="acc-content"><div class="acc-copy">Психотерапевтическое сопровождение при депрессивных, тревожных и психосоматических состояниях (при необходимости — в связке с врачом). Совместная работа с учётом клинического контекста и, при необходимости, взаимодействия с врачом.</div><button class="acc-book" type="button" onclick="openBooking()">Записаться на консультацию →</button></div></article>
   </div></div>
 </section>
 <section class="screen-section" id="screen-5" data-roman="V">
@@ -209,7 +245,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
  document.addEventListener('focusin',()=>requestAnimationFrame(ensureFocusedFieldVisible));
  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const scrollBehavior=reduceMotion?'auto':'smooth';
- const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){const roman=entry.target.dataset.roman;if(roman){badge.textContent=roman;header.classList.toggle('is-compact',!['I','VII'].includes(roman));}}}},{root:flow,threshold:.2});
+ const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){const roman=entry.target.dataset.roman;if(roman){badge.textContent=roman;header.classList.toggle('is-compact',!['I','VII'].includes(roman));header.classList.toggle('is-light',roman!=='I');}}}},{root:flow,threshold:.2});
  sections.forEach(section=>observer.observe(section));
  window.goToScreen=id=>{toggleMenu(false);const target=document.getElementById(id);if(target){const top=target.getBoundingClientRect().top-flow.getBoundingClientRect().top+flow.scrollTop;flow.scrollTo({top,behavior:scrollBehavior});}};
  window.toggleMenu=open=>{document.getElementById('drawerMenu').classList.toggle('is-open',open);document.body.classList.toggle('has-overlay',open);};
