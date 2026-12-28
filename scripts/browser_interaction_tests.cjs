@@ -85,16 +85,20 @@ async function clickBackdropOutside(page, backdropSelector, modalSelector) {
     await context.close();
   });
 
-  await test("Drawer backdrop close restores focus", async () => {
+  await test("Drawer fills its mobile shell and remains open when its surface is tapped", async () => {
     const { context, page } = await pageFor();
     const opener = page.locator('[data-drawer-open="requests"]').first();
     await opener.click(); await opened(page, "#sideDrawer");
-    const point = await page.locator("#sideDrawer").evaluate(drawer => ({ x: Math.min(window.innerWidth - 5, Math.ceil(drawer.getBoundingClientRect().right + 8)), y: Math.round(window.innerHeight / 2) }));
-    const target = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id || null, point);
-    assert.equal(target, "drawerBackdrop", "chosen point should be outside the drawer on its backdrop");
-    await page.mouse.click(point.x, point.y);
-    await closed(page, "#sideDrawer");
-    assert.equal(await focused(opener), true, "backdrop close should return focus");
+    const geometry = await page.locator("#sideDrawer").evaluate(drawer => {
+      const rect = drawer.getBoundingClientRect();
+      const shell = document.querySelector("#phoneShell").getBoundingClientRect();
+      return { drawerWidth: rect.width, shellWidth: shell.width, x: Math.round(rect.left + 8), y: Math.round(rect.top + rect.height / 2) };
+    });
+    assert.ok(Math.abs(geometry.drawerWidth - geometry.shellWidth) < 1, "drawer should fill the mobile shell; there is no exposed backdrop strip");
+    await page.mouse.click(geometry.x, geometry.y);
+    await opened(page, "#sideDrawer");
+    await page.keyboard.press("Escape"); await closed(page, "#sideDrawer");
+    assert.equal(await focused(opener), true, "closing the drawer should return focus");
     await context.close();
   });
 
