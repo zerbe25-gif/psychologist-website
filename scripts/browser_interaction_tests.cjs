@@ -16,8 +16,8 @@ async function test(name, fn) {
   try { await fn(); results.push({ name, status: "passed", durationMs: Date.now() - started }); console.log("PASS " + name); }
   catch (error) { failures.push({ name, message: error.message, stack: error.stack }); results.push({ name, status: "failed", message: error.message }); console.error("FAIL " + name + ": " + error.message); }
 }
-async function pageFor(reducedMotion = "no-preference") {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion });
+async function pageFor(reducedMotion = "no-preference", viewport = { width: 1440, height: 1000 }) {
+  const context = await browser.newContext({ viewport, reducedMotion });
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
   page.on("pageerror", error => failures.push({ name: "uncaught page error", message: error.message }));
@@ -86,7 +86,7 @@ async function clickBackdropOutside(page, backdropSelector, modalSelector) {
   });
 
   await test("Drawer fills its mobile shell and remains open when its surface is tapped", async () => {
-    const { context, page } = await pageFor();
+    const { context, page } = await pageFor("no-preference", { width: 390, height: 844 });
     const opener = page.locator('[data-drawer-open="requests"]').first();
     await opener.click(); await opened(page, "#sideDrawer");
     const geometry = await page.locator("#sideDrawer").evaluate(drawer => {
