@@ -16,8 +16,8 @@ async function test(name, fn) {
   try { await fn(); results.push({ name, status: "passed", durationMs: Date.now() - started }); console.log("PASS " + name); }
   catch (error) { failures.push({ name, message: error.message, stack: error.stack }); results.push({ name, status: "failed", message: error.message }); console.error("FAIL " + name + ": " + error.message); }
 }
-async function pageFor(reducedMotion = "no-preference") {
-  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion });
+async function pageFor(reducedMotion = "no-preference", viewport = { width: 1440, height: 1000 }, userAgent) {
+  const context = await browser.newContext({ viewport, reducedMotion, ...(userAgent ? { userAgent } : {}) });
   const page = await context.newPage();
   page.setDefaultTimeout(10000);
   page.on("pageerror", error => failures.push({ name: "uncaught page error", message: error.message }));
@@ -85,16 +85,21 @@ async function clickBackdropOutside(page, backdropSelector, modalSelector) {
     await context.close();
   });
 
-  await test("Drawer backdrop close restores focus", async () => {
-    const { context, page } = await pageFor();
-    const opener = page.locator('[data-drawer-open="requests"]').first();
-    await opener.click(); await opened(page, "#sideDrawer");
-    const point = await page.locator("#sideDrawer").evaluate(drawer => ({ x: Math.min(window.innerWidth - 5, Math.ceil(drawer.getBoundingClientRect().right + 8)), y: Math.round(window.innerHeight / 2) }));
-    const target = await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)?.id || null, point);
-    assert.equal(target, "drawerBackdrop", "chosen point should be outside the drawer on its backdrop");
-    await page.mouse.click(point.x, point.y);
-    await closed(page, "#sideDrawer");
-    assert.equal(await focused(opener), true, "backdrop close should return focus");
+  await test("Mobile navigation fills its shell and remains open when its surface is tapped", async () => {
+    const { context, page } = await pageFor("no-preference", { width: 390, height: 844 }, "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1");
+    const opener = page.locator(".menu-toggle").first();
+    await opener.click();
+    await page.waitForFunction(() => document.querySelector("#drawerMenu")?.classList.contains("is-open"));
+    const geometry = await page.locator("#drawerMenu .drawer").evaluate(drawer => {
+      const rect = drawer.getBoundingClientRect();
+      const shell = document.querySelector("#phoneShell").getBoundingClientRect();
+      return { drawerWidth: rect.width, shellWidth: shell.width, x: Math.round(rect.left + 8), y: Math.round(rect.top + rect.height / 2) };
+    });
+    assert.ok(Math.abs(geometry.drawerWidth - geometry.shellWidth) < 1, "mobile navigation should fill the phone shell");
+    await page.mouse.click(geometry.x, geometry.y);
+    assert.equal(await page.locator("#drawerMenu").evaluate(el => el.classList.contains("is-open")), true, "tapping the drawer surface should not close mobile navigation");
+    await page.locator("#drawerMenu .close-button").click();
+    assert.equal(await page.locator("#drawerMenu").evaluate(el => el.classList.contains("is-open")), false, "close control should dismiss mobile navigation");
     await context.close();
   });
 
