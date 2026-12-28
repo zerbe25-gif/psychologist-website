@@ -95,16 +95,20 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .dim-sub{margin-left:auto;color:var(--muted);font-size:9px}
 .dim-card p{margin:0;font-size:12px;line-height:1.65;color:var(--body)}
 .accordion{display:grid;gap:0;margin-top:24px;border-top:1px solid rgba(37,52,65,.2)}
-.acc-item{border-bottom:1px solid rgba(37,52,65,.2);transition:border-color .25s ease}
-.acc-item.is-open{border-top:2px solid #E5E0DB;border-bottom:2px solid #E5E0DB}
-.acc-trigger{width:100%;display:flex;align-items:center;gap:12px;padding:18px 0;border:0;background:transparent;text-align:left;cursor:pointer}
-.acc-num{color:var(--graphite);font-size:10px;min-width:24px}
+.acc-item{position:relative;border-bottom:1px solid rgba(37,52,65,.2);transition:background-color .3s ease,border-color .3s ease;border-radius:0}
+.acc-item.is-open{z-index:1;background:#F6F1EB;border-bottom-color:transparent;border-radius:12px}
+.acc-item.is-open:before,.acc-item.is-open:after{content:"";position:absolute;left:7px;right:7px;height:1px;background:#005D66;border-radius:999px;pointer-events:none}
+.acc-item.is-open:before{top:0}
+.acc-item.is-open:after{bottom:0}
+.acc-trigger{width:100%;display:flex;align-items:center;gap:12px;padding:18px 0;border:0;background:transparent;text-align:left;cursor:pointer;position:relative;z-index:1}
+.acc-num{color:#005D66;font-size:10px;min-width:24px;transition:color .3s ease}
 .acc-title{font:400 25px/1.12 "Cormorant Garamond",serif;flex:1}
-.acc-sign{color:var(--graphite);font-size:21px}
-.acc-item.is-open .acc-sign{color:#E5E0DB}
-.acc-content{display:none;padding:2px 0 22px 30px;color:var(--body);font-size:12px;line-height:1.7;grid-template-columns:minmax(0,.72fr) minmax(0,1.3fr);column-gap:12px;row-gap:14px}
+.acc-sign{color:#005D66;font-size:21px;line-height:1;min-width:12px;text-align:center}
+.acc-item.is-open .acc-num{color:#7A2E3A}
+.acc-item.is-open .acc-sign{display:block;width:9px;height:9px;min-width:9px;border-radius:50%;font-size:0;background:radial-gradient(circle at 30% 28%,#B96A7A 0%,#8D3A4B 42%,#7A2E3A 72%,#541E2B 100%);box-shadow:0 0 0 1px rgba(122,46,58,.12)}
+.acc-content{display:none;position:relative;z-index:1;padding:2px 0 22px 30px;color:var(--body);font-size:12px;line-height:1.7;grid-template-columns:minmax(0,.72fr) minmax(0,1.3fr);column-gap:12px;row-gap:14px}
 .acc-item.is-open .acc-content{display:grid}
-.acc-content:before{content:"— Бережная поддержка";font:italic 14px/1.5 "Cormorant Garamond",serif;color:#E5E0DB;padding:2px 0 0}
+.acc-content:before{content:"— Бережная поддержка";font:italic 14px/1.5 "Cormorant Garamond",serif;color:#B68F52;padding:2px 0 0}
 .acc-copy{font-size:12px;line-height:1.7;color:var(--body)}
 .acc-book{grid-column:2;border:0;border-bottom:1px solid #E5E0DB;padding:0 0 5px;background:transparent;color:var(--graphite);font-size:12px;text-align:left;justify-self:start;cursor:pointer}
 @media(max-width:360px){.acc-content{grid-template-columns:1fr;gap:5px}.acc-book{grid-column:1}}
@@ -218,6 +222,8 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 <div class="overlay" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle" onclick="if(event.target===this)closeBooking()"><div class="booking-sheet"><div class="sheet-title-row"><span class="kicker-gold" style="margin:0">Запись на приём</span><button class="close-button" type="button" onclick="closeBooking()">Закрыть ✕</button></div><h2 id="bookingTitle">Записаться на консультацию</h2><p>Расскажите немного о себе и о том, с чем хотели бы обратиться.</p>
 <form id="mobile-appointment-form" action="https://formspree.io/f/xppdwdjy" method="POST"><label class="field"><span>Ваше имя</span><input name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться?" required></label><label class="field"><span>Электронная почта</span><input name="email" type="email" autocomplete="email" placeholder="name@example.com" required></label><label class="field"><span>Интересующий формат</span><select name="format" id="bookingFormat" required><option value="" selected disabled>Выберите формат</option><option>Индивидуальная работа</option><option>Работа с парой</option><option>Работа с подростками</option><option>Бесплатная диагностическая сессия</option><option>Другое / пока не определился(ась)</option></select></label><label class="field"><span>Опишите ваш запрос (необязательно)</span><textarea name="message" rows="4" placeholder="Что вас беспокоит и с чем хотелось бы разобраться?"></textarea></label><button class="primary-cta" style="margin-top:16px" type="submit">Отправить заявку →</button><p class="form-error" id="bookingError" role="alert" hidden></p></form><div class="success" id="bookingSuccess" role="status" hidden>Спасибо за обращение! Ваша заявка успешно отправлена. Я свяжусь с вами в ближайшее время.</div><p class="price-note">Также можно написать в <a href="https://wa.me/491773469616" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>.</p></div></div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
 <script>
 (() => {
  const header=document.getElementById('siteHeader'),flow=document.getElementById('mainFlow'),badge=document.getElementById('romanBadge'),sections=[...document.querySelectorAll('.screen-section')];
@@ -306,7 +312,22 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    if(lastFocusedElement?.isConnected)lastFocusedElement.focus({preventScroll:true});
   }
  };
- window.toggleAcc=button=>{const item=button.closest('.acc-item'),wasOpen=item.classList.contains('is-open');document.querySelectorAll('#accordionList .acc-item').forEach(el=>{el.classList.remove('is-open');el.querySelector('.acc-trigger').setAttribute('aria-expanded','false');el.querySelector('.acc-sign').textContent='+';});if(!wasOpen){item.classList.add('is-open');button.setAttribute('aria-expanded','true');item.querySelector('.acc-sign').textContent='−';}};
+ window.toggleAcc=button=>{
+  const list=document.getElementById('accordionList'),item=button.closest('.acc-item');
+  const items=[...list.querySelectorAll('.acc-item')],wasOpen=item.classList.contains('is-open');
+  const canAnimate=!reduceMotion&&window.gsap&&window.Flip;
+  let state=null;
+  if(canAnimate){gsap.registerPlugin(Flip);state=Flip.getState(items,{props:'backgroundColor,boxShadow'});}
+  items.forEach(el=>{
+   if(el!==item){el.classList.remove('is-open');el.querySelector('.acc-trigger').setAttribute('aria-expanded','false');el.querySelector('.acc-sign').textContent='+';}
+  });
+  if(wasOpen){item.classList.remove('is-open');button.setAttribute('aria-expanded','false');item.querySelector('.acc-sign').textContent='+';}
+  else{item.classList.add('is-open');button.setAttribute('aria-expanded','true');item.querySelector('.acc-sign').textContent='−';}
+  if(canAnimate){
+   Flip.from(state,{duration:.45,ease:'power2.inOut',absolute:false,simple:true});
+   if(!wasOpen){const panel=item.querySelector('.acc-content');if(panel)gsap.fromTo(panel,{opacity:0,y:10},{opacity:1,y:0,duration:.42,delay:.08,ease:'power2.out',clearProps:'transform'});}
+  }
+ };
  document.getElementById('mobile-appointment-form').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget,button=form.querySelector('[type=submit]'),error=document.getElementById('bookingError');error.hidden=true;if(!form.reportValidity())return;button.disabled=true;button.textContent='Отправка…';try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Request failed');form.hidden=true;document.getElementById('bookingSuccess').hidden=false;}catch(e){error.textContent='Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.';error.hidden=false;button.disabled=false;button.textContent='Отправить заявку →';}});
  document.addEventListener('keydown',event=>{
   const overlay=document.querySelector('.overlay.is-open');if(!overlay)return;
