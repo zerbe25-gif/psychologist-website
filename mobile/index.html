@@ -323,9 +323,14 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    tl.to(collapse,{gridTemplateRows:open?'1fr':'0fr',duration:open ? 0.48 : 0.42,ease:'power2.inOut'},0);
    if(hasMedia){
     const target=open?banner:thumb;
-    if(open)gsap.set(banner,{opacity:0});
-    else gsap.set(thumb,{opacity:0});
+    if(open){
+     gsap.set(banner,{opacity:0});
+     // Temporarily expose the expanded grid row so Flip.fit measures the
+     // banner's real final box rather than the collapsed zero-height box.
+     gsap.set(collapse,{gridTemplateRows:'1fr'});
+    }else gsap.set(thumb,{opacity:0});
     const fit=Flip.fit(proxy,target,{duration:open ? 0.48 : 0.40,ease:'power2.inOut',scale:false});
+    if(open)gsap.set(collapse,{gridTemplateRows:'0fr'});
     tl.add(fit,0);
     tl.to(open?thumb:banner,{opacity:0,duration:.14,ease:'power1.out'},0);
     tl.to(target,{opacity:1,duration:.22,ease:'power1.out'},open ? 0.28 : 0.22);
