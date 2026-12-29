@@ -106,11 +106,27 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .acc-content{display:none;position:relative;z-index:1;padding:2px 8px 22px 30px;color:var(--body);font-size:12px;line-height:1.7}
 .acc-item.is-open .acc-content{display:block}
 .acc-copy{font-size:12px;line-height:1.7;color:var(--body);width:100%}
-.format-list{display:grid;gap:10px;margin-top:18px}
-.format-card{padding:16px;border:1px solid var(--line);background:var(--paper);text-align:left;cursor:pointer}
-.format-card strong{display:block;font:500 22px "Cormorant Garamond",serif}
-.format-card span{display:block;margin-top:5px;color:var(--muted);font-size:11px}
-.format-card.diagnostic{border-left:3px solid var(--gold)}
+/* Mobile work-format accordion: isolated from the other sections */
+.work-format-list{display:grid;gap:9px;margin-top:18px}
+.work-format-card{position:relative;overflow:clip;contain:layout paint;min-width:0;padding:15px 13px;border:1px solid var(--line);border-radius:0;background:#FAF8F5;transition:background-color .28s ease,box-shadow .28s ease,margin .28s ease,padding .28s ease}
+.work-format-card.is-expanded{margin:4px 0;background:#F6F1EB;border:0;border-top:1.5px solid #005D66;border-bottom:1.5px solid #005D66;border-left:1.5px solid #005D66;border-radius:14px 0 0 14px;padding:16px 13px 18px;box-shadow:0 8px 22px rgba(37,52,65,.055)}
+.work-format-trigger{width:100%;display:flex;align-items:center;gap:10px;padding:0;border:0;background:transparent;text-align:left;cursor:pointer}
+.work-format-num{flex:0 0 auto;color:#8C6D5F;font-size:10px;font-weight:600;letter-spacing:.05em}
+.work-format-title{flex:1;min-width:0;color:#2B2A29;font:500 22px/1.12 "Cormorant Garamond",Georgia,serif}
+.work-format-toggle{position:relative;flex:0 0 26px;width:26px;height:26px;border:1px solid rgba(110,59,59,.28);border-radius:50%;display:grid;place-items:center;color:#6E3B3B}
+.work-format-toggle:before,.work-format-toggle:after{content:"";position:absolute;width:10px;height:1.5px;border-radius:2px;background:#6E3B3B}
+.work-format-toggle:after{transform:rotate(90deg)}
+.work-format-card.is-expanded .work-format-toggle{display:none}
+.work-format-thumb{flex:0 0 62px;width:62px;height:44px;border-radius:8px;overflow:clip;background:#E6E0D8;contain:layout paint}
+.work-format-card.is-expanded .work-format-thumb{opacity:0}
+.work-format-collapse{display:grid;grid-template-rows:0fr;overflow:clip}
+.work-format-collapse-inner{min-height:0;overflow:clip}
+.work-format-banner{width:100%;aspect-ratio:16/9;margin:14px 0 0;border-radius:10px;overflow:clip;contain:layout paint;background:#E6E0D8;opacity:0}
+.work-format-copy{margin-top:12px;padding-top:10px;border-top:1px solid #E5E0DB;opacity:0}
+.work-format-meta{margin:0 0 6px;color:#6E3B3B;font-size:12px;font-weight:600;line-height:1.5}
+.work-format-description{margin:0;color:#5A5652;font-size:12px;line-height:1.7}
+.work-format-media-proxy{position:absolute;z-index:4;top:0;left:0;pointer-events:none;overflow:clip;contain:layout paint;border-radius:8px;background:#E6E0D8;box-shadow:0 7px 18px rgba(43,42,41,.12);will-change:transform,width,height,opacity}
+@media(prefers-reduced-motion:reduce){.work-format-card,.work-format-toggle,.work-format-collapse{transition:none!important}}
 .rhythm{display:grid;gap:16px;margin-top:22px}
 .rhythm article{padding-top:13px;border-top:1px solid var(--line)}
 .rhythm p{font-size:12px;line-height:1.7;color:var(--body);margin:7px 0 0}
@@ -186,11 +202,34 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   </div></div>
 </section>
 <section class="screen-section" id="screen-5" data-roman="V">
-  <div><div class="kicker-gold">03 · Условия и ритм</div><h2>Форматы совместной работы</h2><div class="format-list">
-  <button class="format-card diagnostic" type="button" onclick="openDiagnostic()"><strong>Бесплатная диагностическая сессия</strong><span>30 минут · бесплатно · знакомство</span></button>
-  <button class="format-card" type="button" onclick="openBooking('Индивидуальная работа')"><strong>Индивидуальная терапия</strong><span>Формат обсуждается на первой встрече</span></button>
-  <button class="format-card" type="button" onclick="openBooking('Работа с подростками')"><strong>Работа с подростками</strong><span>Формат обсуждается на первой встрече</span></button>
-  <button class="format-card" type="button" onclick="openBooking('Работа с парой')"><strong>Работа с парами</strong><span>Формат обсуждается на первой встрече</span></button></div>
+  <div><div class="kicker-gold">03 · Условия и ритм</div><h2>Форматы совместной работы</h2><div class="work-format-list" id="workFormatList">
+  <article class="work-format-card" data-work-format="01">
+    <button class="work-format-trigger" type="button" aria-expanded="false">
+      <span class="work-format-num">01</span><span class="work-format-title">Бесплатная диагностическая сессия</span><span class="work-format-toggle" aria-hidden="true"></span>
+    </button>
+    <div class="work-format-collapse"><div class="work-format-collapse-inner">
+      <div class="work-format-copy"><p class="work-format-meta">30 минут · бесплатно · знакомство</p><p class="work-format-description">Короткая встреча, чтобы обозначить ваш запрос, задать вопросы о подходе и понять, подходит ли вам формат работы.</p><button class="primary-cta" type="button" style="margin-top:14px" onclick="event.stopPropagation();openDiagnostic()">Подробнее о встрече →</button></div>
+    </div></div>
+  </article>
+  <article class="work-format-card" data-work-format="02">
+    <button class="work-format-trigger" type="button" aria-expanded="false">
+      <span class="work-format-num">02</span><span class="work-format-title">Индивидуальная терапия</span><span class="work-format-thumb" aria-hidden="true"></span><span class="work-format-toggle" aria-hidden="true"></span>
+    </button>
+    <div class="work-format-collapse"><div class="work-format-collapse-inner"><div class="work-format-banner" aria-hidden="true"></div><div class="work-format-copy"><p class="work-format-meta">50 минут · 40–50 € / 4000–5000 ₽</p><p class="work-format-description">Длительная индивидуальная терапия — это процесс глубокого изучения ваших переживаний; бережно исследуем актуальные запросы, внутренние опоры и повторяющиеся сценарии в спокойном контакте.</p></div></div></div>
+  </article>
+  <article class="work-format-card" data-work-format="03">
+    <button class="work-format-trigger" type="button" aria-expanded="false">
+      <span class="work-format-num">03</span><span class="work-format-title">Работа с подростками</span><span class="work-format-thumb" aria-hidden="true"></span><span class="work-format-toggle" aria-hidden="true"></span>
+    </button>
+    <div class="work-format-collapse"><div class="work-format-collapse-inner"><div class="work-format-banner" aria-hidden="true"></div><div class="work-format-copy"><p class="work-format-meta">50 минут · 40–50 € / 4000–5000 ₽</p><p class="work-format-description">Индивидуальная терапевтическая работа с подростками с учетом их возраста, внутренней динамики, семейной системы и социальной среды.</p></div></div></div>
+  </article>
+  <article class="work-format-card" data-work-format="04">
+    <button class="work-format-trigger" type="button" aria-expanded="false">
+      <span class="work-format-num">04</span><span class="work-format-title">Работа с парами</span><span class="work-format-thumb" aria-hidden="true"></span><span class="work-format-toggle" aria-hidden="true"></span>
+    </button>
+    <div class="work-format-collapse"><div class="work-format-collapse-inner"><div class="work-format-banner" aria-hidden="true"></div><div class="work-format-copy"><p class="work-format-meta">60–90 минут · 60–80 € / 6000–8000 ₽</p><p class="work-format-description">Совместная работа с отношениями, повторяющимися конфликтами, эмоциональной дистанцией и трудностями взаимопонимания в паре.</p></div></div></div>
+  </article>
+</div>
   <div class="rhythm"><article><h3>Краткосрочная терапия</h3><span class="method-tag">Фокус</span><p>Помогает прояснить актуальную ситуацию, опереться на сильные стороны и внешние ресурсы и найти выход из кризисного состояния.</p></article><article><h3>Долгосрочная терапия</h3><span class="method-tag">Глубина</span><p>Дает возможность постепенно исследовать устойчивые паттерны, хроническую усталость, сложные отношения и закрепить внутренние изменения.</p></article><article><h3>Ознакомительный формат</h3><span class="method-tag">5–10 встреч</span><p>Подходит при отсутствии опыта терапии или желании спокойно присмотреться к подходу, темпу работы и контакту со специалистом.</p></article></div></div>
 </section>
 <section class="screen-section" id="screen-6" data-roman="VI">
@@ -247,6 +286,68 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
  document.addEventListener('focusin',()=>requestAnimationFrame(ensureFocusedFieldVisible));
  const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const scrollBehavior=reduceMotion?'auto':'smooth';
+ // Single-open mobile work-format accordion. Media frames are intentionally empty
+ // until the three Russian-named photographs are added to the repository.
+ const workFormatList=document.getElementById('workFormatList');
+ if(workFormatList){
+  gsap.registerPlugin(Flip);
+  const workCards=[...workFormatList.querySelectorAll('.work-format-card')];
+  const workTweens=new WeakMap();
+  const removeWorkProxy=card=>card.querySelectorAll('.work-format-media-proxy').forEach(node=>node.remove());
+  const stopWorkTween=card=>{const tween=workTweens.get(card);if(tween){tween.kill();workTweens.delete(card);}removeWorkProxy(card);};
+  const makeWorkProxy=(card,fromRect)=>{
+   const cardRect=card.getBoundingClientRect(),proxy=document.createElement('div');
+   proxy.className='work-format-media-proxy';
+   gsap.set(proxy,{left:fromRect.left-cardRect.left,top:fromRect.top-cardRect.top,width:fromRect.width,height:fromRect.height,opacity:1});
+   card.appendChild(proxy);
+   return proxy;
+  };
+  const setWorkCard=(card,open)=>{
+   stopWorkTween(card);card.classList.toggle('is-expanded',open);
+   card.querySelector('.work-format-trigger').setAttribute('aria-expanded',String(open));
+   const collapse=card.querySelector('.work-format-collapse'),thumb=card.querySelector('.work-format-thumb'),banner=card.querySelector('.work-format-banner'),copy=card.querySelector('.work-format-copy');
+   gsap.set(collapse,{gridTemplateRows:open?'1fr':'0fr'});
+   if(thumb)gsap.set(thumb,{opacity:open?0:1});
+   if(banner)gsap.set(banner,{opacity:open?1:0});
+   if(copy)gsap.set(copy,{opacity:open?1:0,y:0});
+  };
+  const animateWorkCard=(card,open)=>{
+   stopWorkTween(card);
+   const collapse=card.querySelector('.work-format-collapse'),thumb=card.querySelector('.work-format-thumb'),banner=card.querySelector('.work-format-banner'),copy=card.querySelector('.work-format-copy');
+   const hasMedia=!!(thumb&&banner),fromRect=hasMedia?(open?thumb.getBoundingClientRect():banner.getBoundingClientRect()):null;
+   const proxy=hasMedia?makeWorkProxy(card,fromRect):null;
+   card.classList.toggle('is-expanded',open);
+   card.querySelector('.work-format-trigger').setAttribute('aria-expanded',String(open));
+   const tl=gsap.timeline({onComplete:()=>{removeWorkProxy(card);workTweens.delete(card);}});
+   workTweens.set(card,tl);
+   tl.to(collapse,{gridTemplateRows:open?'1fr':'0fr',duration:open ? 0.48 : 0.42,ease:'power2.inOut'},0);
+   if(hasMedia){
+    const target=open?banner:thumb;
+    if(open){
+     gsap.set(banner,{opacity:0});
+     // Temporarily expose the expanded grid row so Flip.fit measures the
+     // banner's real final box rather than the collapsed zero-height box.
+     gsap.set(collapse,{gridTemplateRows:'1fr'});
+    }else gsap.set(thumb,{opacity:0});
+    const fit=Flip.fit(proxy,target,{duration:open ? 0.48 : 0.40,ease:'power2.inOut',scale:false});
+    if(open)gsap.set(collapse,{gridTemplateRows:'0fr'});
+    tl.add(fit,0);
+    tl.to(open?thumb:banner,{opacity:0,duration:.14,ease:'power1.out'},0);
+    tl.to(target,{opacity:1,duration:.22,ease:'power1.out'},open ? 0.28 : 0.22);
+    tl.to(proxy,{opacity:0,duration:.18,ease:'power1.out'},open ? 0.30 : 0.24);
+   }
+   if(copy){
+    if(open)tl.fromTo(copy,{opacity:0,y:8},{opacity:1,y:0,duration:.34,ease:'power2.out'},.20);
+    else tl.to(copy,{opacity:0,y:5,duration:.16,ease:'power1.in'},0);
+   }
+  };
+  workCards.forEach(card=>card.querySelector('.work-format-trigger').addEventListener('click',()=>{
+   const opening=!card.classList.contains('is-expanded');
+   workCards.forEach(other=>{if(other!==card&&other.classList.contains('is-expanded')){if(reduceMotion)setWorkCard(other,false);else animateWorkCard(other,false);}});
+   if(reduceMotion){setWorkCard(card,opening);return;}
+   animateWorkCard(card,opening);
+  }));
+ }
  const methodPhoto=document.querySelector('.method-photo-sticky'),methodCard=document.querySelector('.method-card');
  let photoFramePending=false;
  const syncMethodPhoto=()=>{
