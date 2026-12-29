@@ -33,15 +33,15 @@ button{color:inherit}
 .brand-name{font:500 22px/1.05 "Cormorant Garamond",serif;color:#2F4A63}
 .brand-sub{font-size:9px;letter-spacing:.08em;color:#2F4A63}
 .site-header.is-compact .brand{display:none}
-.header-actions{display:flex;align-items:center;gap:12px}
-.roman{font-size:10px;color:var(--gold);letter-spacing:.12em}
+.header-actions{display:flex;align-items:center;gap:12px;margin-left:auto}
+.roman{position:absolute;left:50%;transform:translateX(-50%);font-size:10px;color:var(--gold);letter-spacing:.12em}
 .menu-toggle{width:42px;height:42px;border:0;background:transparent;display:grid;align-content:center;justify-items:center;gap:5px;cursor:pointer}
 .menu-toggle span{width:21px;height:1px;background:#DCB573}
 .header-book{display:none;border:0;background:transparent;color:var(--teal);font-size:11px;font-weight:600;cursor:pointer}
 .site-header.is-compact .header-book{display:block}
 body.has-overlay .main-flow{overflow:hidden;touch-action:none}
 .main-flow{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-snap-type:y proximity;scroll-behavior:smooth}
-.screen-section{min-height:100%;padding:25px calc(20px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));border-bottom:1px solid var(--line);background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:32px;scroll-snap-align:start}
+.screen-section{min-height:100%;margin-bottom:20svh;padding:25px calc(20px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:32px;scroll-snap-align:start}
 #screen-1{background:#F7F5F0;border-bottom-color:rgba(182,143,82,.28)}
 #screen-1 .kicker-gold{color:#9A7A45}
 #screen-1 .hero-sub{color:#786B75}
@@ -74,9 +74,9 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .method-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .photo-card{width:100%;height:210px;margin:17px 0 20px;overflow:hidden;background:#e4e8e8}
 #screen-2.method-section{display:block;min-height:0;padding:0;background:#fff;overflow:visible}
-.method-intro{padding:25px 20px 12px}
-.method-photo-sticky{position:sticky;top:0;z-index:0;height:50.4svh;min-height:288px;max-height:468px;overflow:hidden;background:#e4e8e8}
-.method-photo-sticky img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%;transform:scale(var(--photo-scale,1.1)) translateY(var(--photo-shift,0px));filter:blur(var(--photo-blur,0px));will-change:transform,filter}
+.method-intro{width:95%;margin:0 auto;padding:25px 20px 12px}
+.method-photo-sticky{position:sticky;top:0;z-index:0;height:55.4svh;min-height:318px;max-height:510px;margin-top:-2svh;overflow:hidden;background:#e4e8e8}
+.method-photo-sticky img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%;transform:scale(var(--photo-scale,.99)) translateY(var(--photo-shift,0px));filter:blur(var(--photo-blur,0px));will-change:transform,filter}
 .method-card{position:relative;z-index:2;margin:-64px 0 0;padding:34px 24px calc(42px + env(safe-area-inset-bottom));min-height:58svh;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -8px 28px rgba(37,52,65,.06)}
 .method-card:before{content:"";display:block;width:44px;height:4px;margin:-20px auto 28px;border-radius:4px;background:rgba(37,52,65,.13)}
 .method-card .body-copy{font-size:14px;line-height:1.75}
@@ -180,19 +180,19 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   <div><div class="kicker-gold">Индивидуальная практика</div><h1>Психологическая<br>помощь</h1><div class="hero-sub">Онлайн по всему миру</div><p class="hero-lead">Бережная психотерапевтическая работа в интегративном психодинамическом подходе — пространство для спокойного исследования внутренних конфликтов, отношений и жизненных перемен.</p></div>
   <div><ul class="contacts"><li><span class="contact-label">E-Mail</span><a href="mailto:SergeiT2026@gmail.com">SergeiT2026@gmail.com</a></li><li><span class="contact-label">Телефон</span><a href="tel:+491773469616">+49 177 3469616</a></li><li><span class="contact-label">Facebook</span><a href="https://www.facebook.com/profile.php?id=100001823448814&amp;locale=ru_RU" target="_blank" rel="noopener noreferrer">Открыть страницу Facebook ↗</a></li></ul><button class="primary-cta" type="button" onclick="openBooking()">Записаться на консультацию →</button></div>
 </section>
-<section class="screen-section method-section" id="screen-2" data-roman="II">
+<section class="screen-section method-section" id="screen-2" data-roman="I">
   <div class="method-intro"><div class="method-top"><div class="kicker">01 · Философия практики</div><span class="method-tag">Интегративный подход</span></div><h2>О Методе</h2></div>
   <div class="method-photo-sticky"><img src="../images/photos/Photo-6.png" alt="Фотография для раздела о методе" loading="lazy"></div>
   <div class="method-card"><p class="body-copy">В своей практике я использую интегративный психодинамический подход, опираясь на биопсихосоциальную модель. Психодинамический подход дает возможность рассматривать человека целостно, уделяя внимание взаимосвязи внутренних психических механизмов с внешними (социальными, культурными) факторами, а также биологическим контекстом (роль соматических болезней, истощения организма и т.д.).</p><blockquote class="quote">«Не готовые ответы, а совместное исследование того, что происходит именно с Вами»<cite>— Принцип терапевтического альянса</cite></blockquote></div>
 </section>
-<section class="screen-section" id="screen-3" data-roman="III">
+<section class="screen-section" id="screen-3" data-roman="I">
   <div class="screen-three-content"><div class="kicker-gold">01 — 03 · Три измерения целостности</div><h2>Три измерения<br>целостности</h2><div class="dimensions">
   <article class="dim-card"><div class="dim-head"><span class="dim-num">01</span><span class="dim-title">Психический уровень</span><span class="dim-sub">Psychology</span></div><p>Внутренние конфликты, бессознательные сценарии, защитные механизмы и история привязанности.</p></article>
   <article class="dim-card"><div class="dim-head"><span class="dim-num">02</span><span class="dim-title">Социальный контекст</span><span class="dim-sub">Social Context</span></div><p>Семейные и партнёрские отношения, культурная среда, эмиграция и актуальные внешние опоры.</p></article>
   <article class="dim-card"><div class="dim-head"><span class="dim-num">03</span><span class="dim-title">Биологический ресурс</span><span class="dim-sub">Biological Resource</span></div><p>Телесное состояние, уровень истощения, сон, хронический стресс и влияние соматических факторов.</p></article></div></div>
   <div class="photo-card"><img src="../images/photos/Fond-3.webp" alt="Фотография к разделу о целостности" loading="lazy"></div>
 </section>
-<section class="screen-section" id="screen-4" data-roman="IV">
+<section class="screen-section" id="screen-4" data-roman="II">
   <div><div class="kicker">02 · Направления практики</div><h2>С какими запросами я работаю</h2><p class="body-copy">Темы для совместной работы</p><div class="accordion" id="accordionList">
   <article class="acc-item is-open"><button class="acc-trigger" type="button" aria-expanded="true" onclick="toggleAcc(this)"><span class="acc-num">01</span><span class="acc-title">Отношения</span><span class="acc-sign">−</span></button><div class="acc-content"><div class="acc-copy">Созависимость, семейные конфликты, конфликты поколений, развод, измены. Пространство для спокойного исследования и изменений.</div></div></article>
   <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">02</span><span class="acc-title">Общение с детьми</span><span class="acc-sign">+</span></button><div class="acc-content"><div class="acc-copy">Трудности контакта с ребёнком или подростком, возрастные кризисы, родительская тревога и выгорание. Работа с родительскими переживаниями, поиском контакта и взаимопонимания.</div></div></article>
@@ -203,7 +203,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">07</span><span class="acc-title">Клинические состояния</span><span class="acc-sign">+</span></button><div class="acc-content"><div class="acc-copy">Психотерапевтическое сопровождение при депрессивных, тревожных и психосоматических состояниях (при необходимости — в связке с врачом). Совместная работа с учётом клинического контекста и, при необходимости, взаимодействия с врачом.</div></div></article>
   </div></div>
 </section>
-<section class="screen-section" id="screen-5" data-roman="V">
+<section class="screen-section" id="screen-5" data-roman="III">
   <div><div class="kicker-gold">03 · Условия и ритм</div><h2>Форматы совместной работы</h2><div class="work-format-list" id="workFormatList">
   <article class="work-format-card" data-work-format="01">
     <button class="work-format-trigger" type="button" aria-expanded="false">
@@ -234,7 +234,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 </div>
   <div class="rhythm"><article><h3>Краткосрочная терапия</h3><span class="method-tag">Фокус</span><p>Помогает прояснить актуальную ситуацию, опереться на сильные стороны и внешние ресурсы и найти выход из кризисного состояния.</p></article><article><h3>Долгосрочная терапия</h3><span class="method-tag">Глубина</span><p>Дает возможность постепенно исследовать устойчивые паттерны, хроническую усталость, сложные отношения и закрепить внутренние изменения.</p></article><article><h3>Ознакомительный формат</h3><span class="method-tag">5–10 встреч</span><p>Подходит при отсутствии опыта терапии или желании спокойно присмотреться к подходу, темпу работы и контакту со специалистом.</p></article></div></div>
 </section>
-<section class="screen-section" id="screen-6" data-roman="VI">
+<section class="screen-section" id="screen-6" data-roman="IV">
   <div><div class="kicker">04 · Профессиональная база</div><h2>Образование и подготовка</h2><div class="education">
   <article><h3>Врач-психотерапевт</h3><p>Профессиональная переподготовка по специальности «Психотерапия» (Санкт-Петербург).</p><span>Медицина</span></article>
   <article><h3>Врач-психиатр</h3><p>Интернатура по специальности «Психиатрия» (Санкт-Петербург).</p><span>Клиническая база</span></article>
@@ -248,7 +248,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 <nav class="overlay" id="drawerMenu" aria-label="Навигация по разделам">
  <div class="drawer"><div class="overlay-head"><span class="kicker" style="margin:0">Навигация по разделам</span><button class="close-button" type="button" onclick="toggleMenu(false)">Закрыть ✕</button></div>
  <ul class="menu-links">
- <li><button type="button" onclick="goToScreen('screen-1')"><span>I</span>Главная</button></li><li><button type="button" onclick="goToScreen('screen-2')"><span>II</span>О Методе</button></li><li><button type="button" onclick="goToScreen('screen-3')"><span>III</span>Три измерения целостности</button></li><li><button type="button" onclick="goToScreen('screen-4')"><span>IV</span>С какими запросами я работаю</button></li><li><button type="button" onclick="goToScreen('screen-5')"><span>V</span>Форматы и длительность</button></li><li><button type="button" onclick="goToScreen('screen-6')"><span>VI</span>Образование и подготовка</button></li><li><button type="button" onclick="toggleMenu(false);location.href='../articles.html?mobile-article=1'"><span>VII</span>Статьи</button></li><li><button type="button" onclick="toggleMenu(false);openCosts()"><span>VIII</span>Стоимость</button></li></ul>
+ <li><button type="button" onclick="goToScreen('screen-1')"><span>I</span>Главная</button></li><li><button type="button" onclick="goToScreen('screen-2')"><span>I</span>О Методе</button></li><li><button type="button" onclick="goToScreen('screen-3')"><span>I</span>Три измерения целостности</button></li><li><button type="button" onclick="goToScreen('screen-4')"><span>II</span>С какими запросами я работаю</button></li><li><button type="button" onclick="goToScreen('screen-5')"><span>III</span>Форматы совместной работы</button></li><li><button type="button" onclick="goToScreen('screen-6')"><span>IV</span>Профессиональная база</button></li><li><button type="button" onclick="toggleMenu(false);location.href='../articles.html?mobile-article=1'"><span>V</span>Статьи</button></li><li><button type="button" onclick="toggleMenu(false);openCosts()"><span>VI</span>Стоимость</button></li></ul>
  <div class="menu-footer"><button class="primary-cta" type="button" onclick="toggleMenu(false);openBooking()">Записаться на консультацию →</button></div></div>
 </nav>
 <div class="overlay" id="costModal" role="dialog" aria-modal="true" aria-labelledby="costTitle" onclick="if(event.target===this)closeOverlay('costModal')"><div class="sheet-wrap"><div class="sheet-title-row"><span class="kicker-gold" style="margin:0">Форматы работы</span><button class="close-button" type="button" onclick="closeOverlay('costModal')">Закрыть ✕</button></div><h2 id="costTitle">Стоимость</h2>
@@ -357,7 +357,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   const photoRect=methodPhoto.getBoundingClientRect(),cardRect=methodCard.getBoundingClientRect();
   const travel=Math.max(1,photoRect.height-64);
   const progress=reduceMotion?0:Math.min(1,Math.max(0,(photoRect.bottom-cardRect.top-64)/travel));
-  methodPhoto.style.setProperty('--photo-scale',(1.1-.06*progress).toFixed(3));
+  methodPhoto.style.setProperty('--photo-scale',(.99-.06*progress).toFixed(3));
   methodPhoto.style.setProperty('--photo-blur',(1.1*progress).toFixed(2)+'px');
   methodPhoto.style.setProperty('--photo-shift',(-8*progress).toFixed(1)+'px');
  };
