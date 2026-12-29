@@ -316,12 +316,10 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    const collapse=card.querySelector('.work-format-collapse'),thumb=card.querySelector('.work-format-thumb'),banner=card.querySelector('.work-format-banner'),copy=card.querySelector('.work-format-copy');
    const hasMedia=!!(thumb&&banner),fromRect=hasMedia?(open?thumb.getBoundingClientRect():banner.getBoundingClientRect()):null;
    const proxy=hasMedia?makeWorkProxy(card,fromRect):null;
-   const before=Flip.getState(workCards,{props:'backgroundColor,boxShadow,borderRadius'});
    card.classList.toggle('is-expanded',open);
    card.querySelector('.work-format-trigger').setAttribute('aria-expanded',String(open));
    const tl=gsap.timeline({onComplete:()=>{removeWorkProxy(card);workTweens.delete(card);}});
    workTweens.set(card,tl);
-   tl.add(Flip.from(before,{duration:.48,ease:'power2.inOut',absolute:false,simple:true}),0);
    tl.to(collapse,{gridTemplateRows:open?'1fr':'0fr',duration:open ? 0.48 : 0.42,ease:'power2.inOut'},0);
    if(hasMedia){
     const target=open?banner:thumb;
