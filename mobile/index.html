@@ -76,8 +76,9 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .method-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .photo-card{width:100%;height:210px;margin:17px 0 20px;overflow:hidden;background:#e4e8e8}
 #screen-2.method-section{display:block;min-height:0;padding:0;background:#fff;overflow:visible;scroll-snap-align:start;scroll-snap-stop:always}
+.method-visual-stage{position:sticky;top:0;z-index:1;background:#fff;isolation:isolate}
 .method-intro{width:95%;margin:0 auto;padding:25px 20px 12px}
-.method-photo-sticky{position:sticky;top:0;z-index:0;height:55.4svh;min-height:318px;max-height:510px;margin-top:-2svh;overflow:hidden;background:#e4e8e8}
+.method-photo-sticky{position:relative;z-index:0;height:55.4svh;min-height:318px;max-height:510px;margin-top:-2svh;overflow:hidden;background:#e4e8e8}
 .method-photo-sticky img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%;transform:scale(var(--photo-scale,.99)) translateY(var(--photo-shift,0px));filter:blur(var(--photo-blur,0px));will-change:transform,filter}
 .method-card{position:relative;z-index:2;margin:-64px 0 0;padding:34px 24px calc(42px + env(safe-area-inset-bottom));min-height:58svh;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -8px 28px rgba(37,52,65,.06)}
 .method-card:before{content:"";display:block;width:44px;height:4px;margin:-20px auto 28px;border-radius:4px;background:rgba(37,52,65,.13)}
@@ -185,8 +186,10 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   <div><ul class="contacts"><li><span class="contact-label">E-Mail</span><a href="mailto:SergeiT2026@gmail.com">SergeiT2026@gmail.com</a></li><li><span class="contact-label">Телефон</span><a href="tel:+491773469616">+49 177 3469616</a></li><li><span class="contact-label">Facebook</span><a href="https://www.facebook.com/profile.php?id=100001823448814&amp;locale=ru_RU" target="_blank" rel="noopener noreferrer">Открыть страницу Facebook ↗</a></li></ul><button class="primary-cta" type="button" onclick="openBooking()">Записаться на консультацию →</button></div>
 </section>
 <section class="screen-section method-section" id="screen-2" data-header-mode="compact" data-roman="I">
-  <div class="method-intro"><div class="method-top"><div class="kicker">01 · Философия практики</div><span class="method-tag">Интегративный подход</span></div><h2>О Методе</h2></div>
-  <div class="method-photo-sticky"><img src="../images/photos/Photo-6.png" alt="Фотография для раздела о методе" loading="lazy"></div>
+  <div class="method-visual-stage">
+    <div class="method-intro"><div class="method-top"><div class="kicker">01 · Философия практики</div><span class="method-tag">Интегративный подход</span></div><h2>О Методе</h2></div>
+    <div class="method-photo-sticky"><img src="../images/photos/Photo-6.png" alt="Фотография для раздела о методе" loading="lazy"></div>
+  </div>
   <div class="method-card"><p class="body-copy">В своей практике я использую интегративный психодинамический подход, опираясь на биопсихосоциальную модель. Психодинамический подход дает возможность рассматривать человека целостно, уделяя внимание взаимосвязи внутренних психических механизмов с внешними (социальными, культурными) факторами, а также биологическим контекстом (роль соматических болезней, истощения организма и т.д.).</p><blockquote class="quote">«Не готовые ответы, а совместное исследование того, что происходит именно с Вами»<cite>— Принцип терапевтического альянса</cite></blockquote></div>
 </section>
 <section class="screen-section" id="screen-3" data-header-mode="compact" data-roman="I">
