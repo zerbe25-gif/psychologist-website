@@ -322,16 +322,16 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    const tl=gsap.timeline({onComplete:()=>{removeWorkProxy(card);workTweens.delete(card);}});
    workTweens.set(card,tl);
    tl.add(Flip.from(before,{duration:.48,ease:'power2.inOut',absolute:false,simple:true}),0);
-   tl.to(collapse,{gridTemplateRows:open?'1fr':'0fr',duration:open?.48:.42,ease:'power2.inOut'},0);
+   tl.to(collapse,{gridTemplateRows:open?'1fr':'0fr',duration:open ? 0.48 : 0.42,ease:'power2.inOut'},0);
    if(hasMedia){
     const target=open?banner:thumb;
     if(open)gsap.set(banner,{opacity:0});
     else gsap.set(thumb,{opacity:0});
-    const fit=Flip.fit(proxy,target,{duration:open?.48:.40,ease:'power2.inOut',scale:false});
+    const fit=Flip.fit(proxy,target,{duration:open ? 0.48 : 0.40,ease:'power2.inOut',scale:false});
     tl.add(fit,0);
     tl.to(open?thumb:banner,{opacity:0,duration:.14,ease:'power1.out'},0);
-    tl.to(target,{opacity:1,duration:.22,ease:'power1.out'},open?.28:.22);
-    tl.to(proxy,{opacity:0,duration:.18,ease:'power1.out'},open?.30:.24);
+    tl.to(target,{opacity:1,duration:.22,ease:'power1.out'},open ? 0.28 : 0.22);
+    tl.to(proxy,{opacity:0,duration:.18,ease:'power1.out'},open ? 0.30 : 0.24);
    }
    if(copy){
     if(open)tl.fromTo(copy,{opacity:0,y:8},{opacity:1,y:0,duration:.34,ease:'power2.out'},.20);
@@ -340,7 +340,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   };
   workCards.forEach(card=>card.querySelector('.work-format-trigger').addEventListener('click',()=>{
    const opening=!card.classList.contains('is-expanded');
-   workCards.forEach(other=>{if(other!==card&&other.classList.contains('is-expanded'))animateWorkCard(other,false);});
+   workCards.forEach(other=>{if(other!==card&&other.classList.contains('is-expanded')){if(reduceMotion)setWorkCard(other,false);else animateWorkCard(other,false);}});
    if(reduceMotion){setWorkCard(card,opening);return;}
    animateWorkCard(card,opening);
   }));
