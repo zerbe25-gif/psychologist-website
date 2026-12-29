@@ -14,14 +14,14 @@ permalink: /mobile/
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#fff;--canvas:#F7F5F0;--graphite:#253441;--body:#34414D;--muted:#6C767F;--teal:#005D66;--teal-dark:#004B52;--gold:#B68F52;--line:rgba(37,52,65,.14);--header-tall:78px;--header-compact:48px;--ease:cubic-bezier(.22,1,.36,1)}
+:root{color-scheme:light;--paper:#fff;--canvas:#FFFFFF;--graphite:#253441;--body:#34414D;--muted:#6C767F;--teal:#005D66;--teal-dark:#004B52;--gold:#B68F52;--line:rgba(37,52,65,.14);--header-tall:78px;--header-compact:48px;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
 html{height:100%;background:#fff;overscroll-behavior:none}
 body{position:fixed;inset:0;width:100%;height:100vh;height:var(--app-height,100vh);margin:0;overflow:hidden;background:#fff;color:var(--graphite);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit}
 button,a{-webkit-tap-highlight-color:transparent}
 button{color:inherit}
-.phone-shell{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;background:var(--canvas);display:flex;flex-direction:column;overflow:hidden}
+.phone-shell{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;background:#fff;display:flex;flex-direction:column;overflow:hidden}
 .site-header{position:relative;z-index:5;flex:0 0 calc(var(--header-tall) + env(safe-area-inset-top));height:calc(var(--header-tall) + env(safe-area-inset-top));padding:env(safe-area-inset-top) calc(20px + env(safe-area-inset-right)) 0 calc(20px + env(safe-area-inset-left));background:#F2F7F6;color:#2F4A63;border-bottom:2px solid #2F4A63;display:flex;align-items:center;justify-content:space-between;transition:flex-basis .35s var(--ease),height .35s var(--ease),background .25s}
 .site-header.is-compact{flex-basis:calc(var(--header-compact) + env(safe-area-inset-top));height:calc(var(--header-compact) + env(safe-area-inset-top));background:#253441}
 .site-header.is-light,.site-header.is-light.is-compact{background:#fff;color:var(--graphite);border-bottom-color:var(--line)}
@@ -33,15 +33,17 @@ button{color:inherit}
 .brand-name{font:500 22px/1.05 "Cormorant Garamond",serif;color:#2F4A63}
 .brand-sub{font-size:9px;letter-spacing:.08em;color:#2F4A63}
 .site-header.is-compact .brand{display:none}
-.header-actions{display:flex;align-items:center;gap:12px;margin-left:auto}
-.roman{position:absolute;left:50%;transform:translateX(-50%);font-size:10px;color:var(--gold);letter-spacing:.12em}
-.menu-toggle{width:42px;height:42px;border:0;background:transparent;display:grid;align-content:center;justify-items:center;gap:5px;cursor:pointer}
+.header-actions{display:contents}
+.roman{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:10px;color:var(--gold);letter-spacing:.12em}
+.site-header.is-compact .roman{display:block}
+.menu-toggle{position:absolute;right:calc(20px + env(safe-area-inset-right));top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:transparent;display:grid;align-content:center;justify-items:center;gap:5px;cursor:pointer}
 .menu-toggle span{width:21px;height:1px;background:#DCB573}
-.header-book{display:none;border:0;background:transparent;color:var(--teal);font-size:11px;font-weight:600;cursor:pointer}
+.header-book{display:none;position:absolute;left:calc(20px + env(safe-area-inset-left));top:50%;transform:translateY(-50%);border:0;background:transparent;color:#fff;font-size:11px;font-weight:600;cursor:pointer}
 .site-header.is-compact .header-book{display:block}
+.site-header.is-compact.is-light .header-book{color:var(--teal)}
 body.has-overlay .main-flow{overflow:hidden;touch-action:none}
-.main-flow{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-snap-type:y proximity;scroll-behavior:smooth}
-.screen-section{min-height:100%;margin-bottom:20svh;padding:25px calc(20px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:32px;scroll-snap-align:start}
+.main-flow{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;background:#fff;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-snap-type:y proximity;scroll-behavior:smooth}
+.screen-section{min-height:100%;margin-bottom:clamp(40px,6svh,58px);padding:25px calc(20px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:32px;scroll-snap-align:none}
 #screen-1{background:#F7F5F0;border-bottom-color:rgba(182,143,82,.28)}
 #screen-1 .kicker-gold{color:#9A7A45}
 #screen-1 .hero-sub{color:#786B75}
@@ -73,7 +75,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .method-tag{color:var(--gold);font-size:10px;letter-spacing:.08em}
 .method-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
 .photo-card{width:100%;height:210px;margin:17px 0 20px;overflow:hidden;background:#e4e8e8}
-#screen-2.method-section{display:block;min-height:0;padding:0;background:#fff;overflow:visible}
+#screen-2.method-section{display:block;min-height:0;padding:0;background:#fff;overflow:visible;scroll-snap-align:start;scroll-snap-stop:always}
 .method-intro{width:95%;margin:0 auto;padding:25px 20px 12px}
 .method-photo-sticky{position:sticky;top:0;z-index:0;height:55.4svh;min-height:318px;max-height:510px;margin-top:-2svh;overflow:hidden;background:#e4e8e8}
 .method-photo-sticky img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%;transform:scale(var(--photo-scale,.99)) translateY(var(--photo-shift,0px));filter:blur(var(--photo-blur,0px));will-change:transform,filter}
@@ -83,8 +85,10 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .method-card .quote{margin-top:24px}
 #screen-3,#screen-4,#screen-6{background:#fff}
 #screen-5{background:#FAF8F5}
-#screen-3{position:relative;z-index:1;background:#fff;margin-top:-38svh;padding-top:38svh}
-#screen-3 .screen-three-content>.kicker-gold,#screen-3 .screen-three-content>h2,#screen-3 .screen-three-content .dim-card{opacity:var(--reveal-opacity,0);transform:translate3d(0,var(--reveal-shift,42px),0);will-change:opacity,transform}
+#screen-3{position:relative;z-index:1;background:#fff;margin-top:0;padding-top:25px}
+#screen-3 .dim-card{background:#fff}
+.section-reveal{opacity:0;transform:translate3d(0,14px,0);transition:opacity .55s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+.section-reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
 .photo-card img{width:100%;height:100%;display:block;object-fit:cover}
 .quote{margin:22px 0 0;padding:16px 0 0 15px;border-left:2px solid var(--gold);font:italic 20px/1.35 "Cormorant Garamond",serif;color:var(--teal)}
 .quote cite{display:block;margin-top:9px;font:10px Inter,sans-serif;font-style:normal;color:var(--muted)}
@@ -166,7 +170,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 [hidden]{display:none!important}
 @media(min-width:761px){body{background:#e5e8e9}.phone-shell{box-shadow:0 12px 60px rgba(37,52,65,.15)}}
 @media(max-height:620px){.screen-section{padding-top:18px;padding-bottom:24px;gap:22px}.photo-card{height:155px}.hero-lead{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){.section-reveal{opacity:1;transform:none;transition:none!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -176,24 +180,24 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   <div class="header-actions"><button class="header-book" type="button" onclick="openBooking()">Записаться</button><span class="roman" id="romanBadge">I</span><button class="menu-toggle" type="button" aria-label="Открыть меню" onclick="toggleMenu(true)"><span></span><span></span><span></span></button></div>
 </header>
 <main class="main-flow" id="mainFlow">
-<section class="screen-section" id="screen-1" data-roman="I">
+<section class="screen-section" id="screen-1" data-header-mode="tall">
   <div><div class="kicker-gold">Индивидуальная практика</div><h1>Психологическая<br>помощь</h1><div class="hero-sub">Онлайн по всему миру</div><p class="hero-lead">Бережная психотерапевтическая работа в интегративном психодинамическом подходе — пространство для спокойного исследования внутренних конфликтов, отношений и жизненных перемен.</p></div>
   <div><ul class="contacts"><li><span class="contact-label">E-Mail</span><a href="mailto:SergeiT2026@gmail.com">SergeiT2026@gmail.com</a></li><li><span class="contact-label">Телефон</span><a href="tel:+491773469616">+49 177 3469616</a></li><li><span class="contact-label">Facebook</span><a href="https://www.facebook.com/profile.php?id=100001823448814&amp;locale=ru_RU" target="_blank" rel="noopener noreferrer">Открыть страницу Facebook ↗</a></li></ul><button class="primary-cta" type="button" onclick="openBooking()">Записаться на консультацию →</button></div>
 </section>
-<section class="screen-section method-section" id="screen-2" data-roman="I">
+<section class="screen-section method-section" id="screen-2" data-header-mode="compact" data-roman="I">
   <div class="method-intro"><div class="method-top"><div class="kicker">01 · Философия практики</div><span class="method-tag">Интегративный подход</span></div><h2>О Методе</h2></div>
   <div class="method-photo-sticky"><img src="../images/photos/Photo-6.png" alt="Фотография для раздела о методе" loading="lazy"></div>
   <div class="method-card"><p class="body-copy">В своей практике я использую интегративный психодинамический подход, опираясь на биопсихосоциальную модель. Психодинамический подход дает возможность рассматривать человека целостно, уделяя внимание взаимосвязи внутренних психических механизмов с внешними (социальными, культурными) факторами, а также биологическим контекстом (роль соматических болезней, истощения организма и т.д.).</p><blockquote class="quote">«Не готовые ответы, а совместное исследование того, что происходит именно с Вами»<cite>— Принцип терапевтического альянса</cite></blockquote></div>
 </section>
-<section class="screen-section" id="screen-3" data-roman="I">
-  <div class="screen-three-content"><div class="kicker-gold">01 — 03 · Три измерения целостности</div><h2>Три измерения<br>целостности</h2><div class="dimensions">
+<section class="screen-section" id="screen-3" data-header-mode="compact" data-roman="I">
+  <div class="screen-three-content section-reveal"><div class="kicker-gold">01 — 03 · Три измерения целостности</div><h2>Три измерения<br>целостности</h2><div class="dimensions">
   <article class="dim-card"><div class="dim-head"><span class="dim-num">01</span><span class="dim-title">Психический уровень</span><span class="dim-sub">Psychology</span></div><p>Внутренние конфликты, бессознательные сценарии, защитные механизмы и история привязанности.</p></article>
   <article class="dim-card"><div class="dim-head"><span class="dim-num">02</span><span class="dim-title">Социальный контекст</span><span class="dim-sub">Social Context</span></div><p>Семейные и партнёрские отношения, культурная среда, эмиграция и актуальные внешние опоры.</p></article>
   <article class="dim-card"><div class="dim-head"><span class="dim-num">03</span><span class="dim-title">Биологический ресурс</span><span class="dim-sub">Biological Resource</span></div><p>Телесное состояние, уровень истощения, сон, хронический стресс и влияние соматических факторов.</p></article></div></div>
-  <div class="photo-card"><img src="../images/photos/Fond-3.webp" alt="Фотография к разделу о целостности" loading="lazy"></div>
+  <div class="photo-card section-reveal"><img src="../images/photos/Fond-3.webp" alt="Фотография к разделу о целостности" loading="lazy"></div>
 </section>
-<section class="screen-section" id="screen-4" data-roman="II">
-  <div><div class="kicker">02 · Направления практики</div><h2>С какими запросами я работаю</h2><p class="body-copy">Темы для совместной работы</p><div class="accordion" id="accordionList">
+<section class="screen-section" id="screen-4" data-header-mode="compact" data-roman="II">
+  <div class="section-reveal"><div class="kicker">02 · Направления практики</div><h2>С какими запросами я работаю</h2><p class="body-copy">Темы для совместной работы</p><div class="accordion" id="accordionList">
   <article class="acc-item is-open"><button class="acc-trigger" type="button" aria-expanded="true" onclick="toggleAcc(this)"><span class="acc-num">01</span><span class="acc-title">Отношения</span><span class="acc-sign">−</span></button><div class="acc-content"><div class="acc-copy">Созависимость, семейные конфликты, конфликты поколений, развод, измены. Пространство для спокойного исследования и изменений.</div></div></article>
   <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">02</span><span class="acc-title">Общение с детьми</span><span class="acc-sign">+</span></button><div class="acc-content"><div class="acc-copy">Трудности контакта с ребёнком или подростком, возрастные кризисы, родительская тревога и выгорание. Работа с родительскими переживаниями, поиском контакта и взаимопонимания.</div></div></article>
   <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">03</span><span class="acc-title">Сексуальная идентичность</span><span class="acc-sign">+</span></button><div class="acc-content"><div class="acc-copy">Принятие себя, вопросы близости, телесности, границ и самоопределения в безопасном пространстве. Бережное исследование вопросов идентичности, близости и личных границ.</div></div></article>
@@ -203,8 +207,8 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">07</span><span class="acc-title">Клинические состояния</span><span class="acc-sign">+</span></button><div class="acc-content"><div class="acc-copy">Психотерапевтическое сопровождение при депрессивных, тревожных и психосоматических состояниях (при необходимости — в связке с врачом). Совместная работа с учётом клинического контекста и, при необходимости, взаимодействия с врачом.</div></div></article>
   </div></div>
 </section>
-<section class="screen-section" id="screen-5" data-roman="III">
-  <div><div class="kicker-gold">03 · Условия и ритм</div><h2>Форматы совместной работы</h2><div class="work-format-list" id="workFormatList">
+<section class="screen-section" id="screen-5" data-header-mode="compact" data-roman="III">
+  <div class="section-reveal"><div class="kicker-gold">03 · Условия и ритм</div><h2>Форматы совместной работы</h2><div class="work-format-list" id="workFormatList">
   <article class="work-format-card" data-work-format="01">
     <button class="work-format-trigger" type="button" aria-expanded="false">
       <span class="work-format-num">01</span><span class="work-format-title">Бесплатная диагностическая сессия</span><span class="work-format-toggle" aria-hidden="true"></span>
@@ -234,8 +238,8 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 </div>
   <div class="rhythm"><article><h3>Краткосрочная терапия</h3><span class="method-tag">Фокус</span><p>Помогает прояснить актуальную ситуацию, опереться на сильные стороны и внешние ресурсы и найти выход из кризисного состояния.</p></article><article><h3>Долгосрочная терапия</h3><span class="method-tag">Глубина</span><p>Дает возможность постепенно исследовать устойчивые паттерны, хроническую усталость, сложные отношения и закрепить внутренние изменения.</p></article><article><h3>Ознакомительный формат</h3><span class="method-tag">5–10 встреч</span><p>Подходит при отсутствии опыта терапии или желании спокойно присмотреться к подходу, темпу работы и контакту со специалистом.</p></article></div></div>
 </section>
-<section class="screen-section" id="screen-6" data-roman="IV">
-  <div><div class="kicker">04 · Профессиональная база</div><h2>Образование и подготовка</h2><div class="education">
+<section class="screen-section" id="screen-6" data-header-mode="compact" data-roman="IV">
+  <div class="section-reveal"><div class="kicker">04 · Профессиональная база</div><h2>Образование и подготовка</h2><div class="education">
   <article><h3>Врач-психотерапевт</h3><p>Профессиональная переподготовка по специальности «Психотерапия» (Санкт-Петербург).</p><span>Медицина</span></article>
   <article><h3>Врач-психиатр</h3><p>Интернатура по специальности «Психиатрия» (Санкт-Петербург).</p><span>Клиническая база</span></article>
   <article><h3>Высшее медицинское образование</h3><p>Самарский государственный медицинский университет, врач.</p><span>Базовый вуз</span></article>
@@ -248,7 +252,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 <nav class="overlay" id="drawerMenu" aria-label="Навигация по разделам">
  <div class="drawer"><div class="overlay-head"><span class="kicker" style="margin:0">Навигация по разделам</span><button class="close-button" type="button" onclick="toggleMenu(false)">Закрыть ✕</button></div>
  <ul class="menu-links">
- <li><button type="button" onclick="goToScreen('screen-1')"><span>I</span>Главная</button></li><li><button type="button" onclick="goToScreen('screen-2')"><span>I</span>О Методе</button></li><li><button type="button" onclick="goToScreen('screen-3')"><span>I</span>Три измерения целостности</button></li><li><button type="button" onclick="goToScreen('screen-4')"><span>II</span>С какими запросами я работаю</button></li><li><button type="button" onclick="goToScreen('screen-5')"><span>III</span>Форматы совместной работы</button></li><li><button type="button" onclick="goToScreen('screen-6')"><span>IV</span>Профессиональная база</button></li><li><button type="button" onclick="toggleMenu(false);location.href='../articles.html?mobile-article=1'"><span>V</span>Статьи</button></li><li><button type="button" onclick="toggleMenu(false);openCosts()"><span>VI</span>Стоимость</button></li></ul>
+ <li><button type="button" onclick="goToScreen('screen-1')">Главная</button></li><li><button type="button" onclick="goToScreen('screen-2')"><span>I</span>О Методе</button></li><li><button type="button" onclick="goToScreen('screen-3')"><span>I</span>Три измерения целостности</button></li><li><button type="button" onclick="goToScreen('screen-4')"><span>II</span>С какими запросами я работаю</button></li><li><button type="button" onclick="goToScreen('screen-5')"><span>III</span>Форматы совместной работы</button></li><li><button type="button" onclick="goToScreen('screen-6')"><span>IV</span>Профессиональная база</button></li><li><button type="button" onclick="toggleMenu(false);location.href='../articles.html?mobile-article=1'"><span>V</span>Статьи</button></li><li><button type="button" onclick="toggleMenu(false);openCosts()"><span>VI</span>Стоимость</button></li></ul>
  <div class="menu-footer"><button class="primary-cta" type="button" onclick="toggleMenu(false);openBooking()">Записаться на консультацию →</button></div></div>
 </nav>
 <div class="overlay" id="costModal" role="dialog" aria-modal="true" aria-labelledby="costTitle" onclick="if(event.target===this)closeOverlay('costModal')"><div class="sheet-wrap"><div class="sheet-title-row"><span class="kicker-gold" style="margin:0">Форматы работы</span><button class="close-button" type="button" onclick="closeOverlay('costModal')">Закрыть ✕</button></div><h2 id="costTitle">Стоимость</h2>
@@ -361,35 +365,26 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   methodPhoto.style.setProperty('--photo-blur',(1.1*progress).toFixed(2)+'px');
   methodPhoto.style.setProperty('--photo-shift',(-8*progress).toFixed(1)+'px');
  };
- const screenThree=document.getElementById('screen-3'),screenThreeContent=screenThree?.querySelector('.screen-three-content');
- const screenThreeRevealTargets=screenThreeContent?[
-  screenThreeContent.querySelector('.kicker-gold'),
-  screenThreeContent.querySelector('h2'),
-  ...screenThreeContent.querySelectorAll('.dim-card')
- ].filter(Boolean):[];
- const syncScreenThreeReveal=()=>{
-  if(!screenThreeContent||!screenThreeRevealTargets.length)return;
-  const flowRect=flow.getBoundingClientRect(),contentTop=screenThreeContent.getBoundingClientRect().top;
-  const revealDistance=Math.max(1,flow.clientHeight*.42);
-  const progress=reduceMotion?1:Math.min(1,Math.max(0,(flowRect.bottom-contentTop)/revealDistance));
-  const delays=[0,.12,.24,.34,.44];
-  screenThreeRevealTargets.forEach((target,index)=>{
-   const delay=delays[index]??.44;
-   const itemProgress=reduceMotion?1:Math.min(1,Math.max(0,(progress-delay)/(1-delay)));
-   target.style.setProperty('--reveal-opacity',itemProgress.toFixed(3));
-   target.style.setProperty('--reveal-shift',((1-itemProgress)*42).toFixed(1)+'px');
-  });
+ const syncActiveHeader=()=>{
+  const anchor=flow.getBoundingClientRect().top+Math.min(flow.clientHeight*.28,180);
+  let active=sections[0];
+  for(const section of sections){if(section.getBoundingClientRect().top<=anchor)active=section;else break;}
+  const mode=active.dataset.headerMode||'compact',roman=active.dataset.roman||'';
+  header.classList.toggle('is-compact',mode==='compact');
+  header.classList.toggle('is-light',roman!==''&&roman!=='I');
+  badge.textContent=roman;
+  badge.hidden=!roman;
  };
+ const revealObserver=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target);}}},{root:flow,rootMargin:'0px 0px -8% 0px',threshold:.08});
+ document.querySelectorAll('.section-reveal').forEach(el=>revealObserver.observe(el));
  const scheduleMethodPhotoSync=()=>{
   if(photoFramePending)return;
   photoFramePending=true;
-  requestAnimationFrame(()=>{photoFramePending=false;syncMethodPhoto();syncScreenThreeReveal();});
+  requestAnimationFrame(()=>{photoFramePending=false;syncMethodPhoto();syncActiveHeader();});
  };
  flow.addEventListener('scroll',scheduleMethodPhotoSync,{passive:true});
  window.addEventListener('resize',scheduleMethodPhotoSync,{passive:true});
- syncMethodPhoto();syncScreenThreeReveal();
- const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting){const roman=entry.target.dataset.roman;if(roman){badge.textContent=roman;header.classList.toggle('is-compact',!['I','VII'].includes(roman));header.classList.toggle('is-light',roman!=='I');}}}},{root:flow,threshold:.2});
- sections.forEach(section=>observer.observe(section));
+ syncMethodPhoto();syncActiveHeader();
  window.goToScreen=id=>{toggleMenu(false);const target=document.getElementById(id);if(target){const top=target.getBoundingClientRect().top-flow.getBoundingClientRect().top+flow.scrollTop;flow.scrollTo({top,behavior:scrollBehavior});}};
  window.toggleMenu=open=>{document.getElementById('drawerMenu').classList.toggle('is-open',open);document.body.classList.toggle('has-overlay',open);};
  window.openCosts=()=>openOverlay('costModal');
