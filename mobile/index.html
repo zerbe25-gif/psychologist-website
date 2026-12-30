@@ -114,21 +114,19 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .acc-copy{font-size:12px;line-height:1.7;color:var(--body);width:100%}
 /* Mobile work-format accordion: isolated from the other sections */
 .work-format-list{display:grid;gap:9px;margin-top:18px}
-.work-format-card{position:relative;overflow:clip;contain:layout paint;min-width:0;padding:15px 13px;border:1px solid var(--line);border-radius:14px;background:#FAF8F5;transition:background-color .28s ease,box-shadow .28s ease,margin .28s ease,padding .28s ease}
-.work-format-card.is-expanded{margin:4px 0;background:#FFFFFF;border:0;border-left:1.5px solid #005D66;border-radius:14px 0 0 14px;padding:16px 13px 18px;box-shadow:0 8px 22px rgba(37,52,65,.055)}
-.work-format-trigger{width:100%;display:flex;align-items:center;gap:10px;padding:0;border:0;background:transparent;text-align:left;cursor:pointer}
-.work-format-num{flex:0 0 auto;color:#8C6D5F;font-size:10px;font-weight:600;letter-spacing:.05em}
-.work-format-title{flex:1;min-width:0;color:#2B2A29;font:500 22px/1.12 "Cormorant Garamond",Georgia,serif}
-.work-format-toggle{position:relative;flex:0 0 26px;width:26px;height:26px;border:1px solid rgba(110,59,59,.28);border-radius:50%;display:grid;place-items:center;color:#6E3B3B}
-.work-format-toggle:before,.work-format-toggle:after{content:"";position:absolute;width:10px;height:1.5px;border-radius:2px;background:#6E3B3B}
-.work-format-toggle:after{transform:rotate(90deg)}
-.work-format-card.is-expanded .work-format-toggle{display:none}
-.work-format-thumb{flex:0 0 62px;width:62px;height:44px;border-radius:8px;overflow:clip;background:#E6E0D8;contain:layout paint}.work-format-thumb img,.work-format-banner img{display:block;width:100%;height:100%;object-fit:cover}
+#screen-5{background:#F5F9F9}
+.work-format-card{position:relative;overflow:clip;contain:layout paint;min-width:0;padding:0;border:1px solid var(--line);border-radius:14px;background:#F5F9F9;transition:background-color .28s ease,box-shadow .28s ease,margin .28s ease,padding .28s ease}
+.work-format-card.is-expanded{margin:4px 0;background:#F5F9F9;border:1px solid rgba(37,52,65,.12);border-radius:14px;padding:0;box-shadow:0 8px 22px rgba(37,52,65,.055)}
+.work-format-trigger{position:relative;width:100%;min-height:92px;display:flex;align-items:center;gap:10px;padding:18px 42% 18px 16px;border:0;background:transparent;text-align:left;cursor:pointer}
+.work-format-num{display:none}
+.work-format-title{position:relative;z-index:1;flex:1;min-width:0;color:#2B2A29;font:500 22px/1.12 "Cormorant Garamond",Georgia,serif}
+.work-format-toggle{display:none}
+.work-format-thumb{position:absolute;z-index:0;top:0;right:0;bottom:0;flex:none;width:38%;height:100%;border-radius:0 13px 13px 0;overflow:clip;background:#E6E0D8;contain:layout paint}.work-format-thumb img,.work-format-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .work-format-card.is-expanded .work-format-thumb{opacity:0}
 .work-format-collapse{display:grid;grid-template-rows:0fr;overflow:clip}
-.work-format-collapse-inner{min-height:0;overflow:clip}
-.work-format-banner{width:100%;aspect-ratio:16/9;margin:14px 0 0;border-radius:10px;overflow:clip;contain:layout paint;background:#E6E0D8;opacity:0}
-.work-format-copy{margin-top:12px;padding-top:10px;border-top:1px solid #E5E0DB;opacity:0}
+.work-format-collapse-inner{position:relative;min-height:0;overflow:clip}
+.work-format-banner{position:absolute;top:0;right:0;bottom:0;width:38%;aspect-ratio:auto;margin:0;border-radius:0 0 13px 0;overflow:clip;contain:layout paint;background:#E6E0D8;opacity:0}
+.work-format-copy{position:relative;z-index:1;width:58%;margin:0;padding:12px 0 18px 16px;border-top:1px solid #E5E0DB;opacity:0}
 .work-format-meta{margin:0 0 6px;color:#6E3B3B;font-size:12px;font-weight:600;line-height:1.5}
 .work-format-description{margin:0;color:#5A5652;font-size:12px;line-height:1.7}
 .work-format-booking{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:24px;margin-top:12px;padding:6px 13px;border:0;border-radius:999px;background:var(--teal);color:#fff;text-align:center;font-size:10px;font-weight:600;letter-spacing:.04em;line-height:1.2;cursor:pointer;transition:background .2s,transform .2s}.work-format-booking:active{background:var(--teal-dark);transform:scale(.99)}
@@ -214,7 +212,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   <div class="section-reveal"><div class="kicker-gold">03 · Условия и ритм</div><h2>Форматы совместной работы</h2><div class="work-format-list" id="workFormatList">
   <article class="work-format-card" data-work-format="01">
     <button class="work-format-trigger" type="button" aria-expanded="false">
-      <span class="work-format-num">01</span><span class="work-format-title">Бесплатная диагностическая сессия</span><span class="work-format-toggle" aria-hidden="true"></span>
+      <span class="work-format-title">Бесплатная диагностическая сессия</span>
     </button>
     <div class="work-format-collapse"><div class="work-format-collapse-inner">
       <div class="work-format-copy"><p class="work-format-meta">30 минут · бесплатно · знакомство</p><p class="work-format-description">Короткая встреча, чтобы обозначить ваш запрос, задать вопросы о подходе и понять, подходит ли вам формат работы.</p><button class="work-format-booking" type="button" onclick="event.stopPropagation();openBooking('Бесплатная диагностическая сессия')">Записаться на диагностическую встречу</button></div>
@@ -222,19 +220,19 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   </article>
   <article class="work-format-card" data-work-format="02">
     <button class="work-format-trigger" type="button" aria-expanded="false">
-      <span class="work-format-num">02</span><span class="work-format-title">Индивидуальная терапия</span><span class="work-format-thumb" aria-hidden="true"><img src="Индивидуальная%20терапия.png" alt="" loading="lazy"></span><span class="work-format-toggle" aria-hidden="true"></span>
+      <span class="work-format-title">Индивидуальная терапия</span><span class="work-format-thumb" aria-hidden="true"><img src="Индивидуальная%20терапия.png" alt="" loading="lazy"></span>
     </button>
     <div class="work-format-collapse"><div class="work-format-collapse-inner"><div class="work-format-banner" aria-hidden="true"><img src="Индивидуальная%20терапия.png" alt="" loading="lazy"></div><div class="work-format-copy"><p class="work-format-meta">50 минут · 40–50 € / 4000–5000 ₽</p><p class="work-format-description">Длительная индивидуальная терапия — это процесс глубокого изучения ваших переживаний; бережно исследуем актуальные запросы, внутренние опоры и повторяющиеся сценарии в спокойном контакте.</p><button class="work-format-booking" type="button" onclick="event.stopPropagation();openBooking('Индивидуальная работа')">Записаться на встречу</button></div></div></div>
   </article>
   <article class="work-format-card" data-work-format="03">
     <button class="work-format-trigger" type="button" aria-expanded="false">
-      <span class="work-format-num">03</span><span class="work-format-title">Работа с подростками</span><span class="work-format-thumb" aria-hidden="true"><img src="Работа%20с%20подростками.png" alt="" loading="lazy"></span><span class="work-format-toggle" aria-hidden="true"></span>
+      <span class="work-format-title">Работа с подростками</span><span class="work-format-thumb" aria-hidden="true"><img src="Работа%20с%20подростками.png" alt="" loading="lazy"></span>
     </button>
     <div class="work-format-collapse"><div class="work-format-collapse-inner"><div class="work-format-banner" aria-hidden="true"><img src="Работа%20с%20подростками.png" alt="" loading="lazy"></div><div class="work-format-copy"><p class="work-format-meta">50 минут · 40–50 € / 4000–5000 ₽</p><p class="work-format-description">Индивидуальная терапевтическая работа с подростками с учетом их возраста, внутренней динамики, семейной системы и социальной среды.</p><button class="work-format-booking" type="button" onclick="event.stopPropagation();openBooking('Работа с подростками')">Записаться на встречу</button></div></div></div>
   </article>
   <article class="work-format-card" data-work-format="04">
     <button class="work-format-trigger" type="button" aria-expanded="false">
-      <span class="work-format-num">04</span><span class="work-format-title">Работа с парами</span><span class="work-format-thumb" aria-hidden="true"><img src="Работа%20с%20парами.png" alt="" loading="lazy"></span><span class="work-format-toggle" aria-hidden="true"></span>
+      <span class="work-format-title">Работа с парами</span><span class="work-format-thumb" aria-hidden="true"><img src="Работа%20с%20парами.png" alt="" loading="lazy"></span>
     </button>
     <div class="work-format-collapse"><div class="work-format-collapse-inner"><div class="work-format-banner" aria-hidden="true"><img src="Работа%20с%20парами.png" alt="" loading="lazy"></div><div class="work-format-copy"><p class="work-format-meta">60–90 минут · 60–80 € / 6000–8000 ₽</p><p class="work-format-description">Совместная работа с отношениями, повторяющимися конфликтами, эмоциональной дистанцией и трудностями взаимопонимания в паре.</p><button class="work-format-booking" type="button" onclick="event.stopPropagation();openBooking('Работа с парой')">Записаться на встречу</button></div></div></div>
   </article>
