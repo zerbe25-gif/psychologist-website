@@ -102,9 +102,11 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .dim-card p{margin:0;font-size:12px;line-height:1.65;color:var(--body)}
 .accordion{display:grid;gap:0;margin-top:24px;border-top:1px solid rgba(37,52,65,.2)}
 .acc-item{position:relative;border-bottom:1px solid rgba(37,52,65,.2);transition:background-color .3s ease,border-color .3s ease;border-radius:0}
-.acc-item.is-open{z-index:1;width:106%;margin-left:-3%;background:#F6F1EB;border-top:1.5px solid #005D66;border-bottom:1.5px solid #005D66;border-radius:12px}
-.acc-trigger{width:100%;display:flex;align-items:center;gap:12px;padding:18px 0;border:0;background:transparent;text-align:left;cursor:pointer;position:relative;z-index:1}
-.acc-num{color:#005D66;font-size:10px;min-width:24px;transition:color .3s ease}
+.acc-item.is-open{z-index:1;width:106%;margin-left:-3%;background:#FFFFFF;border-top:1.5px solid #005D66;border-bottom:1.5px solid #005D66;border-radius:12px}
+.acc-trigger{width:100%;display:flex;align-items:center;gap:12px;padding:18px 0;border:0;background:transparent;text-align:left;cursor:pointer;position:relative;z-index:1;transition:gap .3s ease}
+.acc-num{color:#005D66;font-size:10px;min-width:24px;transition:color .3s ease,font-size .3s ease,min-width .3s ease}
+.acc-item.is-open .acc-trigger{gap:6px}
+.acc-item.is-open .acc-num{font-size:25px;min-width:31px;line-height:1}
 .acc-title{font:400 25px/1.12 "Cormorant Garamond",serif;flex:1}
 .acc-sign{color:#005D66;font-size:21px;line-height:1;min-width:12px;text-align:center}
 .acc-item.is-open .acc-num{color:#7A2E3A}
@@ -195,7 +197,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   <article class="dim-card"><div class="dim-head"><span class="dim-num">01</span><span class="dim-title">Психический уровень</span><span class="dim-sub">Psychology</span></div><p>Внутренние конфликты, бессознательные сценарии, защитные механизмы и история привязанности.</p></article>
   <article class="dim-card"><div class="dim-head"><span class="dim-num">02</span><span class="dim-title">Социальный контекст</span><span class="dim-sub">Social Context</span></div><p>Семейные и партнёрские отношения, культурная среда, эмиграция и актуальные внешние опоры.</p></article>
   <article class="dim-card"><div class="dim-head"><span class="dim-num">03</span><span class="dim-title">Биологический ресурс</span><span class="dim-sub">Biological Resource</span></div><p>Телесное состояние, уровень истощения, сон, хронический стресс и влияние соматических факторов.</p></article></div></div>
-  <div class="photo-card section-reveal"><img src="../images/photos/Fond-3.webp" alt="Фотография к разделу о целостности" loading="lazy"></div>
+  
 </section>
 <section class="screen-section" id="screen-4" data-header-mode="compact" data-roman="II">
   <div class="section-reveal"><div class="kicker">02 · Направления практики</div><h2>С какими запросами я работаю</h2><p class="body-copy">Темы для совместной работы</p><div class="accordion" id="accordionList">
