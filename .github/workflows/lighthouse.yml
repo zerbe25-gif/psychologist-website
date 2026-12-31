@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/lighthouse.yml"
+      - ".github/workflows/site-check.yml"
       - "_config.yml"
       - "index.html"
       - "articles.html"
@@ -16,6 +17,7 @@ on:
   pull_request:
     paths:
       - ".github/workflows/lighthouse.yml"
+      - ".github/workflows/site-check.yml"
       - "PRE-MERGE-CSS-JS-AUDIT.md"
       - ".github/project-notes/**"
       - "docs/MOBILE-VERSION-PROJECT-PLAN.md"
