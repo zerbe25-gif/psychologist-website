@@ -44,7 +44,7 @@ button{color:inherit}
 body.has-overlay .main-flow{overflow:hidden;touch-action:none}
 .main-flow{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;background:#fff;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-snap-type:none;scroll-behavior:auto}
 .screen-section{min-height:100%;margin-bottom:clamp(40px,6svh,58px);padding:25px calc(20px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:32px;scroll-snap-align:none}
-#screen-1{background:#F7F5F0;border-bottom-color:rgba(182,143,82,.28);touch-action:pan-x}
+#screen-1{background:#F7F5F0;border-bottom-color:rgba(182,143,82,.28);touch-action:auto}
 #screen-1 .kicker-gold{color:#9A7A45}
 #screen-1 .hero-sub{color:#786B75}
 #screen-1 .contacts{padding:18px 17px;margin:22px 0 16px;background:#FFFFFF;border:1px solid rgba(255,255,255,.95);border-radius:14px;box-shadow:0 5px 20px rgba(37,52,65,.06);gap:13px}
@@ -396,8 +396,11 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
  const heroInteractiveTarget=target=>!!target.closest('a,button,input,select,textarea,[contenteditable="true"]');
  if(heroSection&&methodSection){
   flow.addEventListener('touchstart',event=>{
-   if(heroTransitioning||flow.scrollTop>3||!heroSection.contains(event.target)||heroInteractiveTarget(event.target))return;
+   // Always discard stale gesture state before considering a new touch sequence.
+   heroGesture=null;
+   if(event.touches.length!==1||heroTransitioning||flow.scrollTop>3||!heroSection.contains(event.target)||heroInteractiveTarget(event.target))return;
    const touch=event.changedTouches[0];
+   if(!touch)return;
    heroGesture={id:touch.identifier,startX:touch.clientX,startY:touch.clientY,claimed:false};
   },{capture:true,passive:true});
   flow.addEventListener('touchmove',event=>{
@@ -425,6 +428,11 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   };
   flow.addEventListener('touchend',finishHeroGesture,{passive:true});
   flow.addEventListener('touchcancel',()=>{heroGesture=null;},{passive:true});
+  // A page switch or browser interruption must never leave the gesture gate latched.
+  const resetHeroGesture=()=>{heroGesture=null;heroTransitioning=false;window.clearTimeout(heroTransitionTimer);};
+  window.addEventListener('blur',resetHeroGesture,{passive:true});
+  window.addEventListener('pagehide',resetHeroGesture,{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)resetHeroGesture();},{passive:true});
  }
 
  let photoFramePending=false;
