@@ -358,7 +358,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   }));
  }
  const methodPhoto=document.querySelector('.method-photo-sticky'),methodCard=document.querySelector('.method-card'),methodSection=document.getElementById('screen-2');
- let methodCardUnlocked=false,methodCardTouchStartY=null;
+ let methodCardUnlocked=false,methodCardTouchStartY=null,methodCardClampApplied=false;
  const getMethodStart=()=>methodSection.getBoundingClientRect().top-flow.getBoundingClientRect().top+flow.scrollTop;
  if(methodCard&&methodSection){
   methodCard.addEventListener('touchstart',event=>{
@@ -373,9 +373,12 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   methodCard.addEventListener('touchcancel',()=>{methodCardTouchStartY=null;},{passive:true});
   flow.addEventListener('scroll',()=>{
    const methodStart=getMethodStart();
-   if(flow.scrollTop < methodStart-24)methodCardUnlocked=false;
-   else if(!methodCardUnlocked&&flow.scrollTop>methodStart){
-    flow.scrollTop=methodStart;
+   if(flow.scrollTop < methodStart-24){methodCardUnlocked=false;methodCardClampApplied=false;}
+   else if(!methodCardUnlocked&&!methodCardClampApplied&&flow.scrollTop>methodStart){
+    // Clamp only once per arrival. Repeated scrollTop writes fight native
+    // momentum scrolling and make the Method card visibly jitter.
+    methodCardClampApplied=true;
+    flow.scrollTo({top:methodStart,behavior:'instant'});
    }
   },{passive:true});
  }
