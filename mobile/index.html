@@ -360,29 +360,30 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   }));
  }
  const methodPhoto=document.querySelector('.method-photo-sticky'),methodCard=document.querySelector('.method-card'),methodSection=document.getElementById('screen-2');
- let methodGestureActive=false,methodGestureStartedOnCard=false,methodArrivalBlocked=false;
+ let methodGestureActive=false,methodGestureStartedBeforeMethod=false,methodArrivalBlocked=false;
  const getMethodStart=()=>methodSection.getBoundingClientRect().top-flow.getBoundingClientRect().top+flow.scrollTop;
  if(methodCard&&methodSection){
-  // The incoming swipe may reach Method, but a fresh gesture must begin on its card.
-  flow.addEventListener('touchstart',event=>{
+  // Only the gesture that starts on the previous screen is stopped at Method.
+  // Any new gesture that starts after arrival may scroll, regardless of its start point.
+  flow.addEventListener('touchstart',()=>{
    methodGestureActive=true;
-   methodGestureStartedOnCard=methodCard.contains(event.target);
+   methodGestureStartedBeforeMethod=flow.scrollTop<getMethodStart()-2;
    methodArrivalBlocked=false;
   },{capture:true,passive:true});
   flow.addEventListener('touchmove',event=>{
-   if(!methodGestureActive||methodGestureStartedOnCard)return;
+   if(!methodGestureActive||!methodGestureStartedBeforeMethod)return;
    const methodStart=getMethodStart();
    if(flow.scrollTop>=methodStart-2){
     event.preventDefault();
     if(!methodArrivalBlocked){
      methodArrivalBlocked=true;
-     flow.scrollTop=methodStart;
+     flow.scrollTo({top:methodStart,behavior:'instant'});
     }
    }
   },{capture:true,passive:false});
   const finishMethodGesture=()=>{
    methodGestureActive=false;
-   methodGestureStartedOnCard=false;
+   methodGestureStartedBeforeMethod=false;
    methodArrivalBlocked=false;
   };
   flow.addEventListener('touchend',finishMethodGesture,{passive:true});
