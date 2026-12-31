@@ -118,10 +118,12 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .work-format-list{display:grid;gap:9px;margin-top:18px}
 #screen-5{background:#F5F9F9}
 .work-format-card{position:relative;overflow:clip;contain:layout paint;min-width:0;padding:0;border:1px solid var(--line);border-radius:14px;background:#fff;transition:background-color .28s ease,box-shadow .28s ease,margin .28s ease,padding .28s ease}
-.work-format-card.is-expanded{margin:4px 0;background:#F5F9F9;border:1px solid rgba(37,52,65,.12);border-radius:14px;padding:0;box-shadow:0 8px 22px rgba(37,52,65,.055)}
+.work-format-card.is-expanded{margin:4px 0;background:#fff;border:1px solid rgba(37,52,65,.12);border-radius:14px;padding:0;box-shadow:0 8px 22px rgba(37,52,65,.055)}
 .work-format-trigger{position:relative;width:100%;min-height:92px;display:flex;align-items:center;gap:10px;padding:18px 42% 18px 16px;border:0;background:transparent;text-align:left;cursor:pointer}
 .work-format-num{display:none}
-.work-format-title{position:relative;z-index:1;flex:1;min-width:0;color:#2B2A29;font:500 22px/1.12 "Cormorant Garamond",Georgia,serif;white-space:normal}\n.work-format-card[data-work-format="01"] .work-format-trigger{padding-right:16px}\n.work-format-card[data-work-format="01"] .work-format-title{white-space:nowrap;font-size:clamp(13px,4.25vw,18px);letter-spacing:-.025em}
+.work-format-title{position:relative;z-index:1;flex:1;min-width:0;color:#2B2A29;font:500 22px/1.12 "Cormorant Garamond",Georgia,serif;white-space:normal}
+.work-format-card[data-work-format="01"] .work-format-trigger{padding-right:16px}
+.work-format-card[data-work-format="01"] .work-format-title{font-size:clamp(13px,4.25vw,18px);letter-spacing:-.025em;white-space:normal;overflow-wrap:normal}
 .work-format-toggle{display:none}
 .work-format-thumb{position:absolute;z-index:0;top:0;right:0;bottom:0;flex:none;width:38%;height:100%;border-radius:0 13px 13px 0;overflow:clip;background:#E6E0D8;contain:layout paint}.work-format-thumb img,.work-format-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .work-format-card.is-expanded .work-format-thumb{opacity:0}
@@ -214,7 +216,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   <div class="section-reveal"><div class="kicker-gold">03 · Условия и ритм</div><h2>Форматы совместной работы</h2><div class="work-format-list" id="workFormatList">
   <article class="work-format-card" data-work-format="01">
     <button class="work-format-trigger" type="button" aria-expanded="false">
-      <span class="work-format-title">Бесплатная диагностическая сессия</span>
+      <span class="work-format-title">Бесплатная&nbsp;диагностическая сессия</span>
     </button>
     <div class="work-format-collapse"><div class="work-format-collapse-inner">
       <div class="work-format-copy"><p class="work-format-meta">30 минут · бесплатно · знакомство</p><p class="work-format-description">Короткая встреча, чтобы обозначить ваш запрос, задать вопросы о подходе и понять, подходит ли вам формат работы.</p><button class="work-format-booking" type="button" onclick="event.stopPropagation();openBooking('Бесплатная диагностическая сессия')">Записаться на диагностическую встречу</button></div>
@@ -358,46 +360,33 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   }));
  }
  const methodPhoto=document.querySelector('.method-photo-sticky'),methodCard=document.querySelector('.method-card'),methodSection=document.getElementById('screen-2');
- let methodCardUnlocked=false,methodCardTouchStartY=null,methodCardClampApplied=false;
+ let methodGestureActive=false,methodGestureStartedOnCard=false,methodArrivalBlocked=false;
  const getMethodStart=()=>methodSection.getBoundingClientRect().top-flow.getBoundingClientRect().top+flow.scrollTop;
  if(methodCard&&methodSection){
-  const lockMethodAtRest=()=>{
-   const methodStart=getMethodStart();
-   methodCardUnlocked=false;methodCardClampApplied=true;
-   flow.scrollTop=methodStart;
-   // Turning off native scrolling at the landing point cancels the remaining
-   // momentum from the swipe that brought the user from the home screen.
-   flow.style.overflowY='hidden';
-  };
+  // The incoming swipe may reach Method, but a fresh gesture must begin on its card.
   flow.addEventListener('touchstart',event=>{
-   const methodStart=getMethodStart();
-   const atMethod=Math.abs(flow.scrollTop-methodStart)<3;
-   const beganOnCard=methodCard.contains(event.target);
-   if(atMethod&&beganOnCard){
-    methodCardUnlocked=true;methodCardClampApplied=false;
-    flow.style.overflowY='auto';
-   }else if(atMethod&&!beganOnCard){
-    methodCardUnlocked=false;
-    flow.style.overflowY='hidden';
-   }
+   methodGestureActive=true;
+   methodGestureStartedOnCard=methodCard.contains(event.target);
+   methodArrivalBlocked=false;
   },{capture:true,passive:true});
-  methodCard.addEventListener('touchstart',event=>{
-   methodCardTouchStartY=event.touches[0]?.clientY??null;
-  },{passive:true});
-  methodCard.addEventListener('touchend',()=>{methodCardTouchStartY=null;},{passive:true});
-  methodCard.addEventListener('touchcancel',()=>{methodCardTouchStartY=null;},{passive:true});
-  flow.addEventListener('scroll',()=>{
+  flow.addEventListener('touchmove',event=>{
+   if(!methodGestureActive||methodGestureStartedOnCard)return;
    const methodStart=getMethodStart();
-   if(flow.scrollTop < methodStart-24){
-    methodCardUnlocked=false;methodCardClampApplied=false;
-    // Keep the current overflow mode here: modal/menu handlers own their
-    // background-scroll lock, while the Method touch handler unlocks the flow.
-   }else if(!methodCardUnlocked&&!methodCardClampApplied&&flow.scrollTop>=methodStart){
-    lockMethodAtRest();
-   }else if(!methodCardUnlocked&&flow.scrollTop>methodStart+1){
-    lockMethodAtRest();
+   if(flow.scrollTop>=methodStart-2){
+    event.preventDefault();
+    if(!methodArrivalBlocked){
+     methodArrivalBlocked=true;
+     flow.scrollTop=methodStart;
+    }
    }
-  },{passive:true});
+  },{capture:true,passive:false});
+  const finishMethodGesture=()=>{
+   methodGestureActive=false;
+   methodGestureStartedOnCard=false;
+   methodArrivalBlocked=false;
+  };
+  flow.addEventListener('touchend',finishMethodGesture,{passive:true});
+  flow.addEventListener('touchcancel',finishMethodGesture,{passive:true});
  }
 
  let photoFramePending=false;
