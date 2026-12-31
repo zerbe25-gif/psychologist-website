@@ -341,7 +341,7 @@ async function clickBackdropOutside(page, backdropSelector, modalSelector) {
 
     // Repeatedly return to the top and swipe again to catch stale gesture state.
     for (let cycle = 0; cycle < 4; cycle++) {
-      await flow.evaluate(el => { el.scrollTo({ top: 0, behavior: "instant" }); });
+      await flow.evaluate(el => { el.style.scrollBehavior = "auto"; el.scrollTop = 0; });
       await page.waitForFunction(() => document.querySelector("#mainFlow").scrollTop <= 1);
       await touchSwipe(page, { x: 190, y: 360 }, { x: 190, y: 120 });
       await page.waitForFunction(() => document.querySelector("#mainFlow").scrollTop > 100);
