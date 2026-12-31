@@ -390,7 +390,8 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    const methodStart=getMethodStart();
    if(flow.scrollTop < methodStart-24){
     methodCardUnlocked=false;methodCardClampApplied=false;
-    flow.style.overflowY='auto';
+    // Keep the current overflow mode here: modal/menu handlers own their
+    // background-scroll lock, while the Method touch handler unlocks the flow.
    }else if(!methodCardUnlocked&&!methodCardClampApplied&&flow.scrollTop>=methodStart){
     lockMethodAtRest();
    }else if(!methodCardUnlocked&&flow.scrollTop>methodStart+1){
