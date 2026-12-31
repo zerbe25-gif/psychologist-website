@@ -29,111 +29,43 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Download and verify Nu Html Checker
+      - name: Run official Nu Html Checker container
         shell: bash
         run: |
           set -euo pipefail
 
-          release_json="$(mktemp)"
-          trap 'rm -f "$release_json" /tmp/vnu.jar' EXIT
+          image="ghcr.io/validator/validator:latest"
+          pulled=false
 
-          echo "Fetching Nu Html Checker release metadata..."
-          curl --fail --silent --show-error --location \
-            --retry 5 --retry-all-errors --retry-delay 2 --retry-max-time 60 \
-            -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2022-11-28" \
-            "https://api.github.com/repos/validator/validator/releases/latest" \
-            -o "$release_json"
+          # Avoid the GitHub Releases API: it can return 403 on hosted runners.
+          # The official GHCR image provides the same Nu Html Checker without
+          # requiring release metadata or a separate JAR download.
+          for attempt in 1 2 3 4 5; do
+            if docker pull "$image"; then
+              pulled=true
+              break
+            fi
+            echo "Nu Html Checker container download attempt $attempt failed; retrying..."
+            sleep $((attempt * 3))
+          done
 
-          readarray -t vnu_metadata < <(python - "$release_json" <<'PY'
-          import json
-          import sys
-
-          with open(sys.argv[1], encoding="utf-8") as release_file:
-              release = json.load(release_file)
-
-          asset = next(
-              (item for item in release.get("assets", []) if item.get("name") == "vnu.jar"),
-              None,
-          )
-          if asset is None:
-              raise SystemExit("Nu Html Checker release does not contain vnu.jar")
-
-          digest = asset.get("digest", "")
-          if not digest.startswith("sha256:") or len(digest) != 71:
-              raise SystemExit("GitHub release metadata has no valid SHA-256 digest for vnu.jar")
-
-          url = asset.get("browser_download_url", "")
-          expected_prefix = "https://github.com/validator/validator/releases/download/"
-          if not url.startswith(expected_prefix) or not url.endswith("/vnu.jar"):
-              raise SystemExit("Unexpected vnu.jar download URL in GitHub release metadata")
-
-          print(digest.removeprefix("sha256:"))
-          print(url)
-          PY
-          )
-
-          if [[ "${#vnu_metadata[@]}" -ne 2 ]]; then
-            echo "Could not read the expected Nu Html Checker release metadata."
+          if [[ "$pulled" != "true" ]]; then
+            echo "::error::Could not download the official Nu Html Checker container from GHCR."
             exit 1
           fi
 
-          expected_sha="${vnu_metadata[0]}"
-          vnu_url="${vnu_metadata[1]}"
-          jar_ready=false
-
-          echo "Downloading vnu.jar from the official GitHub release (with retries)..."
-          if curl --fail --silent --show-error --location \
-              --retry 5 --retry-all-errors --retry-delay 2 --retry-max-time 90 \
-              "$vnu_url" -o /tmp/vnu.jar; then
-            if echo "$expected_sha  /tmp/vnu.jar" | sha256sum --check --status; then
-              jar_ready=true
-              echo "Nu Html Checker JAR checksum verified."
-            else
-              echo "::warning::Downloaded vnu.jar failed SHA-256 verification; it will not be executed."
-              rm -f /tmp/vnu.jar
-            fi
-          else
-            echo "::warning::Could not download vnu.jar from GitHub Releases after retries."
-            rm -f /tmp/vnu.jar
+          image_digest="$(docker image inspect "$image" --format '{{range .RepoDigests}}{{println .}}{{end}}' | grep '^ghcr.io/validator/validator@sha256:' | head -n 1)"
+          if [[ -z "$image_digest" ]]; then
+            echo "::error::Could not obtain the official Nu Html Checker image digest."
+            exit 1
           fi
 
-          if [[ "$jar_ready" == "true" ]]; then
-            java -jar /tmp/vnu.jar --version
-            java -jar /tmp/vnu.jar --format json --stdout --skip-info-messages --skip-non-html --exit-zero-always _site
-          else
-            echo "Falling back to the official Nu Html Checker container on GHCR..."
-            image="ghcr.io/validator/validator:latest"
-            pulled=false
-
-            for attempt in 1 2 3 4 5; do
-              if docker pull "$image"; then
-                pulled=true
-                break
-              fi
-              echo "Container download attempt $attempt failed; retrying..."
-              sleep $((attempt * 3))
-            done
-
-            if [[ "$pulled" != "true" ]]; then
-              echo "::error::Nu Html Checker is unavailable from both GitHub Releases and the official GHCR image."
-              exit 1
-            fi
-
-            # Use the immutable digest returned by the registry for the image we just pulled.
-            image_digest="$(docker image inspect "$image" --format '{{range .RepoDigests}}{{println .}}{{end}}' | grep '^ghcr.io/validator/validator@sha256:' | head -n 1)"
-            if [[ -z "$image_digest" ]]; then
-              echo "::error::Could not obtain the official Nu Html Checker image digest."
-              exit 1
-            fi
-
-            echo "Using verified registry image reference: $image_digest"
-            docker run --rm "$image_digest" vnu --version
-            docker run --rm \
-              -v "$GITHUB_WORKSPACE/_site:/data:ro" \
-              "$image_digest" \
-              vnu --format json --stdout --skip-info-messages --skip-non-html --exit-zero-always /data
-          fi
+          echo "Using official Nu Html Checker image: $image_digest"
+          docker run --rm "$image_digest" vnu --version
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/_site:/data:ro" \
+            "$image_digest" \
+            vnu --format json --stdout --skip-info-messages --skip-non-html --exit-zero-always /data
 
       - name: Check JavaScript syntax
         shell: bash
