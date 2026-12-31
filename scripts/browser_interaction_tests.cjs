@@ -25,6 +25,27 @@ async function pageFor(reducedMotion = "no-preference", viewport = { width: 1440
   await page.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
   return { context, page };
 }
+async function touchSwipe(page, start, end, steps = 8) {
+  const session = await page.context().newCDPSession(page);
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [{ x: start.x, y: start.y, id: 1, radiusX: 2, radiusY: 2, force: 1 }]
+  });
+  for (let index = 1; index <= steps; index++) {
+    const progress = index / steps;
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: [{
+        x: start.x + (end.x - start.x) * progress,
+        y: start.y + (end.y - start.y) * progress,
+        id: 1, radiusX: 2, radiusY: 2, force: 1
+      }]
+    });
+    await page.waitForTimeout(18);
+  }
+  await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await session.detach();
+}
 async function opened(page, selector) {
   await page.waitForFunction(sel => document.querySelector(sel)?.getAttribute("aria-hidden") === "false", selector);
 }
@@ -298,6 +319,88 @@ async function clickBackdropOutside(page, backdropSelector, modalSelector) {
     await tabletPage.goto(baseURL, { waitUntil: "domcontentloaded" });
     assert.ok(!tabletPage.url().endsWith("/mobile/"), "iPad should remain on the browser/tablet site");
     await tabletContext.close();
+  });
+
+  await test("Mobile first-screen upward swipe advances once and does not leave touch scrolling locked", async () => {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    await page.goto(new URL("mobile/", baseURL).toString(), { waitUntil: "domcontentloaded" });
+    const flow = page.locator("#mainFlow");
+    await page.waitForFunction(() => document.querySelector("#screen-1") && document.querySelector("#screen-2"));
+    const first = await page.locator("#screen-1").boundingBox();
+    assert.ok(first && first.height > 300, "first screen should be rendered before the gesture");
+    await touchSwipe(page, { x: 190, y: Math.min(360, first.height - 80) }, { x: 190, y: 120 });
+    await page.waitForFunction(() => document.querySelector("#mainFlow").scrollTop > 100);
+    const afterFirstSwipe = await flow.evaluate(el => el.scrollTop);
+    assert.ok(afterFirstSwipe > 100, "one upward swipe from the first screen should advance to the Method screen");
+
+    // Repeatedly return to the top and swipe again to catch stale gesture state.
+    for (let cycle = 0; cycle < 4; cycle++) {
+      await flow.evaluate(el => { el.scrollTo({ top: 0, behavior: "instant" }); });
+      await page.waitForFunction(() => document.querySelector("#mainFlow").scrollTop <= 1);
+      await touchSwipe(page, { x: 190, y: 360 }, { x: 190, y: 120 });
+      await page.waitForFunction(() => document.querySelector("#mainFlow").scrollTop > 100);
+      assert.ok(await flow.evaluate(el => el.scrollTop > 100), "first-screen transition should remain responsive after return cycle " + (cycle + 1));
+    }
+    await context.close();
+  });
+
+  await test("Mobile vertical scrolling works when a touch starts on the partially visible first screen", async () => {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    await page.goto(new URL("mobile/", baseURL).toString(), { waitUntil: "domcontentloaded" });
+    const flow = page.locator("#mainFlow");
+    await flow.evaluate(el => { el.scrollTop = 90; });
+    await page.waitForTimeout(120);
+    const start = await page.locator("#screen-1").boundingBox();
+    assert.ok(start && start.y < 0 && start.y > -250, "first screen should be partially visible");
+    const startY = Math.max(160, Math.min(320, start.y + start.height * 0.55));
+    await touchSwipe(page, { x: 190, y: startY }, { x: 190, y: startY - 180 });
+    await page.waitForFunction(previous => document.querySelector("#mainFlow").scrollTop > previous + 40, 90);
+    assert.ok(await flow.evaluate(el => el.scrollTop > 130), "native vertical scrolling should work when the gesture begins on the visible part of screen one");
+    await context.close();
+  });
+
+  await test("Mobile native scrolling remains available from later screens after returning to the top", async () => {
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(10000);
+    await page.goto(new URL("mobile/", baseURL).toString(), { waitUntil: "domcontentloaded" });
+    const flow = page.locator("#mainFlow");
+    const laterScreen = page.locator("#screen-3");
+    await laterScreen.evaluate(el => {
+      const flow = document.querySelector("#mainFlow");
+      flow.scrollTop = el.offsetTop + 40;
+    });
+    await page.waitForTimeout(120);
+    const before = await flow.evaluate(el => el.scrollTop);
+    const box = await laterScreen.boundingBox();
+    assert.ok(box && box.height > 200, "a later screen should be in view");
+    await touchSwipe(page, { x: 190, y: 620 }, { x: 190, y: 430 });
+    await page.waitForFunction(previous => document.querySelector("#mainFlow").scrollTop > previous + 30, before);
+    await flow.evaluate(el => { el.scrollTo({ top: 0, behavior: "instant" }); });
+    await page.waitForFunction(() => document.querySelector("#mainFlow").scrollTop <= 1);
+    await touchSwipe(page, { x: 190, y: 360 }, { x: 190, y: 520 });
+    await page.waitForTimeout(120);
+    // At the top, a downward gesture has no further range; a subsequent upward gesture must still be accepted.
+    await touchSwipe(page, { x: 190, y: 520 }, { x: 190, y: 150 });
+    await page.waitForFunction(() => document.querySelector("#mainFlow").scrollTop > 100);
+    assert.ok(await flow.evaluate(el => el.scrollTop > 100), "touch input should recover after navigating back to the first screen");
+    await context.close();
   });
 
   await test("Mobile vertical scrolling works without shell-wide horizontal swipe navigation", async () => {
