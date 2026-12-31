@@ -362,6 +362,35 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
  }
  const methodPhoto=document.querySelector('.method-photo-sticky'),methodCard=document.querySelector('.method-card'),methodSection=document.getElementById('screen-2'),heroSection=document.getElementById('screen-1');
  const getSectionTop=section=>section.getBoundingClientRect().top-flow.getBoundingClientRect().top+flow.scrollTop;
+ // Softly settle the Method card only after a short, gentle gesture near its top edge.
+ // Longer swipes and all scrolling deeper in the card remain native.
+ let methodAnchorTouch=null;
+ const methodAnchorInteractive=target=>!!target.closest('a,button,input,select,textarea,[contenteditable="true"]');
+ if(methodCard){
+  methodCard.addEventListener('touchstart',event=>{
+   if(event.touches.length!==1||methodAnchorInteractive(event.target))return;
+   const touch=event.changedTouches[0];
+   const cardTop=methodCard.getBoundingClientRect().top-flow.getBoundingClientRect().top;
+   if(cardTop>=-28&&cardTop<=44)methodAnchorTouch={id:touch.identifier,x:touch.clientX,y:touch.clientY};
+   else methodAnchorTouch=null;
+  },{passive:true});
+  methodCard.addEventListener('touchend',event=>{
+   if(!methodAnchorTouch)return;
+   const touch=[...event.changedTouches].find(item=>item.identifier===methodAnchorTouch.id);
+   const start=methodAnchorTouch;methodAnchorTouch=null;
+   if(!touch)return;
+   const dx=touch.clientX-start.x,dy=touch.clientY-start.y;
+   if(Math.abs(dy)<8||Math.abs(dy)>55||Math.abs(dx)>Math.abs(dy)*.8)return;
+   const flowTop=flow.getBoundingClientRect().top;
+   const cardTop=methodCard.getBoundingClientRect().top-flowTop;
+   if(cardTop < -24 || cardTop > 32)return;
+   const correction=cardTop-10;
+   if(Math.abs(correction)>2&&Math.abs(correction)<=36){
+    flow.scrollTo({top:flow.scrollTop+correction,behavior:reduceMotion?'auto':'smooth'});
+   }
+  },{passive:true});
+  methodCard.addEventListener('touchcancel',()=>{methodAnchorTouch=null;},{passive:true});
+ }
  // The first screen is a one-gesture pager. All later content remains native scrolling.
  let heroGesture=null,heroTransitioning=false,heroTransitionTimer=0;
  const heroInteractiveTarget=target=>!!target.closest('a,button,input,select,textarea,[contenteditable="true"]');
