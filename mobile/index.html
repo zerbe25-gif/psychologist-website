@@ -106,7 +106,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .acc-trigger{width:100%;display:flex;align-items:center;gap:12px;padding:18px 0;border:0;background:transparent;text-align:left;cursor:pointer;position:relative;z-index:1;transition:gap .3s ease}
 .acc-num{color:#005D66;font-size:10px;min-width:24px;transition:color .3s ease,font-size .3s ease,min-width .3s ease}
 .acc-item.is-open .acc-trigger{gap:6px}
-.acc-item.is-open .acc-num{font-size:25px;min-width:31px;line-height:1}
+.acc-item.is-open .acc-num{font-size:28px;min-width:34px;line-height:1}
 .acc-title{font:400 25px/1.12 "Cormorant Garamond",serif;flex:1}
 .acc-sign{color:#005D66;font-size:21px;line-height:1;min-width:12px;text-align:center}
 .acc-item.is-open .acc-num{color:#7A2E3A}
@@ -117,11 +117,11 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 /* Mobile work-format accordion: isolated from the other sections */
 .work-format-list{display:grid;gap:9px;margin-top:18px}
 #screen-5{background:#F5F9F9}
-.work-format-card{position:relative;overflow:clip;contain:layout paint;min-width:0;padding:0;border:1px solid var(--line);border-radius:14px;background:#F5F9F9;transition:background-color .28s ease,box-shadow .28s ease,margin .28s ease,padding .28s ease}
+.work-format-card{position:relative;overflow:clip;contain:layout paint;min-width:0;padding:0;border:1px solid var(--line);border-radius:14px;background:#fff;transition:background-color .28s ease,box-shadow .28s ease,margin .28s ease,padding .28s ease}
 .work-format-card.is-expanded{margin:4px 0;background:#F5F9F9;border:1px solid rgba(37,52,65,.12);border-radius:14px;padding:0;box-shadow:0 8px 22px rgba(37,52,65,.055)}
 .work-format-trigger{position:relative;width:100%;min-height:92px;display:flex;align-items:center;gap:10px;padding:18px 42% 18px 16px;border:0;background:transparent;text-align:left;cursor:pointer}
 .work-format-num{display:none}
-.work-format-title{position:relative;z-index:1;flex:1;min-width:0;color:#2B2A29;font:500 22px/1.12 "Cormorant Garamond",Georgia,serif}
+.work-format-title{position:relative;z-index:1;flex:1;min-width:0;color:#2B2A29;font:500 22px/1.12 "Cormorant Garamond",Georgia,serif;white-space:normal}\n.work-format-card[data-work-format="01"] .work-format-trigger{padding-right:16px}\n.work-format-card[data-work-format="01"] .work-format-title{white-space:nowrap;font-size:clamp(13px,4.25vw,18px);letter-spacing:-.025em}
 .work-format-toggle{display:none}
 .work-format-thumb{position:absolute;z-index:0;top:0;right:0;bottom:0;flex:none;width:38%;height:100%;border-radius:0 13px 13px 0;overflow:clip;background:#E6E0D8;contain:layout paint}.work-format-thumb img,.work-format-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .work-format-card.is-expanded .work-format-thumb{opacity:0}
@@ -361,24 +361,41 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
  let methodCardUnlocked=false,methodCardTouchStartY=null,methodCardClampApplied=false;
  const getMethodStart=()=>methodSection.getBoundingClientRect().top-flow.getBoundingClientRect().top+flow.scrollTop;
  if(methodCard&&methodSection){
+  const lockMethodAtRest=()=>{
+   const methodStart=getMethodStart();
+   methodCardUnlocked=false;methodCardClampApplied=true;
+   flow.scrollTop=methodStart;
+   // Turning off native scrolling at the landing point cancels the remaining
+   // momentum from the swipe that brought the user from the home screen.
+   flow.style.overflowY='hidden';
+  };
+  flow.addEventListener('touchstart',event=>{
+   const methodStart=getMethodStart();
+   const atMethod=Math.abs(flow.scrollTop-methodStart)<3;
+   const beganOnCard=methodCard.contains(event.target);
+   if(atMethod&&beganOnCard){
+    methodCardUnlocked=true;methodCardClampApplied=false;
+    flow.style.overflowY='auto';
+   }else if(atMethod&&!beganOnCard){
+    methodCardUnlocked=false;
+    flow.style.overflowY='hidden';
+   }
+  },{capture:true,passive:true});
   methodCard.addEventListener('touchstart',event=>{
    methodCardTouchStartY=event.touches[0]?.clientY??null;
-  },{passive:true});
-  methodCard.addEventListener('touchmove',event=>{
-   if(methodCardTouchStartY===null)return;
-   const delta=event.touches[0].clientY-methodCardTouchStartY;
-   if(delta < -8)methodCardUnlocked=true;
   },{passive:true});
   methodCard.addEventListener('touchend',()=>{methodCardTouchStartY=null;},{passive:true});
   methodCard.addEventListener('touchcancel',()=>{methodCardTouchStartY=null;},{passive:true});
   flow.addEventListener('scroll',()=>{
    const methodStart=getMethodStart();
-   if(flow.scrollTop < methodStart-24){methodCardUnlocked=false;methodCardClampApplied=false;}
-   else if(!methodCardUnlocked&&!methodCardClampApplied&&flow.scrollTop>methodStart){
-    // Clamp only once per arrival. Repeated scrollTop writes fight native
-    // momentum scrolling and make the Method card visibly jitter.
-    methodCardClampApplied=true;
-    flow.scrollTo({top:methodStart,behavior:'instant'});
+   if(flow.scrollTop < methodStart-24){
+    methodCardUnlocked=false;methodCardClampApplied=false;
+    // Keep the current overflow mode here: modal/menu handlers own their
+    // background-scroll lock, while the Method touch handler unlocks the flow.
+   }else if(!methodCardUnlocked&&!methodCardClampApplied&&flow.scrollTop>=methodStart){
+    lockMethodAtRest();
+   }else if(!methodCardUnlocked&&flow.scrollTop>methodStart+1){
+    lockMethodAtRest();
    }
   },{passive:true});
  }
