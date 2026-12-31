@@ -14,7 +14,7 @@ permalink: /mobile/
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#fff;--canvas:#FFFFFF;--graphite:#253441;--body:#34414D;--muted:#6C767F;--teal:#005D66;--teal-dark:#004B52;--gold:#B68F52;--line:rgba(37,52,65,.14);--header-tall:78px;--header-compact:48px;--ease:cubic-bezier(.22,1,.36,1)}
+:root{color-scheme:light;--paper:#fff;--canvas:#FFFFFF;--graphite:#253441;--body:#34414D;--muted:#6C767F;--teal:#005D66;--teal-dark:#004B52;--gold:#B68F52;--line:rgba(37,52,65,.14);--header-tall:70.2px;--header-compact:48px;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
 html{height:100%;background:#fff;overscroll-behavior:none}
 body{position:fixed;inset:0;width:100%;height:100vh;height:var(--app-height,100vh);margin:0;overflow:hidden;background:#fff;color:var(--graphite);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -357,7 +357,29 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    animateWorkCard(card,opening);
   }));
  }
- const methodPhoto=document.querySelector('.method-photo-sticky'),methodCard=document.querySelector('.method-card');
+ const methodPhoto=document.querySelector('.method-photo-sticky'),methodCard=document.querySelector('.method-card'),methodSection=document.getElementById('screen-2');
+ let methodCardUnlocked=false,methodCardTouchStartY=null;
+ const getMethodStart=()=>methodSection.getBoundingClientRect().top-flow.getBoundingClientRect().top+flow.scrollTop;
+ if(methodCard&&methodSection){
+  methodCard.addEventListener('touchstart',event=>{
+   methodCardTouchStartY=event.touches[0]?.clientY??null;
+  },{passive:true});
+  methodCard.addEventListener('touchmove',event=>{
+   if(methodCardTouchStartY===null)return;
+   const delta=event.touches[0].clientY-methodCardTouchStartY;
+   if(delta < -8)methodCardUnlocked=true;
+  },{passive:true});
+  methodCard.addEventListener('touchend',()=>{methodCardTouchStartY=null;},{passive:true});
+  methodCard.addEventListener('touchcancel',()=>{methodCardTouchStartY=null;},{passive:true});
+  flow.addEventListener('scroll',()=>{
+   const methodStart=getMethodStart();
+   if(flow.scrollTop < methodStart-24)methodCardUnlocked=false;
+   else if(!methodCardUnlocked&&flow.scrollTop>methodStart){
+    flow.scrollTop=methodStart;
+   }
+  },{passive:true});
+ }
+
  let photoFramePending=false;
  const syncMethodPhoto=()=>{
   if(!methodPhoto||!methodCard)return;
