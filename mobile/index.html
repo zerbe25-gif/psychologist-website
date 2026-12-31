@@ -14,7 +14,7 @@ permalink: /mobile/
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#fff;--canvas:#FFFFFF;--graphite:#253441;--body:#34414D;--muted:#6C767F;--teal:#005D66;--teal-dark:#004B52;--gold:#B68F52;--line:rgba(37,52,65,.14);--header-tall:70.2px;--header-compact:48px;--ease:cubic-bezier(.22,1,.36,1)}
+:root{color-scheme:light;--paper:#fff;--canvas:#FFFFFF;--graphite:#253441;--body:#34414D;--muted:#6C767F;--teal:#005D66;--teal-dark:#004B52;--gold:#B68F52;--line:rgba(37,52,65,.14);--header-tall:63.18px;--header-compact:48px;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}
 html{height:100%;background:#fff;overscroll-behavior:none}
 body{position:fixed;inset:0;width:100%;height:100vh;height:var(--app-height,100vh);margin:0;overflow:hidden;background:#fff;color:var(--graphite);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -77,8 +77,8 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .photo-card{width:100%;height:210px;margin:17px 0 20px;overflow:hidden;background:#e4e8e8}
 #screen-2.method-section{display:block;min-height:0;padding:0;background:#fff;overflow:visible;scroll-snap-align:none}
 .method-visual-stage{position:sticky;top:0;z-index:1;background:#fff;isolation:isolate}
-.method-intro{width:95%;margin:0 auto;padding:25px 20px 12px}
-.method-photo-sticky{position:relative;z-index:0;height:55.4svh;min-height:318px;max-height:510px;margin-top:-2svh;overflow:hidden;background:#e4e8e8}
+.method-intro{width:95%;margin:0 auto;padding:16px 20px 8px}
+.method-photo-sticky{position:relative;z-index:0;height:58.2svh;min-height:318px;max-height:510px;margin-top:-2svh;overflow:hidden;background:#e4e8e8}
 .method-photo-sticky img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%;transform:scale(var(--photo-scale,.99)) translateY(var(--photo-shift,0px));filter:blur(var(--photo-blur,0px));will-change:transform,filter}
 .method-card{position:relative;z-index:2;margin:-64px 0 0;padding:34px 24px calc(42px + env(safe-area-inset-bottom));min-height:58svh;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -8px 28px rgba(37,52,65,.06)}
 .method-card:before{content:"";display:block;width:44px;height:4px;margin:-20px auto 28px;border-radius:4px;background:rgba(37,52,65,.13)}
@@ -122,8 +122,8 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .work-format-trigger{position:relative;width:100%;min-height:92px;display:flex;align-items:center;gap:10px;padding:18px 42% 18px 16px;border:0;background:transparent;text-align:left;cursor:pointer}
 .work-format-num{display:none}
 .work-format-title{position:relative;z-index:1;flex:1;min-width:0;color:#2B2A29;font:500 22px/1.12 "Cormorant Garamond",Georgia,serif;white-space:normal}
-.work-format-card[data-work-format="01"] .work-format-trigger{padding-right:16px}
-.work-format-card[data-work-format="01"] .work-format-title{font-size:clamp(13px,4.25vw,18px);letter-spacing:-.025em;white-space:normal;overflow-wrap:normal}
+.work-format-card[data-work-format="01"] .work-format-trigger{min-height:82.8px;padding-right:16px}
+.work-format-card[data-work-format="01"] .work-format-title{font-size:clamp(14px,4.5vw,19px);letter-spacing:-.025em;white-space:normal;overflow-wrap:normal}
 .work-format-toggle{display:none}
 .work-format-thumb{position:absolute;z-index:0;top:0;right:0;bottom:0;flex:none;width:38%;height:100%;border-radius:0 13px 13px 0;overflow:clip;background:#E6E0D8;contain:layout paint}.work-format-thumb img,.work-format-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .work-format-card.is-expanded .work-format-thumb{opacity:0}
@@ -189,7 +189,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 </section>
 <section class="screen-section method-section" id="screen-2" data-header-mode="compact" data-roman="I">
   <div class="method-visual-stage">
-    <div class="method-intro"><div class="method-top"><div class="kicker">01 · Философия практики</div><span class="method-tag">Интегративный подход</span></div><h2>О Методе</h2></div>
+    <div class="method-intro"><div class="method-top"><div class="kicker-gold">01 · Философия практики</div></div><h2>О Методе</h2></div>
     <div class="method-photo-sticky"><img src="../images/photos/Photo-6.png" alt="Фотография для раздела о методе" loading="lazy"></div>
   </div>
   <div class="method-card"><p class="body-copy">В своей практике я использую интегративный психодинамический подход, опираясь на биопсихосоциальную модель. Психодинамический подход дает возможность рассматривать человека целостно, уделяя внимание взаимосвязи внутренних психических механизмов с внешними (социальными, культурными) факторами, а также биологическим контекстом (роль соматических болезней, истощения организма и т.д.).</p><blockquote class="quote">«Не готовые ответы, а совместное исследование того, что происходит именно с Вами»<cite>— Принцип терапевтического альянса</cite></blockquote></div>
@@ -254,10 +254,10 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   <a class="articles-link" href="../articles.html?mobile-article=1">Библиотека материалов · Статьи →</a></div>
 </section>
 </main>
-<nav class="overlay" id="drawerMenu" aria-label="Навигация по разделам">
- <div class="drawer"><div class="overlay-head"><span class="kicker" style="margin:0">Навигация по разделам</span><button class="close-button" type="button" onclick="toggleMenu(false)">Закрыть ✕</button></div>
+<nav class="overlay" id="drawerMenu">
+ <div class="drawer"><div class="overlay-head"><span></span><button class="close-button" type="button" onclick="toggleMenu(false)">Закрыть ✕</button></div>
  <ul class="menu-links">
- <li><button type="button" onclick="goToScreen('screen-1')">Главная</button></li><li><button type="button" onclick="goToScreen('screen-2')"><span>I</span>О Методе</button></li><li><button type="button" onclick="goToScreen('screen-3')"><span>I</span>Три измерения целостности</button></li><li><button type="button" onclick="goToScreen('screen-4')"><span>II</span>С какими запросами я работаю</button></li><li><button type="button" onclick="goToScreen('screen-5')"><span>III</span>Форматы совместной работы</button></li><li><button type="button" onclick="goToScreen('screen-6')"><span>IV</span>Профессиональная база</button></li><li><button type="button" onclick="toggleMenu(false);location.href='../articles.html?mobile-article=1'"><span>V</span>Статьи</button></li><li><button type="button" onclick="toggleMenu(false);openCosts()"><span>VI</span>Стоимость</button></li></ul>
+ <li><button type="button" onclick="goToScreen('screen-1')">Главная</button></li><li><button type="button" onclick="goToScreen('screen-2')"><span>I</span>О Методе</button></li><li><button type="button" onclick="goToScreen('screen-4')"><span>II</span>С какими запросами я работаю</button></li><li><button type="button" onclick="goToScreen('screen-5')"><span>III</span>Форматы совместной работы</button></li><li><button type="button" onclick="goToScreen('screen-6')"><span>IV</span>Профессиональная база</button></li><li><button type="button" onclick="toggleMenu(false);location.href='../articles.html?mobile-article=1'"><span>V</span>Статьи</button></li><li><button type="button" onclick="toggleMenu(false);openCosts()"><span>VI</span>Стоимость</button></li></ul>
  <div class="menu-footer"><button class="primary-cta" type="button" onclick="toggleMenu(false);openBooking()">Записаться на консультацию →</button></div></div>
 </nav>
 <div class="overlay" id="costModal" role="dialog" aria-modal="true" aria-labelledby="costTitle" onclick="if(event.target===this)closeOverlay('costModal')"><div class="sheet-wrap"><div class="sheet-title-row"><span class="kicker-gold" style="margin:0">Форматы работы</span><button class="close-button" type="button" onclick="closeOverlay('costModal')">Закрыть ✕</button></div><h2 id="costTitle">Стоимость</h2>
