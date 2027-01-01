@@ -92,7 +92,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body id="top">
 <header class="site-header" id="siteHeader">
  <a class="brand" href="/psychologist-website/mobile/" aria-label="На главную">
   <span class="brand-name">Сергей Цербе</span><span class="brand-sub">Психотерапевтическое консультирование</span>
@@ -119,7 +119,7 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
  <section class="articles-grid" aria-label="Список статей">
  {% assign sorted_posts = site.posts | sort: "date" | reverse %}
  {% for post in sorted_posts %}
- <article class="article-card" data-article-category="{{ post.category | escape }}" data-modal-image="{% if post.thumbnail contains 'artilel-8-fallback.jpeg' %}/psychologist-website/images/uploads/artilel-8.webp{% elsif post.thumbnail contains 'artikel-3.1-fallback.jpeg' %}/psychologist-website/images/uploads/artikel-3.1.webp{% else %}{{ post.thumbnail | replace: '.jpeg', '.webp' | escape }}{% endif %}">
+ <article class="article-card" id="article-{{ post.slug | slugify }}" data-article-category="{{ post.category | escape }}" data-modal-image="{% if post.thumbnail contains 'artilel-8-fallback.jpeg' %}/psychologist-website/images/uploads/artilel-8.webp{% elsif post.thumbnail contains 'artikel-3.1-fallback.jpeg' %}/psychologist-website/images/uploads/artikel-3.1.webp{% else %}{{ post.thumbnail | replace: '.jpeg', '.webp' | escape }}{% endif %}">
   <div class="card-open-area" role="button" tabindex="0" data-open-card aria-label="Открыть статью: {{ post.title | escape }}">
    <span class="article-image-wrap">
     {% if post.thumbnail contains 'artilel-8-fallback.jpeg' %}
