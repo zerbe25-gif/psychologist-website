@@ -46,7 +46,7 @@ body.has-overlay .main-flow{overflow:hidden;touch-action:none}
 .screen-section{min-height:100%;margin-bottom:clamp(40px,6svh,58px);padding:25px calc(20px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:32px;scroll-snap-align:none}
 #screen-1{position:relative;isolation:isolate;overflow:hidden;background:#F7F5F0;border-bottom-color:rgba(182,143,82,.28);touch-action:auto}
 #screen-1 .intro-backdrop{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#F7F5F0;clip-path:inset(2px)}
-#screen-1 .intro-backdrop img{position:absolute;left:50%;top:50%;z-index:1;width:100%;height:87%;object-fit:cover;object-position:50% 42%;transform:translate(-50%,-50%) scale(1.18);transform-origin:center;opacity:0;visibility:hidden;filter:brightness(1.22) contrast(.86) saturate(.55) blur(10px);transition:opacity 1.4s ease .5ms,visibility 0s linear .5ms}
+#screen-1 .intro-backdrop img{position:absolute;left:50%;top:47%;z-index:1;width:100%;height:87%;object-fit:cover;object-position:50% 42%;transform:translate(-50%,-50%) scale(1.18);transform-origin:center;opacity:0;visibility:hidden;filter:brightness(1.22) contrast(.86) saturate(.55) blur(10px);transition:opacity 1.4s ease .5ms,visibility 0s linear .5ms}
 #screen-1 .intro-backdrop video{position:absolute;left:50%;top:50%;z-index:2;width:170%;height:170%;object-fit:contain;object-position:center;transform:translate(-50%,-50%);transform-origin:center;opacity:1;filter:brightness(1.12) saturate(1.08);transition:opacity 2.3s ease,filter 2.3s ease}
 #screen-1 .intro-backdrop:after{content:"";position:absolute;inset:0;z-index:4;background:#F7F5F0;opacity:.22;pointer-events:none}
 #screen-1.is-intro-settled{background:#FAF9F6}
@@ -204,7 +204,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 #screen-3 .circles-veil{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,calc(.24 + var(--scroll-p)*.34)) 55%,rgba(255,255,255,calc(.62 + var(--scroll-p)*.32)) 100%);pointer-events:none}
 #screen-3 .dimensions-content{position:relative;z-index:4}
 #screen-3 .dim-kicker{font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
-#screen-3 .dim-title{font:400 clamp(40px,10vw,46px)/1.02 "Cormorant Garamond",Georgia,serif;margin:0 0 24px;color:var(--graphite)}
+#screen-3 .dim-title{font:400 clamp(38px,9vw,44px)/1.02 "Cormorant Garamond",Georgia,serif;margin:0 0 24px;color:var(--graphite)}
 #screen-3 .headings-field{position:relative;display:flex;flex-direction:column;min-height:520px;padding-top:76px}
 #screen-3 .heading-slot{position:relative;max-width:min(100%,360px);transition:transform .75s var(--ease),opacity .65s var(--ease)}
 #screen-3 .heading-slot--social{align-self:flex-end;width:min(92%,340px);margin-bottom:44px}
@@ -228,7 +228,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 #screen-3 .heading-title-wrap{display:flex;align-items:baseline;gap:8px;max-width:100%}
 #screen-3 .heading-code{flex-shrink:0;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.06em;line-height:1}
 #screen-3 .heading-code--ps .ps-s{font-size:.78em;text-transform:lowercase}
-#screen-3 .heading-label{font:400 clamp(24px,6.4vw,30px)/1.08 "Cormorant Garamond",Georgia,serif;color:var(--graphite);white-space:normal;overflow-wrap:anywhere}
+#screen-3 .heading-label{font:400 clamp(26px,6.8vw,32px)/1.08 "Cormorant Garamond",Georgia,serif;color:var(--graphite);white-space:normal;overflow-wrap:anywhere}
 #screen-3 .heading-row:focus-visible{outline:2px solid var(--gold);outline-offset:5px;border-radius:4px}
 @media(prefers-reduced-motion:reduce){#screen-3 .circles-layer,#screen-3 .circle-img,#screen-3 .heading-slot,#screen-3 .heading-row,#screen-3 .inline-card,#screen-3 .inline-card__body{transition:none!important}#screen-3 .circles-layer,#screen-3 .circle-img{transform:none!important}#screen-3 .circle-img{opacity:.28;filter:none}#screen-3 .heading-row{opacity:1;transform:none}}
 
@@ -263,7 +263,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
           <div class="inline-card">
             <button type="button" class="heading-row" aria-expanded="false">
               <span class="heading-en">Social Context</span>
-              <span class="heading-title-wrap"><span class="heading-code">SK</span><span class="heading-label" role="heading" aria-level="3">Социальный контекст</span></span>
+              <span class="heading-title-wrap"><span class="heading-code">SC</span><span class="heading-label" role="heading" aria-level="3">Социальный контекст</span></span>
             </button>
             <div class="inline-card__body">Семейные и партнёрские отношения, культурная среда, эмиграция и актуальные внешние опоры.</div>
           </div>
