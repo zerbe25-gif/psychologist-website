@@ -609,7 +609,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    if(!heroGesture)return;
    const touch=[...event.changedTouches].find(item=>item.identifier===heroGesture.id);
    const gesture=heroGesture;heroGesture=null;
-   if(!touch||!gesture.claimed)return;
+   if(!touch)return;
    const dy=touch.clientY-gesture.startY,dx=touch.clientX-gesture.startX;
    if(dy<-42&&Math.abs(dy)>Math.abs(dx)*1.15&&!heroTransitioning){
     heroTransitioning=true;
