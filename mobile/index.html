@@ -642,7 +642,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    // Always discard stale gesture state before considering a new touch sequence.
    heroGesture=null;
    if(event.touches.length!==1||heroTransitioning||flow.scrollTop>3||!heroSection.contains(event.target)||heroInteractiveTarget(event.target))return;
-   const touch=event.changedTouches[0];
+   const touch=event.touches[0]||event.changedTouches[0];
    if(!touch)return;
    heroGesture={id:touch.identifier,startX:touch.clientX,startY:touch.clientY,claimed:false};
   },{capture:true,passive:true});
@@ -656,7 +656,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   };
   flow.addEventListener('touchmove',event=>{
    if(!heroGesture)return;
-   const touch=[...event.changedTouches].find(item=>item.identifier===heroGesture.id)||event.changedTouches[0];
+   const touch=[...event.touches,...event.changedTouches].find(item=>item.identifier===heroGesture.id)||event.touches[0]||event.changedTouches[0];
    if(!touch)return;
    const dx=touch.clientX-heroGesture.startX,dy=touch.clientY-heroGesture.startY;
    if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){
@@ -669,7 +669,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   },{capture:true,passive:false});
   const finishHeroGesture=event=>{
    if(!heroGesture)return;
-   const touch=[...event.changedTouches].find(item=>item.identifier===heroGesture.id)||event.changedTouches[0];
+   const touch=[...event.changedTouches].find(item=>item.identifier===heroGesture.id)||event.changedTouches[0]||event.touches[0];
    const gesture=heroGesture;heroGesture=null;
    if(!touch)return;
    const dy=touch.clientY-gesture.startY,dx=touch.clientX-gesture.startX;
