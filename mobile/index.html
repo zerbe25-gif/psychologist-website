@@ -49,6 +49,9 @@ body.has-overlay .main-flow{overflow:hidden;touch-action:none}
 #screen-1 .intro-backdrop img{position:absolute;left:50%;top:50%;z-index:1;width:100%;height:87%;object-fit:cover;object-position:50% 42%;transform:translate(-50%,-50%) scale(1.18);transform-origin:center;opacity:0;visibility:hidden;filter:brightness(1.22) contrast(.86) saturate(.55) blur(10px);transition:opacity 1.4s ease .5ms,visibility 0s linear .5ms}
 #screen-1 .intro-backdrop video{position:absolute;left:50%;top:50%;z-index:2;width:170%;height:170%;object-fit:contain;object-position:center;transform:translate(-50%,-50%);transform-origin:center;opacity:1;filter:brightness(1.12) saturate(1.08);transition:opacity 2.3s ease,filter 2.3s ease}
 #screen-1 .intro-backdrop:after{content:"";position:absolute;inset:0;z-index:4;background:#F7F5F0;opacity:.22;pointer-events:none}
+#screen-1.is-intro-settled{background:#FAF9F6}
+#screen-1.is-intro-settled .intro-backdrop{background:#FAF9F6}
+#screen-1.is-intro-settled .intro-backdrop:after{background:#FAF9F6}
 #screen-1.is-intro-settled .intro-backdrop img{z-index:3;opacity:.28;visibility:visible}
 #screen-1.is-intro-settled .intro-backdrop video{z-index:1;opacity:0;filter:brightness(1.28) saturate(.35) blur(24px)}
 #screen-1 > div:not(.intro-backdrop){position:relative;z-index:2}
@@ -87,7 +90,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .primary-cta:active{background:var(--teal-dark);transform:scale(.99)}
 .method-tag{color:var(--gold);font-size:10px;letter-spacing:.08em}
 .method-top{display:flex;justify-content:space-between;gap:12px;align-items:center}
-.photo-card{width:100%;height:210px;margin:17px 0 20px;overflow:hidden;background:#e4e8e8}
+.photo-card{width:100%;height:210px;margin:17px 0 20px;overflow:hidden;background:#FFFFFF}
 #screen-2.method-section{display:block;min-height:0;padding:0;background:#fff;overflow:visible;scroll-snap-align:none}
 .method-visual-stage{position:sticky;top:0;z-index:1;background:#fff;isolation:isolate}
 .method-intro{width:95%;margin:0 auto;padding:16px 20px 8px}
@@ -217,7 +220,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   
 </section>
 <section class="screen-section" id="screen-4" data-header-mode="compact" data-roman="II">
-  <div class="section-reveal"><div class="kicker">02 · Направления практики</div><h2>С какими запросами я работаю</h2><p class="body-copy">Темы для совместной работы</p><div class="accordion" id="accordionList">
+  <div class="section-reveal"><div class="kicker-gold">02 · Направления практики</div><h2>С какими запросами я работаю</h2><p class="body-copy">Темы для совместной работы</p><div class="accordion" id="accordionList">
   <article class="acc-item is-open"><button class="acc-trigger" type="button" aria-expanded="true" onclick="toggleAcc(this)"><span class="acc-num">01</span><span class="acc-title">Отношения</span><span class="acc-sign">−</span></button><div class="acc-content"><div class="acc-copy">Созависимость, семейные конфликты, конфликты поколений, развод, измены. Пространство для спокойного исследования и изменений.</div></div></article>
   <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">02</span><span class="acc-title">Общение с детьми</span><span class="acc-sign">+</span></button><div class="acc-content"><div class="acc-copy">Трудности контакта с ребёнком или подростком, возрастные кризисы, родительская тревога и выгорание. Работа с родительскими переживаниями, поиском контакта и взаимопонимания.</div></div></article>
   <article class="acc-item"><button class="acc-trigger" type="button" aria-expanded="false" onclick="toggleAcc(this)"><span class="acc-num">03</span><span class="acc-title">Сексуальная идентичность</span><span class="acc-sign">+</span></button><div class="acc-content"><div class="acc-copy">Принятие себя, вопросы близости, телесности, границ и самоопределения в безопасном пространстве. Бережное исследование вопросов идентичности, близости и личных границ.</div></div></article>
@@ -259,7 +262,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   <div class="rhythm"><article><h3>Краткосрочная терапия</h3><span class="method-tag">Фокус</span><p>Помогает прояснить актуальную ситуацию, опереться на сильные стороны и внешние ресурсы и найти выход из кризисного состояния.</p></article><article><h3>Долгосрочная терапия</h3><span class="method-tag">Глубина</span><p>Дает возможность постепенно исследовать устойчивые паттерны, хроническую усталость, сложные отношения и закрепить внутренние изменения.</p></article><article><h3>Ознакомительный формат</h3><span class="method-tag">5–10 встреч</span><p>Подходит при отсутствии опыта терапии или желании спокойно присмотреться к подходу, темпу работы и контакту со специалистом.</p></article></div></div>
 </section>
 <section class="screen-section" id="screen-6" data-header-mode="compact" data-roman="IV">
-  <div class="section-reveal"><div class="kicker">04 · Профессиональная база</div><h2>Образование и подготовка</h2><div class="education">
+  <div class="section-reveal"><div class="kicker-gold">04 · Профессиональная база</div><h2>Образование и подготовка</h2><div class="education">
   <article><h3>Врач-психотерапевт</h3><p>Профессиональная переподготовка по специальности «Психотерапия» (Санкт-Петербург).</p><span>Медицина</span></article>
   <article><h3>Врач-психиатр</h3><p>Интернатура по специальности «Психиатрия» (Санкт-Петербург).</p><span>Клиническая база</span></article>
   <article><h3>Высшее медицинское образование</h3><p>Самарский государственный медицинский университет, врач.</p><span>Базовый вуз</span></article>
