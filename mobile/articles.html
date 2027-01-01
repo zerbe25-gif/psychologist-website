@@ -71,10 +71,10 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
 .article-modal.is-open{display:flex}
 .modal-progress{height:3px;flex:0 0 3px;background:#E9ECEA}
 .modal-progress span{display:block;width:0;height:100%;background:var(--gold)}
-.modal-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:4;display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(37,52,65,.12);border-radius:50%;background:rgba(255,255,255,.94);font-size:30px;line-height:1}
+.modal-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:4;display:grid;width:38px;height:38px;padding:0;place-items:center;border:1px solid rgba(37,52,65,.12);border-radius:50%;background:rgba(255,255,255,.94);font-family:Arial,sans-serif;font-size:30px;line-height:1}.modal-close span{display:block;transform:translateY(-1px)}
 .modal-scroll{min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .modal-image{display:block;width:100%;height:clamp(220px,34vh,330px);object-fit:cover;background:#E6E0D8}
-.modal-meta-bar{position:relative;z-index:3;display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:7px;padding:5px 58px 5px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.98)}
+.modal-meta-bar{position:sticky;top:0;z-index:3;display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:7px;padding:5px 58px 5px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.98)}
 .modal-meta-bar .modal-meta{min-width:0;gap:6px;margin:0}
 .modal-meta-bar .article-category{max-width:42%;padding:4px 7px;font-size:8px}
 .modal-meta-bar .article-date,.modal-meta-bar .article-reading-time{font-size:8px}
@@ -161,10 +161,10 @@ h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
 <div class="article-backdrop" id="articleBackdrop"></div>
 <section class="article-modal" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
  <div class="modal-progress"><span id="readingProgress"></span></div>
- <button class="modal-close" type="button" id="modalClose" aria-label="Закрыть статью">×</button>
- <div class="modal-meta-bar"><div class="modal-meta"><span class="article-category" id="modalCategory"></span><span class="article-date" id="modalDate"></span><span class="article-reading-time" id="modalReadingTime"></span></div><div class="reading-tools" role="group" aria-label="Размер текста статьи"><button type="button" id="fontDown" aria-label="Уменьшить текст">−</button><output id="fontSize">15 px</output><button type="button" id="fontUp" aria-label="Увеличить текст">+</button></div></div>
+ <button class="modal-close" type="button" id="modalClose" aria-label="Закрыть статью"><span aria-hidden="true">×</span></button>
  <div class="modal-scroll" id="modalScroll">
   <img class="modal-image" id="modalImage" src="" alt="">
+  <div class="modal-meta-bar"><div class="modal-meta"><span class="article-category" id="modalCategory"></span><span class="article-date" id="modalDate"></span><span class="article-reading-time" id="modalReadingTime"></span></div><div class="reading-tools" role="group" aria-label="Размер текста статьи"><button type="button" id="fontDown" aria-label="Уменьшить текст">−</button><output id="fontSize">15 px</output><button type="button" id="fontUp" aria-label="Увеличить текст">+</button></div></div>
   <div class="modal-copy">
    <h2 class="modal-title" id="modalTitle"></h2><p class="modal-description" id="modalDescription"></p><div class="modal-body" id="modalBody"></div>
    <div class="modal-bottom">Психологическая практика · Авторский материал</div>
