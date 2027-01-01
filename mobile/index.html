@@ -44,7 +44,19 @@ button{color:inherit}
 body.has-overlay .main-flow{overflow:hidden;touch-action:none}
 .main-flow{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;background:#fff;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-snap-type:none;scroll-behavior:auto}
 .screen-section{min-height:100%;margin-bottom:clamp(40px,6svh,58px);padding:25px calc(20px + env(safe-area-inset-right)) calc(34px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));background:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:32px;scroll-snap-align:none}
-#screen-1{background:#F7F5F0;border-bottom-color:rgba(182,143,82,.28);touch-action:auto}
+#screen-1{position:relative;isolation:isolate;overflow:hidden;background:#F7F5F0;border-bottom-color:rgba(182,143,82,.28);touch-action:auto}
+#screen-1 .intro-backdrop{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#F7F5F0;clip-path:inset(2px)}
+#screen-1 .intro-backdrop img{position:absolute;left:50%;top:50%;z-index:1;width:100%;height:87%;object-fit:cover;object-position:50% 42%;transform:translate(-50%,-50%) scale(1.18);transform-origin:center;opacity:0;visibility:hidden;filter:brightness(1.22) contrast(.86) saturate(.55) blur(10px);transition:opacity 1.4s ease .5ms,visibility 0s linear .5ms}
+#screen-1 .intro-backdrop video{position:absolute;left:50%;top:50%;z-index:2;width:150%;height:150%;object-fit:contain;object-position:center;transform:translate(-50%,-50%);transform-origin:center;opacity:1;filter:brightness(1.12) saturate(1.08);transition:opacity 2.3s ease,filter 2.3s ease}
+#screen-1 .intro-backdrop:after{content:"";position:absolute;inset:0;z-index:4;background:#F7F5F0;opacity:.22;pointer-events:none}
+#screen-1.is-intro-settled .intro-backdrop img{z-index:3;opacity:.28;visibility:visible}
+#screen-1.is-intro-settled .intro-backdrop video{z-index:1;opacity:0;filter:brightness(1.28) saturate(.35) blur(24px)}
+#screen-1 > div:not(.intro-backdrop){position:relative;z-index:2}
+#screen-1 .intro-reveal{opacity:0;filter:blur(7px);transition:opacity .8s ease var(--intro-delay,0ms),filter .8s ease var(--intro-delay,0ms);will-change:opacity,filter}
+#screen-1.is-intro-settled .intro-reveal{opacity:1;filter:blur(0)}
+#screen-1 .intro-reveal-contacts{--intro-delay:800ms}
+#screen-1 .intro-reveal-lead{--intro-delay:1400ms}
+
 #screen-1 .kicker-gold{color:#9A7A45}
 #screen-1 .hero-sub{color:#786B75}
 #screen-1 > div:last-child{transform:translateY(-12px)}
@@ -185,9 +197,10 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   <div class="header-actions"><button class="header-book" type="button" onclick="openBooking()">Записаться</button><span class="roman" id="romanBadge" hidden></span><button class="menu-toggle" type="button" aria-label="Открыть меню" onclick="toggleMenu(true)"><span></span><span></span><span></span></button></div>
 </header>
 <main class="main-flow" id="mainFlow">
-<section class="screen-section" id="screen-1" data-header-mode="tall">
-  <div><div class="kicker-gold">Индивидуальная практика</div><h1>Психологическая<br>помощь</h1><div class="hero-sub">Онлайн по всему миру</div><p class="hero-lead">Психотерапевтическая работа в интегративном психодинамическом подходе — пространство внимательного исследования и перемен.</p></div>
-  <div><ul class="contacts"><li><span class="contact-label">E-Mail</span><a href="mailto:SergeiT2026@gmail.com">SergeiT2026@gmail.com</a></li><li><span class="contact-label">Телефон</span><a href="tel:+491773469616">+49 177 3469616</a></li><li><span class="contact-label">Facebook</span><a href="https://www.facebook.com/profile.php?id=100001823448814&amp;locale=ru_RU" target="_blank" rel="noopener noreferrer">Открыть страницу Facebook ↗</a></li></ul><button class="primary-cta" type="button" onclick="openBooking()">Записаться на консультацию →</button></div>
+<section class="screen-section is-intro-playing" id="screen-1" data-header-mode="tall">
+  <div class="intro-backdrop" aria-hidden="true"><img src="PS-фон-бумага.jpeg" alt=""><video id="mobileIntroVideo" muted playsinline preload="auto"><source src="PS-фон-бумага.mp4" type="video/mp4"></video></div>
+  <div><div class="kicker-gold intro-reveal">Индивидуальная практика</div><h1 class="intro-reveal">Психологическая<br>помощь</h1><div class="hero-sub intro-reveal">Онлайн по всему миру</div><p class="hero-lead intro-reveal intro-reveal-lead">Психотерапевтическая работа в интегративном психодинамическом подходе — пространство внимательного исследования и перемен.</p></div>
+  <div><ul class="contacts intro-reveal intro-reveal-contacts"><li><span class="contact-label">E-Mail</span><a href="mailto:SergeiT2026@gmail.com">SergeiT2026@gmail.com</a></li><li><span class="contact-label">Телефон</span><a href="tel:+491773469616">+49 177 3469616</a></li><li><span class="contact-label">Facebook</span><a href="https://www.facebook.com/profile.php?id=100001823448814&amp;locale=ru_RU" target="_blank" rel="noopener noreferrer">Открыть страницу Facebook ↗</a></li></ul><button class="primary-cta intro-reveal intro-reveal-contacts" type="button" onclick="openBooking()">Записаться на консультацию →</button></div>
 </section>
 <section class="screen-section method-section" id="screen-2" data-header-mode="compact" data-roman="I">
   <div class="method-visual-stage">
@@ -360,6 +373,30 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    if(reduceMotion){setWorkCard(card,opening);return;}
    animateWorkCard(card,opening);
   }));
+ }
+ // Mobile home intro: play once on page load, then settle to the paper image.
+ const introStage=document.getElementById('screen-1'),introVideo=document.getElementById('mobileIntroVideo');
+ let introSettled=false,introSettleTimer=0;
+ const settleIntro=()=>{
+  if(introSettled)return;
+  introSettled=true;
+  window.clearTimeout(introSettleTimer);
+  introStage.classList.remove('is-intro-playing');
+  introStage.classList.add('is-intro-settled');
+  introVideo?.pause();
+ };
+ if(introStage&&introVideo){
+  introStage.addEventListener('click',settleIntro);
+  introVideo.addEventListener('ended',()=>{
+   window.clearTimeout(introSettleTimer);
+   introSettleTimer=window.setTimeout(settleIntro,600);
+  },{once:true});
+  introVideo.addEventListener('error',settleIntro,{once:true});
+  if(reduceMotion){settleIntro();}
+  else{
+   const introPlay=introVideo.play();
+   if(introPlay&&typeof introPlay.catch==='function')introPlay.catch(settleIntro);
+  }
  }
  const methodPhoto=document.querySelector('.method-photo-sticky'),methodCard=document.querySelector('.method-card'),methodSection=document.getElementById('screen-2'),heroSection=document.getElementById('screen-1');
  const getSectionTop=section=>section.getBoundingClientRect().top-flow.getBoundingClientRect().top+flow.scrollTop;
