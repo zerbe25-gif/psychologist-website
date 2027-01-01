@@ -646,6 +646,14 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    if(!touch)return;
    heroGesture={id:touch.identifier,startX:touch.clientX,startY:touch.clientY,claimed:false};
   },{capture:true,passive:true});
+  const startHeroTransition=()=>{
+   if(heroTransitioning)return;
+   heroGesture=null;
+   heroTransitioning=true;
+   flow.scrollTo({top:getSectionTop(methodSection),behavior:reduceMotion?'auto':'smooth'});
+   window.clearTimeout(heroTransitionTimer);
+   heroTransitionTimer=window.setTimeout(()=>{heroTransitioning=false;},800);
+  };
   flow.addEventListener('touchmove',event=>{
    if(!heroGesture)return;
    const touch=[...event.changedTouches].find(item=>item.identifier===heroGesture.id);
@@ -654,6 +662,9 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){
     heroGesture.claimed=true;
     event.preventDefault();
+    // Start the transition as soon as the upward threshold is crossed.
+    // Do not depend on touchend, which can be delayed or lost on mobile browsers.
+    if(dy<-42&&Math.abs(dy)>Math.abs(dx)*1.15)startHeroTransition();
    }
   },{capture:true,passive:false});
   const finishHeroGesture=event=>{
@@ -662,12 +673,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    const gesture=heroGesture;heroGesture=null;
    if(!touch)return;
    const dy=touch.clientY-gesture.startY,dx=touch.clientX-gesture.startX;
-   if(dy<-42&&Math.abs(dy)>Math.abs(dx)*1.15&&!heroTransitioning){
-    heroTransitioning=true;
-    flow.scrollTo({top:getSectionTop(methodSection),behavior:reduceMotion?'auto':'smooth'});
-    window.clearTimeout(heroTransitionTimer);
-    heroTransitionTimer=window.setTimeout(()=>{heroTransitioning=false;},800);
-   }
+   if(dy<-42&&Math.abs(dy)>Math.abs(dx)*1.15&&!heroTransitioning)startHeroTransition();
   };
   flow.addEventListener('touchend',finishHeroGesture,{passive:true});
   flow.addEventListener('touchcancel',()=>{heroGesture=null;},{passive:true});
