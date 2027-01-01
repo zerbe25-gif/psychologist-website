@@ -103,8 +103,8 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 #screen-2.method-section{margin-bottom:20px}
 /* Mobile sea scene: three scroll-linked image layers and a quiet quote pause */
 #sea-scene.sea-scene{position:relative;isolation:isolate;height:112svh;min-height:620px;max-height:1050px;margin:0 0 clamp(44px,6.6svh,64px);padding:0;overflow:visible;background:transparent;--sea-p:0}
-#sea-scene .sea-stage{position:absolute;inset:calc(60px + clamp(60px,16vw,76px)) 0 0;overflow:hidden;background:linear-gradient(180deg,#F7F9F8 0%,#DCE8E9 42%,#E8F0EF 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 clamp(76px,20vw,92px));mask-image:linear-gradient(180deg,transparent 0,#000 clamp(76px,20vw,92px));-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-#sea-scene .sea-layer{position:absolute;top:calc(-8% - 60px);right:-8%;bottom:-8%;left:-8%;overflow:hidden;will-change:transform}
+#sea-scene .sea-stage{position:absolute;inset:calc(60px + clamp(60px,16vw,76px)) 0 0;overflow:hidden;background:transparent;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 clamp(34px,9vw,42px));mask-image:linear-gradient(180deg,transparent 0,#000 clamp(34px,9vw,42px));-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+#sea-scene .sea-layer{position:absolute;top:calc(-8% - 60px - clamp(60px,16vw,76px));right:-8%;bottom:-8%;left:-8%;overflow:hidden;will-change:transform}
 #sea-scene .sea-layer img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 #sea-scene .sea-layer--water{z-index:0;transform:translate3d(0,calc(var(--sea-p)*-46px),0) scale(calc(1 + var(--sea-p)*.04))}
 #sea-scene .sea-layer--water img{object-position:center 55%}
@@ -642,7 +642,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    // Always discard stale gesture state before considering a new touch sequence.
    heroGesture=null;
    if(event.touches.length!==1||heroTransitioning||flow.scrollTop>3||!heroSection.contains(event.target)||heroInteractiveTarget(event.target))return;
-   const touch=event.changedTouches[0];
+   const touch=event.touches[0]||event.changedTouches[0];
    if(!touch)return;
    heroGesture={id:touch.identifier,startX:touch.clientX,startY:touch.clientY,claimed:false};
   },{capture:true,passive:true});
@@ -656,7 +656,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   };
   flow.addEventListener('touchmove',event=>{
    if(!heroGesture)return;
-   const touch=[...event.changedTouches].find(item=>item.identifier===heroGesture.id)||event.changedTouches[0];
+   const touch=[...event.touches,...event.changedTouches].find(item=>item.identifier===heroGesture.id)||event.touches[0]||event.changedTouches[0];
    if(!touch)return;
    const dx=touch.clientX-heroGesture.startX,dy=touch.clientY-heroGesture.startY;
    if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){
@@ -669,7 +669,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   },{capture:true,passive:false});
   const finishHeroGesture=event=>{
    if(!heroGesture)return;
-   const touch=[...event.changedTouches].find(item=>item.identifier===heroGesture.id)||event.changedTouches[0];
+   const touch=[...event.changedTouches].find(item=>item.identifier===heroGesture.id)||event.changedTouches[0]||event.touches[0];
    const gesture=heroGesture;heroGesture=null;
    if(!touch)return;
    const dy=touch.clientY-gesture.startY,dx=touch.clientX-gesture.startX;
