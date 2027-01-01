@@ -106,7 +106,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 #sea-scene .sea-stage{position:absolute;inset:60px 0 0;overflow:hidden;background:linear-gradient(180deg,#F7F9F8 0%,#DCE8E9 42%,#E8F0EF 100%)}
 #sea-scene .sea-layer{position:absolute;top:calc(-8% - 30px);right:-8%;bottom:-8%;left:-8%;overflow:hidden;will-change:transform}
 #sea-scene .sea-layer img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-#sea-scene .sea-layer--water{z-index:0;transform:translate3d(0,calc(var(--sea-p)*-46px),0) scale(calc(1 + var(--sea-p)*.04))}
+#sea-scene .sea-layer--water{visibility:hidden!important;z-index:0;transform:translate3d(0,calc(var(--sea-p)*-46px),0) scale(calc(1 + var(--sea-p)*.04))}
 #sea-scene .sea-layer--water img{object-position:center 55%}
 #sea-scene .sea-layer--shore{z-index:1;transform:translate3d(calc(var(--sea-p)*14px),calc(var(--sea-p)*-84px),0) scale(calc(1 + var(--sea-p)*.06))}
 #sea-scene .sea-layer--birds{z-index:2;transform:translate3d(calc(var(--sea-p)*-36px),calc(var(--sea-p)*-145px),0) scale(calc(1 + var(--sea-p)*.08));filter:drop-shadow(0 5px 12px rgba(37,52,65,.10))}
@@ -646,6 +646,14 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    if(!touch)return;
    heroGesture={id:touch.identifier,startX:touch.clientX,startY:touch.clientY,claimed:false};
   },{capture:true,passive:true});
+  const startHeroTransition=()=>{
+   if(heroTransitioning)return;
+   heroGesture=null;
+   heroTransitioning=true;
+   flow.scrollTo({top:getSectionTop(methodSection),behavior:reduceMotion?'auto':'smooth'});
+   window.clearTimeout(heroTransitionTimer);
+   heroTransitionTimer=window.setTimeout(()=>{heroTransitioning=false;},800);
+  };
   flow.addEventListener('touchmove',event=>{
    if(!heroGesture)return;
    const touch=[...event.changedTouches].find(item=>item.identifier===heroGesture.id);
@@ -654,6 +662,9 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    if(Math.abs(dy)>8&&Math.abs(dy)>Math.abs(dx)){
     heroGesture.claimed=true;
     event.preventDefault();
+    // Start the transition as soon as the upward threshold is crossed.
+    // Do not depend on touchend, which can be delayed or lost on mobile browsers.
+    if(dy<-42&&Math.abs(dy)>Math.abs(dx)*1.15)startHeroTransition();
    }
   },{capture:true,passive:false});
   const finishHeroGesture=event=>{
@@ -662,12 +673,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    const gesture=heroGesture;heroGesture=null;
    if(!touch)return;
    const dy=touch.clientY-gesture.startY,dx=touch.clientX-gesture.startX;
-   if(dy<-42&&Math.abs(dy)>Math.abs(dx)*1.15&&!heroTransitioning){
-    heroTransitioning=true;
-    flow.scrollTo({top:getSectionTop(methodSection),behavior:reduceMotion?'auto':'smooth'});
-    window.clearTimeout(heroTransitionTimer);
-    heroTransitionTimer=window.setTimeout(()=>{heroTransitioning=false;},800);
-   }
+   if(dy<-42&&Math.abs(dy)>Math.abs(dx)*1.15&&!heroTransitioning)startHeroTransition();
   };
   flow.addEventListener('touchend',finishHeroGesture,{passive:true});
   flow.addEventListener('touchcancel',()=>{heroGesture=null;},{passive:true});
