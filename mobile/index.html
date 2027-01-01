@@ -100,6 +100,21 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 .method-card:before{content:"";display:block;width:44px;height:4px;margin:-20px auto 28px;border-radius:4px;background:rgba(37,52,65,.13)}
 .method-card .body-copy{font-size:14px;line-height:1.75}
 .method-card .quote{margin-top:24px}
+#screen-2.method-section{margin-bottom:20px}
+/* Mobile sea scene: three scroll-linked image layers and a quiet quote pause */
+#sea-scene.sea-scene{position:relative;isolation:isolate;height:112svh;min-height:620px;max-height:1050px;margin:0 0 clamp(42px,6.3svh,61px);padding:0;overflow:hidden;background:#E7EFF0;--sea-p:0}
+#sea-scene .sea-stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#F7F9F8 0%,#DCE8E9 42%,#E8F0EF 100%)}
+#sea-scene .sea-layer{position:absolute;inset:-8%;overflow:hidden;will-change:transform}
+#sea-scene .sea-layer img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#sea-scene .sea-layer--water{z-index:0;transform:translate3d(0,calc(var(--sea-p)*-46px),0) scale(calc(1 + var(--sea-p)*.04))}
+#sea-scene .sea-layer--water img{object-position:center 55%}
+#sea-scene .sea-layer--shore{z-index:1;transform:translate3d(calc(var(--sea-p)*14px),calc(var(--sea-p)*-84px),0) scale(calc(1 + var(--sea-p)*.06))}
+#sea-scene .sea-layer--birds{z-index:2;transform:translate3d(calc(var(--sea-p)*-36px),calc(var(--sea-p)*-145px),0) scale(calc(1 + var(--sea-p)*.08));filter:drop-shadow(0 5px 12px rgba(37,52,65,.10))}
+#sea-scene .sea-veil{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.38) 13%,rgba(255,255,255,0) 27%,rgba(255,255,255,0) 70%,rgba(255,255,255,.48) 88%,#fff 100%)}
+#sea-scene .sea-quote-wrap{position:absolute;z-index:4;left:0;right:0;top:56%;transform:translateY(-50%);padding:22px 18px;background:rgba(255,255,255,.78);border-top:1px solid rgba(182,143,82,.58);border-bottom:1px solid rgba(182,143,82,.58);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#sea-scene .sea-quote{max-width:390px;margin:0 auto;padding:0;border:0;text-align:center;color:#275E63;font-size:clamp(22px,6vw,26px);line-height:1.28}
+#sea-scene .sea-quote cite{margin-top:11px;color:#6C767F;font-size:10px}
+@media(prefers-reduced-motion:reduce){#sea-scene .sea-layer{transform:none!important;filter:none!important}}
 #screen-3,#screen-4,#screen-6{background:#fff}
 #screen-5{background:#FAF8F5}
 #screen-3{position:relative;z-index:1;background:#fff;margin-top:0;padding-top:25px}
@@ -253,7 +268,16 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
     <div class="method-intro"><div class="method-top"><div class="kicker-gold">01 · Философия практики</div></div><h2>О Методе</h2></div>
     <div class="method-photo-sticky"><img src="../images/photos/Photo-6.png" alt="Фотография для раздела о методе" loading="lazy"></div>
   </div>
-  <div class="method-card"><p class="body-copy">В своей практике я использую интегративный психодинамический подход, опираясь на биопсихосоциальную модель. Психодинамический подход дает возможность рассматривать человека целостно, уделяя внимание взаимосвязи внутренних психических механизмов с внешними (социальными, культурными) факторами, а также биологическим контекстом (роль соматических болезней, истощения организма и т.д.).</p><blockquote class="quote">«Не готовые ответы, а совместное исследование того, что происходит именно с Вами»<cite>— Принцип терапевтического альянса</cite></blockquote></div>
+  <div class="method-card"><p class="body-copy">В своей практике я использую интегративный психодинамический подход, опираясь на биопсихосоциальную модель. Психодинамический подход дает возможность рассматривать человека целостно, уделяя внимание взаимосвязи внутренних психических механизмов с внешними (социальными, культурными) факторами, а также биологическим контекстом (роль соматических болезней, истощения организма и т.д.).</p></div>
+</section>
+<section class="sea-scene" id="sea-scene" aria-label="Морская сцена">
+  <div class="sea-stage">
+    <div class="sea-layer sea-layer--water" aria-hidden="true"><img src="Не готовые ответы-Море.jpeg" alt="" loading="lazy" decoding="async"></div>
+    <div class="sea-layer sea-layer--shore" aria-hidden="true"><img src="Не готовые ответы-Берег.png" alt="" loading="lazy" decoding="async"></div>
+    <div class="sea-layer sea-layer--birds" aria-hidden="true"><img src="Не готовые ответы-Птицы.png" alt="" loading="lazy" decoding="async"></div>
+    <div class="sea-veil" aria-hidden="true"></div>
+    <div class="sea-quote-wrap"><blockquote class="quote sea-quote">«Не готовые ответы, а совместное исследование того, что происходит именно с Вами»<cite>— Принцип терапевтического альянса</cite></blockquote></div>
+  </div>
 </section>
 <section class="screen-section screen-dimensions" id="screen-3" data-header-mode="compact" data-roman="I">
   <div class="dimensions-stage">
@@ -481,6 +505,30 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    const introPlay=introVideo.play();
    if(introPlay&&typeof introPlay.catch==='function')introPlay.catch(settleIntro);
   }
+ }
+
+ // Sea scene: scroll-linked three-layer parallax, using the mobile flow as its scroll root.
+ const seaScene=document.getElementById('sea-scene');
+ if(seaScene){
+  let targetSea=0,currentSea=0,seaFrame=0;
+  const clampSea=value=>Math.max(0,Math.min(1,value));
+  const getSeaProgress=()=>{
+   const rect=seaScene.getBoundingClientRect(),flowRect=flow.getBoundingClientRect(),height=flow.clientHeight||1;
+   return clampSea((flowRect.bottom-rect.top)/(rect.height+height));
+  };
+  const renderSea=()=>{
+   targetSea=getSeaProgress();
+   currentSea+=(targetSea-currentSea)*.14;
+   if(reduceMotion)currentSea=targetSea;
+   if(Math.abs(targetSea-currentSea)<.0006)currentSea=targetSea;
+   seaScene.style.setProperty('--sea-p',currentSea.toFixed(4));
+   if(Math.abs(targetSea-currentSea)>.0006)seaFrame=requestAnimationFrame(renderSea);
+   else seaFrame=0;
+  };
+  const scheduleSea=()=>{if(!seaFrame)seaFrame=requestAnimationFrame(renderSea);};
+  flow.addEventListener('scroll',scheduleSea,{passive:true});
+  window.addEventListener('resize',scheduleSea,{passive:true});
+  scheduleSea();
  }
 
  // Three Dimensions: scroll-linked background composition and single-open interactive cards.
