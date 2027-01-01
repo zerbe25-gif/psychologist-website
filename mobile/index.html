@@ -230,7 +230,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 #screen-3 .heading-code--ps .ps-s{font-size:.78em;text-transform:lowercase}
 #screen-3 .heading-label{font:400 clamp(24px,6.4vw,30px)/1.08 "Cormorant Garamond",Georgia,serif;color:var(--graphite);white-space:normal;overflow-wrap:anywhere}
 #screen-3 .heading-row:focus-visible{outline:2px solid var(--gold);outline-offset:5px;border-radius:4px}
-@media(prefers-reduced-motion:reduce){#screen-3 .circles-layer,#screen-3 .circle-img,#screen-3 .heading-slot,#screen-3 .heading-row,#screen-3 .inline-card,#screen-3 .inline-card__body{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#screen-3 .circles-layer,#screen-3 .circle-img,#screen-3 .heading-slot,#screen-3 .heading-row,#screen-3 .inline-card,#screen-3 .inline-card__body{transition:none!important}#screen-3 .circles-layer,#screen-3 .circle-img{transform:none!important}#screen-3 .circle-img{opacity:.28;filter:none}#screen-3 .heading-row{opacity:1;transform:none}}
 
 </style>
 </head>
@@ -263,7 +263,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
           <div class="inline-card">
             <button type="button" class="heading-row" aria-expanded="false">
               <span class="heading-en">Social Context</span>
-              <span class="heading-title-wrap"><span class="heading-code">SK</span><span class="heading-label">Социальный контекст</span></span>
+              <span class="heading-title-wrap"><span class="heading-code">SK</span><span class="heading-label" role="heading" aria-level="3">Социальный контекст</span></span>
             </button>
             <div class="inline-card__body">Семейные и партнёрские отношения, культурная среда, эмиграция и актуальные внешние опоры.</div>
           </div>
@@ -272,7 +272,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
           <div class="inline-card">
             <button type="button" class="heading-row" aria-expanded="false">
               <span class="heading-en">Psychology</span>
-              <span class="heading-title-wrap"><span class="heading-code heading-code--ps">P<span class="ps-s">S</span></span><span class="heading-label">Психический уровень</span></span>
+              <span class="heading-title-wrap"><span class="heading-code heading-code--ps">P<span class="ps-s">S</span></span><span class="heading-label" role="heading" aria-level="3">Психический уровень</span></span>
             </button>
             <div class="inline-card__body">Внутренние конфликты, бессознательные сценарии, защитные механизмы и история привязанности.</div>
           </div>
@@ -282,7 +282,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
             <div class="inline-card__body">Телесное состояние, уровень истощения, сон, хронический стресс и влияние соматических факторов.</div>
             <button type="button" class="heading-row" aria-expanded="false">
               <span class="heading-en">Biological Resource</span>
-              <span class="heading-title-wrap"><span class="heading-code">BR</span><span class="heading-label">Биологический ресурс</span></span>
+              <span class="heading-title-wrap"><span class="heading-code">BR</span><span class="heading-label" role="heading" aria-level="3">Биологический ресурс</span></span>
             </button>
           </div>
         </div>
@@ -524,6 +524,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   const renderDimensions=now=>{
    targetScroll=getScrollProgress();
    currentScroll+=(targetScroll-currentScroll)*.14;
+   if(reduceMotion)currentScroll=targetScroll;
    if(Math.abs(targetScroll-currentScroll)<.0006)currentScroll=targetScroll;
    if(sweeping){
     const t=Math.min(1,(now-sweepStart)/950);
