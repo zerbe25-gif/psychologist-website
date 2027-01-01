@@ -191,6 +191,47 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 @media(min-width:761px){body{background:#e5e8e9}.phone-shell{box-shadow:0 12px 60px rgba(37,52,65,.15)}}
 @media(max-height:620px){.screen-section{padding-top:18px;padding-bottom:24px;gap:22px}.photo-card{height:155px}.hero-lead{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.section-reveal{opacity:1;transform:none;transition:none!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Mobile Three Dimensions: scroll-driven image composition and interactive headings */
+#screen-3.screen-dimensions{position:relative;display:block;min-height:125svh;margin-bottom:clamp(40px,6svh,58px);padding:0;background:#FFFFFF;overflow:hidden;isolation:isolate;--scroll-p:0;--sweep:1}
+#screen-3 .dimensions-stage{position:relative;min-height:125svh;padding:46px 20px 110px;overflow:hidden}
+#screen-3 .circles-layer{position:absolute;left:0;right:0;top:152px;bottom:0;z-index:0;pointer-events:none;overflow:hidden;transform:translate3d(0,calc((.5 - var(--scroll-p))*110px + (1 - var(--sweep))*42px),0);will-change:transform;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,calc(.72 + var(--sweep)*.24)) calc(22% + var(--scroll-p)*14%),rgba(0,0,0,calc(var(--sweep)*.28)) calc(56% + var(--scroll-p)*16%),transparent 94%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,calc(.72 + var(--sweep)*.24)) calc(22% + var(--scroll-p)*14%),rgba(0,0,0,calc(var(--sweep)*.28)) calc(56% + var(--scroll-p)*16%),transparent 94%)}
+#screen-3 .circles-artwork{position:relative;width:100%;height:100%;z-index:1}
+#screen-3 .circle-img{position:absolute;mix-blend-mode:multiply;opacity:calc(.12 + var(--sweep)*(.36 - var(--scroll-p)*.14));filter:saturate(calc(.98 - var(--scroll-p)*.3)) brightness(calc(1 + var(--scroll-p)*.14));will-change:transform,opacity,filter}
+#screen-3 .circle-peach{left:-34px;top:32px;width:221px;transform:translate3d(calc((1 - var(--sweep))*-28px),calc((.5 - var(--scroll-p))*56px),0) scale(calc(1.08 - var(--sweep)*.08))}
+#screen-3 .circle-red{right:-12px;top:0;width:165px;transform:translate3d(calc((1 - var(--sweep))*24px),calc((.5 - var(--scroll-p))*108px),0) scale(calc(1.1 - var(--sweep)*.1))}
+#screen-3 .circle-green{right:-18px;bottom:92px;width:208px;transform:translate3d(calc((1 - var(--sweep))*26px),calc((.5 - var(--scroll-p))*22px),0) scale(calc(1.09 - var(--sweep)*.09))}
+#screen-3 .circles-veil{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,calc(.24 + var(--scroll-p)*.34)) 55%,rgba(255,255,255,calc(.62 + var(--scroll-p)*.32)) 100%);pointer-events:none}
+#screen-3 .dimensions-content{position:relative;z-index:4}
+#screen-3 .dim-kicker{font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+#screen-3 .dim-title{font:400 clamp(40px,10vw,46px)/1.02 "Cormorant Garamond",Georgia,serif;margin:0 0 24px;color:var(--graphite)}
+#screen-3 .headings-field{position:relative;display:flex;flex-direction:column;min-height:520px;padding-top:76px}
+#screen-3 .heading-slot{position:relative;max-width:min(100%,360px);transition:transform .75s var(--ease),opacity .65s var(--ease)}
+#screen-3 .heading-slot--social{align-self:flex-end;width:min(92%,340px);margin-bottom:44px}
+#screen-3 .heading-slot--psych{align-self:flex-start;width:min(94%,350px);margin-bottom:62px}
+#screen-3 .heading-slot--bio{align-self:flex-end;width:min(94%,346px);margin-top:52px}
+#screen-3 .headings-field.has-active .heading-slot:not(.is-open){transform:scale(.86);opacity:.85;filter:none;backdrop-filter:none}
+#screen-3 .headings-field.has-active .heading-slot:not(.is-open) .heading-row{text-shadow:none}
+#screen-3 .headings-field.has-active .heading-slot.is-open{z-index:8}
+#screen-3 .inline-card{position:relative;background:rgba(255,255,255,0);border:1px solid rgba(37,52,65,0);border-radius:12px;box-shadow:0 14px 36px rgba(35,51,61,0);padding:0 18px;opacity:1;transform:translate3d(0,0,0) scale(1);transition:background 1.16s var(--ease),border-color 1.16s var(--ease),box-shadow 1.16s var(--ease),transform 1.26s var(--ease),padding 1.22s var(--ease)}
+#screen-3 .heading-slot.is-open .inline-card{background:#FFFFFF;border-color:rgba(37,52,65,.16);box-shadow:0 14px 36px rgba(35,51,61,.12);transform:translate3d(0,0,0) scale(1);padding:16px 18px}
+#screen-3 .inline-card__body{font-size:13px;line-height:1.62;color:var(--body);max-height:0;overflow:hidden;opacity:0;transition:max-height 1.26s var(--ease),opacity 1.12s ease .08s,margin .72s var(--ease)}
+#screen-3 .heading-slot.is-open .inline-card__body{max-height:180px;opacity:1}
+#screen-3 .heading-slot--social .inline-card__body,#screen-3 .heading-slot--psych .inline-card__body{margin-top:0}
+#screen-3 .heading-slot--social.is-open .inline-card__body,#screen-3 .heading-slot--psych.is-open .inline-card__body{margin-top:10px}
+#screen-3 .heading-slot--bio .inline-card__body{margin-bottom:0}
+#screen-3 .heading-slot--bio.is-open .inline-card__body{margin-bottom:10px}
+#screen-3 .heading-row{appearance:none;border:0;background:transparent;padding:0;width:100%;position:relative;display:flex;flex-direction:column;align-items:flex-start;cursor:pointer;text-align:left;opacity:calc(.25 + var(--sweep)*.75);transform:translate3d(0,calc((1 - var(--sweep))*18px),0);text-shadow:0 1px 10px rgba(255,255,255,.85);transition:transform .44s var(--ease),opacity .32s var(--ease)}
+#screen-3 .heading-slot--social.is-open .heading-row,#screen-3 .heading-slot--psych.is-open .heading-row{transform:translate3d(0,-2px,0)}
+#screen-3 .heading-slot--bio.is-open .heading-row{transform:translate3d(0,4px,0)}
+#screen-3 .heading-en{align-self:flex-end;margin-bottom:2px;transform:translateX(-10px);font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.08em;line-height:1.2;text-align:right;white-space:normal;overflow-wrap:anywhere}
+#screen-3 .heading-title-wrap{display:flex;align-items:baseline;gap:8px;max-width:100%}
+#screen-3 .heading-code{flex-shrink:0;font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.06em;line-height:1}
+#screen-3 .heading-code--ps .ps-s{font-size:.78em;text-transform:lowercase}
+#screen-3 .heading-label{font:400 clamp(24px,6.4vw,30px)/1.08 "Cormorant Garamond",Georgia,serif;color:var(--graphite);white-space:normal;overflow-wrap:anywhere}
+#screen-3 .heading-row:focus-visible{outline:2px solid var(--gold);outline-offset:5px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){#screen-3 .circles-layer,#screen-3 .circle-img,#screen-3 .heading-slot,#screen-3 .heading-row,#screen-3 .inline-card,#screen-3 .inline-card__body{transition:none!important}#screen-3 .circles-layer,#screen-3 .circle-img{transform:none!important}#screen-3 .circle-img{opacity:.28;filter:none}#screen-3 .heading-row{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -212,12 +253,50 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
   </div>
   <div class="method-card"><p class="body-copy">В своей практике я использую интегративный психодинамический подход, опираясь на биопсихосоциальную модель. Психодинамический подход дает возможность рассматривать человека целостно, уделяя внимание взаимосвязи внутренних психических механизмов с внешними (социальными, культурными) факторами, а также биологическим контекстом (роль соматических болезней, истощения организма и т.д.).</p><blockquote class="quote">«Не готовые ответы, а совместное исследование того, что происходит именно с Вами»<cite>— Принцип терапевтического альянса</cite></blockquote></div>
 </section>
-<section class="screen-section" id="screen-3" data-header-mode="compact" data-roman="I">
-  <div class="screen-three-content section-reveal"><div class="kicker-gold">01 — 03 · Три измерения целостности</div><h2>Три измерения<br>целостности</h2><div class="dimensions">
-  <article class="dim-card"><div class="dim-head"><span class="dim-num">01</span><span class="dim-title">Психический уровень</span><span class="dim-sub">Psychology</span></div><p>Внутренние конфликты, бессознательные сценарии, защитные механизмы и история привязанности.</p></article>
-  <article class="dim-card"><div class="dim-head"><span class="dim-num">02</span><span class="dim-title">Социальный контекст</span><span class="dim-sub">Social Context</span></div><p>Семейные и партнёрские отношения, культурная среда, эмиграция и актуальные внешние опоры.</p></article>
-  <article class="dim-card"><div class="dim-head"><span class="dim-num">03</span><span class="dim-title">Биологический ресурс</span><span class="dim-sub">Biological Resource</span></div><p>Телесное состояние, уровень истощения, сон, хронический стресс и влияние соматических факторов.</p></article></div></div>
-  
+<section class="screen-section screen-dimensions" id="screen-3" data-header-mode="compact" data-roman="I">
+  <div class="dimensions-stage">
+    <div class="dimensions-content">
+      <div class="dim-kicker">01 — 03 · Три измерения ценности</div>
+      <h2 class="dim-title">Три измерения<br>ценности</h2>
+      <div class="headings-field" id="headingsField">
+        <div class="heading-slot heading-slot--social" data-key="social">
+          <div class="inline-card">
+            <button type="button" class="heading-row" aria-expanded="false">
+              <span class="heading-en">Social Context</span>
+              <span class="heading-title-wrap"><span class="heading-code">SK</span><span class="heading-label" role="heading" aria-level="3">Социальный контекст</span></span>
+            </button>
+            <div class="inline-card__body">Семейные и партнёрские отношения, культурная среда, эмиграция и актуальные внешние опоры.</div>
+          </div>
+        </div>
+        <div class="heading-slot heading-slot--psych" data-key="psych">
+          <div class="inline-card">
+            <button type="button" class="heading-row" aria-expanded="false">
+              <span class="heading-en">Psychology</span>
+              <span class="heading-title-wrap"><span class="heading-code heading-code--ps">P<span class="ps-s">S</span></span><span class="heading-label" role="heading" aria-level="3">Психический уровень</span></span>
+            </button>
+            <div class="inline-card__body">Внутренние конфликты, бессознательные сценарии, защитные механизмы и история привязанности.</div>
+          </div>
+        </div>
+        <div class="heading-slot heading-slot--bio" data-key="bio">
+          <div class="inline-card">
+            <div class="inline-card__body">Телесное состояние, уровень истощения, сон, хронический стресс и влияние соматических факторов.</div>
+            <button type="button" class="heading-row" aria-expanded="false">
+              <span class="heading-en">Biological Resource</span>
+              <span class="heading-title-wrap"><span class="heading-code">BR</span><span class="heading-label" role="heading" aria-level="3">Биологический ресурс</span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="circles-layer" aria-hidden="true">
+      <div class="circles-artwork">
+        <img class="circle-img circle-peach" src="Три компонента 2.3.jpeg" alt="" loading="lazy">
+        <img class="circle-img circle-red" src="Три компонента 2.1.jpeg" alt="" loading="lazy">
+        <img class="circle-img circle-green" src="Три компонента 2.2.jpeg" alt="" loading="lazy">
+      </div>
+      <div class="circles-veil"></div>
+    </div>
+  </div>
 </section>
 <section class="screen-section" id="screen-4" data-header-mode="compact" data-roman="II">
   <div class="section-reveal"><div class="kicker-gold">02 · Направления практики</div><h2>С какими запросами я работаю</h2><p class="body-copy">Темы для совместной работы</p><div class="accordion" id="accordionList">
@@ -401,6 +480,78 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    if(introPlay&&typeof introPlay.catch==='function')introPlay.catch(settleIntro);
   }
  }
+
+ // Three Dimensions: scroll-linked background composition and single-open interactive cards.
+ const dimensionsSection=document.getElementById('screen-3');
+ const dimensionsField=document.getElementById('headingsField');
+ if(dimensionsSection&&dimensionsField){
+  const dimensionSlots=[...dimensionsField.querySelectorAll('.heading-slot')];
+  let activeDimension=null;
+  const closeDimensions=()=>{
+   activeDimension=null;
+   dimensionsField.classList.remove('has-active');
+   dimensionSlots.forEach(slot=>{
+    slot.classList.remove('is-open');
+    slot.querySelector('.heading-row')?.setAttribute('aria-expanded','false');
+   });
+  };
+  const toggleDimension=key=>{
+   if(activeDimension===key){closeDimensions();return;}
+   activeDimension=key;
+   dimensionsField.classList.add('has-active');
+   dimensionSlots.forEach(slot=>{
+    const open=slot.dataset.key===key;
+    slot.classList.toggle('is-open',open);
+    slot.querySelector('.heading-row')?.setAttribute('aria-expanded',String(open));
+   });
+  };
+  dimensionSlots.forEach(slot=>{
+   const button=slot.querySelector('.heading-row'),card=slot.querySelector('.inline-card');
+   button?.addEventListener('click',event=>{event.stopPropagation();toggleDimension(slot.dataset.key);});
+   card?.addEventListener('click',event=>{
+    if(slot.classList.contains('is-open')&&!event.target.closest('.heading-row')){event.stopPropagation();closeDimensions();}
+   });
+  });
+  document.addEventListener('click',event=>{
+   if(activeDimension&&!event.target.closest('#screen-3 .inline-card'))closeDimensions();
+  });
+  let targetScroll=0,currentScroll=0,sweep=reduceMotion?1:0,sweepStart=0,sweeping=false,frame=0,entered=false;
+  const clamp=value=>Math.max(0,Math.min(1,value));
+  const getScrollProgress=()=>{
+   const rect=dimensionsSection.getBoundingClientRect(),flowRect=flow.getBoundingClientRect(),height=flow.clientHeight||1;
+   return clamp((flowRect.bottom-rect.top)/(rect.height+height));
+  };
+  const renderDimensions=now=>{
+   targetScroll=getScrollProgress();
+   currentScroll+=(targetScroll-currentScroll)*.14;
+   if(reduceMotion)currentScroll=targetScroll;
+   if(Math.abs(targetScroll-currentScroll)<.0006)currentScroll=targetScroll;
+   if(sweeping){
+    const t=Math.min(1,(now-sweepStart)/950);
+    sweep=1-Math.pow(1-t,3);
+    if(t>=1)sweeping=false;
+   }
+   dimensionsSection.style.setProperty('--scroll-p',currentScroll.toFixed(4));
+   dimensionsSection.style.setProperty('--sweep',sweep.toFixed(4));
+   if(sweeping||Math.abs(targetScroll-currentScroll)>.0006)frame=requestAnimationFrame(renderDimensions);
+   else frame=0;
+  };
+  const scheduleDimensions=()=>{if(!frame)frame=requestAnimationFrame(renderDimensions);};
+  const startDimensionsSweep=()=>{
+   if(entered)return;
+   entered=true;
+   if(reduceMotion){sweep=1;scheduleDimensions();return;}
+   sweep=0;sweepStart=performance.now();sweeping=true;scheduleDimensions();
+  };
+  const dimensionsObserver=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting))startDimensionsSweep();
+  },{root:flow,threshold:.25});
+  dimensionsObserver.observe(dimensionsSection);
+  flow.addEventListener('scroll',scheduleDimensions,{passive:true});
+  window.addEventListener('resize',scheduleDimensions,{passive:true});
+  scheduleDimensions();
+ }
+
  const methodPhoto=document.querySelector('.method-photo-sticky'),methodCard=document.querySelector('.method-card'),methodSection=document.getElementById('screen-2'),heroSection=document.getElementById('screen-1');
  const getSectionTop=section=>section.getBoundingClientRect().top-flow.getBoundingClientRect().top+flow.scrollTop;
  // Softly settle the Method card only after a short, gentle gesture near its top edge.
@@ -458,7 +609,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    if(!heroGesture)return;
    const touch=[...event.changedTouches].find(item=>item.identifier===heroGesture.id);
    const gesture=heroGesture;heroGesture=null;
-   if(!touch||!gesture.claimed)return;
+   if(!touch)return;
    const dy=touch.clientY-gesture.startY,dx=touch.clientX-gesture.startX;
    if(dy<-42&&Math.abs(dy)>Math.abs(dx)*1.15&&!heroTransitioning){
     heroTransitioning=true;
