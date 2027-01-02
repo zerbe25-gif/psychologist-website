@@ -650,7 +650,7 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
    if(heroTransitioning)return;
    heroGesture=null;
    heroTransitioning=true;
-   flow.scrollTo({top:getSectionTop(methodSection),behavior:reduceMotion?'auto':'smooth'});
+   flow.scrollTo({top:getSectionTop(methodSection),behavior:reduceMotion||flow.style.scrollBehavior==='auto'?'auto':'smooth'});
    window.clearTimeout(heroTransitionTimer);
    heroTransitionTimer=window.setTimeout(()=>{heroTransitioning=false;},800);
   };
