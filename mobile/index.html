@@ -103,15 +103,15 @@ h3{font-size:25px;line-height:1.12;margin-bottom:8px}
 #screen-2.method-section{margin-bottom:0}
 /* Mobile sea scene: three scroll-linked image layers and a quiet quote pause */
 #sea-scene.sea-scene{position:relative;isolation:isolate;height:112svh;min-height:620px;max-height:1050px;margin:0 0 clamp(44px,6.6svh,64px);padding:0;overflow:visible;background:transparent;--sea-p:0;--sea-overlap:clamp(7px,2.5vw,10px)}
-#sea-scene .sea-stage{position:absolute;inset:calc(var(--sea-overlap)*-1 - 20px) 0 0;overflow:hidden;background:transparent;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 70px);mask-image:linear-gradient(180deg,transparent 0,#000 70px);-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
-#sea-scene .sea-layer{position:absolute;top:calc(-8% + var(--sea-overlap));right:-8%;bottom:-8%;left:-8%;overflow:hidden;will-change:transform}
+#sea-scene .sea-stage{position:absolute;inset:calc(var(--sea-overlap)*-1) 0 0;overflow:hidden;background:transparent}
+#sea-scene .sea-layer{position:absolute;top:calc(-8% + var(--sea-overlap));right:-8%;bottom:-8%;left:-8%;overflow:hidden;will-change:transform;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 clamp(100px,18vw,120px));mask-image:linear-gradient(180deg,transparent 0,#000 clamp(100px,18vw,120px));-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 #sea-scene .sea-layer img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 #sea-scene .sea-layer--water{z-index:0;transform:translate3d(0,calc(var(--sea-p)*-46px),0) scale(calc(1 + var(--sea-p)*.04))}
 #sea-scene .sea-layer--water img{object-position:center 55%}
 #sea-scene .sea-layer--shore{z-index:1;transform:translate3d(calc(var(--sea-p)*14px),calc(var(--sea-p)*-84px),0) scale(calc(1 + var(--sea-p)*.06))}
 #sea-scene .sea-layer--birds{z-index:2;transform:translate3d(calc(var(--sea-p)*-36px),calc(var(--sea-p)*-145px),0) scale(calc(1 + var(--sea-p)*.08));filter:drop-shadow(0 5px 12px rgba(37,52,65,.10))}
 #sea-scene .sea-stage{z-index:0}
-#sea-scene .sea-veil{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.82) 7%,rgba(255,255,255,.48) 16%,rgba(255,255,255,.16) 25%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 70%,rgba(255,255,255,.16) 76%,rgba(255,255,255,.48) 84%,rgba(255,255,255,.82) 93%,#fff 100%)}
+#sea-scene .sea-veil{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.82) 10%,rgba(255,255,255,.48) 22%,rgba(255,255,255,.16) 34%,rgba(255,255,255,0) 42%,rgba(255,255,255,0) 70%,rgba(255,255,255,.16) 76%,rgba(255,255,255,.48) 84%,rgba(255,255,255,.82) 93%,#fff 100%)}
 #sea-scene .sea-quote-wrap{position:absolute;z-index:4;left:15px;right:15px;top:56%;transform:translateY(-50%);padding:22px 18px;background:rgba(255,255,255,.78);border:1px solid rgba(182,143,82,.58);border-radius:16px;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
 #sea-scene .sea-quote{max-width:390px;margin:0 auto;padding:0;border:0;text-align:center;color:#275E63;font-size:clamp(22px,6vw,26px);line-height:1.28}
 #sea-scene .sea-quote cite{margin-top:11px;color:#6C767F;font-size:10px}
